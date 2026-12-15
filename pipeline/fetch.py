@@ -5,11 +5,12 @@ from il_supermarket_scarper.scrapper_runner import _scrape_one
 from il_supermarket_scarper.utils import FileTypesFilters as FT
 from il_supermarket_scarper.utils.databases import (
     create_file_output_for_scraper, create_status_database_for_scraper)
-from parse import parse_stores, pick_store, store_of
+from parse import parse_stores, pick_store, pick_stores, store_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS = os.path.join(ROOT, "dumps")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
+EXTRA = int(os.environ.get("BRANCHES", 4))  # כמה סניפים לכל רשת בכל אזור
 ONLY = [a for a in sys.argv[1:] if not a.startswith("--")] if "--one" not in sys.argv else []
 
 
@@ -39,6 +40,8 @@ async def one(chain, report):
         if sf:
             stores = parse_stores(sf)
         r["stores_found"] = len(stores)
+        os.makedirs(os.path.join(DUMPS, "_stores"), exist_ok=True)
+        json.dump(stores, open(os.path.join(DUMPS, "_stores", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception as e:
         r["stores_error"] = f"{type(e).__name__}: {e}"[:300]
     picks = {reg["key"]: pick_store(stores, reg, CFG.get("avoid_stores", ""), chain.get("prefer", "")) for reg in CFG["regions"]}
@@ -72,6 +75,18 @@ async def one(chain, report):
             rr.update(ok=True, price_file=os.path.basename(pf),
                       promo_file=os.path.basename(newest(path, "promofull") or ""))
             done[sid if sid is not None else real] = rk
+            # סניפים נוספים באזור (ערים אחרות), רק מחירים, כדי להשוות לפי הסניף הקרוב לבית
+            if s and not fallback and EXTRA > 1:
+                rr["extra"] = []
+                for x in pick_stores([y for y in stores if y["id"] != sid], reg, CFG.get("avoid_stores", ""),
+                                     chain.get("prefer", ""), EXTRA - 1):
+                    try:
+                        await grab(key, FT.PRICE_FULL_FILE, rk, store_id=x["id"], timeout=240)
+                        rr["extra"].append(x)
+                    except Exception as e:
+                        rr.setdefault("extra_errors", []).append(f"{x['id']}: {type(e).__name__}"[:120])
+                        if isinstance(e, asyncio.TimeoutError):
+                            break
             if fallback:  # סניף כלשהו: אותו קובץ לכל האזורים
                 for other in CFG["regions"][1:]:
                     r["regions"][other["key"]] = {"ok": True, "same_as": rk, "store": None}

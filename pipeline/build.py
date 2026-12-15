@@ -2,6 +2,7 @@
 import json, os, re, glob, datetime
 from collections import Counter
 from parse import parse_prices, parse_promos, store_of
+import geo
 from il_supermarket_scarper.utils import DumpFolderNames
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -150,14 +151,24 @@ def latest(folder, word):
 
 def build_region(reg, report):
     rk = reg["key"]
-    chains, prices, promos = [], [], []
+    chains, prices, promos, branches = [], [], [], []
     for c in CFG["chains"]:
         rr = report.get(c["key"], {}).get("regions", {}).get(rk, {})
         sub = rr.get("same_as") or rk
         st = rr.get("store") or report.get(c["key"], {}).get("regions", {}).get(sub, {}).get("store")
         folder = os.path.join(ROOT, "dumps", sub, DumpFolderNames[c["key"]].value)
-        pf, mf = latest(folder, "pricefull"), latest(folder, "promofull")
-        info = {"n": c["name"], "u": c["url"], "ok": False}
+        mf = latest(folder, "promofull")
+        # הסניף הראשי = זה שבחרנו (קובץ המבצעים שלו), השאר = סניפים נוספים באזור
+        main_id = (st or {}).get("id") or (store_of(mf) if mf else None)
+        try:
+            main_id = int(main_id)
+        except Exception:
+            main_id = None
+        pfs = sorted(glob.glob(os.path.join(folder, "*")), key=os.path.getmtime)
+        pfs = [f for f in pfs if "pricefull" in os.path.basename(f).lower() and f.lower().endswith(".xml")]
+        pf = next((f for f in pfs if main_id is not None and str(store_of(f)).lstrip("0") == str(main_id)), None) or latest(folder, "pricefull")
+        others = [f for f in pfs if f != pf and store_of(f) != store_of(pf)]
+        info = {"n": c["name"], "u": c["url"], "ok": False, "k": c["key"]}
         if st:
             info["store"] = st.get("name", "")
             info["city"] = st.get("city", "")
@@ -175,6 +186,28 @@ def build_region(reg, report):
                 info["promos"] = len(pm)
             except Exception as e:
                 info["promoError"] = str(e)[:200]
+        # סניפים: הראשי ועוד סניפים באזור, עם מיקום
+        sts = {int(x["id"]): x for x in STORES.get(c["key"], [])}
+        brs = []
+        for f in ([pf] if pf else []) + others:
+            sid = store_of(f)
+            try:
+                sid = int(sid)
+            except Exception:
+                continue
+            x = sts.get(sid) or (st if st and int(st.get("id", -1)) == sid else None) or {"id": sid, "name": "", "city": ""}
+            loc = geo.locate(x, CODES)
+            if not loc:
+                continue
+            bp = pr if f == pf else None
+            if bp is None:
+                try:
+                    bp = parse_prices(f)
+                except Exception:
+                    continue
+            brs.append({"id": sid, "n": x.get("name", ""), "c": loc[0], "a": x.get("address", ""),
+                        "lat": loc[1], "lon": loc[2], "_p": bp})
+        branches.append(brs)
         chains.append(info); prices.append(pr); promos.append(pm)
 
     N = len(chains)
@@ -260,6 +293,22 @@ def build_region(reg, report):
             row_promos.append([best[i][(code, c)] for c in (0, 1) if code and (code, c) in best[i]])
         out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos, v["s"], v["sz"]])
     out_p.sort(key=lambda r: (not r[0].startswith("g:"), -sum(1 for x in r[4] if x), r[1]))
+    # לכל סניף: רק המחירים ששונים מהסניף הראשי (0 = אין בסניף הזה)
+    for i in range(N):
+        out_b = []
+        for bi, b in enumerate(branches[i]):
+            d = {}
+            if bi > 0:
+                for ri, row in enumerate(out_p):
+                    code = products[row[0]]["chain_code"][i]
+                    if not code or not row[4][i]:
+                        continue
+                    v = b["_p"].get(code)
+                    bpv = v["price"] if v else 0
+                    if abs(bpv - row[4][i]) > 0.001:
+                        d[ri] = bpv
+            out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d})
+        chains[i]["br"] = out_b
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
             "today": TODAY, "region": reg["name"], "chains": chains, "depts": [d[0] for d in DEPTS], "subs": [d[1] for d in DEPTS], "p": out_p}
@@ -272,10 +321,40 @@ def build_region(reg, report):
     ok = sum(1 for c in chains if c["ok"])
     print(rk, "chains ok:", ok, [(c["n"], c.get("items"), c.get("promos")) for c in chains])
     print(rk, "products:", len(out_p), "KB:", os.path.getsize(fn) // 1024)
-    return {"key": rk, "name": reg["name"], "chains": ok, "products": len(out_p)}
+    pts = [(b["lat"], b["lon"]) for c in chains for b in c.get("br", [])[:1]]
+    ctr = [round(sum(x[0] for x in pts) / len(pts), 4), round(sum(x[1] for x in pts) / len(pts), 4)] if pts else None
+    return {"key": rk, "name": reg["name"], "chains": ok, "products": len(out_p), "ctr": ctr}
+
+
+STORES, CODES = {}, {}
+
+
+def load_stores():
+    """כל הסניפים של כל הרשתות, עם מיקום לפי עיר -> docs/stores.json"""
+    for f in glob.glob(os.path.join(ROOT, "dumps", "_stores", "*.json")):
+        STORES[os.path.basename(f)[:-5]] = json.load(open(f, encoding="utf-8"))
+    CODES.update(geo.learn_codes([s for v in STORES.values() for s in v]))
+    out, miss = [], Counter()
+    avoid = CFG.get("avoid_stores", "")
+    for c in CFG["chains"]:
+        rows = []
+        for s in STORES.get(c["key"], []):
+            if avoid and re.search(avoid, s.get("name", ""), re.I):
+                continue
+            loc = geo.locate(s, CODES)
+            if loc:
+                rows.append([s["id"], s.get("name", ""), loc[0], s.get("address", ""), loc[1], loc[2]])
+            else:
+                miss[c["key"]] += 1
+        out.append({"k": c["key"], "n": c["name"], "s": rows})
+    if any(o["s"] for o in out):
+        json.dump({"chains": out, "updated": TODAY}, open(os.path.join(ROOT, "docs", "stores.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+    print("stores located:", {o["k"]: len(o["s"]) for o in out}, "missing:", dict(miss))
 
 
 def main():
+    load_stores()
     report_p = os.path.join(ROOT, "docs", "fetch-report.json")
     report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)

@@ -7,3 +7,5 @@
 - `pipeline/build.py` – מאחד את הקבצים לקובץ אחד קטן לאפליקציה.
 - `pipeline/config.json` – רשימת הרשתות והאזורים (מרכז, שרון, שפלה, ירושלים, צפון, דרום) עם הערים של כל אזור.
 - `.github/workflows/update.yml` – מריץ את הכל כל בוקר ב-05:17 ומפרסם ל-GitHub Pages.
+
+מיקומי ערים: GeoNames (geonames.org), רישיון CC BY 4.0.

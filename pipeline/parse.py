@@ -71,6 +71,21 @@ def pick_store(stores, region, avoid="", prefer=""):
     return None
 
 
+def pick_stores(stores, region, avoid="", prefer="", n=4):
+    """עד n סניפים באזור, כל אחד בעיר אחרת, לפי סדר הערים בהגדרות (הגדולות קודם)."""
+    out, seen = [], set()
+    codes = [str(c) for c in region.get("codes", [])]
+    cities = region.get("cities", [])
+    for i in range(max(len(codes), len(cities))):
+        sub = {"codes": [codes[i]] if i < len(codes) else [], "cities": [cities[i]] if i < len(cities) else []}
+        s = pick_store([x for x in stores if x["id"] not in seen], sub, avoid, prefer)
+        if s and s["id"] not in seen:
+            out.append(s); seen.add(s["id"])
+        if len(out) >= n:
+            break
+    return out
+
+
 def parse_prices(path):
     """מחזיר {קוד: {...}}"""
     root = _open(path)

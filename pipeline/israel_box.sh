@@ -6,8 +6,10 @@ source /etc/smart-cart.env          # GH_TOKEN, REPO
 cd /opt/smart-cart
 git fetch -q origin main && git reset -q --hard origin/main
 ./venv/bin/pip install -q -U il-supermarket-scraper >/dev/null 2>&1
+# מתחילים בחצות UTC, כדי שיהיה זמן לכל הסניפים
+echo '0 0 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
 rm -rf docs/debug
-MAX_PAR=1 CHAIN_LIMIT_SEC=1500 ./venv/bin/python pipeline/fetch.py --israel
+MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)
 tar czf "$OUT/il.tgz" --exclude=dumps/status dumps docs/debug
 date -u +%FT%TZ > "$OUT/stamp.txt"
