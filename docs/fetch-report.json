@@ -1,8 +1,4 @@
 {
- "YAYNO_BITAN_AND_CARREFOUR": {
-  "gave_up": "עבר הזמן המוקצב (900 שניות), דילגנו",
-  "name": "קרפור"
- },
  "SHUFERSAL": {
   "name": "שופרסל",
   "regions": {
@@ -75,7 +71,7 @@
   },
   "stores_found": 416,
   "fallback_any_store": false,
-  "seconds": 28
+  "seconds": 14
  },
  "RAMI_LEVY": {
   "name": "רמי לוי",
@@ -149,45 +145,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 146
- },
- "VICTORY_NEW_SOURCE": {
-  "name": "ויקטורי",
-  "regions": {
-   "center": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "sharon": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "shfela": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "jerusalem": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "north": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "south": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   }
-  },
-  "stores_found": 0,
-  "fallback_any_store": true,
-  "seconds": 631
+  "seconds": 176
  },
  "YOHANANOF": {
   "name": "יוחננוף",
@@ -261,7 +219,7 @@
   },
   "stores_found": 51,
   "fallback_any_store": false,
-  "seconds": 124
+  "seconds": 143
  },
  "OSHER_AD": {
   "name": "אושר עד",
@@ -335,45 +293,7 @@
   },
   "stores_found": 24,
   "fallback_any_store": false,
-  "seconds": 114
- },
- "HAZI_HINAM": {
-  "name": "חצי חינם",
-  "regions": {
-   "center": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "sharon": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "shfela": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "jerusalem": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "north": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "south": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   }
-  },
-  "stores_found": 0,
-  "fallback_any_store": true,
-  "seconds": 99
+  "seconds": 143
  },
  "TIV_TAAM": {
   "name": "טיב טעם",
@@ -440,44 +360,6 @@
   },
   "stores_found": 54,
   "fallback_any_store": false,
-  "seconds": 113
- },
- "MAHSANI_ASHUK_NEW_SOURCE": {
-  "name": "מחסני השוק",
-  "regions": {
-   "center": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "sharon": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "shfela": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "jerusalem": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "north": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   },
-   "south": {
-    "ok": false,
-    "store": null,
-    "note": "לא נמצא קובץ מחירים לסניף"
-   }
-  },
-  "stores_found": 0,
-  "fallback_any_store": true,
-  "seconds": 631
+  "seconds": 140
  }
 }
