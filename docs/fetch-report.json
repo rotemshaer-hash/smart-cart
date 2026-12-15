@@ -191,688 +191,159 @@
   },
   "stores_found": 416,
   "fallback_any_store": false,
-  "seconds": 33
+  "seconds": 70
  },
  "RAMI_LEVY": {
   "name": "רמי לוי",
   "regions": {
    "center": {
-    "ok": true,
-    "store": {
-     "id": 55,
-     "name": "רמת החייל",
-     "city": "5000",
-     "address": "דבורה הנביאה 127"
-    },
-    "price_file": "PriceFull7290058140886-001-055-20261215-001016.xml",
-    "promo_file": "PromoFull7290058140886-001-055-20261215-001114.xml",
-    "extra": [
-     {
-      "id": 733,
-      "name": "בן יהודה תל אביב",
-      "city": "5000",
-      "address": "בן יהודה 23"
-     },
-     {
-      "id": 731,
-      "name": "ביאליק רמת גן",
-      "city": "8600",
-      "address": "ביאליק 79"
-     },
-     {
-      "id": 713,
-      "name": "בן גוריון גבעתיים",
-      "city": "6300",
-      "address": "בן גוריון 182"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "sharon": {
-    "ok": true,
-    "store": {
-     "id": 715,
-     "name": "סוקולוב הרצליה",
-     "city": "6400",
-     "address": "סוקולוב 56"
-    },
-    "price_file": "PriceFull7290058140886-001-715-20261215-001007.xml",
-    "promo_file": "PromoFull7290058140886-001-715-20261215-001044.xml",
-    "extra": [
-     {
-      "id": 46,
-      "name": "רעננה",
-      "city": "8700",
-      "address": "החרושת 12"
-     },
-     {
-      "id": 33,
-      "name": "כפר סבא",
-      "city": "6900",
-      "address": "גלגלי פלדה 2"
-     },
-     {
-      "id": 714,
-      "name": "מגדיאל הוד השרון",
-      "city": "9700",
-      "address": "מגדיאל 57"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "shfela": {
-    "ok": true,
-    "store": {
-     "id": 41,
-     "name": "רחובות",
-     "city": "8400",
-     "address": "מוטי קינד 1"
-    },
-    "price_file": "PriceFull7290058140886-001-041-20261215-001013.xml",
-    "promo_file": "PromoFull7290058140886-001-041-20261215-001118.xml",
-    "extra": [
-     {
-      "id": 42,
-      "name": "לוד",
-      "city": "7000",
-      "address": "שד הציונות 1"
-     },
-     {
-      "id": 59,
-      "name": "רמלה",
-      "city": "8500",
-      "address": "שדרות הרצל 91"
-     },
-     {
-      "id": 25,
-      "name": "מודעין ישפרו",
-      "city": "1200",
-      "address": "החרט 1 מרכז עינב ישפרו"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "jerusalem": {
-    "ok": true,
-    "store": {
-     "id": 1,
-     "name": "תלפיות",
-     "city": "3000",
-     "address": "האומן,15"
-    },
-    "price_file": "PriceFull7290058140886-001-001-20261215-001016.xml",
-    "promo_file": "PromoFull7290058140886-001-001-20261215-001128.xml",
-    "extra": [
-     {
-      "id": 2,
-      "name": "בזק מחסני מזון",
-      "city": "3000",
-      "address": "יד חרוצים 18"
-     },
-     {
-      "id": 7,
-      "name": "מבשרת",
-      "city": "1015",
-      "address": "שדרות החוצבים 10"
-     },
-     {
-      "id": 49,
-      "name": "בית שמש",
-      "city": "2610",
-      "address": "יגאל אלון 4"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "north": {
-    "ok": true,
-    "store": {
-     "id": 19,
-     "name": "אדמרליטי",
-     "city": "4000",
-     "address": "חלוצי התעשיה 73"
-    },
-    "price_file": "PriceFull7290058140886-001-019-20261215-001005.xml",
-    "promo_file": "PromoFull7290058140886-001-019-20261215-001109.xml",
-    "extra": [
-     {
-      "id": 57,
-      "name": "עזריאלי חיפה",
-      "city": "4000",
-      "address": "משה פלימן 4"
-     },
-     {
-      "id": 727,
-      "name": "קיריון קרית ביאליק",
-      "city": "9500",
-      "address": "דרך עכו 192"
-     },
-     {
-      "id": 15,
-      "name": "נשר",
-      "city": "2500",
-      "address": "דרך השלום 13"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "south": {
-    "ok": true,
-    "store": {
-     "id": 27,
-     "name": "באר שבע",
-     "city": "9000",
-     "address": "הע\"ל 7 עמק שרה"
-    },
-    "price_file": "PriceFull7290058140886-001-027-20261215-001001.xml",
-    "promo_file": "PromoFull7290058140886-001-027-20261215-001057.xml",
-    "extra": [
-     {
-      "id": 63,
-      "name": "ביג באר שבע החדש",
-      "city": "9000",
-      "address": "דרך חברון 21"
-     },
-     {
-      "id": 26,
-      "name": "אשדוד",
-      "city": "70",
-      "address": "היהלומים 8"
-     },
-     {
-      "id": 56,
-      "name": "אשקלון צפון",
-      "city": "7100",
-      "address": "צהל 99"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    }
   },
-  "stores_found": 99,
-  "fallback_any_store": false,
-  "seconds": 227
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 63
  },
  "YOHANANOF": {
   "name": "יוחננוף",
   "regions": {
    "center": {
-    "ok": true,
-    "store": {
-     "id": 32,
-     "name": "בן צבי תל אביב",
-     "city": "0",
-     "address": "unknown"
-    },
-    "price_file": "PriceFull7290803800003-000-032-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-032-20261215-004032.xml",
-    "extra": [
-     {
-      "id": 35,
-      "name": "תל אביב  נחלת יצחק",
-      "city": "0",
-      "address": "unknown"
-     },
-     {
-      "id": 73,
-      "name": "חולון המרכבה",
-      "city": "0",
-      "address": "unknown"
-     },
-     {
-      "id": 29,
-      "name": "בת ים",
-      "city": "0",
-      "address": "בת ים"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "sharon": {
-    "ok": true,
-    "store": {
-     "id": 53,
-     "name": "רעננה",
-     "city": "0",
-     "address": "נווה זמר"
-    },
-    "price_file": "PriceFull7290803800003-000-053-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-053-20261215-004032.xml",
-    "extra": [
-     {
-      "id": 24,
-      "name": "כפר סבא",
-      "city": "0",
-      "address": "unknown"
-     },
-     {
-      "id": 26,
-      "name": "רמת השרון",
-      "city": "0",
-      "address": "unknown"
-     },
-     {
-      "id": 30,
-      "name": "נתניה",
-      "city": "0",
-      "address": "נתניה"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "shfela": {
-    "ok": true,
-    "store": {
-     "id": 31,
-     "name": "מרכז סנטרו רחובות",
-     "city": "0",
-     "address": "רחובות"
-    },
-    "price_file": "PriceFull7290803800003-000-031-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-031-20261215-004032.xml",
-    "extra": [
-     {
-      "id": 25,
-      "name": "נס ציונה",
-      "city": "0",
-      "address": "נס ציונה"
-     },
-     {
-      "id": 12,
-      "name": "רמלה",
-      "city": "0",
-      "address": "שדרות ירושלים פינת נופי חמד"
-     },
-     {
-      "id": 17,
-      "name": "מודיעין ישפרו",
-      "city": "0",
-      "address": "unknown"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "jerusalem": {
-    "ok": true,
-    "store": {
-     "id": 20,
-     "name": "ירושלים תלפיות",
-     "city": "0",
-     "address": "האומן"
-    },
-    "price_file": "PriceFull7290803800003-000-020-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-020-20261215-004032.xml",
-    "extra": []
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "north": {
-    "ok": true,
-    "store": {
-     "id": 37,
-     "name": "עפולה",
-     "city": "0",
-     "address": "קהילת ציון 30"
-    },
-    "price_file": "PriceFull7290803800003-000-037-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-037-20261215-004032.xml",
-    "extra": [
-     {
-      "id": 23,
-      "name": "טבריה",
-      "city": "0",
-      "address": "unknown"
-     },
-     {
-      "id": 39,
-      "name": "קרית שמונה",
-      "city": "0",
-      "address": "שדרות תל חי 93"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "south": {
-    "ok": true,
-    "store": {
-     "id": 40,
-     "name": "באר שבע",
-     "city": "0",
-     "address": "unknown"
-    },
-    "price_file": "PriceFull7290803800003-000-040-20261215-004032.xml",
-    "promo_file": "PromoFull7290803800003-000-040-20261215-004032.xml",
-    "extra": [
-     {
-      "id": 5,
-      "name": "אשדוד",
-      "city": "0",
-      "address": "זבוטינסקי 27, סטאר סנטר"
-     },
-     {
-      "id": 34,
-      "name": "מבקיעים אשקלון",
-      "city": "0",
-      "address": "מתחם גלובוס סנטר, מבקיעים"
-     },
-     {
-      "id": 9,
-      "name": "נתיבות",
-      "city": "0",
-      "address": "רחוב בעלי המלאכה 2, א.התעשיה"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    }
   },
-  "stores_found": 51,
-  "fallback_any_store": false,
-  "seconds": 170
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 68
  },
  "OSHER_AD": {
   "name": "אושר עד",
   "regions": {
    "center": {
-    "ok": true,
-    "store": {
-     "id": 24,
-     "name": "תל אביב",
-     "city": "5000",
-     "address": "קרמינצקי 3"
-    },
-    "price_file": "PriceFull7290103152017-001-024-20261215-080002.xml",
-    "promo_file": "PromoFull7290103152017-001-024-20261215-080054.xml",
-    "extra": [
-     {
-      "id": 11,
-      "name": "בני ברק",
-      "city": "6100",
-      "address": "הקישון 11"
-     },
-     {
-      "id": 10,
-      "name": "פתח תקווה - סגולה",
-      "city": "7900",
-      "address": "בן ציון גליס 30"
-     },
-     {
-      "id": 25,
-      "name": "ראשון לציון",
-      "city": "8300",
-      "address": "אצל 26"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "sharon": {
-    "ok": true,
-    "store": {
-     "id": 31,
-     "name": "כפר סבא",
-     "city": "6900",
-     "address": "דרך הים 9"
-    },
-    "price_file": "PriceFull7290103152017-001-031-20261215-080019.xml",
-    "promo_file": "PromoFull7290103152017-001-031-20261215-080056.xml",
-    "extra": [
-     {
-      "id": 23,
-      "name": "נתניה",
-      "city": "7400",
-      "address": "שדרות תום לנטוס"
-     },
-     {
-      "id": 14,
-      "name": "חדרה",
-      "city": "6500",
-      "address": "המסגר 22 אזה\"ת הצפוני"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "shfela": {
-    "ok": true,
-    "store": {
-     "id": 20,
-     "name": "לוד",
-     "city": "7000",
-     "address": "בת שבע 1 מתחם טלרד"
-    },
-    "price_file": "PriceFull7290103152017-001-020-20261215-080009.xml",
-    "promo_file": "PromoFull7290103152017-001-020-20261215-080046.xml",
-    "extra": []
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "jerusalem": {
-    "ok": true,
-    "store": {
-     "id": 3,
-     "name": "גבעת שאול",
-     "city": "3000",
-     "address": "בית הדפוס 29"
-    },
-    "price_file": "PriceFull7290103152017-001-003-20261215-080010.xml",
-    "promo_file": "PromoFull7290103152017-001-003-20261215-080053.xml",
-    "extra": [
-     {
-      "id": 26,
-      "name": "תלפיות",
-      "city": "3000",
-      "address": "פייר קניג 26 קניון הדר"
-     },
-     {
-      "id": 16,
-      "name": "בית שמש - גליל",
-      "city": "2610",
-      "address": "מורדי הגיטאות 6"
-     },
-     {
-      "id": 18,
-      "name": "ביתר עילית",
-      "city": "3780",
-      "address": "בניין דוד 5"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "north": {
-    "ok": true,
-    "store": {
-     "id": 30,
-     "name": "חיפה",
-     "city": "4000",
-     "address": "דרך בר יהודה 31"
-    },
-    "price_file": "PriceFull7290103152017-001-030-20261215-080007.xml",
-    "promo_file": "PromoFull7290103152017-001-030-20261215-080102.xml",
-    "extra": [
-     {
-      "id": 5,
-      "name": "קרית ביאליק",
-      "city": "9500",
-      "address": "הנס מולר 6, צור שלום"
-     },
-     {
-      "id": 29,
-      "name": "קרית ים",
-      "city": "9600",
-      "address": "גולדה מאיר 2"
-     },
-     {
-      "id": 19,
-      "name": "עפולה",
-      "city": "7700",
-      "address": "חיים לסקוב"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "south": {
-    "ok": true,
-    "store": {
-     "id": 13,
-     "name": "באר שבע",
-     "city": "9000",
-     "address": "הקוצר 15 אזור תעשיה עמק שרה"
-    },
-    "price_file": "PriceFull7290103152017-001-013-20261215-080014.xml",
-    "promo_file": "PromoFull7290103152017-001-013-20261215-080053.xml",
-    "extra": [
-     {
-      "id": 9,
-      "name": "אשדוד",
-      "city": "70",
-      "address": "בעלי המלאכה 4"
-     },
-     {
-      "id": 22,
-      "name": "אשקלון בת הדר",
-      "city": "7100",
-      "address": "בת הדר"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    }
   },
-  "stores_found": 24,
-  "fallback_any_store": false,
-  "seconds": 155
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 63
  },
  "TIV_TAAM": {
   "name": "טיב טעם",
   "regions": {
    "center": {
-    "ok": true,
-    "store": {
-     "id": 19,
-     "name": "רמת החייל",
-     "city": "5000",
-     "address": "דבורה הנביאה 122"
-    },
-    "price_file": "PriceFull7290873255550-000-019-20261215-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-019-20261215-004004.xml",
-    "extra": [
-     {
-      "id": 56,
-      "name": "טופ דן",
-      "city": "5000",
-      "address": "פנחס רוזן 72"
-     },
-     {
-      "id": 88,
-      "name": "רמת אפעל",
-      "city": "8600",
-      "address": "דרך שיבא 16"
-     },
-     {
-      "id": 68,
-      "name": "סירקין 13",
-      "city": "6300",
-      "address": "סירקין 13"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "sharon": {
-    "ok": true,
-    "store": {
-     "id": 52,
-     "name": "הרצליה",
-     "city": "6400",
-     "address": "בן גוריון 56 פינת בר כוכבא"
-    },
-    "price_file": "PriceFull7290873255550-000-052-20261215-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-052-20261215-004004.xml",
-    "extra": [
-     {
-      "id": 51,
-      "name": "דלי רעננה",
-      "city": "8700",
-      "address": "אחוזה 269 פארק מול"
-     },
-     {
-      "id": 93,
-      "name": "כפר סבא הירוקה",
-      "city": "6900",
-      "address": "נעמי שמר 15"
-     },
-     {
-      "id": 24,
-      "name": "הוד השרון",
-      "city": "9700",
-      "address": "סוקולוב 46 כיכר המושבה"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "shfela": {
-    "ok": true,
-    "store": {
-     "id": 18,
-     "name": "רחובות",
-     "city": "8400",
-     "address": "אופנהימר 2"
-    },
-    "price_file": "PriceFull7290873255550-000-018-20261215-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-018-20261215-004004.xml",
-    "extra": [
-     {
-      "id": 17,
-      "name": "מודיעין ישפרו",
-      "city": "1200",
-      "address": "שדרות המלאכות 12"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "jerusalem": {
     "ok": false,
-    "note": "אין סניף באזור"
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "north": {
-    "ok": true,
-    "store": {
-     "id": 12,
-     "name": "חוצות המפרץ (קריות)",
-     "city": "4000",
-     "address": "החרושת 10 מתחם חוצות המפרץ"
-    },
-    "price_file": "PriceFull7290873255550-000-012-20261215-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-012-20261215-004004.xml",
-    "extra": [
-     {
-      "id": 92,
-      "name": "מחניים",
-      "city": "4000",
-      "address": "מחניים 4"
-     },
-     {
-      "id": 94,
-      "name": "קרית מוצקין",
-      "city": "8200",
-      "address": "ש\"י עגנון 16"
-     },
-     {
-      "id": 10,
-      "name": "כרמיאל",
-      "city": "1139",
-      "address": "מעלה כמון 3 מתחם ביג"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    },
    "south": {
-    "ok": true,
-    "store": {
-     "id": 15,
-     "name": "באר שבע חדש",
-     "city": "9000",
-     "address": "יצחק נפחא 25 מתחם מבנה"
-    },
-    "price_file": "PriceFull7290873255550-000-015-20261215-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-015-20261215-004004.xml",
-    "extra": [
-     {
-      "id": 515,
-      "name": "ליקוט טיב באר שבע",
-      "city": "9000",
-      "address": ""
-     },
-     {
-      "id": 3,
-      "name": "אשדוד",
-      "city": "70",
-      "address": "ז'בוטינסקי 45 מתחם סטאר סנטר"
-     },
-     {
-      "id": 7,
-      "name": "אשקלון",
-      "city": "7100",
-      "address": "התחיה 1"
-     }
-    ]
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
    }
   },
-  "stores_found": 54,
-  "fallback_any_store": false,
-  "seconds": 161
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 68
  },
  "SUPER_SAPIR": {
   "name": "סופר ספיר",
@@ -1066,6 +537,94 @@
   },
   "stores_found": 131,
   "fallback_any_store": false,
-  "seconds": 81
+  "seconds": 137
+ },
+ "BAREKET": {
+  "name": "סופר ברקת",
+  "regions": {
+   "center": {
+    "ok": true,
+    "store": {
+     "id": 62,
+     "name": "חולון",
+     "city": "6600",
+     "address": "חיים לנדאו 16"
+    },
+    "price_file": "PriceFull7290875100001-002-062-20261215-041052.xml",
+    "promo_file": "PromoFull7290875100001-002-062-20261215-041052.xml",
+    "extra": [
+     {
+      "id": 6,
+      "name": "תל אביב",
+      "city": "0",
+      "address": "שלבים 26"
+     },
+     {
+      "id": 68,
+      "name": "רמת גן",
+      "city": "0",
+      "address": "unknown"
+     },
+     {
+      "id": 7,
+      "name": "ראשון לציון בקר",
+      "city": "8300",
+      "address": "משה בקר 17"
+     }
+    ]
+   },
+   "sharon": {
+    "ok": true,
+    "store": {
+     "id": 61,
+     "name": "רמת השרון",
+     "city": "2650",
+     "address": "סוקלוב 67"
+    },
+    "price_file": "PriceFull7290875100001-002-061-20261215-041052.xml",
+    "promo_file": "PromoFull7290875100001-002-061-20261215-041052.xml",
+    "extra": []
+   },
+   "shfela": {
+    "ok": true,
+    "store": {
+     "id": 63,
+     "name": "רחובות",
+     "city": "8400",
+     "address": "יעקב 3"
+    },
+    "price_file": "PriceFull7290875100001-002-063-20261215-041052.xml",
+    "promo_file": "PromoFull7290875100001-002-063-20261215-041052.xml",
+    "extra": [
+     {
+      "id": 5,
+      "name": "נס ציונה",
+      "city": "7200",
+      "address": "החרש 9"
+     },
+     {
+      "id": 66,
+      "name": "רמלה",
+      "city": "0",
+      "address": "unknown"
+     }
+    ]
+   },
+   "jerusalem": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "north": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "south": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   }
+  },
+  "stores_found": 15,
+  "fallback_any_store": false,
+  "seconds": 57
  }
 }
