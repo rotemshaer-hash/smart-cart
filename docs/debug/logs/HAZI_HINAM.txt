@@ -1,0 +1,80 @@
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:28,964 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:28,964 WARNING  [MainThread] logger.py:warning DumpFolderNames.HAZI_HINAM: stopping the scrape (temporary:unknown): a listing request failed: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. Files not attempted are recorded as failed; other chains go on.
+Logger       2026-12-15 13:50:28,991 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=90, measured=0.029316, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:50:28,991 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:28,992 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:28,992 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:28,992 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:28,992 WARNING  [MainThread] logger.py:warning HaziHinam: scrape stopped early (temporary:unknown); 0 files not attempted
+Logger       2026-12-15 13:50:29,021 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=60, measured=0.025924, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:29,023 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=60, measured=0.028799, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:31,052 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=70, measured=0.030274, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:50:31,067 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=70, measured=0.042948, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:50:35,097 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=80, measured=0.043823, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:50:35,103 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=80, measured=0.034965, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:50:43,128 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=90, measured=0.030585, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:50:43,128 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:43,129 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:43,129 WARNING  [MainThread] logger.py:warning DumpFolderNames.HAZI_HINAM: stopping the scrape (temporary:unknown): a listing request failed: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403. Files not attempted are recorded as failed; other chains go on.
+Logger       2026-12-15 13:50:43,142 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=90, measured=0.03754, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:50:43,142 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:43,142 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:43,142 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:43,142 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:43,142 WARNING  [MainThread] logger.py:warning HaziHinam: scrape stopped early (temporary:unknown); 0 files not attempted
+Logger       2026-12-15 13:50:43,184 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=60, measured=0.039593, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:43,207 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=60, measured=0.062254, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:45,215 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=70, measured=0.030124, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:50:45,233 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=70, measured=0.025064, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:50:49,252 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=80, measured=0.018543, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:50:49,273 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=80, measured=0.056801, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:50:57,292 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=90, measured=0.03899, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:50:57,292 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:57,293 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:57,293 WARNING  [MainThread] logger.py:warning DumpFolderNames.HAZI_HINAM: stopping the scrape (temporary:unknown): a listing request failed: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. Files not attempted are recorded as failed; other chains go on.
+Logger       2026-12-15 13:50:57,299 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=90, measured=0.024506, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:50:57,299 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:50:57,299 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:50:57,299 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:57,299 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:50:57,299 WARNING  [MainThread] logger.py:warning HaziHinam: scrape stopped early (temporary:unknown); 0 files not attempted
+Logger       2026-12-15 13:50:57,354 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=60, measured=0.05265, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:57,354 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=60, measured=0.052977, retries_left=3, retrying in 2 seconds)
+Logger       2026-12-15 13:50:59,379 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=70, measured=0.022953, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:50:59,413 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=70, measured=0.057668, retries_left=2, retrying in 4 seconds)
+Logger       2026-12-15 13:51:03,401 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=80, measured=0.020366, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:51:03,445 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=80, measured=0.030578, retries_left=1, retrying in 8 seconds)
+Logger       2026-12-15 13:51:11,425 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403 (timeout=90, measured=0.023031, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:51:11,425 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:51:11,426 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:51:11,426 WARNING  [MainThread] logger.py:warning DumpFolderNames.HAZI_HINAM: stopping the scrape (temporary:unknown): a listing request failed: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-15&t=1&f=null, returned with status 403. Files not attempted are recorded as failed; other chains go on.
+Logger       2026-12-15 13:51:11,466 WARNING  [CancellableRequest] logger.py:warning ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403 (timeout=90, measured=0.020198, retries_left=0, retrying in 16 seconds)
+Logger       2026-12-15 13:51:11,466 ERROR    [CancellableRequest] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise ConnectionError(message)
+ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403
+Logger       2026-12-15 13:51:11,466 ERROR    [MainThread] logger.py:error LISTING_FAILED HaziHinam (temporary:unknown): ConnectionError: Response for https://shop.hazi-hinam.co.il/Prices?d=2026-12-14&t=1&f=null, returned with status 403. The next scrape lists again.
+Logger       2026-12-15 13:51:11,467 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:51:11,467 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-15 13:51:11,467 WARNING  [MainThread] logger.py:warning HaziHinam: scrape stopped early (temporary:unknown); 0 files not attempted

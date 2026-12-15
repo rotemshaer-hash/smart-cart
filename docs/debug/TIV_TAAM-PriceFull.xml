@@ -1,0 +1,336 @@
+﻿<Root>
+  <ChainID>7290873255550</ChainID>
+  <SubChainID>000</SubChainID>
+  <StoreID>019</StoreID>
+  <BikoretNo>8</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2025-09-14T15:01:00</PriceUpdateTime>
+      <ItemCode>10900302814</ItemCode>
+      <LastSaleDateTime>2026-12-10T14:23:28</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ניילון נצמד דיימונד 30 מטר</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>ניילון נצמד דיימונד </ManufactureItemDescription>
+      <UnitQty>מטרים</UnitQty>
+      <Quantity>30.00</Quantity>
+      <UnitOfMeasure>מטרים</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>0.56</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-11-18T16:35:00</PriceUpdateTime>
+      <ItemCode>1101346</ItemCode>
+      <LastSaleDateTime>2026-10-23T09:45:39</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>בוזנינה לבנה להב</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>בוזנינה לבנה        </ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>145.00</ItemPrice>
+      <UnitOfMeasurePrice>145.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-11-18T16:35:00</PriceUpdateTime>
+      <ItemCode>1101858</ItemCode>
+      <LastSaleDateTime>2026-11-15T15:08:26</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>אודסקיה להב</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>אודסקיה             </ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>93.00</ItemPrice>
+      <UnitOfMeasurePrice>93.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-11-09T08:40:00</PriceUpdateTime>
+      <ItemCode>11182175271</ItemCode>
+      <LastSaleDateTime>2026-12-08T16:42:54</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קינג קול שעועית לימה 439 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>קינג קול שעועית לימה</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>439.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.71</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-10-12T10:04:00</PriceUpdateTime>
+      <ItemCode>11182700923</ItemCode>
+      <LastSaleDateTime>2026-12-12T12:14:37</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שעועית אדומה בהירה 454 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>שעועית אדומה בהירה 4</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>454.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.62</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-10-12T10:04:00</PriceUpdateTime>
+      <ItemCode>11182700930</ItemCode>
+      <LastSaleDateTime>2026-11-21T12:44:58</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שעועית אדומה כהה 454 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>שעועית אדומה כהה 454</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>454.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.62</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-10-12T10:04:00</PriceUpdateTime>
+      <ItemCode>11182700954</ItemCode>
+      <LastSaleDateTime>2026-12-12T12:16:53</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קינג קול שעועית שחורה 439 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קינג קול שעועית שחור</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>439.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.71</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-10-12T10:04:00</PriceUpdateTime>
+      <ItemCode>11182701388</ItemCode>
+      <LastSaleDateTime>2026-12-11T09:14:01</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קינג קול שעועית פינטו 454 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קינג קול שעועית פינט</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>454.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.62</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-11-28T09:43:00</PriceUpdateTime>
+      <ItemCode>11210000032</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:54:08</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו משפחתי 350 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>טבסקו משפחתי 350 מ"ל</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>350.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>66.90</ItemPrice>
+      <UnitOfMeasurePrice>19.11</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-07T14:51:00</PriceUpdateTime>
+      <ItemCode>11210000094</ItemCode>
+      <LastSaleDateTime>2026-12-11T17:47:06</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו פלפל אדום 60 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>טבסקו פלפל אדום 60 מ</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>90.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>14.33</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-03T18:11:00</PriceUpdateTime>
+      <ItemCode>11210006508</ItemCode>
+      <LastSaleDateTime>2026-12-11T10:53:12</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב פלפל הבנרו חריף טבסקו 60 מל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>רוטב פלפל הבנרו חריף</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>33.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-07T14:51:00</PriceUpdateTime>
+      <ItemCode>11210007253</ItemCode>
+      <LastSaleDateTime>2026-12-14T18:10:28</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו פלפל שום 60 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>טבסקו פלפל שום 60 מ"</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>21.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-07T14:51:00</PriceUpdateTime>
+      <ItemCode>11210009387</ItemCode>
+      <LastSaleDateTime>2026-12-12T12:27:43</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו פלפל ירוק 60 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>טבסקו פלפל ירוק 60 מ</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>21.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-07T14:51:00</PriceUpdateTime>
+      <ItemCode>11210607040</ItemCode>
+      <LastSaleDateTime>2026-12-10T13:00:20</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו ציפוטלי 60 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>רוטב טבסקו ציפוטלי 6</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>21.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-03T18:11:00</PriceUpdateTime>
+      <ItemCode>11210618503</ItemCode>
+      <LastSaleDateTime>2026-12-10T10:36:07</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו סקורפיון 60 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>רוטב טבסקו סקורפיון </ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>33.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-01-06T09:01:00</PriceUpdateTime>
+      <ItemCode>11210692008</ItemCode>
+      <LastSaleDateTime>2026-12-07T11:20:04</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו רוטב בפאלו לחיץ 254 גרם</ItemName>
+      <ManufactureName>מיקלהאני</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>טבסקו רוטב בפאלו לחי</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>254.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>6.65</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-01-06T09:01:00</PriceUpdateTime>
+      <ItemCode>11210693005</ItemCode>
+      <LastSaleDateTime>2026-12-04T20:07:05</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו רוטב סלסה פיקנטי לחיץ 254 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>טבסקו רוטב סלסה פיקנ</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>254.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>6.65</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-01-06T09:01:00</PriceUpdateTime>
+      <ItemCode>11210694156</ItemCode>
+      <LastSaleDateTime>2026-12-07T11:20:04</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו מתוק חריף 256 מ"ל</ItemName>
+      <ManufactureName>לא ידוע</Manufactu

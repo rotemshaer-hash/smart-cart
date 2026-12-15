@@ -1,0 +1,345 @@
+﻿<Root>
+  <ChainID>7290803800003</ChainID>
+  <SubChainID>000</SubChainID>
+  <StoreID>032</StoreID>
+  <BikoretNo>0</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2025-11-02T18:49:00</PriceUpdateTime>
+      <ItemCode>101114</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:33:31</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>תרומה לבית אלמוג שיל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>תרומה לבית אלמוג שיל</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>15.00</ItemPrice>
+      <UnitOfMeasurePrice>15.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-03T09:42:00</PriceUpdateTime>
+      <ItemCode>1022788</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:48:29</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>*מבצע* גבינת פקורינו</ItemName>
+      <ManufactureName>אלפאסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>*מבצע* גבינת פקורינו</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>139.00</ItemPrice>
+      <UnitOfMeasurePrice>139.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-02-20T07:54:00</PriceUpdateTime>
+      <ItemCode>1022801</ItemCode>
+      <LastSaleDateTime>2026-12-11T12:42:58</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>גבינה צהובה קלאסית 2</ItemName>
+      <ManufactureName>גולד פרוסט</ManufactureName>
+      <ManufactureCountry>PL</ManufactureCountry>
+      <ManufactureItemDescription>גבינה צהובה קלאסית 2</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>31.00</ItemPrice>
+      <UnitOfMeasurePrice>31.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
+      <ItemCode>1022825</ItemCode>
+      <LastSaleDateTime>2026-12-10T15:54:02</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>גבינה קשה ומחית פטרי</ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>גבינה קשה ומחית פטרי</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>149.00</ItemPrice>
+      <UnitOfMeasurePrice>149.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
+      <ItemCode>1022832</ItemCode>
+      <LastSaleDateTime>2026-11-22T12:46:38</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>גבינה קשה ומחית שום </ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>גבינה קשה ומחית שום </ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>149.00</ItemPrice>
+      <UnitOfMeasurePrice>149.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
+      <ItemCode>1022849</ItemCode>
+      <LastSaleDateTime>2026-12-09T11:03:56</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>גבינה קשה עם רוטב פס</ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>גבינה קשה עם רוטב פס</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>149.00</ItemPrice>
+      <UnitOfMeasurePrice>149.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
+      <ItemCode>1022856</ItemCode>
+      <LastSaleDateTime>2026-12-09T20:32:14</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>גבינה קשה עם רוטב פי</ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>גבינה קשה עם רוטב פי</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>149.00</ItemPrice>
+      <UnitOfMeasurePrice>149.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-11-29T07:51:00</PriceUpdateTime>
+      <ItemCode>1022863</ItemCode>
+      <LastSaleDateTime>2026-12-10T11:04:21</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>וילי פוד</ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>*מבצע* גבינת גאודה ב</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>129.00</ItemPrice>
+      <UnitOfMeasurePrice>129.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-11-29T07:50:00</PriceUpdateTime>
+      <ItemCode>1022887</ItemCode>
+      <LastSaleDateTime>2026-10-14T17:41:26</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>וילי פוד</ItemName>
+      <ManufactureName>אלפסטור</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>*מבצע* גבינת גאודה ב</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>129.00</ItemPrice>
+      <UnitOfMeasurePrice>129.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-10T07:08:00</PriceUpdateTime>
+      <ItemCode>105307</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:09:48</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>סנדוויץ רוסטיק 4  יח</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>סנדוויץ רוסטיק 4  יח</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>15.90</ItemPrice>
+      <UnitOfMeasurePrice>15.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-06-27T07:40:00</PriceUpdateTime>
+      <ItemCode>11120272413</ItemCode>
+      <LastSaleDateTime>2026-11-30T10:11:59</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מכונת ניקוי שואבת שו</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>AX</ManufactureCountry>
+      <ManufactureItemDescription>מכונת ניקוי שואבת שו</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>899.00</ItemPrice>
+      <UnitOfMeasurePrice>899.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-10-06T18:45:00</PriceUpdateTime>
+      <ItemCode>11120272581</ItemCode>
+      <LastSaleDateTime>2026-12-06T18:36:35</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שואב ספות אלחוטי 368</ItemName>
+      <ManufactureName>Unknown</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>שואב ספות אלחוטי 368</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>899.00</ItemPrice>
+      <UnitOfMeasurePrice>899.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-17T14:50:00</PriceUpdateTime>
+      <ItemCode>11120279931</ItemCode>
+      <LastSaleDateTime>2026-10-11T10:01:08</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ביסל מנקה ריפודים ני</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>AX</ManufactureCountry>
+      <ManufactureItemDescription>ביסל מנקה ריפודים ני</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>499.00</ItemPrice>
+      <UnitOfMeasurePrice>499.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-09T13:34:00</PriceUpdateTime>
+      <ItemCode>11210000094</ItemCode>
+      <LastSaleDateTime>2026-12-11T10:31:26</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו 60 מ"ל   </ItemName>
+      <ManufactureName>מקאילהייני קו</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>רוטב טבסקו 60 מ"ל   </ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-09T13:36:00</PriceUpdateTime>
+      <ItemCode>11210007253</ItemCode>
+      <LastSaleDateTime>2026-12-10T11:40:56</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו שום 60 מ"</ItemName>
+      <ManufactureName>חב' מקאילהייני</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>רוטב טבסקו שום 60 מ"</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-09T13:44:00</PriceUpdateTime>
+      <ItemCode>11210009387</ItemCode>
+      <LastSaleDateTime>2026-12-09T18:12:57</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו פלפל ירוק</ItemName>
+      <ManufactureName>חב' מקאילהייני</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>רוטב טבסקו פלפל ירוק</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-09T13:40:00</PriceUpdateTime>
+      <ItemCode>11210607040</ItemCode>
+      <LastSaleDateTime>2026-12-10T18:20:18</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו מעושן ציפ</ItemName>
+      <ManufactureName>חב' מקאילהייני</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>רוטב טבסקו מעושן ציפ</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-26T15:03:00</PriceUpdateTime>
+      <ItemCode>1215215210994</ItemCode>
+      <LastSaleDateTime>2026-09-17T12:32:51</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>עגלת שטח אוסטרליין ב</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>AX</ManufactureCountry>
+      <ManufactureItemDescription>עגלת שטח אוסטרליין ב</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>199.00</ItemPrice>
+      <UnitOfMeasurePric

@@ -1,0 +1,331 @@
+﻿<Root>
+  <ChainID>7290103152017</ChainID>
+  <SubChainID>001</SubChainID>
+  <StoreID>024</StoreID>
+  <BikoretNo>3</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2026-05-17T06:33:57.000</PriceUpdateTime>
+      <ItemCode>7290004263485</ItemCode>
+      <LastSaleDateTime>2026-12-14T22:22:44.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 2 צלעות קפוא</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 2 צלעות קפוא</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>39.90</ItemPrice>
+      <UnitOfMeasurePrice>39.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-17T06:33:57.000</PriceUpdateTime>
+      <ItemCode>7290004263553</ItemCode>
+      <LastSaleDateTime>2026-12-10T21:58:16.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 3 חזה בקר צרכ</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 3 חזה בקר צרכ</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>49.90</ItemPrice>
+      <UnitOfMeasurePrice>49.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2015-11-23T14:55:18.000</PriceUpdateTime>
+      <ItemCode>7290004263621</ItemCode>
+      <LastSaleDateTime>2026-12-14T21:35:46.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 4 כתף מרכזי צ</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 4 כתף מרכזי צ</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>54.90</ItemPrice>
+      <UnitOfMeasurePrice>54.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-03-11T12:26:31.000</PriceUpdateTime>
+      <ItemCode>7290004263652</ItemCode>
+      <LastSaleDateTime>2026-12-14T22:00:24.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>נקניקיות עוף קפוא עט</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>נקניקיות עוף קפוא עט</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>400.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>7.90</ItemPrice>
+      <UnitOfMeasurePrice>1.98</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2015-10-26T14:49:27.000</PriceUpdateTime>
+      <ItemCode>7290004263676</ItemCode>
+      <LastSaleDateTime>2026-12-14T21:37:50.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>הודו טחון עטרה 500 ג</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>הודו טחון עטרה 500 ג</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>500.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>1.98</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-17T06:33:57.000</PriceUpdateTime>
+      <ItemCode>7290004263799</ItemCode>
+      <LastSaleDateTime>2026-12-14T19:31:52.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 5 צלי כתף קפו</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 5 צלי כתף קפו</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>94.90</ItemPrice>
+      <UnitOfMeasurePrice>94.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-02T16:05:48.000</PriceUpdateTime>
+      <ItemCode>8690646389267</ItemCode>
+      <LastSaleDateTime>2026-12-14T20:04:40.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פתיבר בטעם שוקולד בר</ItemName>
+      <ManufactureName>אוילום</ManufactureName>
+      <ManufactureCountry>תורכיה</ManufactureCountry>
+      <ManufactureItemDescription>פתיבר בטעם שוקולד בר</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>ק"ג</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>13.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-17T06:33:57.000</PriceUpdateTime>
+      <ItemCode>7290004263867</ItemCode>
+      <LastSaleDateTime>2026-12-14T22:22:44.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 6 פילה מדומה</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 6 פילה מדומה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>64.90</ItemPrice>
+      <UnitOfMeasurePrice>64.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-07-22T10:22:17.000</PriceUpdateTime>
+      <ItemCode>7290900010367</ItemCode>
+      <LastSaleDateTime>2026-12-14T18:06:41.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טורטיות דורומי 36*45</ItemName>
+      <ManufactureName>Turka Invest</ManufactureName>
+      <ManufactureCountry>פולין</ManufactureCountry>
+      <ManufactureItemDescription>טורטיות דורומי 36*45</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>1.62</Quantity>
+      <UnitOfMeasure>ק"ג</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>12.28</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-07-03T10:07:17.000</PriceUpdateTime>
+      <ItemCode>835811007371</ItemCode>
+      <LastSaleDateTime>2026-12-14T17:05:41.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מפיות מוטבעות תלת שכ</ItemName>
+      <ManufactureName>דקו פרינט</ManufactureName>
+      <ManufactureCountry>גרמניה</ManufactureCountry>
+      <ManufactureItemDescription>מפיות מוטבעות תלת שכ</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-05-17T06:33:57.000</PriceUpdateTime>
+      <ItemCode>7290004263935</ItemCode>
+      <LastSaleDateTime>2026-12-14T19:31:52.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בשר מס 7 מכסה הצלע ק</ItemName>
+      <ManufactureName>עטרה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>בשר מס 7 מכסה הצלע ק</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>44.90</ItemPrice>
+      <UnitOfMeasurePrice>44.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-11-03T09:06:04.000</PriceUpdateTime>
+      <ItemCode>7290000043814</ItemCode>
+      <LastSaleDateTime>2026-12-06T15:34:42.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שמנת להקצפה 38% השף</ItemName>
+      <ManufactureName>תנובה מרכז שיתופי לש</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>שמנת להקצפה 38% השף</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>250.00</Quantity>
+      <UnitOfMeasure>100 מ"ל</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>7.60</ItemPrice>
+      <UnitOfMeasurePrice>0.03</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-05-19T09:00:33.000</PriceUpdateTime>
+      <ItemCode>7290000043890</ItemCode>
+      <LastSaleDateTime>2026-12-14T21:33:32.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רויון 1.5% תנובה 1 ל</ItemName>
+      <ManufactureName>תנובה מרכז שיתופי לש</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>רויון 1.5% תנובה 1 ל</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>12.50</ItemPrice>
+      <UnitOfMeasurePrice>12.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-08-04T14:10:07.000</PriceUpdateTime>
+      <ItemCode>44164102385</ItemCode>
+      <LastSaleDateTime>2026-12-13T19:05:56.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>נרונים 4 שעות שרגא 7</ItemName>
+      <ManufactureName>שרגא שווק ויצור נרות</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>נרונים 4 שעות שרגא 7</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>25.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-08-04T14:10:07.000</PriceUpdateTime>
+      <ItemCode>44164102453</ItemCode>
+      <LastSaleDateTime>2026-12-14T22:08:57.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>נרונים 6 שעות שרגא 7</ItemName>
+      <ManufactureName>שרגא שווק ויצור נרות</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>נרונים 6 שעות שרגא 7</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>31.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-10-06T12:48:03.000</PriceUpdateTime>
+      <ItemCode>7290000446523</ItemCode>
+      <LastSaleDateTime>2026-12-13T21:48:09.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חמאת בוטנים מתוקה ב.</ItemName>
+      <ManufactureName>בטר אנד דיפרנט</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>חמאת בוטנים מתוקה ב.</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>350.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>3.97</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-10-06T12:48:03.000</PriceUpdateTime>
+      <ItemCode>7290000446547</ItemCode>
+      <LastSaleDateTime>2026-12-14T22:02:51.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חמאת בוטנים טבעית ב.</ItemName>
+      <ManufactureName>בטר אנד דיפרנט</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>חמאת בוטנים טבעית ב.</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>350.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>3.97</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-09-20T12:0
