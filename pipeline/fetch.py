@@ -10,7 +10,7 @@ from parse import parse_stores, pick_store, store_of
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS = os.path.join(ROOT, "dumps")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
-ONLY = sys.argv[1:]
+ONLY = [a for a in sys.argv[1:] if not a.startswith("--")] if "--one" not in sys.argv else []
 
 
 async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420):
@@ -86,19 +86,51 @@ async def one(chain, report):
     print(json.dumps({key: {k: v for k, v in r.items() if k != "regions"}}, ensure_ascii=False), flush=True)
 
 
-async def main():
+def run_one(key):
+    """רץ בתהליך נפרד: רשת אחת, כותב דוח לקובץ."""
+    chain = next(c for c in CFG["chains"] if c["key"] == key)
+    report = {}
+    asyncio.run(one(chain, report))
+    os.makedirs(os.path.join(DUMPS, "_reports"), exist_ok=True)
+    json.dump(report[key], open(os.path.join(DUMPS, "_reports", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+
+def main():
+    """כל רשת בתהליך נפרד עם תקרת זמן. הספרייה עושה לפעמים קריאות רשת חוסמות,
+    ולכן רק הריגת תהליך מבטיחה ששרת תקוע לא יתקע את הכל."""
+    import subprocess, signal
     if os.path.isdir(DUMPS):
         shutil.rmtree(DUMPS)
-    report = {}
+    limit = int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60))
     chains = [c for c in CFG["chains"] if not ONLY or c["key"] in ONLY]
-    try:  # תקרה כוללת, כדי שתמיד יישאר זמן לבנות ולשמור את מה שכן הורד
-        await asyncio.wait_for(asyncio.gather(*(one(c, report) for c in chains)), 38 * 60)
-    except asyncio.TimeoutError:
-        report["_note"] = "הגענו לתקרת הזמן הכוללת; נשמר מה שהורד"
+    procs = {c["key"]: subprocess.Popen([sys.executable, os.path.abspath(__file__), "--one", c["key"]],
+                                        start_new_session=True) for c in chains}
+    start = time.time()
+    report = {}
+    while procs:
+        for key, pr in list(procs.items()):
+            if pr.poll() is not None:
+                del procs[key]
+            elif time.time() - start > limit:
+                os.killpg(pr.pid, signal.SIGKILL)
+                pr.wait()
+                del procs[key]
+                report[key] = {"gave_up": f"עבר הזמן המוקצב ({limit} שניות), דילגנו"}
+                print(key, "killed after timeout", flush=True)
+        time.sleep(2)
+    for c in chains:
+        f = os.path.join(DUMPS, "_reports", c["key"] + ".json")
+        if os.path.exists(f):
+            report[c["key"]] = json.load(open(f, encoding="utf-8"))
+        report.setdefault(c["key"], {"error": "התהליך נכשל"})
+        report[c["key"]]["name"] = c["name"]
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     json.dump(report, open(os.path.join(ROOT, "docs", "fetch-report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    if len(sys.argv) > 2 and sys.argv[1] == "--one":
+        run_one(sys.argv[2])
+    else:
+        main()
