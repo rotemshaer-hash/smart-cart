@@ -182,6 +182,7 @@ main{padding:0 16px}
 #v-cart .row .lp{margin-inline-start:auto;font-size:16px}
 .lp{font-weight:800;direction:ltr;min-width:4.2em;text-align:left;font-size:14px}
 .homechip{display:inline-flex;margin-top:14px;min-height:38px;padding:6px 14px;border-radius:99px;background:#fff;color:#065f46;font-weight:700;font-size:14.5px}
+.tip{background:var(--soft);border-radius:var(--r);padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5}
 .homebox{background:var(--card);border:1.5px dashed var(--green);border-radius:var(--r);padding:16px;margin-top:-26px;margin-bottom:12px;position:relative}
 .homebox+.win{margin-top:0}.homebox p{margin:6px 0 12px;color:var(--mute)}
 .homebox .pbtn{width:100%}
@@ -451,7 +452,19 @@ const kindTag=x=>x[2]?['c','מועדון']:x[4]==='d'?['','יומי']:['m','חו
 const dmy=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7):'';
 const brName=r=>r.go?`${r.go.n}${r.go.c&&!r.go.n.includes(r.go.c)?' · '+r.go.c:''}`:'';
 const waze=r=>r.go?`https://waze.com/ul?q=${encodeURIComponent([r.c.n,r.go.n,r.go.a,r.go.c].filter(Boolean).join(' '))}&navigate=yes`:'';
-function showRes(){loadNear().then(ch=>{if(ch&&!$('v-res').classList.contains('hide'))showRes()});last=compare();const{rows,pick,split,known,unknown}=last;if(!rows.length)return;const w=pick,cheap=rows[0],worst=rows[rows.length-1];
+// באיזה יום בשבוע הסל הכי זול, לפי היסטוריית המחירים (מוצג רק כשיש לפחות שבועיים מלאים)
+const HIST={};
+function dayTip(){const el=$('dayTip');if(!el)return;const rg=region;
+ (HIST[rg]?Promise.resolve(HIST[rg]):fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>HIST[rg]=h)).then(h=>{
+  if(!h||rg!==region||!document.body.contains(el))return;const known=items.filter(it=>h.v[it.id]);if(!known.length)return;
+  const sum={},cnt={};h.d.forEach((ds,j)=>{let t=0;for(const it of known){const v=h.v[it.id][j];if(v==null)return;t+=v*it.qty}
+   const wd=new Date(ds+'T12:00:00').getDay();sum[wd]=(sum[wd]||0)+t;cnt[wd]=(cnt[wd]||0)+1});
+  const ds=Object.keys(cnt).filter(k=>cnt[k]>=2);if(ds.length<7)return;
+  const avg=ds.map(k=>({k:+k,a:sum[k]/cnt[k]})).sort((a,b)=>a.a-b.a),gap=avg[avg.length-1].a-avg[0].a;
+  const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+  el.innerHTML=gap>=1?`<div class="tip">📅 לפי ${h.d.length} הימים האחרונים, הסל הזה יוצא הכי זול <b>בימי ${DN[avg[0].k]}</b>, בממוצע ${nis(gap)} פחות מהיום היקר ביותר (${DN[avg[avg.length-1].k]}).</div>`
+   :`<div class="tip">📅 לפי ${h.d.length} הימים האחרונים, אין הבדל של ממש בין ימי השבוע לסל הזה. אפשר לקנות מתי שנוח.</div>`})}
+function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').classList.contains('hide'))showRes()});last=compare();const{rows,pick,split,known,unknown}=last;if(!rows.length)return;const w=pick,cheap=rows[0],worst=rows[rows.length-1];
  const max=Math.max(...rows.map(r=>r.rank));const sv=worst.rank-w.rank,promoSave=w.full-w.tot;
  const splitGain=split?w.tot-split.s:0;const off=CH.filter(c=>!c.ok).map(c=>c.n);
  $('rsub').textContent=`השוואה של ${known.length} מוצרים ב-${rows.length} רשתות · מחירים מ-${DATA.today.split('-').reverse().join('/')}`;
@@ -468,6 +481,7 @@ function showRes(){loadNear().then(ch=>{if(ch&&!$('v-res').classList.contains('h
  <div class="clubs"><b>מועדונים שאני חבר בהם</b> <small>מבצעי מועדון נספרים רק ברשתות שסימנת</small><div>${CH.filter(c=>c.ok).map(c=>`<button data-club="${esc(c.k||c.n)}" aria-pressed="${CLUBS.has(c.k||c.n)}">${CLUBS.has(c.k||c.n)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div></div>
  ${HOME?`<label class="thr">שווה לי לנסוע רחוק יותר רק אם אני חוסך לפחות <span>₪<input id="thr" type="number" inputmode="numeric" min="0" step="5" value="${thr}"></span></label>`:''}
  </section>
+ <div id="dayTip"></div>
  <section class="ask"><h2>יוצאים לקנות ב${esc(w.c.n)}?</h2>
  <div class="btns">${w.go?`<a class="yes" href="${waze(w)}" target="_blank" rel="noopener">🧭 נווט בוויז</a>`:''}<button data-o="1">📝 רשימת קניות</button></div></section>
  ${(()=>{if(!split)return'';const A=rows.find(r=>r.i===split.a),B=rows.find(r=>r.i===split.b);const ex=HOME&&A&&B&&A.dist!=null&&B.dist!=null?Math.min(A.dist,B.dist)*2:0;const cost=ex*0.8;const need=HOME?thr+cost:10;return splitGain>need?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}${HOME?`. גם אחרי דלק לנסיעה הנוספת (כ-${nis(cost)}) זה משתלם לך`:'. שווה אם שתיהן קרובות אליך'}.</div></section>`:''})()}${false&&splitGain>10?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}. שווה אם שתיהן קרובות אליך.</div></section>`:''}

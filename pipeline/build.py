@@ -323,6 +323,7 @@ def build_region(reg, report):
     if rk == CFG["regions"][0]["key"]:
         json.dump({c["n"]: dg for c, dg in zip(chains, diag)}, open(os.path.join(ROOT, "docs", "debug-promos.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1, default=str)
+    save_history(rk, out_p, N)
     fn = os.path.join(ROOT, "docs", f"data-{rk}.json")
     with open(fn, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
@@ -332,6 +333,43 @@ def build_region(reg, report):
     pts = [(b["lat"], b["lon"]) for c in chains for b in c.get("br", [])[:1]]
     ctr = [round(sum(x[0] for x in pts) / len(pts), 4), round(sum(x[1] for x in pts) / len(pts), 4)] if pts else None
     return {"key": rk, "name": reg["name"], "chains": ok, "products": len(out_p), "ctr": ctr}
+
+
+def save_history(rk, out_p, N, keep=63):
+    """docs/hist-<אזור>.json: לכל מוצר, המחיר הכי זול היום בין הרשתות (כולל מבצע שאינו מועדון), ל-9 שבועות אחרונים.
+    משמש רק להמלצה "באיזה יום בשבוע הסל הכי זול"."""
+    fn = os.path.join(ROOT, "docs", f"hist-{rk}.json")
+    try:
+        h = json.load(open(fn, encoding="utf-8"))
+    except Exception:
+        h = {"d": [], "v": {}}
+    if h["d"] and h["d"][-1] == TODAY:  # ריצה חוזרת באותו יום: מחליפים את היום
+        h["d"].pop()
+        for v in h["v"].values():
+            v.pop()
+    today = {}
+    for row in out_p:
+        best = None
+        for i in range(N):
+            reg = row[4][i]
+            if not reg:
+                continue
+            c = min([reg] + [x[1] for x in row[5][i] if not x[2] and x[0] == 1 and 0 < x[1] < reg])
+            best = c if best is None else min(best, c)
+        if best:
+            today[row[0]] = round(best, 2)
+    n = len(h["d"])
+    for pid in today:
+        h["v"].setdefault(pid, [None] * n)
+    for pid, v in h["v"].items():
+        v.append(today.get(pid))
+    h["d"].append(TODAY)
+    if len(h["d"]) > keep:
+        cut = len(h["d"]) - keep
+        h["d"] = h["d"][cut:]
+        h["v"] = {k: v[cut:] for k, v in h["v"].items()}
+    h["v"] = {k: v for k, v in h["v"].items() if any(x is not None for x in v)}
+    json.dump(h, open(fn, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 STORES, CODES = {}, {}
