@@ -64,6 +64,52 @@ GENERIC = [  # שם, מחלקה, תת, ביטוי חובה, ביטוי אסור
 ]
 
 
+_UNIT = [  # (ביטוי, סוג, מכפיל לליטר/ק"ג)
+    (r"מיליליטר|מ\"ל|מ''ל|מל$|מ\'ל|^מל", "l", 0.001), (r"ליטר|^ל$|^ל'$|^ל׳$", "l", 1.0),
+    (r"קילו|ק\"ג|קג|ק''ג|ק\'ג", "kg", 1.0), (r"גרם|גר'?$|^ג'?$|^ג׳$|^גר׳$", "kg", 0.001),
+]
+_NUM = r"(\d+(?:\.\d+)?)"
+_SZ = re.compile(r"(?:" + _NUM + r"\s*[*xX×]\s*)?" + _NUM + r"\s*(מ\"ל|מ''ל|מל|ליטר|ל'|ל׳|ל(?=[\s\d)]|$)|ק\"ג|קג|קילו|גרם|גר'?|גר׳|ג'|ג׳|ג(?=[\s\d)*]|$))")
+
+
+def _conv(unit):
+    unit = unit.strip()
+    for rx, kind, mul in _UNIT:
+        if re.search(rx, unit):
+            return kind, mul
+    return None, None
+
+
+def size_of(v):
+    """גודל המוצר ביחידות בסיס: [כמות, "l" או "kg"], או None."""
+    if v["weighted"]:
+        return [1.0, "kg"]
+    # 1. מהשם (כולל מארזים כמו 6*1.5 ליטר)
+    m = _SZ.search(v["name"])
+    if m:
+        cnt = float(m.group(1)) if m.group(1) else 1.0
+        kind, mul = _conv(m.group(3))
+        if kind:
+            amt = cnt * float(m.group(2)) * mul
+            if 0.005 <= amt <= 60:
+                return [round(amt, 4), kind]
+    # 2. משדות הכמות של הרשת
+    q = _num_(v.get("qty"))
+    kind, mul = _conv(v.get("unit") or "")
+    if kind and q > 0:
+        amt = q * mul
+        if 0.005 <= amt <= 60:
+            return [round(amt, 4), kind]
+    return None
+
+
+def _num_(x):
+    try:
+        return float(str(x).replace(",", "").strip())
+    except Exception:
+        return 0.0
+
+
 def unit_price(reg, pm):
     q = pm["minqty"]
     if pm["per"] > 0:
@@ -182,6 +228,14 @@ def build_region(reg, report):
                     b[(code, club)] = [p["minqty"], u, club, p["end"], kind, p["desc"]]
         best.append(b)
 
+    for pid, v in products.items():
+        v["sz"] = 0
+        for i, code in enumerate(v["chain_code"]):
+            if code and code in prices[i]:
+                z = size_of(prices[i][code] if v["w"] == 0 else {**prices[i][code], "weighted": True})
+                if z:
+                    v["sz"] = z
+                    break
     out_p = []
     for pid, v in products.items():
         row_prices, row_promos = [], []
@@ -189,7 +243,7 @@ def build_region(reg, report):
             code = v["chain_code"][i]
             row_prices.append(prices[i][code]["price"] if code else 0)
             row_promos.append([best[i][(code, c)] for c in (0, 1) if code and (code, c) in best[i]])
-        out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos, v["s"]])
+        out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos, v["s"], v["sz"]])
     out_p.sort(key=lambda r: (not r[0].startswith("g:"), -sum(1 for x in r[4] if x), r[1]))
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
