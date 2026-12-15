@@ -237,7 +237,7 @@ def build_region(reg, report):
             m = [x for x in m if 0.4 * M <= x[1]["price"] <= 2.2 * M]
             cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 1:
-            products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc}
+            products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M)}
 
     # מבצעים: לכל רשת ולכל קוד — המבצע הכללי הטוב ביותר והמבצע למועדון הטוב ביותר
     best = []
@@ -300,10 +300,16 @@ def build_region(reg, report):
             d = {}
             if bi > 0:
                 for ri, row in enumerate(out_p):
-                    code = products[row[0]]["chain_code"][i]
+                    pv = products[row[0]]
+                    code = pv["chain_code"][i]
                     if not code or not row[4][i]:
                         continue
                     v = b["_p"].get(code)
+                    if not v and "re" in pv:  # מוצר כללי (ירקות וכו'): הפריט המתאים בסניף הזה
+                        inc, exc, M = pv["re"]
+                        m = [x for x in b["_p"].values() if re.search(inc, x["name"]) and not re.search(exc, x["name"])
+                             and (x["weighted"] or x["internal"]) and 0.4 * M <= x["price"] <= 2.2 * M]
+                        v = min(m, key=lambda x: x["price"]) if m else None
                     bpv = v["price"] if v else 0
                     if abs(bpv - row[4][i]) > 0.001:
                         d[ri] = bpv

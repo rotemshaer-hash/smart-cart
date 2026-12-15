@@ -420,7 +420,7 @@ function showRes(){last=compare();const{rows,pick,split,known,unknown}=last;if(!
  <section class="win">
  <div class="lbl">${HOME?'הכי משתלם לך':'הסל הכי זול יצא לך ב'}</div><div class="chain">${esc(w.c.n)}</div>
  ${w.go?`<div class="where">📍 ${esc(brName(w))}${w.dist!=null?` · <b>${kmTxt(w.dist)}</b> ממך`:''}</div>`:''}
- <div class="tot">${nis(w.tot)}</div>${priceNote}
+ <div class="tot">${w.miss.length?'~':''}${nis(w.rank)}</div>${priceNote}
  ${w!==cheap?`<div class="save">הכי זול זה ${esc(cheap.c.n)} (${nis(cheap.rank)}), אבל זה רק ${nis(w.rank-cheap.rank)} פחות ו-${kmTxt(cheap.dist-w.dist)} יותר רחוק. לא שווה את הנסיעה.</div>`
    :`<div class="save">חוסך ${nis(sv)} לעומת ${esc(worst.c.n)}${promoSave>0.05?`, מתוכם ${nis(promoSave)} ממבצעים`:''}</div>`}
  ${w.miss.length?`<div class="warn">אין להם היום: ${w.miss.map(esc).join(', ')}. הדירוג כולל מחיר משוער שלהם.</div>`:''}
@@ -440,10 +440,10 @@ function showRes(){last=compare();const{rows,pick,split,known,unknown}=last;if(!
 let got=new Set();
 function showOrd(){const w=last.pick;got=new Set();
  const lines=last.known.map(it=>{const p=P(it.id);const l=w.lines[it.id];return{id:it.id,n:it.name,q:it.qty,w:p[3],d:p[2],v:l?l.cost:null}}).sort((a,b)=>a.d-b.d);
- const txt=`רשימת קניות ל${w.c.n}${w.go?' '+brName(w):''}:\n`+lines.map(x=>`• ${x.n} × ${x.q}${x.w?' ק"ג':''}`).join('\n')+last.unknown.map(x=>`\n• ${x.name} × ${x.qty}`).join('')+`\nסה"כ משוער: ${nis(w.tot)}`;
+ const txt=`רשימת קניות ל${w.c.n}${w.go?' '+brName(w):''}:\n`+lines.map(x=>`• ${x.n} × ${x.q}${x.w?' ק"ג':''}`).join('\n')+last.unknown.map(x=>`\n• ${x.name} × ${x.qty}`).join('')+`\nסה"כ משוער: ${nis(w.rank)}`;
  $('otitle').textContent=`רשימת קניות · ${w.c.n}`;
  const g={};lines.forEach(x=>(g[x.d]=g[x.d]||[]).push(x));
- $('ord').innerHTML=`<section class="win"><div class="lbl">${w.go?'📍 '+esc(brName(w)):''}</div><div class="lbl">סה"כ משוער</div><div class="tot">${nis(w.tot)}</div>
+ $('ord').innerHTML=`<section class="win"><div class="lbl">${w.go?'📍 '+esc(brName(w)):''}</div><div class="lbl">סה"כ משוער</div><div class="tot">${nis(w.rank)}</div>
  <div class="acts">${w.go?`<a class="a1" href="${waze(w)}" target="_blank" rel="noopener">🧭 נווט לסניף בוויז</a>`:''}
  <button class="a2" id="copy">העתק את הרשימה</button>
  <a class="a3" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">שלח לעצמי בוואטסאפ</a></div></section>
