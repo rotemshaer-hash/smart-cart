@@ -413,6 +413,16 @@ let HOME=null,STORES=null,thr=20;
 try{HOME=JSON.parse(localStorage.getItem('sc2-home')||'null');thr=+(localStorage.getItem('sc2-thr')||20)}catch(e){}
 function nearestStore(k){if(!HOME||!STORES)return null;const c=STORES.chains.find(x=>x.k===k);if(!c)return null;let best=null;
  for(const s of c.s){const d=km(HOME.lat,HOME.lon,s[4],s[5]);if(!best||d<best.d)best={id:s[0],n:s[1],c:s[2],a:s[3],d}}return best}
+// כל הסניפים: לכל רשת טוענים רק את קובץ המחירים של הסניף הכי קרוב לבית (אם יש לו קובץ באזור הזה)
+const brTried=new Set();
+function loadNear(){if(!HOME||!STORES||!CH.length)return Promise.resolve(false);const jobs=[];
+ CH.forEach(c=>{const sc=STORES.chains.find(x=>x.k===c.k);if(!sc)return;let best=null;
+  for(const s of sc.s){if(s[6]!==region)continue;const d=km(HOME.lat,HOME.lon,s[4],s[5]);if(!best||d<best.d)best={s,d}}
+  if(!best)return;const s=best.s,key=region+'/'+c.k+'/'+s[0];c.br=c.br||[];
+  if(brTried.has(key)||c.br.some(b=>String(b.id)===String(s[0])))return;brTried.add(key);
+  jobs.push(fetch(`br/${c.k}/${s[0]}.json`).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.r!==region||!CH.includes(c))return false;
+   c.br.push({id:s[0],n:s[1],c:s[2],a:s[3],lat:s[4],lon:s[5],d:d.d});return true}).catch(()=>false))});
+ return jobs.length?Promise.all(jobs).then(a=>a.some(Boolean)):Promise.resolve(false)}
 function compare(){
  const known=items.filter(it=>P(it.id)),idx=CH.map((c,i)=>i).filter(i=>CH[i].ok);
  const med=p=>{const a=idx.map(i=>p[4][i]).filter(Boolean).sort((a,b)=>a-b);return a[a.length>>1]||0};
@@ -441,7 +451,7 @@ const kindTag=x=>x[2]?['c','מועדון']:x[4]==='d'?['','יומי']:['m','חו
 const dmy=s=>s&&s.length>=10?s.slice(8,10)+'/'+s.slice(5,7):'';
 const brName=r=>r.go?`${r.go.n}${r.go.c&&!r.go.n.includes(r.go.c)?' · '+r.go.c:''}`:'';
 const waze=r=>r.go?`https://waze.com/ul?q=${encodeURIComponent([r.c.n,r.go.n,r.go.a,r.go.c].filter(Boolean).join(' '))}&navigate=yes`:'';
-function showRes(){last=compare();const{rows,pick,split,known,unknown}=last;if(!rows.length)return;const w=pick,cheap=rows[0],worst=rows[rows.length-1];
+function showRes(){loadNear().then(ch=>{if(ch&&!$('v-res').classList.contains('hide'))showRes()});last=compare();const{rows,pick,split,known,unknown}=last;if(!rows.length)return;const w=pick,cheap=rows[0],worst=rows[rows.length-1];
  const max=Math.max(...rows.map(r=>r.rank));const sv=worst.rank-w.rank,promoSave=w.full-w.tot;
  const splitGain=split?w.tot-split.s:0;const off=CH.filter(c=>!c.ok).map(c=>c.n);
  $('rsub').textContent=`השוואה של ${known.length} מוצרים ב-${rows.length} רשתות · מחירים מ-${DATA.today.split('-').reverse().join('/')}`;

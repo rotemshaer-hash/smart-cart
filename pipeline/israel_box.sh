@@ -11,7 +11,7 @@ echo '0 0 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-car
 rm -rf docs/debug
 MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)
-tar czf "$OUT/il.tgz" --exclude=dumps/status dumps docs/debug
+tar czf "$OUT/il.tgz" --exclude=dumps/status --exclude=dumps/_all dumps docs/debug
 date -u +%FT%TZ > "$OUT/stamp.txt"
 cp dumps/israel-report.json "$OUT/" 2>/dev/null
 cd "$OUT" && git init -q -b il-dumps && git add -A \

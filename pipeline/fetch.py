@@ -1,11 +1,12 @@
 """מוריד מכל רשת: קובץ סניפים, ולכל אזור — מחירים מלאים ומבצעים מלאים של סניף אחד באזור."""
-import asyncio, json, os, sys, shutil, traceback, time
+import asyncio, glob, json, os, sys, shutil, traceback, time
 sys.path.insert(0, os.path.dirname(__file__))
 from il_supermarket_scarper.scrapper_runner import _scrape_one
 from il_supermarket_scarper.utils import FileTypesFilters as FT
 from il_supermarket_scarper.utils.databases import (
     create_file_output_for_scraper, create_status_database_for_scraper)
-from parse import parse_stores, pick_store, pick_stores, store_of
+from parse import parse_stores, pick_store, pick_stores, store_of, parse_prices
+from il_supermarket_scarper.utils import DumpFolderNames
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS = os.path.join(ROOT, "dumps")
@@ -101,13 +102,51 @@ async def one(chain, report):
     print(json.dumps({key: {k: v for k, v in r.items() if k != "regions"}}, ensure_ascii=False), flush=True)
 
 
+def compact_all(key):
+    """dumps/_all/<רשת>/*.xml -> dumps/_br/KEY/<סניף>.json: {קוד: [מחיר, שקיל, פנימי, שם (רק לשקיל/פנימי)]}"""
+    src = os.path.join(DUMPS, "_all", DumpFolderNames[key].value)
+    dst = os.path.join(DUMPS, "_br", key)
+    os.makedirs(dst, exist_ok=True)
+    fs = sorted(glob.glob(os.path.join(src, "*.xml")), key=os.path.getmtime)  # החדש אחרון וגובר
+    n = 0
+    for f in fs:
+        sid = store_of(f)
+        if sid is None or "pricefull" not in os.path.basename(f).lower():
+            continue
+        try:
+            pr = parse_prices(f)
+        except Exception:
+            continue
+        if not pr:
+            continue
+        out = {c: [v["price"], int(v["weighted"]), int(v["internal"]), v["name"] if (v["weighted"] or v["internal"]) else ""]
+               for c, v in pr.items()}
+        json.dump(out, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        n += 1
+    shutil.rmtree(src, ignore_errors=True)
+    return len(os.listdir(dst))
+
+
 def run_one(key):
     """רץ בתהליך נפרד: רשת אחת, כותב דוח לקובץ."""
     chain = next(c for c in CFG["chains"] if c["key"] == key)
     report = {}
+    t = time.time()
     asyncio.run(one(chain, report))
     os.makedirs(os.path.join(DUMPS, "_reports"), exist_ok=True)
-    json.dump(report[key], open(os.path.join(DUMPS, "_reports", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
+    rp = os.path.join(DUMPS, "_reports", key + ".json")
+    json.dump(report[key], open(rp, "w", encoding="utf-8"), ensure_ascii=False)
+    # שלב 2: כל הסניפים, בזמן שנשאר (אם התהליך נהרג באמצע, main() דוחס את מה שירד)
+    r = report[key]
+    if os.environ.get("ALL_BRANCHES", "1") != "0":
+        left = t + int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60)) - 150 - time.time()
+        if left > 60:
+            try:
+                asyncio.run(grab(key, FT.PRICE_FULL_FILE, "_all", limit=None, timeout=left))
+            except Exception as e:
+                r["all_error"] = f"{type(e).__name__}: {e}"[:200]
+            r["all_branches"] = compact_all(key)
+            json.dump(r, open(rp, "w", encoding="utf-8"), ensure_ascii=False)
 
 
 def main():
@@ -145,6 +184,9 @@ def main():
                 report[key] = {"gave_up": f"עבר הזמן המוקצב ({limit} שניות), דילגנו"}
                 print(key, "killed after timeout", flush=True)
         time.sleep(2)
+    for c in chains:  # רשת שנהרגה באמצע הורדת כל הסניפים: דוחסים את מה שהספיק לרדת
+        if os.path.isdir(os.path.join(DUMPS, "_all", DumpFolderNames[c["key"]].value)):
+            compact_all(c["key"])
     for c in chains:
         f = os.path.join(DUMPS, "_reports", c["key"] + ".json")
         if os.path.exists(f):

@@ -1,5 +1,5 @@
 """בונה את docs/data.json מהקבצים שהורדו: מוצרים משותפים לכמה רשתות, מחירים ומבצעים."""
-import json, os, re, glob, datetime
+import json, os, re, glob, datetime, shutil
 from collections import Counter
 from parse import parse_prices, parse_promos, store_of
 import geo
@@ -315,6 +315,7 @@ def build_region(reg, report):
                         d[ri] = bpv
             out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d})
         chains[i]["br"] = out_b
+        chains[i]["all"] = write_branch_files(rk, i, CFG["chains"][i]["key"], out_p, products)
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
             "today": TODAY, "region": reg["name"], "chains": chains, "depts": [d[0] for d in DEPTS], "subs": [d[1] for d in DEPTS], "p": out_p}
@@ -333,6 +334,62 @@ def build_region(reg, report):
 
 
 STORES, CODES = {}, {}
+REG_OF = {}   # (KEY, מספר סניף) -> אזור, לפי מרכז האזור הקרוב
+HAS_BR = {}   # (KEY, מספר סניף) -> אזור, לסניפים שיש להם קובץ מחירים
+
+
+def region_centers():
+    out = {}
+    for reg in CFG["regions"]:
+        pts = [geo.CITIES[c][:2] for c in (geo.find_city(x) for x in reg.get("cities", [])) if c]
+        if pts:
+            out[reg["key"]] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+    return out
+
+
+def write_branch_files(rk, i, key, out_p, products):
+    """docs/br/KEY/<סניף>.json לכל סניף באזור: {"d": {שורה: מחיר}} רק כשהמחיר שונה מהסניף הראשי (0 = אין בסניף)."""
+    folder = os.path.join(ROOT, "dumps", "_br", key)
+    if not os.path.isdir(folder):
+        return 0
+    rows = []
+    for ri, row in enumerate(out_p):
+        pv = products[row[0]]
+        code = pv["chain_code"][i]
+        if code and row[4][i]:
+            g = None
+            if "re" in pv:
+                inc, exc, M = pv["re"]
+                g = (re.compile(inc), re.compile(exc), M)
+            rows.append((ri, code, row[4][i], g))
+    dst = os.path.join(ROOT, "docs", "br", key)
+    n = 0
+    for f in glob.glob(os.path.join(folder, "*.json")):
+        try:
+            sid = int(os.path.basename(f)[:-5])
+        except ValueError:
+            continue
+        if REG_OF.get((key, sid)) != rk:
+            continue
+        try:
+            cp = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        named = [(v[3], v[0]) for v in cp.values() if v[3]]
+        d = {}
+        for ri, code, mp, g in rows:
+            v = cp.get(code)
+            bpv = v[0] if v else 0
+            if not v and g:
+                m = [pr for nm, pr in named if g[0].search(nm) and not g[1].search(nm) and 0.4 * g[2] <= pr <= 2.2 * g[2]]
+                bpv = min(m) if m else 0
+            if abs(bpv - mp) > 0.001:
+                d[ri] = bpv
+        os.makedirs(dst, exist_ok=True)
+        json.dump({"r": rk, "d": d}, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        HAS_BR[(key, sid)] = rk
+        n += 1
+    return n
 
 
 def load_stores():
@@ -341,6 +398,7 @@ def load_stores():
         STORES[os.path.basename(f)[:-5]] = json.load(open(f, encoding="utf-8"))
     CODES.update(geo.learn_codes([s for v in STORES.values() for s in v]))
     out, miss = [], Counter()
+    cen = region_centers()
     avoid = CFG.get("avoid_stores", "")
     for c in CFG["chains"]:
         rows = []
@@ -350,16 +408,23 @@ def load_stores():
             loc = geo.locate(s, CODES)
             if loc:
                 rows.append([s["id"], s.get("name", ""), loc[0], s.get("address", ""), loc[1], loc[2]])
+                if cen:
+                    REG_OF[(c["key"], int(s["id"]))] = min(cen, key=lambda k: (cen[k][0] - loc[1]) ** 2 + (cen[k][1] - loc[2]) ** 2)
             else:
                 miss[c["key"]] += 1
         out.append({"k": c["key"], "n": c["name"], "s": rows})
+    STORES_OUT[:] = out
     if any(o["s"] for o in out):
         json.dump({"chains": out, "updated": TODAY}, open(os.path.join(ROOT, "docs", "stores.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, separators=(",", ":"))
     print("stores located:", {o["k"]: len(o["s"]) for o in out}, "missing:", dict(miss))
 
 
+STORES_OUT = []
+
+
 def main():
+    shutil.rmtree(os.path.join(ROOT, "docs", "br"), ignore_errors=True)
     load_stores()
     report_p = os.path.join(ROOT, "docs", "fetch-report.json")
     report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
@@ -368,6 +433,16 @@ def main():
     json.dump({"default": CFG.get("default_region", "center"), "regions": regs,
                "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")},
               open(os.path.join(ROOT, "docs", "regions.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    # בקובץ הסניפים: עמודה 7 = האזור שיש בו קובץ מחירים לסניף (האפליקציה טוענת רק את הקרוב לבית)
+    if HAS_BR and any(o["s"] for o in STORES_OUT):
+        for o in STORES_OUT:
+            for row in o["s"]:
+                r = HAS_BR.get((o["k"], int(row[0])))
+                if r:
+                    row.append(r)
+        json.dump({"chains": STORES_OUT, "updated": TODAY}, open(os.path.join(ROOT, "docs", "stores.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+    print("branch files:", Counter(k for k, _ in HAS_BR))
 
 
 if __name__ == "__main__":
