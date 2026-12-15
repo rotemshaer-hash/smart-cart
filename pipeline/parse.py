@@ -51,15 +51,21 @@ def parse_stores(path):
     return out
 
 
-def pick_store(stores, cities):
-    """בוחר סניף לפי סדר העדיפות של רשימת הערים (העיר הראשונה שיש בה סניף)."""
-    if isinstance(cities, str):
-        cities = [cities]
-    for city in cities:
-        city = city.strip()
-        if not city:
-            continue
-        hit = [s for s in stores if city in s["city"] or city in s["name"] or city in s["address"]]
+def pick_store(stores, region, avoid="", prefer=""):
+    """בוחר סניף באזור: קודם לפי קוד עיר של הלמ"ס, אחר כך לפי שם עיר בשדה העיר או בשם הסניף.
+    כתובת לא נבדקת, כי רחוב בשם "ירושלים" נמצא בכל עיר."""
+    if isinstance(region, (list, str)):
+        region = {"cities": [region] if isinstance(region, str) else region, "codes": []}
+    ok = [s for s in stores if not (avoid and re.search(avoid, s["name"], re.I))] or stores
+    if prefer:
+        ok = sorted(ok, key=lambda s: prefer not in s["name"])  # המועדפים קודם (מיון יציב)
+    codes = [str(c) for c in region.get("codes", [])]
+    for code in codes:
+        hit = [s for s in ok if s["city"].strip().lstrip("0") == code]
+        if hit:
+            return hit[0]
+    for city in region.get("cities", []):
+        hit = [s for s in ok if city and (city in s["city"] or city in s["name"])]
         if hit:
             return hit[0]
     return None

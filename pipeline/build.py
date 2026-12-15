@@ -117,27 +117,36 @@ def build_region(reg, report):
 
     # מוצרים כלליים במשקל (ירקות, עוף): בוחרים בכל רשת את הפריט המתאים
     for gname, d, inc, exc in GENERIC:
-        cc = []
+        cands = []
         for pr in prices:
-            m = [(code, v) for code, v in pr.items()
-                 if re.search(inc, v["name"]) and not re.search(exc, v["name"]) and (v["weighted"] or v["internal"])]
-            if not m:
-                cc.append(None); continue
-            ps = sorted(v["price"] for _, v in m)
-            med = ps[len(ps) // 2]
-            m = [x for x in m if x[1]["price"] >= 0.45 * med]
-            cc.append(min(m, key=lambda x: x[1]["price"])[0])
+            cands.append([(code, v) for code, v in pr.items()
+                          if re.search(inc, v["name"]) and not re.search(exc, v["name"])
+                          and (v["weighted"] or v["internal"])])
+        allp = sorted(v["price"] for m in cands for _, v in m)
+        if not allp:
+            continue
+        M = allp[len(allp) // 2]
+        cc = []
+        for m in cands:
+            m = [x for x in m if 0.4 * M <= x[1]["price"] <= 2.2 * M]
+            cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 2:
             products["g:" + gname] = {"name": gname, "d": d, "w": 1, "chain_code": cc}
 
     # מבצעים: לכל רשת ולכל קוד — המבצע הכללי הטוב ביותר והמבצע למועדון הטוב ביותר
     best = []
+    diag = []
     for i, pm in enumerate(promos):
         b = {}
+        dg = {"total": len(pm), "expired": 0, "future": 0, "code_missing": 0, "no_unit": 0, "used": 0,
+              "sample": pm[:3]}
+        diag.append(dg)
         for p in pm:
             if p["end"] and p["end"] < TODAY:
+                dg["expired"] += 1
                 continue
             if p["start"] and p["start"] > TODAY:
+                dg["future"] += 1
                 continue
             try:
                 days = (datetime.date.fromisoformat(p["end"]) - datetime.date.fromisoformat(p["start"])).days
@@ -146,10 +155,13 @@ def build_region(reg, report):
             kind = "d" if days <= 3 else "m"
             for code in p["codes"]:
                 if code not in prices[i]:
+                    dg["code_missing"] += 1
                     continue
                 u = unit_price(prices[i][code]["price"], p)
                 if u is None:
+                    dg["no_unit"] += 1
                     continue
+                dg["used"] += 1
                 club = 1 if (p["club"] or p["cond"]) else 0
                 cur = b.get((code, club))
                 if not cur or u < cur[1]:
@@ -168,6 +180,9 @@ def build_region(reg, report):
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
             "today": TODAY, "region": reg["name"], "chains": chains, "depts": DEPTS, "p": out_p}
+    if rk == CFG["regions"][0]["key"]:
+        json.dump({c["n"]: dg for c, dg in zip(chains, diag)}, open(os.path.join(ROOT, "docs", "debug-promos.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1, default=str)
     fn = os.path.join(ROOT, "docs", f"data-{rk}.json")
     with open(fn, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

@@ -41,7 +41,7 @@ async def one(chain, report):
         r["stores_found"] = len(stores)
     except Exception as e:
         r["stores_error"] = f"{type(e).__name__}: {e}"[:300]
-    picks = {reg["key"]: pick_store(stores, reg["cities"]) for reg in CFG["regions"]}
+    picks = {reg["key"]: pick_store(stores, reg, CFG.get("avoid_stores", ""), chain.get("prefer", "")) for reg in CFG["regions"]}
     # אם לא זיהינו אף סניף לפי עיר (למשל העיר כתובה כקוד) — סניף כלשהו לכל האזורים
     fallback = not any(picks.values())
     r["fallback_any_store"] = fallback
@@ -64,6 +64,11 @@ async def one(chain, report):
                 rr["note"] = "לא נמצא קובץ מחירים לסניף"; continue
             real = store_of(pf)
             await grab(key, FT.PROMO_FULL_FILE, rk, store_id=real or sid)
+            if rk == CFG["regions"][0]["key"]:
+                dbg = os.path.join(ROOT, "docs", "debug"); os.makedirs(dbg, exist_ok=True)
+                for f, n in ((pf, 15000), (newest(path, "promofull"), 30000)):
+                    if f:
+                        open(os.path.join(dbg, key + "-" + os.path.basename(f)[:9] + ".xml"), "wb").write(open(f, "rb").read()[:n])
             rr.update(ok=True, price_file=os.path.basename(pf),
                       promo_file=os.path.basename(newest(path, "promofull") or ""))
             done[sid if sid is not None else real] = rk
