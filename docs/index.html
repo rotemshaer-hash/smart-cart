@@ -203,14 +203,35 @@ main{padding:0 16px}
 .pic.ld{background:linear-gradient(90deg,var(--soft),#fff8,var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .chip .pic{order:-1;margin-bottom:4px}
 .row .pic{width:44px;height:44px;font-size:22px;border-radius:12px}
+
+/* עיצוב 2026: תמונות אוכל, צבע לכל מחלקה, תנועה עדינה */
+header.hero{padding:26px 18px 54px;background:linear-gradient(180deg,rgb(2 44 34/.55),rgb(2 44 34/.92) 85%),url("https://images.unsplash.com/photo-1677783074667-5989e13e6a86?auto=format&fit=crop&w=1200&h=700&q=70") center/cover,#022c22}
+header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 18px rgb(0 0 0/.35)}
+.kicker{display:inline-block;padding:4px 12px;border-radius:99px;background:rgb(255 255 255/.16);backdrop-filter:blur(8px);font-weight:700;font-size:13px}
+.depts{gap:10px}
+.depts button{position:relative;width:104px;height:104px;padding:0;border-radius:22px;overflow:hidden;background:var(--c);color:#fff;font-weight:800;font-size:13px;justify-content:flex-end;box-shadow:0 8px 20px -10px var(--c);border:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.depts button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.depts button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgb(0 0 0/.72))}
+.depts button span{position:relative;z-index:1;padding:0 8px 9px;text-shadow:0 1px 4px rgb(0 0 0/.5)}
+.depts button:hover img{transform:scale(1.08)}
+.depts button[aria-pressed=true]{outline:3px solid var(--c);outline-offset:3px;transform:translateY(-2px)}
+.chip{border:0;box-shadow:var(--sh);border-top:4px solid var(--c,var(--green));animation:rise .35s both}
+.chip.in{background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--green)) 14%,var(--card)),var(--card));box-shadow:inset 0 0 0 2px var(--c,var(--green)),var(--sh);animation:pop .3s}
+.chip small{font-size:18px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pop{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.chip,.chip.in{animation:none}.depts button,.depts button img{transition:none}}
+.popt{grid-column:1/-1;font-size:20px;font-weight:800;margin:4px 2px 2px}
+.credit{margin:28px 0 8px;text-align:center;font-size:11.5px;color:var(--mute)}.credit a{color:inherit}
 </style>
 </head>
 <body>
 
 <div id="v-list">
-<header><div class="in">
-<h1>סל קניות חכם</h1>
-<p>רושמים מה צריך, ואני מוצא איפה הסל הכי זול.</p>
+<header class="hero"><div class="in">
+<span class="kicker">🛒 סל קניות חכם</span>
+<h1>מה קונים היום?</h1>
+<p>בוחרים מוצרים, ואני מוצא את הסניף הכי משתלם ליד הבית.</p>
 <button class="homechip" id="homeBtn" data-home>📍 הגדר את הבית שלך</button>
 <div class="regs" id="regs" role="toolbar" aria-label="אזור"></div>
 <span class="demo" id="stamp">טוען מחירים מהרשתות…</span>
@@ -228,6 +249,7 @@ main{padding:0 16px}
 <div class="chips" id="chips"></div>
 <button class="more hide" id="more">הצג עוד</button>
 </section>
+<p class="credit">צילומי המחלקות: <a href="https://unsplash.com/@randyfath?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Randy Fath</a>, <a href="https://unsplash.com/@sergeykotenev?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Sergey Kotenev</a>, <a href="https://unsplash.com/@tapanstock123?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Tapan Kumar Choudhury</a>, <a href="https://unsplash.com/@phototastyfood?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">David Foodphototasty</a>, <a href="https://unsplash.com/@louiogbearnaisen?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Louise Lyshøj</a>, <a href="https://unsplash.com/@victoriakosmo?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Victoria Shes</a>, <a href="https://unsplash.com/@carolinacossh94?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Carolina Cossío</a>, <a href="https://unsplash.com/@tetiana_bykovets?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Tetiana Bykovets</a>, <a href="https://unsplash.com/@antesamarzija?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Ante Samarzija</a>, <a href="https://unsplash.com/@esmiloenak?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Ishaq Robin</a>, <a href="https://unsplash.com/@courtneymcook?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Courtney Cook</a>, <a href="https://unsplash.com/@blenderdesigner?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Sufyan</a>, <a href="https://unsplash.com/@steveungermann?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Steven Ungermann</a>, <a href="https://unsplash.com/@jaye_haych?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Jaye Haych</a>, <a href="https://unsplash.com/@theflouffy?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">FLOUFFY</a>, <a href="https://unsplash.com/@mrsmaria?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Maria Lin Kim</a>, <a href="https://unsplash.com/@unsplashbydan?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Daniel</a>, <a href="https://unsplash.com/@maksimshutov?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Maksim Shutov</a>, <a href="https://unsplash.com/@icons8?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Icons8 Team</a>, <a href="https://unsplash.com/@dobi97?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Alex Faulkner</a> ב-<a href="https://unsplash.com/?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
 </main>
 <div class="bar"><button class="go cartbar" id="cartBtn" disabled><span class="cnt" id="cartN">0</span><span>לסל שלי</span><span id="cartT"></span></button></div>
 </div>
@@ -323,6 +345,9 @@ function loadPic(el){const k=el.dataset.pic;if(!k)return;if(picQ>5){setTimeout((
   try{localStorage.setItem('sc2-pics3',JSON.stringify(PICS))}catch(e){}
   el.classList.remove('ld');if(u&&!el.querySelector('img')){const im=new Image();im.alt='';im.onerror=()=>im.remove();im.src=u;el.prepend(im)}})}
 function watchPics(){document.querySelectorAll('.pic[data-pic]').forEach(el=>picIO?picIO.observe(el):loadPic(el))}
+// צילומי מחלקות מ-Unsplash (רישיון חופשי). מוצג לפי מחלקה, לא לפי מוצר
+const DPH=["1597362925123-77861d3fbac7", "1690983325551-b922137727be", "1611214774777-3d997a9d0e35", "1683314573422-649a3c6ad784", "1534620808146-d33bb39128b2", "1551437424-8d2ccf214a19", "1589227365423-d87e646beaac", "1623660053975-cf75a8be0908", "1610632380989-680fe40816c6", "1681369738257-88cbf9fc2843", "1629385744299-74b9cf013f52", "1649005011845-ef225c89da86", "1645567455251-334ed4702f9b", "1623707430616-d9f956bcac2b", "1591946559594-8c6d3b7391eb", "1588964895597-cfccd6e2dbf9", "1695606392727-d8b959879721", "1543158181-1274e5362710", "1518291344630-4857135fb581"],DCOL=["#16a34a", "#dc2626", "#0284c7", "#eab308", "#d97706", "#ea580c", "#f59e0b", "#7c3aed", "#92400e", "#0891b2", "#38bdf8", "#2563eb", "#db2777", "#f472b6", "#a16207", "#64748b", "#b91c1c", "#a16207", "#475569"];
+const UPH=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h||w}&q=70`;
 const ICON=['🥦','🥩','🐟','🥛','🥖','🥫','🍝','🍫','☕','🥤','🧊','🧽','🧴','🍼','🐾','🛍️','🥓','🥜','💡'];
 const step=p=>p&&p[3]?.5:1;
 const unitTxt=p=>p[3]?'לק"ג':'ליחידה';
@@ -338,7 +363,8 @@ const upTxt=p=>{const v=up(p);if(!v||p[3])return'';return nis(v)+(p[7][1]==='l'?
 const cover=p=>p[4].filter((v,i)=>v&&CH[i].ok).length;
 function results(){const q=$('q').value.trim();let r;
  if(q){const ws=q.split(/\s+/);r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w)))}
- else if(dept<0)return [];
+ else if(dept<0){// דף הבית: המוצרים הנפוצים ביותר מכל המחלקות
+  const seen={};return DATA.p.filter(p=>minPrice(p)&&cover(p)>=Math.min(3,CH.filter(c=>c.ok).length)&&(seen[p[2]]=(seen[p[2]]||0)+1)<=3).slice(0,24)}
  else r=DATA.p.filter(p=>p[2]===dept&&(sub<0||p[6]===sub));
  r=r.filter(p=>minPrice(p));
  if(sortBy==='cheap')r=r.slice().sort((a,b)=>minPrice(a)-minPrice(b));
@@ -346,16 +372,17 @@ function results(){const q=$('q').value.trim();let r;
  return r}
 function render(){
  if(!DATA)return;
- $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}"><span class="ic" aria-hidden="true">${ICON[i]||'🛒'}</span>${esc(n)}</button>`).join('');
+ $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}" style="--c:${DCOL[i]||'#047857'}">${DPH[i]?`<img src="${UPH(DPH[i],180)}" alt="" loading="lazy">`:''}<span>${esc(n)}</span></button>`).join('');
  const r=results();const qv=$('q').value.trim();
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
- $('sortrow').innerHTML=r.length?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול לליטר / ק"ג</button>`:'';
+ $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול לליטר / ק"ג</button>`:'';
  $('chips').innerHTML=r.slice(0,shown).map(p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
   const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span>`;
-  return it?`<div class="chip in"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
-   :`<button class="chip" data-a="${esc(p[0])}">${body}</button>`}).join('')
+  return it?`<div class="chip in" style="--c:${DCOL[p[2]]||'#047857'}"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
+   :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`}).join('')
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
-  +(!$('q').value&&dept<0?'<div class="note">בחר מחלקה או חפש מוצר.</div>':'');
+  +'';
+ if(!qv&&dept<0&&r.length)$('chips').insertAdjacentHTML('afterbegin','<h2 class="popt">🔥 הכי נקנים עכשיו</h2>');
  $('more').classList.toggle('hide',r.length<=shown);
  const g={};items.slice().sort((a,b)=>a.t-b.t).forEach(it=>{const p=P(it.id);const k=p?p[2]:-1;(g[k]=g[k]||[]).push(it)});
  const groups=[...DATA.depts.map((n,i)=>[i,n]),[-1,'לא נמצא במחירון היום']].filter(([k])=>g[k]);
