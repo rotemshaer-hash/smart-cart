@@ -1,0 +1,336 @@
+﻿<Root>
+  <ChainID>7290027600007</ChainID>
+  <SubChainID>002</SubChainID>
+  <StoreID>229</StoreID>
+  <BikoretNo>3</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2025-12-15T13:41:00</PriceUpdateTime>
+      <ItemCode>10900035187</ItemCode>
+      <LastSaleDateTime>2026-11-15T14:26:31</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שקיות זיפר M 25 יחידות</ItemName>
+      <ManufactureName>ריינולדס</ManufactureName>
+      <ManufactureCountry>TH</ManufactureCountry>
+      <ManufactureItemDescription>שקיות זיפר M 25 יחידות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>16.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-12-15T13:41:00</PriceUpdateTime>
+      <ItemCode>10900035194</ItemCode>
+      <LastSaleDateTime>2026-11-11T17:02:56</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שקיות זיפר L 20 יחידות</ItemName>
+      <ManufactureName>ריינולדס</ManufactureName>
+      <ManufactureCountry>TH</ManufactureCountry>
+      <ManufactureItemDescription>שקיות זיפר L 20 יחידות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>16.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-12-28T06:51:00</PriceUpdateTime>
+      <ItemCode>10900302814</ItemCode>
+      <LastSaleDateTime>2026-10-29T17:44:42</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ניילון נצמד 30ס"מ30* מטר</ItemName>
+      <ManufactureName>ריינולדס</ManufactureName>
+      <ManufactureCountry>CN</ManufactureCountry>
+      <ManufactureItemDescription>ניילון נצמד 30ס"מ*30 מטר</ManufactureItemDescription>
+      <UnitQty>מטרים</UnitQty>
+      <Quantity>30.00</Quantity>
+      <UnitOfMeasure>מטרים</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>10.00</ItemPrice>
+      <UnitOfMeasurePrice>0.33</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-09-30T10:20:00</PriceUpdateTime>
+      <ItemCode>11182700954</ItemCode>
+      <LastSaleDateTime>2026-12-13T19:06:06</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שעועית שחורה 439 גרם</ItemName>
+      <ManufactureName>האנאובר פודס קורפורשיין</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>שעועית שחורה 439 גרם</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>439.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>2.71</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-04-25T06:09:00</PriceUpdateTime>
+      <ItemCode>11210000032</ItemCode>
+      <LastSaleDateTime>2026-12-10T18:04:38</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו משפחתי 360מ"ל</ItemName>
+      <ManufactureName>ניצן</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>רוטב טבסקו משפחתי 360מ"ל</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>360.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>52.90</ItemPrice>
+      <UnitOfMeasurePrice>14.69</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-04-22T13:05:00</PriceUpdateTime>
+      <ItemCode>11210000094</ItemCode>
+      <LastSaleDateTime>2026-12-14T14:51:30</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו 60 מ"ל</ItemName>
+      <ManufactureName>ניצן</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>רוטב טבסקו 60 מ"ל</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>21.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-04-22T13:05:00</PriceUpdateTime>
+      <ItemCode>11210009387</ItemCode>
+      <LastSaleDateTime>2026-12-04T12:25:40</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב טבסקו ירוק 60 מ"ל</ItemName>
+      <ManufactureName>ניצן</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>רוטב טבסקו ירוק 60 מ"ל</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>60.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>21.50</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-15T11:13:00</PriceUpdateTime>
+      <ItemCode>11210698055</ItemCode>
+      <LastSaleDateTime>2026-12-10T09:49:35</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טבסקו סרירצה 566 מ"ל</ItemName>
+      <ManufactureName>מקאילהייני</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>טבסקו סרירצה 566 מ"ל</ManufactureItemDescription>
+      <UnitQty>מיליליטר</UnitQty>
+      <Quantity>566.00</Quantity>
+      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>29.90</ItemPrice>
+      <UnitOfMeasurePrice>5.28</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-22T08:18:00</PriceUpdateTime>
+      <ItemCode>1230000292009</ItemCode>
+      <LastSaleDateTime>2026-11-18T19:30:07</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מארז אוכמניות 125 גרם</ItemName>
+      <ManufactureName>NORTH BAY</ManufactureName>
+      <ManufactureCountry>PE</ManufactureCountry>
+      <ManufactureItemDescription>מארז אוכמניות 125 גרם</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>125.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>14.90</ItemPrice>
+      <UnitOfMeasurePrice>11.92</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-11-23T19:23:00</PriceUpdateTime>
+      <ItemCode>1230000292023</ItemCode>
+      <LastSaleDateTime>2026-12-14T16:27:56</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מארז אוכמניות  125 גרם</ItemName>
+      <ManufactureName>אגרקסקו בליברי</ManufactureName>
+      <ManufactureCountry>CL</ManufactureCountry>
+      <ManufactureItemDescription>מארז אוכמניות  125 גרם</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>14.90</ItemPrice>
+      <UnitOfMeasurePrice>14.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-12-26T05:40:00</PriceUpdateTime>
+      <ItemCode>13300280676</ItemCode>
+      <LastSaleDateTime>2026-12-01T18:19:03</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ת.הכנת ופל/פנקייק907הנרי</ItemName>
+      <ManufactureName>ג.מ. סמוקרס מרקטינג</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>ת.הכנת ופל/פנקייק907הנרי</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>907.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>29.90</ItemPrice>
+      <UnitOfMeasurePrice>3.30</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-07-02T08:04:00</PriceUpdateTime>
+      <ItemCode>16000185517</ItemCode>
+      <LastSaleDateTime>2026-12-10T16:18:48</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>דגני פייבר וואן 555 גרם</ItemName>
+      <ManufactureName>ג'\נרל מילס</ManufactureName>
+      <ManufactureCountry>US</ManufactureCountry>
+      <ManufactureItemDescription>דגני פייבר וואן 555 גרם</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>555.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>27.90</ItemPrice>
+      <UnitOfMeasurePrice>5.03</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-19T10:52:00</PriceUpdateTime>
+      <ItemCode>16000423534</ItemCode>
+      <LastSaleDateTime>2026-12-14T13:51:37</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חטיף שיבולת ושוקולד5</ItemName>
+      <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
+      <ManufactureCountry>ES</ManufactureCountry>
+      <ManufactureItemDescription>חטיף שיבולת ושוקולד5</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>210.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>21.90</ItemPrice>
+      <UnitOfMeasurePrice>10.43</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
+      <ItemCode>16000548404</ItemCode>
+      <LastSaleDateTime>2026-12-08T19:50:13</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חטיף נייטשר וואלי דבש5יח</ItemName>
+      <ManufactureName>גנרל מילס סאן אדריאן</ManufactureName>
+      <ManufactureCountry>ES</ManufactureCountry>
+      <ManufactureItemDescription>חטיף נייטשר וואלי דבש5יח</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>210.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>21.90</ItemPrice>
+      <UnitOfMeasurePrice>10.43</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
+      <ItemCode>16000548503</ItemCode>
+      <LastSaleDateTime>2026-12-14T12:50:24</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>נייטשר וואלי מייפל 5יח</ItemName>
+      <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
+      <ManufactureCountry>ES</ManufactureCountry>
+      <ManufactureItemDescription>נייטשר וואלי מייפל 5יח</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>210.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>21.90</ItemPrice>
+      <UnitOfMeasurePrice>10.43</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
+      <ItemCode>16000548909</ItemCode>
+      <LastSaleDateTime>2026-12-14T17:57:13</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חט.נייטשר וואלי מעורב5יח</ItemName>
+      <ManufactureName>גנרל מילס סאן אדריאן</ManufactureName>
+      <ManufactureCountry>ES</ManufactureCountry>
+      <ManufactureItemDescription>חט.נייטשר וואלי מעורב5יח</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>210.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>21.90</ItemPrice>
+      <UnitOfMeasurePrice>10.43</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-25T10:42:00</PriceUpdateTime>
+      <ItemCode>16229914578</ItemCode>
+      <LastSaleDateTime>2026-11-30T11:08:46</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מי קוקוס טבעי פוקו 1 ל'</ItemName>
+      <ManufactureName>ויט וורלד קומפני</ManufactureName>
+      <ManufactureCountry>VN</ManufactureCountry>
+      <ManufactureItemDescription>מי קוקוס טבעי פוקו 1 ל</ManufactureItemDescription>
+      <UnitQty>ליטר</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>1ליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>23.90</ItemPrice>
+      <UnitOfMeasurePrice>23.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-25T10:42:00</PriceUpdateTime>
+      <ItemCode>16229917593</ItemCode>
+      <LastSaleDateTime>2026-12-04T10:48:28</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מי קוקוס 330 מ"ל</ItemName>
+      <ManufactureNam
