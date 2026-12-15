@@ -54,6 +54,11 @@
    "key": "SUPER_SAPIR",
    "name": "סופר ספיר",
    "url": "https://www.supersapir.co.il/"
+  },
+  {
+   "key": "BAREKET",
+   "name": "סופר ברקת",
+   "url": "https://www.superbareket.co.il/"
   }
  ],
  "stores": {},
