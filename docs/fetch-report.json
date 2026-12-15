@@ -75,7 +75,7 @@
   },
   "stores_found": 416,
   "fallback_any_store": false,
-  "seconds": 25
+  "seconds": 14
  },
  "RAMI_LEVY": {
   "name": "רמי לוי",
@@ -149,7 +149,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 122
+  "seconds": 85
  },
  "VICTORY_NEW_SOURCE": {
   "name": "ויקטורי",
@@ -187,7 +187,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 634
+  "seconds": 633
  },
  "YOHANANOF": {
   "name": "יוחננוף",
@@ -261,7 +261,7 @@
   },
   "stores_found": 51,
   "fallback_any_store": false,
-  "seconds": 100
+  "seconds": 70
  },
  "OSHER_AD": {
   "name": "אושר עד",
@@ -335,7 +335,7 @@
   },
   "stores_found": 24,
   "fallback_any_store": false,
-  "seconds": 98
+  "seconds": 69
  },
  "HAZI_HINAM": {
   "name": "חצי חינם",
@@ -440,7 +440,7 @@
   },
   "stores_found": 54,
   "fallback_any_store": false,
-  "seconds": 89
+  "seconds": 69
  },
  "MAHSANI_ASHUK_NEW_SOURCE": {
   "name": "מחסני השוק",
@@ -478,6 +478,6 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 634
+  "seconds": 633
  }
 }
