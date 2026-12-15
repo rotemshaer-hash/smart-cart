@@ -20,7 +20,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{background:var(--green);color:#fff;padding:18px 16px 22px}
@@ -104,6 +104,33 @@ main{padding:0 16px}
 .regs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .regs button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid #ffffff66;color:#fff;font-weight:600}
 .regs button[aria-pressed=true]{background:#fff;color:var(--green);border-color:#fff}
+.baskets{margin-top:-12px;margin-bottom:12px}
+.baskets:empty{display:none}
+.bk{background:var(--card);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;box-shadow:0 6px 24px #0001;margin-bottom:8px}
+.bk b{flex:1;font:700 17px Rubik,sans-serif;min-width:6em}.bk b small{display:block;font:400 13px Assistant,sans-serif;color:var(--mute)}
+.bk button{min-height:44px;padding:0 12px;border-radius:12px;font-weight:700}
+.bk .l1{background:var(--green);color:#fff}.bk .l2{background:var(--green2)}.bk .l3{color:var(--mute);width:44px;padding:0}
+.baskets+.add{margin-top:0}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tool{flex:1;min-height:44px;border-radius:12px;border:1.5px dashed var(--line);font-weight:700;color:var(--green)}
+:root[data-theme=dark] .tool{color:#8fd1a8}
+.panel{margin-top:10px;background:var(--bg);border-radius:12px;padding:12px}
+.panel label{display:block;font-weight:600;margin-bottom:6px;font-size:15px}
+.panel textarea,.panel input{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);resize:vertical}
+.prow{display:flex;gap:8px;margin-top:8px}
+.pbtn,.pbtn2{min-height:44px;padding:0 16px;border-radius:12px;font-weight:700}
+.pbtn{background:var(--red);color:#fff;flex:1}.pbtn2{background:var(--card);border:1.5px solid var(--line)}
+.pm{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pm input{width:22px;height:22px;accent-color:var(--green);flex:none}
+.pm span{flex:1}.pm small{display:block;color:var(--mute)}
+.pm.no{color:var(--mute)}
+.alt{display:block;margin-top:4px;text-align:start;font-size:14px;font-weight:600;color:var(--green);background:var(--green2);border-radius:8px;padding:4px 8px;min-height:32px}
+:root[data-theme=dark] .alt{color:#8fd1a8}
+.ck{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:start;min-height:52px}
+.ck:last-child{border:0}
+.ck i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.ck[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
+.ck span{flex:1;font-weight:600}.ck small{color:var(--mute)}
 .pd{display:block;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -117,8 +144,12 @@ main{padding:0 16px}
 <span class="demo" id="stamp">טוען מחירים מהרשתות…</span>
 </div></header>
 <main>
+<section class="baskets" id="baskets"></section>
 <section class="add">
 <form class="search" id="sf"><input id="q" placeholder="חיפוש מוצר: חלב, במבה, אורז…" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button>חפש</button></form>
+<div class="tools"><button id="pasteBtn" class="tool">הדבק רשימה</button><button id="saveBtn" class="tool">שמור כסל קבוע</button></div>
+<div id="pastePanel" class="panel hide"><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
+<div id="savePanel" class="panel hide"><label for="bname">שם לסל הקבוע</label><input id="bname" placeholder="למשל: שבועי" autocomplete="off"><div class="prow"><button id="saveGo" class="pbtn">שמור</button><button id="saveX" class="pbtn2">ביטול</button></div><p class="note" id="saveNote"></p></div>
 <div class="depts" id="depts" role="toolbar" aria-label="מחלקות"></div>
 <div class="chips" id="chips"></div>
 <button class="more hide" id="more">הצג עוד</button>
@@ -137,6 +168,16 @@ main{padding:0 16px}
 <main id="res"></main>
 </div>
 
+<div id="v-out" class="hide">
+<header><div class="in">
+<button class="back" data-back>→ חזרה לרשימה</button>
+<h1 id="outTitle"></h1>
+<p>סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.</p>
+</div></header>
+<main><div id="outList" class="olist"></div><div class="acts"><button class="a2" id="outAll">סמן הכל</button></div></main>
+<div class="bar"><button class="go" id="outGo">הוסף לרשימה</button></div>
+</div>
+
 <div id="v-ord" class="hide">
 <header><div class="in">
 <button class="back" data-res>→ חזרה להשוואה</button>
@@ -150,8 +191,9 @@ main{padding:0 16px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nis=v=>'₪'+v.toFixed(2);
-let DATA=null,BY={},CH=[],items=[],dept=-1,club=true,last=null,shown=40,REG=null,region=null;
-try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.getItem('sc2-club')!=='0';region=localStorage.getItem('sc2-region')}catch(e){}
+let DATA=null,BY={},CH=[],items=[],dept=-1,club=true,last=null,shown=40,REG=null,region=null,baskets=[],outB=null,outSel=new Set(),pasteM=[];
+try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.getItem('sc2-club')!=='0';region=localStorage.getItem('sc2-region');baskets=JSON.parse(localStorage.getItem('sc2-baskets')||'[]')}catch(e){}
+const saveB=()=>{try{localStorage.setItem('sc2-baskets',JSON.stringify(baskets))}catch(e){}};
 const save=()=>{try{localStorage.setItem('sc2-items',JSON.stringify(items))}catch(e){}};
 const P=id=>BY[id];
 const step=p=>p&&p[3]?.5:1;
@@ -178,10 +220,45 @@ function render(){
  $('more').classList.toggle('hide',r.length<=shown);
  const g={};items.slice().sort((a,b)=>a.t-b.t).forEach(it=>{const p=P(it.id);const k=p?p[2]:-1;(g[k]=g[k]||[]).push(it)});
  const groups=[...DATA.depts.map((n,i)=>[i,n]),[-1,'לא נמצא במחירון היום']].filter(([k])=>g[k]);
- $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${esc(n)}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P(it.id);return`<div class="row"><div class="nm">${esc(it.name)}<small>${p?(p[3]?'ק"ג · ':'')+'מ-'+nis(minPrice(p))+' '+unitTxt(p):'אין מחיר היום'}</small></div><div class="step"><button data-m="${esc(it.id)}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${esc(it.id)}" aria-label="הוסף">+</button></div><button class="del" data-x="${esc(it.id)}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
+ $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${esc(n)}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P(it.id);return`<div class="row"><div class="nm">${esc(it.name)}<small>${p?(p[3]?'ק"ג · ':'')+'מ-'+nis(minPrice(p))+' '+unitTxt(p):'אין מחיר היום'}</small>${altHtml(it)}</div><div class="step"><button data-m="${esc(it.id)}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${esc(it.id)}" aria-label="הוסף">+</button></div><button class="del" data-x="${esc(it.id)}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
  :'<div class="empty">הרשימה ריקה. בחר מחלקה למעלה ולחץ על מוצרים, או חפש מוצר.</div>';
- $('clear').classList.toggle('hide',!items.length);
+ $('clear').classList.toggle('hide',!items.length);renderB();
  const n=items.length;$('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול'}
+
+function renderB(){
+ $('baskets').innerHTML=baskets.map((b,i)=>`<div class="bk"><b>${esc(b.name)}<small>${b.items.length} מוצרים</small></b><button class="l1" data-bl="${i}">טען הכל</button><button class="l2" data-bo="${i}">מה נגמר?</button><button class="l3" data-bd="${i}" aria-label="מחק סל">${$('baskets').dataset.del==i?'מחק?':'✕'}</button></div>`).join('');
+ $('saveBtn').disabled=!items.length}
+function loadB(i){baskets[i].items.forEach(x=>{const it=items.find(y=>y.id===x.id);if(it)it.qty=Math.max(it.qty,x.qty);else items.push({id:x.id,name:x.name,qty:x.qty,t:Date.now()})});save();render();scrollTo({top:$('list').offsetTop-80,behavior:'smooth'})}
+function outView(i){outB=i;outSel=new Set();$('outTitle').textContent='מה נגמר? · '+baskets[i].name;drawOut();view('out')}
+function drawOut(){const b=baskets[outB];
+ $('outList').innerHTML=b.items.map(x=>`<button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}</span><small>× ${x.qty}</small></button>`).join('');
+ $('outGo').textContent=outSel.size?`הוסף ${outSel.size} מוצרים לרשימה`:'סמן מה נגמר';$('outGo').disabled=!outSel.size;
+ $('outAll').textContent=outSel.size===b.items.length?'נקה סימון':'סמן הכל'}
+// זיהוי רשימה מודבקת
+const stem=w=>w.length>3?w.replace(/(יות|ות|ים|ה|י)$/,''):w;
+function match(q){const ws=q.split(/\s+/).filter(Boolean);if(!ws.length)return null;
+ const hit=p=>ws.every(w=>p[1].includes(w)||p[1].includes(stem(w)));
+ const g=DATA.p.find(p=>p[0].startsWith('g:')&&hit(p));if(g)return g;
+ const c=DATA.p.filter(hit);if(!c.length)return null;
+ const cov=p=>p[4].filter(Boolean).length;c.sort((a,b)=>cov(b)-cov(a)||a[1].length-b[1].length);return c[0]}
+function parsePaste(t){return t.split(/[\n,،;]+|\s+ו(?=[א-ת]{2})/).map(x=>x.replace(/^[\s•\-*·.]+|\s+$/g,'')).filter(Boolean).map(x=>{
+ let qty=null,m;const words={'חצי':.5,'אחד':1,'אחת':1,'שניים':2,'שתיים':2,'שני':2,'שתי':2,'שלושה':3,'שלוש':3,'ארבעה':4,'ארבע':4,'חמישה':5,'חמש':5};
+ if(m=x.match(/^(\d+(?:\.\d+)?)\s*(?:x|×|יח'?|ק"ג|קילו|קג)?\s+(.+)$/))qty=+m[1],x=m[2];
+ else if(m=x.match(/^(.+?)\s*(?:x|×)\s*(\d+(?:\.\d+)?)$/))qty=+m[2],x=m[1];
+ else if((m=x.match(/^(\S+)\s+(?:קילו\s+|ק"ג\s+)?(.+)$/))&&words[m[1]])qty=words[m[1]],x=m[2];
+ x=x.replace(/^(קילו|ק"ג|יח'|חבילת|חבילה|אריזת|בקבוק|שקית)\s+/,'');
+ return{txt:x,qty,p:match(x)}})}
+function drawPaste(){$('pasteRes').innerHTML=pasteM.length?`<div class="olist">${pasteM.map((m,i)=>m.p?`<label class="pm"><input type="checkbox" data-pk="${i}" ${m.on?'checked':''}><span>${esc(m.txt)}<small>← ${esc(m.p[1])} × ${m.qty||step(m.p)}</small></span></label>`:`<div class="pm no"><span>${esc(m.txt)}<small>לא זיהיתי. נסה לחפש בשם אחר.</small></span></div>`).join('')}</div><div class="prow"><button id="pasteAdd" class="pbtn">הוסף ${pasteM.filter(m=>m.p&&m.on).length} מוצרים</button></div>`:''}
+// מוצר זול יותר
+const sizes=n=>(n.match(/\d+(?:\.\d+)?\s*(?:%|ליטר|ל'|מ"ל|מל|גרם|גר'?|ג'|ק"ג|יח'?|יחידות)/g)||[]).map(x=>x.replace(/\s+/g,''));
+const ALT={};
+function altOf(id){if(id in ALT)return ALT[id];const p=P(id);ALT[id]=null;if(!p||p[3]||id.startsWith('g:'))return null;
+ const first=p[1].split(/\s+/)[0];const sz=sizes(p[1]);if(!sz.length||first.length<2)return null;
+ const mine=minPrice(p);if(!mine)return null;let best=null;
+ for(const q of DATA.p){if(q===p||q[2]!==p[2]||q[3]||!q[1].startsWith(first+' '))continue;const s2=sizes(q[1]);
+  if(sz.join()!==s2.join())continue;const m=minPrice(q);if(m&&m<mine*.92&&mine-m>=.5&&(!best||m<best.m))best={q,m}}
+ return ALT[id]=best}
+function altHtml(it){const a=altOf(it.id);return a?`<button class="alt" data-sw="${esc(it.id)}" data-to="${esc(a.q[0])}">יש זול יותר: ${esc(a.q[1])} מ-${nis(a.m)} (חיסכון ${nis(minPrice(P(it.id))-a.m)}) · החלף</button>`:''}
 
 function line(i,p,qty){const reg=p[4][i];if(!reg)return null;let cost=qty*reg,note=null,pm=null;
  for(const x of p[5][i]||[]){const[q,u,isClub,end,kind,desc]=x;if(isClub&&!club)continue;if(qty<q)continue;
@@ -238,7 +315,7 @@ function showOrd(){const w=last.rows[0];
  $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='הועתק ✓'}catch(err){e.target.textContent='לא הצלחתי להעתיק'}};
  view('ord')}
 
-function view(v){['list','res','ord'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+function view(v){['list','res','ord','out'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.d!=null){dept=+d.d;$('q').value='';shown=40;render()}
@@ -247,7 +324,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.x){items=items.filter(x=>x.id!==d.x);save();render()}
  else if('back' in d){view('list');render()}
  else if('res' in d)view('res');
- else if(d.o)showOrd()});
+ else if(d.o)showOrd()
+ else if(d.bl)loadB(+d.bl);else if(d.bo)outView(+d.bo)
+ else if(d.bd){if($('baskets').dataset.del===d.bd){baskets.splice(+d.bd,1);saveB();delete $('baskets').dataset.del}else $('baskets').dataset.del=d.bd;renderB()}
+ else if(d.ck){outSel.has(d.ck)?outSel.delete(d.ck):outSel.add(d.ck);drawOut()}
+ else if(d.sw){const it=items.find(x=>x.id===d.sw),q=P(d.to);if(it&&q){const ex=items.find(x=>x.id===d.to);if(ex){ex.qty+=it.qty;items=items.filter(x=>x!==it)}else{it.id=d.to;it.name=q[1]}save();render()}}
+ else if(b.id==='pasteAdd'){pasteM.filter(m=>m.p&&m.on).forEach(m=>{const it=items.find(x=>x.id===m.p[0]);const q=m.qty||step(m.p);if(it)it.qty=+(it.qty+q).toFixed(1);else items.push({id:m.p[0],name:m.p[1],qty:q,t:Date.now()})});save();pasteM=[];$('pasteTxt').value='';$('pastePanel').classList.add('hide');drawPaste();render()}});
+document.addEventListener('change',e=>{if(e.target.dataset.pk){pasteM[+e.target.dataset.pk].on=e.target.checked;drawPaste()}});
+$('pasteBtn').onclick=()=>{$('savePanel').classList.add('hide');$('pastePanel').classList.toggle('hide');$('pasteTxt').focus()};
+$('pasteX').onclick=()=>{$('pastePanel').classList.add('hide');pasteM=[];drawPaste()};
+$('pasteGo').onclick=()=>{if(!DATA)return;pasteM=parsePaste($('pasteTxt').value).map(m=>({...m,on:!!m.p}));drawPaste()};
+$('saveBtn').onclick=()=>{$('pastePanel').classList.add('hide');$('savePanel').classList.toggle('hide');$('saveNote').textContent=baskets.length?'אם תבחר שם של סל קיים, הוא יתעדכן לרשימה הנוכחית.':'';$('bname').focus()};
+$('saveX').onclick=()=>$('savePanel').classList.add('hide');
+$('saveGo').onclick=()=>{const n=$('bname').value.trim()||'הסל הקבוע';const b={name:n,items:items.map(x=>({id:x.id,name:x.name,qty:x.qty}))};const i=baskets.findIndex(x=>x.name===n);if(i>=0)baskets[i]=b;else baskets.push(b);saveB();$('bname').value='';$('savePanel').classList.add('hide');renderB()};
+$('outAll').onclick=()=>{const b=baskets[outB];outSel=outSel.size===b.items.length?new Set():new Set(b.items.map(x=>x.id));drawOut()};
+$('outGo').onclick=()=>{baskets[outB].items.filter(x=>outSel.has(x.id)).forEach(x=>{const it=items.find(y=>y.id===x.id);if(it)it.qty=Math.max(it.qty,x.qty);else items.push({id:x.id,name:x.name,qty:x.qty,t:Date.now()})});save();view('list');render()};
 document.addEventListener('change',e=>{if(e.target.id==='club'){club=e.target.checked;try{localStorage.setItem('sc2-club',club?'1':'0')}catch(err){}showRes()}});
 $('go').onclick=showRes;
 $('more').onclick=()=>{shown+=60;render()};
@@ -257,7 +348,7 @@ let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{
 
 function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.key)}" aria-pressed="${r.key===region}">${esc(r.name)}</button>`).join('')}
 function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
- fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;d.p.forEach(p=>BY[p[0]]=p);
+ fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;for(const k in ALT)delete ALT[k];d.p.forEach(p=>BY[p[0]]=p);
  const ok=CH.filter(c=>c.ok).length;const dt=new Date(d.updated);
  $('stamp').textContent=ok?`${d.region}: מחירים מ-${ok} רשתות · עודכן ${dt.toLocaleDateString('he-IL')} ${dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`:`${d.region}: עוד אין מחירים לאזור הזה`;
  $('stamp').classList.toggle('live',ok>0);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
