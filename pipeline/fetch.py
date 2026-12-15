@@ -13,7 +13,7 @@ CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="ut
 ONLY = sys.argv[1:]
 
 
-async def grab(key, ftype, sub, store_id=None, limit=1, timeout=900):
+async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420):
     out = create_file_output_for_scraper(key, {"output_mode": "disk", "base_storage_path": os.path.join(DUMPS, sub)})
     db = create_status_database_for_scraper(key, {"database_type": "json", "base_path": os.path.join(DUMPS, "status", sub)})
     await asyncio.wait_for(_scrape_one(key, limit=limit, single_pass=True, files_types=[ftype.name],
@@ -74,6 +74,9 @@ async def one(chain, report):
         except Exception as e:
             rr["error"] = f"{type(e).__name__}: {e}"[:300]
             rr["trace"] = traceback.format_exc()[-1200:]
+            if isinstance(e, asyncio.TimeoutError):  # שרת תקוע — לא מבזבזים זמן על שאר האזורים
+                r["gave_up"] = f"timeout in {rk}"
+                break
     r["seconds"] = round(time.time() - t)
     print(json.dumps({key: {k: v for k, v in r.items() if k != "regions"}}, ensure_ascii=False), flush=True)
 
@@ -83,7 +86,10 @@ async def main():
         shutil.rmtree(DUMPS)
     report = {}
     chains = [c for c in CFG["chains"] if not ONLY or c["key"] in ONLY]
-    await asyncio.gather(*(one(c, report) for c in chains))
+    try:  # תקרה כוללת, כדי שתמיד יישאר זמן לבנות ולשמור את מה שכן הורד
+        await asyncio.wait_for(asyncio.gather(*(one(c, report) for c in chains)), 38 * 60)
+    except asyncio.TimeoutError:
+        report["_note"] = "הגענו לתקרת הזמן הכוללת; נשמר מה שהורד"
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     json.dump(report, open(os.path.join(ROOT, "docs", "fetch-report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
