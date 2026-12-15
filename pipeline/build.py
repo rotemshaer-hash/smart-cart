@@ -1,0 +1,178 @@
+"""בונה את docs/data.json מהקבצים שהורדו: מוצרים משותפים לכמה רשתות, מחירים ומבצעים."""
+import json, os, re, glob, datetime
+from collections import Counter
+from parse import parse_prices, parse_promos, store_of
+from il_supermarket_scarper.utils import DumpFolderNames
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
+TODAY = datetime.date.today().isoformat()
+
+DEPTS = ["ירקות ופירות", "בשר ועוף", "דגים", "חלב וביצים", "לחם ומאפים", "מזווה", "משקאות", "קפואים", "ניקיון", "היגיינה ותינוקות"]
+KW = [  # (מחלקה, מילים) — נבדק קודם על תחילת השם
+    (3, "חלב|גבינ|קוטג|יוגורט|שמנת|חמאה|ביצים|לבנה|מעדן|בולגרית|צפתית|ריקוטה|מוצרלה|פרומז|דנונה|אקטיביה|מילקי"),
+    (4, "לחם|פית|חלה|לחמני|טורטי|בגט|לחמית|פריכיות"),
+    (2, "טונה|סלמון|דג |דגי|סרדינ|אמנון|הרינג|מקרל"),
+    (1, "עוף|בקר|נקניק|שניצל|המבורגר|קבב|הודו|כבד|פרגית|סטייק|אנטריקוט|צלי"),
+    (7, "קפוא|בורקס|פיצה|גלידה|ארטיק|מלאווח|ג'חנון|בצק"),
+    (6, "מים |מים מינרל|קולה|מיץ|סודה|בירה|יין|נקטר|משקה|ספרייט|פאנטה|שוופס|תפוזינה|פריגת"),
+    (8, "כביסה|מרכך כביסה|נוזל כלים|אקונומיקה|נייר טואלט|מגבות נייר|שקיות|מטליות|ספוג|מנקה|סנו|פיירי|אל סבון|טבליות למדיח"),
+    (9, "שמפו|סבון|משחת שיניים|דאודורנט|חיתול|מגבונים|תחבושות|מברשת שיניים|מרכך שיער|קרם|טמפון|גילוח"),
+    (0, "עגבני|מלפפון|בצל|תפוח|גזר|פלפל|חסה|בננ|לימון|אבוקדו|שום|תות|ענבים|אבטיח|מלון|קישוא|חציל|כרוב|ברוקולי|תפוז|אגס|נקטרינה|אפרסק|פטרוזיליה|כוסברה|שמיר|בטטה|סלק|פטריות"),
+]
+GENERIC = [  # שם, מחלקה, ביטוי חובה, ביטוי אסור
+    ("עגבניות", 0, r"^עגבני", r"שרי|תמר|מיובש|רסק|ממרח|מרוסק|קופסה|אורגנ|מארז"),
+    ("מלפפונים", 0, r"^מלפפו", r"חמוצ|כבוש|בייבי|מיני|אורגנ|מארז"),
+    ("בצל יבש", 0, r"^בצל", r"ירוק|סגול|שאלוט|מטוגן|אבקת|פנינ|מארז"),
+    ("תפוחי אדמה", 0, r"^(תפו[\"״]?א|תפוח[י]? אדמה|תפוא)", r"בטטה|צ'יפס|פירה|קפוא|מארז|אורגנ|מיני"),
+    ("גזר", 0, r"^גזר", r"בייבי|מגורר|מיץ|מארז|אורגנ"),
+    ("פלפל אדום", 0, r"^פלפל אדום", r"חריף|מיני|מארז|קלוי"),
+    ("פלפל צהוב", 0, r"^פלפל צהוב", r"מיני|מארז"),
+    ("בננות", 0, r"^בננ", r"אורגנ|מיובש"),
+    ("תפוחים", 0, r"^תפוח(י)? (עץ|זהוב|גרני|פינק|סמיט|ג'ונ|יונתן|רד|גאלה|חרמון)", r"מיץ|מארז|אורגנ"),
+    ("לימונים", 0, r"^לימו", r"מיץ|לימונדה|לימונית"),
+    ("אבוקדו", 0, r"^אבוקדו", r"ממרח|מארז|גוואקמולי"),
+    ("קישואים", 0, r"^קישוא", r"מארז"),
+    ("חצילים", 0, r"^חציל", r"סלט|קלוי|מארז"),
+    ("בטטה", 0, r"^בטט", r"צ'יפס|קפוא"),
+    ("כרוב לבן", 0, r"^כרוב( לבן)?$|^כרוב לבן", r"סגול|כבוש|חתוך"),
+    ("תפוזים", 0, r"^תפוז", r"מיץ"),
+    ("חזה עוף", 1, r"חזה עוף|^חזה$|עוף חזה", r"שניצל|מעושן|נקניק|פרוס|ממולא|מתובל|הודו|בשמן|מוקפץ"),
+    ("שוקיים עוף", 1, r"^שוקי", r"מתובל|ממולא|הודו"),
+    ("כרעיים עוף", 1, r"^כרעי", r"מתובל|הודו"),
+    ("כנפיים עוף", 1, r"^כנפי", r"מתובל|ברביקיו"),
+    ("בשר בקר טחון", 1, r"טחון", r"עוף|הודו|כבש|קפוא|מתובל"),
+]
+
+
+def dept_of(name):
+    head = " ".join(name.split()[:2])
+    for target in (head, name):
+        for d, words in KW:
+            if re.search(words, target):
+                return d
+    return 5
+
+
+def unit_price(reg, pm):
+    q = pm["minqty"]
+    if pm["per"] > 0:
+        u = pm["per"]
+    elif pm["price"] > 0:
+        b = pm["price"] / q
+        u = b if 0.15 * reg <= b < reg else pm["price"]
+    elif pm["rate"] > 0:
+        r = pm["rate"] / 100 if pm["rate"] >= 100 else pm["rate"]
+        u = reg * (1 - r / 100)
+    else:
+        return None
+    return round(u, 2) if 0.15 * reg <= u < reg * 0.99 else None
+
+
+def latest(folder, word):
+    fs = [f for f in glob.glob(os.path.join(folder, "*.xml")) if word in os.path.basename(f).lower()]
+    return max(fs, key=os.path.getmtime) if fs else None
+
+
+def main():
+    report_p = os.path.join(ROOT, "docs", "fetch-report.json")
+    report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
+    chains, prices, promos = [], [], []
+    for c in CFG["chains"]:
+        folder = os.path.join(ROOT, "dumps", DumpFolderNames[c["key"]].value)
+        pf, mf = latest(folder, "pricefull"), latest(folder, "promofull")
+        info = {"n": c["name"], "u": c["url"], "ok": False}
+        r = report.get(c["key"], {})
+        if r.get("store_pick"):
+            info["store"] = r["store_pick"].get("name", "")
+            info["city"] = r["store_pick"].get("city", "")
+        pr = {}
+        if pf:
+            try:
+                pr = parse_prices(pf)
+                info.update(ok=bool(pr), items=len(pr), file=os.path.basename(pf), storeId=store_of(pf))
+            except Exception as e:
+                info["error"] = str(e)[:200]
+        pm = []
+        if mf:
+            try:
+                pm = parse_promos(mf)
+                info["promos"] = len(pm)
+            except Exception as e:
+                info["promoError"] = str(e)[:200]
+        chains.append(info); prices.append(pr); promos.append(pm)
+
+    N = len(chains)
+    # מוצרים עם ברקוד שקיימים בלפחות 2 רשתות
+    cnt = Counter(code for pr in prices for code, v in pr.items() if not v["internal"])
+    products = {}
+    for code, k in cnt.items():
+        if k < 2:
+            continue
+        names = Counter(pr[code]["name"] for pr in prices if code in pr)
+        name = names.most_common(1)[0][0]
+        products[code] = {"name": name, "d": dept_of(name), "w": 0,
+                          "chain_code": [code if code in pr else None for pr in prices]}
+
+    # מוצרים כלליים במשקל (ירקות, עוף): בוחרים בכל רשת את הפריט המתאים
+    for gname, d, inc, exc in GENERIC:
+        cc = []
+        for pr in prices:
+            m = [(code, v) for code, v in pr.items()
+                 if re.search(inc, v["name"]) and not re.search(exc, v["name"]) and (v["weighted"] or v["internal"])]
+            if not m:
+                cc.append(None); continue
+            ps = sorted(v["price"] for _, v in m)
+            med = ps[len(ps) // 2]
+            m = [x for x in m if x[1]["price"] >= 0.45 * med]
+            cc.append(min(m, key=lambda x: x[1]["price"])[0])
+        if sum(1 for x in cc if x) >= 2:
+            products["g:" + gname] = {"name": gname, "d": d, "w": 1, "chain_code": cc}
+
+    # מבצעים: לכל רשת ולכל קוד — המבצע הכללי הטוב ביותר והמבצע למועדון הטוב ביותר
+    best = []
+    for i, pm in enumerate(promos):
+        b = {}
+        for p in pm:
+            if p["end"] and p["end"] < TODAY:
+                continue
+            if p["start"] and p["start"] > TODAY:
+                continue
+            try:
+                days = (datetime.date.fromisoformat(p["end"]) - datetime.date.fromisoformat(p["start"])).days
+            except Exception:
+                days = 30
+            kind = "d" if days <= 3 else "m"
+            for code in p["codes"]:
+                if code not in prices[i]:
+                    continue
+                u = unit_price(prices[i][code]["price"], p)
+                if u is None:
+                    continue
+                club = 1 if (p["club"] or p["cond"]) else 0
+                cur = b.get((code, club))
+                if not cur or u < cur[1]:
+                    b[(code, club)] = [p["minqty"], u, club, p["end"], kind, p["desc"]]
+        best.append(b)
+
+    out_p = []
+    for pid, v in products.items():
+        row_prices, row_promos = [], []
+        for i in range(N):
+            code = v["chain_code"][i]
+            row_prices.append(prices[i][code]["price"] if code else 0)
+            row_promos.append([best[i][(code, c)] for c in (0, 1) if code and (code, c) in best[i]])
+        out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos])
+    out_p.sort(key=lambda r: (-sum(1 for x in r[4] if x), r[1]))
+
+    data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
+            "today": TODAY, "chains": chains, "depts": DEPTS, "p": out_p}
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    with open(os.path.join(ROOT, "docs", "data.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+    print("chains:", [(c["n"], c.get("items"), c.get("promos")) for c in chains])
+    print("products:", len(out_p), "size KB:", os.path.getsize(os.path.join(ROOT, "docs", "data.json")) // 1024)
+
+
+if __name__ == "__main__":
+    main()

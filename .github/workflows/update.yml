@@ -1,0 +1,44 @@
+name: עדכון מחירים יומי
+on:
+  schedule:
+    - cron: "17 3 * * *"   # כל יום ב-05:17 שעון ישראל (חורף)
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["pipeline/**", "docs/index.html", ".github/workflows/**"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: התקנה
+        run: |
+          pip install -q il-supermarket-scraper
+          python -m playwright install --with-deps chromium || true
+      - name: הורדת קבצי מחירים מהרשתות
+        run: python pipeline/fetch.py
+        continue-on-error: true
+      - name: בניית קובץ הנתונים לאפליקציה
+        run: cd pipeline && python build.py
+      - name: שמירה
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add docs/data.json docs/fetch-report.json
+          git commit -m "עדכון מחירים $(date +%F)" || echo "אין שינוי"
+          git pull --rebase -q && git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4

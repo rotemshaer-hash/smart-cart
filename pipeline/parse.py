@@ -1,0 +1,114 @@
+"""קריאת קבצי XML של חוק שקיפות המחירים. כל רשת כותבת קצת אחרת (אותיות גדולות/קטנות,
+Item/Product), לכן כל שמות התגיות מנורמלים לאותיות קטנות."""
+import re
+import xml.etree.ElementTree as ET
+
+
+def _open(path):
+    raw = open(path, "rb").read()
+    for enc in (None, "utf-16", "cp1255"):
+        try:
+            if enc is None:
+                return ET.fromstring(raw)
+            return ET.fromstring(raw.decode(enc).encode("utf-8").replace(b'encoding="utf-16"', b'encoding="utf-8"'))
+        except Exception:
+            continue
+    txt = raw.decode("utf-8", "ignore")
+    txt = re.sub(r"^.*?<\?xml[^>]*\?>", "", txt, flags=re.S)
+    return ET.fromstring(txt.encode("utf-8"))
+
+
+def _rows(root, child_key):
+    """כל האלמנטים שיש להם ילד בשם child_key (בלי תלות באותיות)."""
+    for el in root.iter():
+        kids = {c.tag.lower(): (c.text or "").strip() for c in el}
+        if child_key in kids:
+            yield el, kids
+
+
+def _num(s, d=0.0):
+    try:
+        return float(str(s).replace(",", "").strip())
+    except Exception:
+        return d
+
+
+def store_of(path):
+    m = re.search(r"-0*(\d+)-\d{8,}", path.split("/")[-1])
+    return int(m.group(1)) if m else None
+
+
+def parse_stores(path):
+    root = _open(path)
+    out = []
+    for el, k in _rows(root, "storeid"):
+        try:
+            sid = int(k.get("storeid"))
+        except Exception:
+            continue
+        out.append({"id": sid, "name": k.get("storename", ""), "city": k.get("city", ""),
+                    "address": k.get("address", "")})
+    return out
+
+
+def pick_store(stores, city):
+    city = city.strip()
+    if not city:
+        return None
+    hit = [s for s in stores if city in s["city"] or city in s["name"] or city in s["address"]]
+    return hit[0] if hit else None
+
+
+def parse_prices(path):
+    """מחזיר {קוד: {...}}"""
+    root = _open(path)
+    out = {}
+    for el, k in _rows(root, "itemcode"):
+        code = k["itemcode"].lstrip("0")
+        price = _num(k.get("itemprice"))
+        name = k.get("itemname") or k.get("manufactureritemdescription") or ""
+        if not code or price <= 0 or not name:
+            continue
+        out[code] = {
+            "name": " ".join(name.split()),
+            "price": round(price, 2),
+            "weighted": k.get("bisweighted", "0").strip() in ("1", "true"),
+            "qty": k.get("quantity", ""),
+            "unit": k.get("unitqty", "") or k.get("unitofmeasure", ""),
+            "maker": k.get("manufacturername", ""),
+            "internal": k.get("itemtype", "1").strip() == "0" or len(code) < 8,
+        }
+    return out
+
+
+def parse_promos(path):
+    """מחזיר רשימת מבצעים: {codes, minqty, unit_price | rate, club, start, end, desc}"""
+    root = _open(path)
+    out = []
+    for el, k in _rows(root, "promotionid"):
+        codes = []
+        gift = False
+        for it in el.iter():
+            kids = {c.tag.lower(): (c.text or "").strip() for c in it}
+            if "itemcode" in kids:
+                if kids.get("isgiftitem", "0") == "1":
+                    gift = True
+                codes.append(kids["itemcode"].lstrip("0"))
+        if not codes or gift:
+            continue
+        clubs = [ (c.text or "").strip() for c in el.iter() if c.tag.lower() == "clubid"]
+        desc = " ".join((k.get("promotiondescription") or "").split())
+        cond = _num(k.get("minpurchaseamnt")) > 0 or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל"))
+        out.append({
+            "codes": codes,
+            "minqty": max(1, int(_num(k.get("minqty"), 1) or 1)),
+            "price": _num(k.get("discountedprice")),
+            "per": _num(k.get("discountedpricepermipuy")),
+            "rate": _num(k.get("discountrate")),
+            "club": any(c not in ("", "0") for c in clubs),
+            "cond": cond,
+            "start": (k.get("promotionstartdate") or "")[:10],
+            "end": (k.get("promotionenddate") or "")[:10],
+            "desc": desc[:60],
+        })
+    return out

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סל קניות חכם</title>
+<meta name="claude:search" content="אפליקציית סל קניות בעברית: רושמים מוצרים לפי מחלקות (ירקות, בשר, חלב ועוד), והיא משווה את מחיר הסל בין רשתות המזון בישראל כולל מבצעים יומיים, חודשיים ומבצעי מועדון. היא מציגה את הרשת הזולה ביותר, כמה חוסכים, ואפשרות לפצל בין שתי רשתות, ואז מכינה רשימת הזמנה. מעין השוואת מחירים לסופרמרקט, בצבעי ירוק עמוק ואדום עגבנייה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5ef,#0f1a14);--card:light-dark(#fff,#18261e);--ink:light-dark(#14231a,#eef3ec);--mute:light-dark(#5b6b60,#9fb2a5);
+--line:light-dark(#e3e0d5,#2a3b31);--green:#0f5132;--green2:light-dark(#e3f0e7,#1f3a2b);--red:#e0402b;--redsoft:light-dark(#fde6e2,#3d1d18);--gold:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Rubik,Assistant,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:var(--green);color:#fff;padding:18px 16px 22px}
+header .in,main{max-width:760px;margin:0 auto}
+header h1{font-size:34px;font-weight:800}
+header p{margin:6px 0 0;opacity:.85}
+.demo{display:inline-block;margin-top:10px;background:var(--gold);color:#2a1d00;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700}
+main{padding:0 16px}
+.add{background:var(--card);border-radius:18px;margin-top:-12px;padding:14px;box-shadow:0 6px 24px #0002;position:relative}
+.search{display:flex;gap:8px}
+.search input{flex:1;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);min-height:48px}
+.search button{background:var(--red);color:#fff;font-weight:700;border-radius:12px;padding:0 18px;min-height:48px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.depts{display:flex;gap:6px;overflow-x:auto;margin:14px -14px 0;padding:0 14px 4px;scrollbar-width:none}
+.depts button{flex:none;padding:8px 14px;border-radius:99px;background:var(--green2);font-weight:600;min-height:40px}
+.depts button[aria-pressed=true]{background:var(--green);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);min-height:40px;font-weight:600}
+.chip.in{border-color:var(--green);background:var(--green2)}
+.chip small{color:var(--mute);font-weight:400}
+.list{margin-top:20px}
+.grp{margin-bottom:16px}
+.grp h3{font-size:17px;color:var(--green);display:flex;justify-content:space-between;padding:0 4px 6px}
+:root[data-theme=dark] .grp h3{color:#8fd1a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .grp h3{color:#8fd1a8}}
+.grp h3 span{color:var(--mute);font:600 14px Assistant}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);padding:8px 12px;border-bottom:1px solid var(--line)}
+.row:first-of-type{border-radius:14px 14px 0 0}.row:last-child{border-radius:0 0 14px 14px;border:0}.row:only-of-type{border-radius:14px}
+.row .nm{flex:1;font-weight:600}
+.row .nm small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}
+.step button{width:44px;height:44px;font-size:22px;font-weight:700;color:var(--green)}
+:root[data-theme=dark] .step button{color:#8fd1a8}
+.step b{min-width:36px;text-align:center}
+.del{width:44px;height:44px;color:var(--mute);font-size:20px}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.bar{position:fixed;inset:auto 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.go{display:block;width:100%;max-width:760px;margin:0 auto;background:var(--red);color:#fff;font:800 19px Rubik,sans-serif;border-radius:16px;min-height:58px;box-shadow:0 6px 20px #e0402b55}
+.go:disabled{opacity:.45;box-shadow:none}
+.back{color:#fff;font-weight:700;min-height:44px;padding:0;opacity:.9}
+.win{background:var(--card);border-radius:20px;padding:18px;margin-top:-12px;box-shadow:0 6px 24px #0002}
+.win .lbl{color:var(--mute);font-weight:600}
+.win .chain{font:800 34px Rubik,sans-serif;margin:2px 0}
+.win .tot{font:800 44px Rubik,sans-serif;color:var(--red);direction:ltr;text-align:right}
+.save{background:var(--green2);border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:600}
+.warn{background:var(--redsoft);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:15px}
+.sec{margin-top:22px}
+.sec h2{font-size:21px;margin-bottom:10px}
+.bars{background:var(--card);border-radius:16px;padding:6px 12px}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.br:last-child{border:0}
+.br .t{height:22px;border-radius:6px;background:var(--green2)}
+.br .t i{display:block;height:100%;border-radius:6px;background:var(--green)}
+.br.best .t i{background:var(--red)}
+.br .v{font-weight:700;text-align:left;direction:ltr}
+.br .n{font-weight:700}.br .n small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.promo{display:flex;gap:10px;align-items:flex-start;background:var(--card);padding:10px 12px;border-bottom:1px solid var(--line)}
+.promo:first-child{border-radius:14px 14px 0 0}.promo:last-child{border-radius:0 0 14px 14px;border:0}
+.tag{flex:none;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--gold);color:#2a1d00}
+.tag.m{background:var(--green);color:#fff}.tag.c{background:var(--red);color:#fff}
+.promo div{flex:1}.promo b{direction:ltr}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600;min-height:44px}
+.toggle input{width:22px;height:22px;accent-color:var(--green)}
+.ask{background:var(--green);color:#fff;border-radius:20px;padding:18px;margin-top:22px}
+.ask h2{font-size:24px}
+.ask .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.ask .btns button{flex:1;min-height:52px;border-radius:14px;font:700 18px Rubik,sans-serif;background:#fff;color:var(--green);min-width:8em}
+.ask .btns button.yes{background:var(--red);color:#fff}
+.olist{background:var(--card);border-radius:16px;padding:6px 14px}
+.oi{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.oi:last-child{border:0}.oi span:last-child{direction:ltr;font-weight:700}
+.acts{display:grid;gap:8px;margin-top:14px}
+.acts a,.acts button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:700 17px Rubik,sans-serif;text-decoration:none}
+.a1{background:var(--red);color:#fff}.a2{background:var(--green);color:#fff}.a3{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin-top:12px}
+.hide{display:none}
+@media(prefers-reduced-motion:no-preference){.row,.chip{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<div id="v-list">
+<header><div class="in">
+<h1>סל קניות חכם</h1>
+<p>רושמים מה צריך, ואני מוצא איפה הסל הכי זול.</p>
+<span class="demo">מחירי דוגמה: עדיין לא מחובר לקבצי השקיפות של הרשתות</span>
+</div></header>
+<main>
+<section class="add">
+<form class="search" id="sf"><input id="q" placeholder="מה להוסיף? למשל: עגבניות" autocomplete="off" aria-label="חיפוש מוצר"><button>הוסף</button></form>
+<div class="sugg" id="sugg"></div>
+<div class="depts" id="depts" role="toolbar" aria-label="מחלקות"></div>
+<div class="chips" id="chips"></div>
+</section>
+<section class="list" id="list"></section>
+</main>
+<div class="bar"><button class="go" id="go">מצא לי את הסל הכי זול</button></div>
+</div>
+
+<div id="v-res" class="hide">
+<header><div class="in">
+<button class="back" data-back>→ חזרה לרשימה</button>
+<p id="rsub"></p>
+</div></header>
+<main id="res"></main>
+</div>
+
+<div id="v-ord" class="hide">
+<header><div class="in">
+<button class="back" data-res>→ חזרה להשוואה</button>
+<h1 id="otitle"></h1>
+</div></header>
+<main id="ord"></main>
+</div>
+
+<script>
+{
+const D=[
+{k:'veg',n:'ירקות ופירות',i:[['עגבניות','ק"ג',7.9],['מלפפונים','ק"ג',6.9],['בצל','ק"ג',4.9],['תפוחי אדמה','ק"ג',5.9],['גזר','ק"ג',4.9],['פלפל אדום','ק"ג',11.9],['חסה','יח׳',5.9],['בננות','ק"ג',8.9],['תפוחים','ק"ג',10.9],['לימונים','ק"ג',8.9],['אבוקדו','ק"ג',14.9],['שום','יח׳',3.9]]},
+{k:'meat',n:'בשר ועוף',i:[['חזה עוף','ק"ג',39.9],['שוקיים עוף','ק"ג',24.9],['בשר טחון','ק"ג',59.9],['כרעיים עוף','ק"ג',22.9],['שניצל מוכן','ק"ג',44.9],['נקניקיות','אריזה',16.9]]},
+{k:'fish',n:'דגים',i:[['פילה סלמון','ק"ג',89.9],['פילה אמנון','ק"ג',49.9],['טונה בשמן','4 פחיות',22.9]]},
+{k:'dairy',n:'חלב וביצים',i:[['חלב 3%','ליטר',7.1],['ביצים L','12 יח׳',15.4],['גבינה לבנה 5%','250 גר׳',5.9],['קוטג׳ 5%','250 גר׳',6.2],['יוגורט','יח׳',3.9],['חמאה','200 גר׳',10.9],['גבינה צהובה','200 גר׳',13.9],['שמנת מתוקה','250 מ"ל',7.9]]},
+{k:'bread',n:'לחם ומאפים',i:[['לחם אחיד','יח׳',8.6],['לחם מלא','יח׳',13.9],['פיתות','10 יח׳',9.9],['חלה','יח׳',11.9]]},
+{k:'pantry',n:'מזווה',i:[['אורז','1 ק"ג',9.9],['פסטה','500 גר׳',5.9],['שמן קנולה','1 ליטר',12.9],['סוכר','1 ק"ג',5.9],['קמח','1 ק"ג',5.4],['רסק עגבניות','יח׳',3.9],['טחינה','500 גר׳',16.9],['קפה נמס','200 גר׳',29.9],['שוקולד','100 גר׳',6.9],['דגני בוקר','יח׳',19.9]]},
+{k:'drink',n:'משקאות',i:[['מים מינרליים','6×1.5 ל׳',14.9],['קולה','1.5 ליטר',8.9],['מיץ תפוזים','1 ליטר',11.9],['סודה','6×1.5 ל׳',12.9]]},
+{k:'frozen',n:'קפואים',i:[['אפונה ירוקה','800 גר׳',11.9],['בורקס','1 ק"ג',19.9],['פיצה קפואה','יח׳',22.9],['שעועית ירוקה','800 גר׳',11.9]]},
+{k:'clean',n:'ניקיון',i:[['נוזל כלים','1 ליטר',9.9],['אבקת כביסה','3 ק"ג',39.9],['נייר טואלט','32 גלילים',44.9],['מגבות נייר','6 גלילים',24.9],['אקונומיקה','2 ליטר',9.9],['שקיות אשפה','יח׳',12.9]]},
+{k:'care',n:'היגיינה',i:[['משחת שיניים','יח׳',12.9],['שמפו','750 מ"ל',19.9],['סבון גוף','750 מ"ל',17.9],['חיתולים','אריזה',54.9]]}
+];
+const C=[
+{n:'שופרסל',f:1.08,u:'https://www.shufersal.co.il/online/'},
+{n:'רמי לוי',f:.93,u:'https://www.rami-levy.co.il/'},
+{n:'ויקטורי',f:.97,u:'https://www.victoryonline.co.il/'},
+{n:'יוחננוף',f:.95,u:'https://yochananof.co.il/'},
+{n:'אושר עד',f:.92,u:''},
+{n:'קרפור',f:1.02,u:'https://www.carrefour.co.il/'},
+{n:'חצי חינם',f:.96,u:'https://shop.hazi-hinam.co.il/'},
+{n:'טיב טעם',f:1.1,u:'https://www.tivtaam.co.il/'}
+];
+const P={};D.forEach(d=>d.i.forEach(([n,u,b])=>P[n]={n,u,b,d:d.k}));
+const h=s=>{let x=2166136261;for(const c of s)x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+const r9=v=>Math.max(.9,Math.round(v)-.1);
+const price=(c,p)=>{const x=h(c.n+'|'+p.n);if(x%29===0)return null;return r9(p.b*c.f*(.88+(x%25)/100))};
+const promo=(c,p)=>{const x=h(p.n+'#'+c.n);if(x%5)return null;const t=(x>>3)%3;
+ if(t===0)return{t:'pct',v:10+((x>>5)%4)*5,per:'חודשי'};
+ if(t===1)return{t:'multi',q:2+((x>>5)%2),per:(x>>7)%2?'יומי':'חודשי'};
+ return{t:'club',v:15+((x>>5)%3)*5,per:'מועדון'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=id=>document.getElementById(id);
+const nis=v=>'₪'+v.toFixed(2);
+const step=p=>p&&p.u==='ק"ג'?.5:1;
+
+let items=[],dept='veg',club=true,last=null,db=null;
+try{items=JSON.parse(localStorage.getItem('sc-items')||'[]');club=localStorage.getItem('sc-club')!=='0'}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('sc-items',JSON.stringify(items))}catch(e){}};
+const put=it=>{saveLocal();if(db)db.doc('items/'+it.id).set({name:it.name,qty:it.qty,t:it.t}).catch(()=>{})};
+const drop=it=>{saveLocal();if(db)db.doc('items/'+it.id).delete().catch(()=>{})};
+
+function add(name){name=name.trim();if(!name)return;
+ let it=items.find(x=>x.name===name);
+ if(it){it.qty+=step(P[name])}else{it={id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,qty:step(P[name]),t:Date.now()};items.push(it)}
+ put(it);render()}
+function setQty(id,d){const it=items.find(x=>x.id===id);if(!it)return;
+ it.qty=Math.round((it.qty+d*step(P[it.name]))*10)/10;
+ if(it.qty<=0){items=items.filter(x=>x!==it);drop(it)}else put(it);render()}
+
+function render(){
+ $('depts').innerHTML=D.map(d=>`<button data-d="${d.k}" aria-pressed="${d.k===dept}">${d.n}</button>`).join('');
+ const dd=D.find(d=>d.k===dept);
+ $('chips').innerHTML=dd.i.map(([n,u])=>{const it=items.find(x=>x.name===n);return`<button class="chip${it?' in':''}" data-a="${esc(n)}">${it?'✓ ':'+ '}${esc(n)} <small>${esc(u)}</small></button>`}).join('');
+ const g={};items.slice().sort((a,b)=>a.t-b.t).forEach(it=>{const k=P[it.name]?.d||'other';(g[k]=g[k]||[]).push(it)});
+ const groups=[...D.map(d=>[d.k,d.n]),['other','אחר (לא במאגר)']].filter(([k])=>g[k]);
+ $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${n}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P[it.name];return`<div class="row"><div class="nm">${esc(it.name)}<small>${p?esc(p.u):'אין מחיר במאגר'}</small></div><div class="step"><button data-m="${it.id}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${it.id}" aria-label="הוסף">+</button></div><button class="del" data-x="${it.id}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
+ :'<div class="empty">הרשימה ריקה. בחר מחלקה למעלה ולחץ על מוצרים, או כתוב שם מוצר.</div>';
+ const n=items.length;$('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול';
+ sugg()}
+function sugg(){const q=$('q').value.trim();
+ $('sugg').innerHTML=q?Object.values(P).filter(p=>p.n.includes(q)).slice(0,8).map(p=>`<button class="chip" data-a="${esc(p.n)}">+ ${esc(p.n)}</button>`).join(''):''}
+
+function line(c,p,qty){const pr=price(c,p);if(pr==null)return null;const pm=promo(c,p);let cost=qty*pr,note=null;
+ if(pm){
+  if(pm.t==='pct'){cost=qty*pr*(1-pm.v/100);note=`${pm.v}% הנחה`}
+  else if(pm.t==='multi'){const bp=r9(pr*pm.q*.78);if(qty>=pm.q){cost=Math.floor(qty/pm.q)*bp+(qty%pm.q)*pr;note=`${pm.q} ב-${nis(bp)}`}else note=null,pm.miss=`${pm.q} ב-${nis(bp)} (צריך ${pm.q})`}
+  else if(club){cost=qty*pr*(1-pm.v/100);note=`${pm.v}% למועדון`}}
+ return{pr,cost,full:qty*pr,pm,note}}
+
+function compare(){
+ const known=items.filter(it=>P[it.name]);
+ const med=p=>{const a=C.map(c=>price(c,p)).filter(v=>v!=null).sort((a,b)=>a-b);return a[a.length>>1]};
+ const rows=C.map(c=>{let tot=0,full=0,est=0,miss=[],promos=[],lines={};
+  known.forEach(it=>{const p=P[it.name],l=line(c,p,it.qty);
+   if(!l){miss.push(it.name);est+=med(p)*it.qty;return}
+   lines[it.name]=l;tot+=l.cost;full+=l.full;if(l.note)promos.push({n:it.name,l})});
+  return{c,tot,full,est,miss,promos,lines,rank:tot+est}}).sort((a,b)=>a.rank-b.rank);
+ let split=null;
+ for(let a=0;a<C.length;a++)for(let b=a+1;b<C.length;b++){let s=0,ok=true,pick={};
+  known.forEach(it=>{const la=line(C[a],P[it.name],it.qty),lb=line(C[b],P[it.name],it.qty);
+   if(!la&&!lb){ok=false;return}const useA=lb==null||(la&&la.cost<=lb.cost);s+=useA?la.cost:lb.cost;pick[it.name]=useA?a:b});
+  if(ok&&(!split||s<split.s))split={s,a,b,pick}}
+ return{rows,split,known,unknown:items.filter(it=>!P[it.name])}}
+
+function showRes(){last=compare();const{rows,split,known,unknown}=last,w=rows[0],worst=rows[rows.length-1];
+ const max=Math.max(...rows.map(r=>r.rank));
+ const sv=worst.rank-w.rank,promoSave=w.full-w.tot;
+ const splitGain=split?w.tot-split.s:0;
+ $('rsub').textContent=`השוואה של ${known.length} מוצרים ב-${C.length} רשתות`;
+ $('res').innerHTML=`<section class="win">
+ <div class="lbl">הסל הכי זול יצא לך ב</div><div class="chain">${esc(w.c.n)}</div><div class="tot">${nis(w.tot)}</div>
+ <div class="save">חוסך ${nis(sv)} לעומת ${esc(worst.c.n)}${promoSave>0.05?`, מתוכם ${nis(promoSave)} ממבצעים`:''}</div>
+ ${w.miss.length?`<div class="warn">חסרים כאן: ${w.miss.map(esc).join(', ')}. הדירוג כולל מחיר משוער שלהם.</div>`:''}
+ ${unknown.length?`<div class="warn">לא נמצאו במאגר ולא נכללו: ${unknown.map(x=>esc(x.name)).join(', ')}</div>`:''}
+ <label class="toggle"><input type="checkbox" id="club" ${club?'checked':''}> יש לי כרטיס מועדון (לכלול מבצעי מועדון)</label>
+ </section>
+ <section class="ask"><h2>לבצע הזמנה ב${esc(w.c.n)}?</h2>
+ <div class="btns"><button class="yes" data-o="0">כן, להזמין</button><button data-back>עוד לא</button></div></section>
+ ${splitGain>10?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(C[split.a].n)} ל${esc(C[split.b].n)}, הסל יוצא ${nis(split.s)}. שווה אם שתיהן קרובות אליך.</div></section>`:''}
+ <section class="sec"><h2>כל הרשתות</h2><div class="bars">${rows.map((r,i)=>`<div class="br${i?'':' best'}"><div class="n">${esc(r.c.n)}${r.miss.length?`<small>חסרים ${r.miss.length}, כולל הערכה</small>`:''}</div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div></section>
+ <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>`<div class="promo"><span class="tag ${l.pm.per==='חודשי'?'m':l.pm.per==='מועדון'?'c':''}">${l.pm.per}</span><div>${esc(n)} · ${l.note}</div><b>−${nis(l.full-l.cost)}</b></div>`).join('')}</div>`:'<div class="note">אין מבצעים על המוצרים שלך ברשת הזאת היום.</div>'}</section>
+ <p class="note">המחירים כאן הם מחירי דוגמה. בשלב הבא נחבר את קבצי המחירים והמבצעים שהרשתות מפרסמות כל יום.</p>`;
+ view('res')}
+
+function showOrd(){const w=last.rows[0];
+ const lines=last.known.map(it=>{const l=w.lines[it.name];return{n:it.name,q:it.qty,u:P[it.name].u,v:l?l.cost:null}});
+ const txt=`רשימת קניות ל${w.c.n}:\n`+lines.map(x=>`• ${x.n} × ${x.q}${x.v==null?' (לא במלאי)':''}`).join('\n')+last.unknown.map(x=>`\n• ${x.name} × ${x.qty}`).join('')+`\nסה"כ משוער: ${nis(w.tot)}`;
+ $('otitle').textContent=`הזמנה ב${w.c.n}`;
+ $('ord').innerHTML=`<section class="win"><div class="lbl">סה"כ משוער</div><div class="tot">${nis(w.tot)}</div>
+ <div class="acts">${w.c.u?`<a class="a1" href="${w.c.u}" target="_blank" rel="noopener">פתח את האתר של ${esc(w.c.n)}</a>`:`<div class="warn">ל${esc(w.c.n)} אין אתר הזמנות אונליין. אפשר לקחת את הרשימה לסניף.</div>`}
+ <button class="a2" id="copy">העתק את הרשימה</button>
+ <a class="a3" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">שלח לעצמי בוואטסאפ</a></div>
+ <p class="note">עדיין אין לרשתות ממשק שמאפשר להזמין בשמך אוטומטית, לכן בינתיים: מעתיקים, פותחים את האתר וממלאים את הסל.</p></section>
+ <section class="sec"><h2>הרשימה</h2><div class="olist">${lines.map(x=>`<div class="oi"><span>${esc(x.n)} × ${x.q} <small>${esc(x.u)}</small></span><span>${x.v==null?'לא במלאי':nis(x.v)}</span></div>`).join('')}${last.unknown.map(x=>`<div class="oi"><span>${esc(x.name)} × ${x.qty}</span><span>?</span></div>`).join('')}</div></section>`;
+ $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='הועתק ✓'}catch(err){e.target.textContent='לא הצלחתי להעתיק'}};
+ view('ord')}
+
+function view(v){['list','res','ord'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.d){dept=d.d;render()}
+ else if(d.a){add(d.a);$('q').value='';sugg()}
+ else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
+ else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);drop(it);render()}
+ else if('back' in d){view('list');render()}
+ else if('res' in d)view('res');
+ else if(d.o)showOrd()});
+document.addEventListener('change',e=>{if(e.target.id==='club'){club=e.target.checked;try{localStorage.setItem('sc-club',club?'1':'0')}catch(err){}showRes()}});
+$('go').onclick=showRes;
+$('sf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;const m=Object.values(P).find(p=>p.n===q)||Object.values(P).filter(p=>p.n.includes(q));add(Array.isArray(m)?(m.length===1?m[0].n:q):m.n);$('q').value='';sugg()});
+$('q').addEventListener('input',sugg);
+render();
+
+if(window.claude&&claude.use)claude.use('db').then(d=>{if(!d)return;db=d;
+ d.collection('items').onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;
+  if(!s.docs.length&&items.length){items.forEach(put);return}
+  items=s.docs.map(x=>({id:x.id,...x.data()}));saveLocal();render()},()=>{})}).catch(()=>{});
+}
+</script>
+</body>
+</html>
