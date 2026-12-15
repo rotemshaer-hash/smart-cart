@@ -1,12 +1,11 @@
-"""מוריד מכל רשת: קובץ סניפים, קובץ מחירים מלא וקובץ מבצעים מלא של סניף אחד.
-הסניף נבחר לפי העיר שב-config.json (או לפי stores ידני), אחרת הסניף הראשון שנמצא."""
+"""מוריד מכל רשת: קובץ סניפים, ולכל אזור — מחירים מלאים ומבצעים מלאים של סניף אחד באזור."""
 import asyncio, json, os, sys, shutil, traceback, time
 sys.path.insert(0, os.path.dirname(__file__))
 from il_supermarket_scarper.scrapper_runner import _scrape_one
-from il_supermarket_scarper.utils import FileTypesFilters
+from il_supermarket_scarper.utils import FileTypesFilters as FT
 from il_supermarket_scarper.utils.databases import (
     create_file_output_for_scraper, create_status_database_for_scraper)
-from parse import parse_stores, pick_store
+from parse import parse_stores, pick_store, store_of
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS = os.path.join(ROOT, "dumps")
@@ -14,17 +13,12 @@ CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="ut
 ONLY = sys.argv[1:]
 
 
-def files_in(key):
-    out = create_file_output_for_scraper(key, {"output_mode": "disk", "base_storage_path": DUMPS})
-    return out, out.get_storage_path()
-
-
-async def grab(key, ftype, store_id=None, limit=1, timeout=900):
-    out, path = files_in(key)
-    db = create_status_database_for_scraper(key, {"database_type": "json", "base_path": os.path.join(DUMPS, "status")})
+async def grab(key, ftype, sub, store_id=None, limit=1, timeout=900):
+    out = create_file_output_for_scraper(key, {"output_mode": "disk", "base_storage_path": os.path.join(DUMPS, sub)})
+    db = create_status_database_for_scraper(key, {"database_type": "json", "base_path": os.path.join(DUMPS, "status", sub)})
     await asyncio.wait_for(_scrape_one(key, limit=limit, single_pass=True, files_types=[ftype.name],
-                      store_id=store_id, file_output=out, status_database=db), timeout)
-    return path
+                                       store_id=store_id, file_output=out, status_database=db), timeout)
+    return out.get_storage_path()
 
 
 def newest(path, word):
@@ -37,40 +31,51 @@ def newest(path, word):
 
 async def one(chain, report):
     key = chain["key"]
-    r = report[key] = {"name": chain["name"], "ok": False, "steps": []}
+    r = report[key] = {"name": chain["name"], "regions": {}}
     t = time.time()
-    store = CFG.get("stores", {}).get(key)
+    stores = []
     try:
-        if not store and CFG.get("city"):
-            path = await grab(key, FileTypesFilters.STORE_FILE, limit=1, timeout=300)
-            sf = newest(path, "store")
-            r["steps"].append(f"stores file: {bool(sf)}")
-            if sf:
-                stores = parse_stores(sf)
-                r["stores_found"] = len(stores)
-                s = pick_store(stores, CFG["city"])
-                if s:
-                    store = s["id"]
-                    r["store_pick"] = s
-        path = await grab(key, FileTypesFilters.PRICE_FULL_FILE, store_id=store)
-        pf = newest(path, "pricefull")
-        r["steps"].append(f"pricefull: {os.path.basename(pf) if pf else None}")
-        if not pf and store:  # הסניף שנבחר לא נמצא? ננסה כל סניף
-            path = await grab(key, FileTypesFilters.PRICE_FULL_FILE)
-            pf = newest(path, "pricefull")
-            r["steps"].append(f"pricefull any store: {os.path.basename(pf) if pf else None}")
-        if pf:
-            from parse import store_of
-            sid = store_of(pf)
-            await grab(key, FileTypesFilters.PROMO_FULL_FILE, store_id=sid or store)
-            mf = newest(path, "promofull")
-            r["steps"].append(f"promofull: {os.path.basename(mf) if mf else None}")
-            r["ok"] = True
+        sf = newest(await grab(key, FT.STORE_FILE, "_stores", timeout=300), "store")
+        if sf:
+            stores = parse_stores(sf)
+        r["stores_found"] = len(stores)
     except Exception as e:
-        r["error"] = f"{type(e).__name__}: {e}"
-        r["trace"] = traceback.format_exc()[-1500:]
+        r["stores_error"] = f"{type(e).__name__}: {e}"[:300]
+    picks = {reg["key"]: pick_store(stores, reg["cities"]) for reg in CFG["regions"]}
+    # אם לא זיהינו אף סניף לפי עיר (למשל העיר כתובה כקוד) — סניף כלשהו לכל האזורים
+    fallback = not any(picks.values())
+    r["fallback_any_store"] = fallback
+    done = {}  # store_id -> region folder שכבר הורד
+    for reg in CFG["regions"]:
+        rk = reg["key"]
+        rr = r["regions"][rk] = {"ok": False}
+        s = picks[rk]
+        if not s and not fallback:
+            rr["note"] = "אין סניף באזור"
+            continue
+        sid = s["id"] if s else None
+        rr["store"] = s
+        try:
+            if sid in done and sid is not None:
+                rr.update(ok=True, same_as=done[sid]); continue
+            path = await grab(key, FT.PRICE_FULL_FILE, rk, store_id=sid)
+            pf = newest(path, "pricefull")
+            if not pf:
+                rr["note"] = "לא נמצא קובץ מחירים לסניף"; continue
+            real = store_of(pf)
+            await grab(key, FT.PROMO_FULL_FILE, rk, store_id=real or sid)
+            rr.update(ok=True, price_file=os.path.basename(pf),
+                      promo_file=os.path.basename(newest(path, "promofull") or ""))
+            done[sid if sid is not None else real] = rk
+            if fallback:  # סניף כלשהו: אותו קובץ לכל האזורים
+                for other in CFG["regions"][1:]:
+                    r["regions"][other["key"]] = {"ok": True, "same_as": rk, "store": None}
+                break
+        except Exception as e:
+            rr["error"] = f"{type(e).__name__}: {e}"[:300]
+            rr["trace"] = traceback.format_exc()[-1200:]
     r["seconds"] = round(time.time() - t)
-    print(json.dumps({key: r}, ensure_ascii=False)[:600], flush=True)
+    print(json.dumps({key: {k: v for k, v in r.items() if k != "regions"}}, ensure_ascii=False), flush=True)
 
 
 async def main():

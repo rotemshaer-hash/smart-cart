@@ -74,18 +74,19 @@ def latest(folder, word):
     return max(fs, key=os.path.getmtime) if fs else None
 
 
-def main():
-    report_p = os.path.join(ROOT, "docs", "fetch-report.json")
-    report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
+def build_region(reg, report):
+    rk = reg["key"]
     chains, prices, promos = [], [], []
     for c in CFG["chains"]:
-        folder = os.path.join(ROOT, "dumps", DumpFolderNames[c["key"]].value)
+        rr = report.get(c["key"], {}).get("regions", {}).get(rk, {})
+        sub = rr.get("same_as") or rk
+        st = rr.get("store") or report.get(c["key"], {}).get("regions", {}).get(sub, {}).get("store")
+        folder = os.path.join(ROOT, "dumps", sub, DumpFolderNames[c["key"]].value)
         pf, mf = latest(folder, "pricefull"), latest(folder, "promofull")
         info = {"n": c["name"], "u": c["url"], "ok": False}
-        r = report.get(c["key"], {})
-        if r.get("store_pick"):
-            info["store"] = r["store_pick"].get("name", "")
-            info["city"] = r["store_pick"].get("city", "")
+        if st:
+            info["store"] = st.get("name", "")
+            info["city"] = st.get("city", "")
         pr = {}
         if pf:
             try:
@@ -166,12 +167,24 @@ def main():
     out_p.sort(key=lambda r: (-sum(1 for x in r[4] if x), r[1]))
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
-            "today": TODAY, "chains": chains, "depts": DEPTS, "p": out_p}
-    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
-    with open(os.path.join(ROOT, "docs", "data.json"), "w", encoding="utf-8") as f:
+            "today": TODAY, "region": reg["name"], "chains": chains, "depts": DEPTS, "p": out_p}
+    fn = os.path.join(ROOT, "docs", f"data-{rk}.json")
+    with open(fn, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    print("chains:", [(c["n"], c.get("items"), c.get("promos")) for c in chains])
-    print("products:", len(out_p), "size KB:", os.path.getsize(os.path.join(ROOT, "docs", "data.json")) // 1024)
+    ok = sum(1 for c in chains if c["ok"])
+    print(rk, "chains ok:", ok, [(c["n"], c.get("items"), c.get("promos")) for c in chains])
+    print(rk, "products:", len(out_p), "KB:", os.path.getsize(fn) // 1024)
+    return {"key": rk, "name": reg["name"], "chains": ok, "products": len(out_p)}
+
+
+def main():
+    report_p = os.path.join(ROOT, "docs", "fetch-report.json")
+    report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    regs = [build_region(r, report) for r in CFG["regions"]]
+    json.dump({"default": CFG.get("default_region", "center"), "regions": regs,
+               "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")},
+              open(os.path.join(ROOT, "docs", "regions.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 
 if __name__ == "__main__":

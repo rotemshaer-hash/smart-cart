@@ -96,11 +96,14 @@ main{padding:0 16px}
 .acts a,.acts button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:700 17px Rubik,sans-serif;text-decoration:none}
 .a1{background:var(--red);color:#fff}.a2{background:var(--green);color:#fff}.a3{background:var(--card);border:2px solid var(--line);color:var(--ink)}
 .note{color:var(--mute);font-size:14px;margin-top:12px}
-.hide{display:none}
+.hide{display:none!important}
 @media(prefers-reduced-motion:no-preference){.row,.chip{transition:background .15s}}
 .demo.live{background:#fff;color:var(--green)}
 .more,.clear{display:block;margin:10px auto 0;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;color:var(--green);background:var(--green2)}
 .clear{background:none;color:var(--mute);text-decoration:underline}
+.regs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.regs button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid #ffffff66;color:#fff;font-weight:600}
+.regs button[aria-pressed=true]{background:#fff;color:var(--green);border-color:#fff}
 .pd{display:block;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -110,6 +113,7 @@ main{padding:0 16px}
 <header><div class="in">
 <h1>סל קניות חכם</h1>
 <p>רושמים מה צריך, ואני מוצא איפה הסל הכי זול.</p>
+<div class="regs" id="regs" role="toolbar" aria-label="אזור"></div>
 <span class="demo" id="stamp">טוען מחירים מהרשתות…</span>
 </div></header>
 <main>
@@ -146,8 +150,8 @@ main{padding:0 16px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nis=v=>'₪'+v.toFixed(2);
-let DATA=null,BY={},CH=[],items=[],dept=-1,club=true,last=null,shown=40,undo=null;
-try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.getItem('sc2-club')!=='0'}catch(e){}
+let DATA=null,BY={},CH=[],items=[],dept=-1,club=true,last=null,shown=40,REG=null,region=null;
+try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.getItem('sc2-club')!=='0';region=localStorage.getItem('sc2-region')}catch(e){}
 const save=()=>{try{localStorage.setItem('sc2-items',JSON.stringify(items))}catch(e){}};
 const P=id=>BY[id];
 const step=p=>p&&p[3]?.5:1;
@@ -251,10 +255,14 @@ $('clear').onclick=()=>{if($('clear').dataset.sure){items=[];save();delete $('cl
 $('sf').addEventListener('submit',e=>{e.preventDefault();$('q').blur();shown=40;render()});
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{shown=40;render()},200)});
 
-fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;d.p.forEach(p=>BY[p[0]]=p);
+function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.key)}" aria-pressed="${r.key===region}">${esc(r.name)}</button>`).join('')}
+function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
+ fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;d.p.forEach(p=>BY[p[0]]=p);
  const ok=CH.filter(c=>c.ok).length;const dt=new Date(d.updated);
- $('stamp').textContent=`מחירים אמיתיים מ-${ok} רשתות · עודכן ${dt.toLocaleDateString('he-IL')} ${dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`;
- $('stamp').classList.add('live');render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'});
+ $('stamp').textContent=ok?`${d.region}: מחירים מ-${ok} רשתות · עודכן ${dt.toLocaleDateString('he-IL')} ${dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`:`${d.region}: עוד אין מחירים לאזור הזה`;
+ $('stamp').classList.toggle('live',ok>0);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;region=b.dataset.r;try{localStorage.setItem('sc2-region',region)}catch(err){}load()});
+fetch('regions.json',{cache:'no-cache'}).then(r=>r.json()).then(r=>{REG=r;if(!r.regions.some(x=>x.key===region))region=r.default;load()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'});
 }
 </script>
 </body>
