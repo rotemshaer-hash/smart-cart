@@ -131,6 +131,13 @@ main{padding:0 16px}
 .ck i{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
 .ck[aria-pressed=true] i{background:var(--red);border-color:var(--red)}
 .ck span{flex:1;font-weight:600}.ck small{color:var(--mute)}
+.subs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.subs:empty,.sortrow:empty{display:none}
+.subs button{min-height:36px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:15px}
+.subs button[aria-pressed=true]{border-color:var(--green);background:var(--green2);color:var(--green)}
+.sortrow{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.sortrow button{min-height:36px;padding:4px 12px;border-radius:10px;font-weight:700;color:var(--ink);background:var(--bg)}
+.sortrow button[aria-pressed=true]{background:var(--red);color:#fff}
+.chip .cn{display:block;font-size:12px;color:var(--mute);font-weight:400}
 .pd{display:block;color:var(--mute);font-size:13px}
 </style>
 </head>
@@ -151,6 +158,8 @@ main{padding:0 16px}
 <div id="pastePanel" class="panel hide"><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
 <div id="savePanel" class="panel hide"><label for="bname">שם לסל הקבוע</label><input id="bname" placeholder="למשל: שבועי" autocomplete="off"><div class="prow"><button id="saveGo" class="pbtn">שמור</button><button id="saveX" class="pbtn2">ביטול</button></div><p class="note" id="saveNote"></p></div>
 <div class="depts" id="depts" role="toolbar" aria-label="מחלקות"></div>
+<div class="subs" id="subs"></div>
+<div class="sortrow" id="sortrow"></div>
 <div class="chips" id="chips"></div>
 <button class="more hide" id="more">הצג עוד</button>
 </section>
@@ -191,7 +200,7 @@ main{padding:0 16px}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nis=v=>'₪'+v.toFixed(2);
-let DATA=null,BY={},CH=[],items=[],dept=-1,club=true,last=null,shown=40,REG=null,region=null,baskets=[],outB=null,outSel=new Set(),pasteM=[];
+let DATA=null,BY={},CH=[],items=[],dept=-1,sub=-1,sortBy='pop',club=true,last=null,shown=40,REG=null,region=null,baskets=[],outB=null,outSel=new Set(),pasteM=[];
 try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.getItem('sc2-club')!=='0';region=localStorage.getItem('sc2-region');baskets=JSON.parse(localStorage.getItem('sc2-baskets')||'[]')}catch(e){}
 const saveB=()=>{try{localStorage.setItem('sc2-baskets',JSON.stringify(baskets))}catch(e){}};
 const save=()=>{try{localStorage.setItem('sc2-items',JSON.stringify(items))}catch(e){}};
@@ -205,16 +214,22 @@ function add(id){const p=P(id);if(!p)return;let it=items.find(x=>x.id===id);
 function setQty(id,d){const it=items.find(x=>x.id===id);if(!it)return;
  it.qty=+(it.qty+d*step(P(id))).toFixed(1);if(it.qty<=0)items=items.filter(x=>x!==it);save();render()}
 
-function results(){const q=$('q').value.trim();
- if(q){const ws=q.split(/\s+/);return DATA.p.filter(p=>ws.every(w=>p[1].includes(w)))}
- if(dept<0)return [];
- return DATA.p.filter(p=>p[2]===dept)}
+const cover=p=>p[4].filter((v,i)=>v&&CH[i].ok).length;
+function results(){const q=$('q').value.trim();let r;
+ if(q){const ws=q.split(/\s+/);r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w)))}
+ else if(dept<0)return [];
+ else r=DATA.p.filter(p=>p[2]===dept&&(sub<0||p[6]===sub));
+ r=r.filter(p=>minPrice(p));
+ if(sortBy==='cheap')r=r.slice().sort((a,b)=>minPrice(a)-minPrice(b));
+ return r}
 function render(){
  if(!DATA)return;
  $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}">${esc(n)}</button>`).join('');
- const r=results();
+ const r=results();const qv=$('q').value.trim();
+ $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
+ $('sortrow').innerHTML=r.length?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול קודם</button>`:'';
  $('chips').innerHTML=r.slice(0,shown).map(p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
-  return`<button class="chip${it?' in':''}" data-a="${esc(p[0])}">${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small></button>`}).join('')
+  const n=cover(p);return`<button class="chip${it?' in':''}" data-a="${esc(p[0])}">${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span></button>`}).join('')
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
   +(!$('q').value&&dept<0?'<div class="note">בחר מחלקה או חפש מוצר.</div>':'');
  $('more').classList.toggle('hide',r.length<=shown);
@@ -318,7 +333,9 @@ function showOrd(){const w=last.rows[0];
 function view(v){['list','res','ord','out'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));scrollTo(0,0)}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.d!=null){dept=+d.d;$('q').value='';shown=40;render()}
+ if(d.d!=null){dept=+d.d;sub=-1;$('q').value='';shown=40;render()}
+ else if(d.sub!=null){sub=+d.sub;shown=40;render()}
+ else if(d.sort){sortBy=d.sort;shown=40;render()}
  else if(d.a)add(d.a);
  else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
  else if(d.x){items=items.filter(x=>x.id!==d.x);save();render()}
