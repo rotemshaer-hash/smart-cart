@@ -156,7 +156,8 @@ def build_region(reg, report):
         rr = report.get(c["key"], {}).get("regions", {}).get(rk, {})
         sub = rr.get("same_as") or rk
         st = rr.get("store") or report.get(c["key"], {}).get("regions", {}).get(sub, {}).get("store")
-        folder = os.path.join(ROOT, "dumps", sub, DumpFolderNames[c["key"]].value)
+        sk = c.get("scraper", c["key"])
+        folder = os.path.join(ROOT, "dumps", sub if sk == c["key"] else f"{sub}/{c['key']}", DumpFolderNames[sk].value)
         mf = latest(folder, "promofull")
         # הסניף הראשי = זה שבחרנו (קובץ המבצעים שלו), השאר = סניפים נוספים באזור
         main_id = (st or {}).get("id") or (store_of(mf) if mf else None)

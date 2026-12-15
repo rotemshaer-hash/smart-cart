@@ -1,5 +1,5 @@
 """מוריד מכל רשת: קובץ סניפים, ולכל אזור — מחירים מלאים ומבצעים מלאים של סניף אחד באזור."""
-import asyncio, glob, json, os, sys, shutil, traceback, time
+import asyncio, glob, re, json, os, sys, shutil, traceback, time
 sys.path.insert(0, os.path.dirname(__file__))
 from il_supermarket_scarper.scrapper_runner import _scrape_one
 from il_supermarket_scarper.utils import FileTypesFilters as FT
@@ -33,13 +33,19 @@ def newest(path, word):
 
 async def one(chain, report):
     key = chain["key"]
+    skey = chain.get("scraper", key)  # כמה "רשתות" יכולות לשבת באותו קובץ (למשל נטו חיסכון בתוך סופר ספיר)
+
+    def grab_(ftype, sub, **kw):
+        return grab(skey, ftype, sub if skey == key else f"{sub}/{key}", **kw)
     r = report[key] = {"name": chain["name"], "regions": {}}
     t = time.time()
     stores = []
     try:
-        sf = newest(await grab(key, FT.STORE_FILE, "_stores", timeout=300), "store")
+        sf = newest(await grab_(FT.STORE_FILE, "_stores", timeout=300), "store")
         if sf:
             stores = parse_stores(sf)
+            if chain.get("only"):  # רק הסניפים של המותג הזה
+                stores = [x for x in stores if re.search(chain["only"], x["name"])]
         r["stores_found"] = len(stores)
         os.makedirs(os.path.join(DUMPS, "_stores"), exist_ok=True)
         json.dump(stores, open(os.path.join(DUMPS, "_stores", key + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -62,12 +68,12 @@ async def one(chain, report):
         try:
             if sid in done and sid is not None:
                 rr.update(ok=True, same_as=done[sid]); continue
-            path = await grab(key, FT.PRICE_FULL_FILE, rk, store_id=sid)
+            path = await grab_(FT.PRICE_FULL_FILE, rk, store_id=sid)
             pf = newest(path, "pricefull")
             if not pf:
                 rr["note"] = "לא נמצא קובץ מחירים לסניף"; continue
             real = store_of(pf)
-            await grab(key, FT.PROMO_FULL_FILE, rk, store_id=real or sid)
+            await grab_(FT.PROMO_FULL_FILE, rk, store_id=real or sid)
             if rk == CFG["regions"][0]["key"]:
                 dbg = os.path.join(ROOT, "docs", "debug"); os.makedirs(dbg, exist_ok=True)
                 for f, n in ((pf, 15000), (newest(path, "promofull"), 250000)):
@@ -82,7 +88,7 @@ async def one(chain, report):
                 for x in pick_stores([y for y in stores if y["id"] != sid], reg, CFG.get("avoid_stores", ""),
                                      chain.get("prefer", ""), EXTRA - 1):
                     try:
-                        await grab(key, FT.PRICE_FULL_FILE, rk, store_id=x["id"], timeout=240)
+                        await grab_(FT.PRICE_FULL_FILE, rk, store_id=x["id"], timeout=240)
                         rr["extra"].append(x)
                     except Exception as e:
                         rr.setdefault("extra_errors", []).append(f"{x['id']}: {type(e).__name__}"[:120])
@@ -102,9 +108,18 @@ async def one(chain, report):
     print(json.dumps({key: {k: v for k, v in r.items() if k != "regions"}}, ensure_ascii=False), flush=True)
 
 
+def chain_cfg(key):
+    return next(c for c in CFG["chains"] if c["key"] == key)
+
+
+def all_dir(key):
+    sk = chain_cfg(key).get("scraper", key)
+    return os.path.join(DUMPS, "_all" if sk == key else f"_all/{key}", DumpFolderNames[sk].value)
+
+
 def compact_all(key):
     """dumps/_all/<רשת>/*.xml -> dumps/_br/KEY/<סניף>.json: {קוד: [מחיר, שקיל, פנימי, שם (רק לשקיל/פנימי)]}"""
-    src = os.path.join(DUMPS, "_all", DumpFolderNames[key].value)
+    src = all_dir(key)
     dst = os.path.join(DUMPS, "_br", key)
     os.makedirs(dst, exist_ok=True)
     fs = sorted(glob.glob(os.path.join(src, "*.xml")), key=os.path.getmtime)  # החדש אחרון וגובר
@@ -142,7 +157,8 @@ def run_one(key):
         left = t + int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60)) - 150 - time.time()
         if left > 60:
             try:
-                asyncio.run(grab(key, FT.PRICE_FULL_FILE, "_all", limit=None, timeout=left))
+                sk = chain.get("scraper", key)
+                asyncio.run(grab(sk, FT.PRICE_FULL_FILE, "_all" if sk == key else f"_all/{key}", limit=None, timeout=left))
             except Exception as e:
                 r["all_error"] = f"{type(e).__name__}: {e}"[:200]
             r["all_branches"] = compact_all(key)
@@ -185,7 +201,7 @@ def main():
                 print(key, "killed after timeout", flush=True)
         time.sleep(2)
     for c in chains:  # רשת שנהרגה באמצע הורדת כל הסניפים: דוחסים את מה שהספיק לרדת
-        if os.path.isdir(os.path.join(DUMPS, "_all", DumpFolderNames[c["key"]].value)):
+        if os.path.isdir(all_dir(c["key"])):
             compact_all(c["key"])
     for c in chains:
         f = os.path.join(DUMPS, "_reports", c["key"] + ".json")

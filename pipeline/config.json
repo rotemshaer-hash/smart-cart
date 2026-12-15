@@ -53,12 +53,20 @@
   {
    "key": "SUPER_SAPIR",
    "name": "סופר ספיר",
-   "url": "https://www.supersapir.co.il/"
+   "url": "https://www.supersapir.co.il/",
+   "only": "ספיר"
   },
   {
    "key": "BAREKET",
    "name": "סופר ברקת",
    "url": "https://www.superbareket.co.il/"
+  },
+  {
+   "key": "NETO_HISACHON",
+   "name": "נטו חיסכון",
+   "url": "https://www.google.com/search?q=%D7%A0%D7%98%D7%95+%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F",
+   "scraper": "SUPER_SAPIR",
+   "only": "נטו"
   }
  ],
  "stores": {},
