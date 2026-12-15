@@ -94,33 +94,41 @@ def parse_prices(path):
 
 
 def parse_promos(path):
-    """מחזיר רשימת מבצעים: {codes, minqty, unit_price | rate, club, start, end, desc}"""
+    """מחזיר רשימת מבצעים. יש שני פורמטים עיקריים: שדות המחיר ברמת המבצע (רוב הרשתות),
+    או בתוך Groups/PromotionItem (שופרסל). לכן אוספים את כל התגיות בכל עומק, הראשונה מנצחת."""
     root = _open(path)
     out = []
-    for el, k in _rows(root, "promotionid"):
-        codes = []
-        gift = False
+    for el, _ in _rows(root, "promotionid"):
+        f, codes, gift = {}, [], False
         for it in el.iter():
-            kids = {c.tag.lower(): (c.text or "").strip() for c in it}
-            if "itemcode" in kids:
-                if kids.get("isgiftitem", "0") == "1":
-                    gift = True
-                codes.append(kids["itemcode"].lstrip("0"))
+            tag = it.tag.lower()
+            txt = (it.text or "").strip()
+            if txt and tag not in f:
+                f[tag] = txt
+            if tag == "itemcode" and txt.lstrip("0"):
+                codes.append(txt.lstrip("0"))
+            if tag == "isgiftitem" and txt == "1":
+                gift = True
         if not codes or gift:
             continue
-        clubs = [ (c.text or "").strip() for c in el.iter() if c.tag.lower() == "clubid"]
-        desc = " ".join((k.get("promotiondescription") or "").split())
-        cond = _num(k.get("minpurchaseamnt")) > 0 or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל"))
+        clubs = [(c.text or "").strip() for c in el.iter() if c.tag.lower() == "clubid"]
+        desc = " ".join((f.get("promotiondescription") or "").split())
+        cond = (_num(f.get("minpurchaseamnt") or f.get("minpurchaseamount")) > 0
+                or f.get("additionaliscoupon") == "1"
+                or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל")))
+        start = f.get("promotionstartdate") or f.get("promotionstartdatetime") or ""
+        end = f.get("promotionenddate") or f.get("promotionenddatetime") or ""
         out.append({
             "codes": codes,
-            "minqty": max(1, int(_num(k.get("minqty"), 1) or 1)),
-            "price": _num(k.get("discountedprice")),
-            "per": _num(k.get("discountedpricepermipuy")),
-            "rate": _num(k.get("discountrate")),
-            "club": any(c not in ("", "0") for c in clubs),
+            "minqty": max(1, int(_num(f.get("minqty"), 1) or 1)),
+            "price": _num(f.get("discountedprice")),
+            "per": _num(f.get("discountedpricepermipuy")),
+            "rate": _num(f.get("discountrate")),
+            "dtype": f.get("discounttype", ""),
+            "club": any(c and c.split()[0] not in ("0",) for c in clubs),
             "cond": cond,
-            "start": (k.get("promotionstartdate") or "")[:10],
-            "end": (k.get("promotionenddate") or "")[:10],
+            "start": start[:10],
+            "end": end[:10],
             "desc": desc[:60],
         })
     return out

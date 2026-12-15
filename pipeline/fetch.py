@@ -66,7 +66,7 @@ async def one(chain, report):
             await grab(key, FT.PROMO_FULL_FILE, rk, store_id=real or sid)
             if rk == CFG["regions"][0]["key"]:
                 dbg = os.path.join(ROOT, "docs", "debug"); os.makedirs(dbg, exist_ok=True)
-                for f, n in ((pf, 15000), (newest(path, "promofull"), 30000)):
+                for f, n in ((pf, 15000), (newest(path, "promofull"), 250000)):
                     if f:
                         open(os.path.join(dbg, key + "-" + os.path.basename(f)[:9] + ".xml"), "wb").write(open(f, "rb").read()[:n])
             rr.update(ok=True, price_file=os.path.basename(pf),
@@ -103,8 +103,12 @@ def main():
         shutil.rmtree(DUMPS)
     limit = int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60))
     chains = [c for c in CFG["chains"] if not ONLY or c["key"] in ONLY]
+    logs = os.path.join(ROOT, "docs", "debug", "logs")
+    os.makedirs(logs, exist_ok=True)
     procs = {c["key"]: subprocess.Popen([sys.executable, os.path.abspath(__file__), "--one", c["key"]],
-                                        start_new_session=True) for c in chains}
+                                        start_new_session=True,
+                                        stdout=open(os.path.join(logs, c["key"] + ".full.log"), "w"),
+                                        stderr=subprocess.STDOUT) for c in chains}
     start = time.time()
     report = {}
     while procs:
@@ -127,6 +131,13 @@ def main():
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
     json.dump(report, open(os.path.join(ROOT, "docs", "fetch-report.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
+    # שומרים רק שורות אזהרה/שגיאה מכל יומן, כדי שיהיה אפשר לאבחן תקלות
+    for c in chains:
+        full = os.path.join(logs, c["key"] + ".full.log")
+        if os.path.exists(full):
+            lines = [l for l in open(full, errors="ignore") if any(w in l for w in ("WARNING", "ERROR", "Error", "Traceback", "Exception"))]
+            open(os.path.join(logs, c["key"] + ".txt"), "w").write("".join(lines[-80:]))
+            os.remove(full)
 
 
 if __name__ == "__main__":

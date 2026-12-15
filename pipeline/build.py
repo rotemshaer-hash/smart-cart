@@ -62,8 +62,11 @@ def unit_price(reg, pm):
         b = pm["price"] / q
         u = b if 0.15 * reg <= b < reg else pm["price"]
     elif pm["rate"] > 0:
-        r = pm["rate"] / 100 if pm["rate"] >= 100 else pm["rate"]
-        u = reg * (1 - r / 100)
+        if pm.get("dtype") == "0" and pm["rate"] < reg:  # הנחה בשקלים
+            u = reg - pm["rate"]
+        else:
+            r = pm["rate"] / 100 if pm["rate"] > 100 else pm["rate"]
+            u = reg * (1 - r / 100)
     else:
         return None
     return round(u, 2) if 0.15 * reg <= u < reg * 0.99 else None
@@ -139,7 +142,7 @@ def build_region(reg, report):
     for i, pm in enumerate(promos):
         b = {}
         dg = {"total": len(pm), "expired": 0, "future": 0, "code_missing": 0, "no_unit": 0, "used": 0,
-              "sample": pm[:3]}
+              "sample": pm[:3], "rejected_sample": []}
         diag.append(dg)
         for p in pm:
             if p["end"] and p["end"] < TODAY:
@@ -160,6 +163,8 @@ def build_region(reg, report):
                 u = unit_price(prices[i][code]["price"], p)
                 if u is None:
                     dg["no_unit"] += 1
+                    if len(dg["rejected_sample"]) < 6:
+                        dg["rejected_sample"].append({**{k: p[k] for k in p if k != "codes"}, "reg": prices[i][code]["price"]})
                     continue
                 dg["used"] += 1
                 club = 1 if (p["club"] or p["cond"]) else 0
