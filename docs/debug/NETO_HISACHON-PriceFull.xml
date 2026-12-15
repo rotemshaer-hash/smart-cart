@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <ChainID>7290058156016</ChainID>
+  <SubChainID>003</SubChainID>
+  <StoreID>084</StoreID>
+  <BikoretNo>7</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2026-12-08T08:51:00.000</PriceUpdateTime>
+      <ItemCode>34</ItemCode>
+      <LastSaleDateTime>2026-12-04T08:08:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חלה מרובעת רגילה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>חלה מרובעת רגילה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.80</ItemPrice>
+      <UnitOfMeasurePrice>5.8</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-08T08:51:00.000</PriceUpdateTime>
+      <ItemCode>42</ItemCode>
+      <LastSaleDateTime>2026-11-25T07:07:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוגעלך גרליץ במשקל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>רוגעלך גרליץ במשקל</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>19.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T12:37:00.000</PriceUpdateTime>
+      <ItemCode>210</ItemCode>
+      <LastSaleDateTime>2026-12-14T11:57:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>לחוח/סלוף/פיתה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>לחוח/סלוף/פיתה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>1.50</ItemPrice>
+      <UnitOfMeasurePrice>1.5</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>215</ItemCode>
+      <LastSaleDateTime>2026-12-14T15:48:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בצל אדום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>NL</ManufactureCountry>
+      <ManufactureItemDescription>בצל אדום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>6.60</ItemPrice>
+      <UnitOfMeasurePrice>6.6</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-08T08:51:00.000</PriceUpdateTime>
+      <ItemCode>242</ItemCode>
+      <LastSaleDateTime>2026-12-01T07:49:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ירק ארוז</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>ירק ארוז</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>3.90</ItemPrice>
+      <UnitOfMeasurePrice>3.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T18:40:00.000</PriceUpdateTime>
+      <ItemCode>264</ItemCode>
+      <LastSaleDateTime>2026-12-03T09:03:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בלאי חנות</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>בלאי חנות</ManufactureItemDescription>
+      <UnitQty>לא נד</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>250.00</ItemPrice>
+      <UnitOfMeasurePrice>250</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>277</ItemCode>
+      <LastSaleDateTime>2026-11-26T07:48:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפודים למקרוגל</ItemName>
+      <ManufactureName>ירקות אלעד</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>תפודים למקרוגל</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>295</ItemCode>
+      <LastSaleDateTime>2026-12-13T07:19:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פלפל כתום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>פלפל כתום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>8.90</ItemPrice>
+      <UnitOfMeasurePrice>8.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:45:00.000</PriceUpdateTime>
+      <ItemCode>327</ItemCode>
+      <LastSaleDateTime>2026-12-14T15:48:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ערמונים במשקל</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>ערמונים במשקל</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>49</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>14.90</ItemPrice>
+      <UnitOfMeasurePrice>30.4</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>342</ItemCode>
+      <LastSaleDateTime>2026-12-14T15:48:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוא אדום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>תפוא אדום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>6.70</ItemPrice>
+      <UnitOfMeasurePrice>6.7</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T21:42:00.000</PriceUpdateTime>
+      <ItemCode>557</ItemCode>
+      <LastSaleDateTime>2026-11-30T09:26:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פריט כללי</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>פריט כללי</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>1000.00</ItemPrice>
+      <UnitOfMeasurePrice>1000</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>727</ItemCode>
+      <LastSaleDateTime>2026-12-09T07:52:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פלפל שושקה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>פלפל שושקה</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>8.90</ItemPrice>
+      <UnitOfMeasurePrice>8.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>789</ItemCode>
+      <LastSaleDateTime>2026-12-10T08:21:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קישוא עגול בלאדי</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>קישוא עגול בלאדי</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T18:27:00.000</PriceUpdateTime>
+      <ItemCode>801</ItemCode>
+      <LastSaleDateTime>2026-12-02T08:41:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>משטח שלם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>משטח שלם</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.00</ItemPrice>
+      <UnitOfMeasurePrice>5</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T18:40:00.000</PriceUpdateTime>
+      <ItemCode>999</ItemCode>
+      <LastSaleDateTime>2026-12-06T15:08:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>משלוח</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>משלוח</ManufactureItemDescription>
+      <UnitQty>לא נד</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>28.00</ItemPrice>
+      <UnitOfMeasurePrice>28</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>1014</ItemCode>
+      <LastSaleDateTime>2026-12-14T19:30:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>1015</ItemCode>
+      <LastSaleDateTime>2026-12-11T07:23:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו ברשת</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו ברשת</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.90</ItemPrice>
+      <UnitOfMeasurePrice>5.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>1017</ItemCode>
+      <LastSaleDateTime>2026-12-14T16:09:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו אס</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו אס</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>19.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:56:00.000</PriceUpdateTime>
+      <ItemCode>1038</ItemCode>
+      <LastSaleDateTime>2026-12-14T11:05:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אגס.</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</Manufac
