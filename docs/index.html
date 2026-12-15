@@ -318,7 +318,7 @@ function loadPic(el){const k=el.dataset.pic;if(!k)return;if(picQ>5){setTimeout((
   try{localStorage.setItem('sc2-pics2',JSON.stringify(PICS))}catch(e){}
   el.classList.remove('ld');if(u&&!el.querySelector('img')){const im=new Image();im.alt='';im.onerror=()=>im.remove();im.src=u;el.prepend(im)}})}
 function watchPics(){document.querySelectorAll('.pic[data-pic]').forEach(el=>picIO?picIO.observe(el):loadPic(el))}
-const ICON=['🥦','🥩','🐟','🥛','🥖','🥫','🍝','🍫','☕','🥤','🧊','🧽','🧴','🍼','🐾','🛍️'];
+const ICON=['🥦','🥩','🐟','🥛','🥖','🥫','🍝','🍫','☕','🥤','🧊','🧽','🧴','🍼','🐾','🛍️','🥓'];
 const step=p=>p&&p[3]?.5:1;
 const unitTxt=p=>p[3]?'לק"ג':'ליחידה';
 const minPrice=p=>{const a=p[4].filter((v,i)=>v&&CH[i].ok);return a.length?Math.min(...a):0};
