@@ -110,22 +110,37 @@ def _num_(x):
         return 0.0
 
 
+_MULTI = re.compile(r"(\d+(?:\.\d+)?)\s*(?:יח'?|יחידות|קג|ק\"ג|קילו)?\s*ב\s*-?\s*(\d+(?:\.\d+)?)")
+_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+_AMT = re.compile(r"הנחה\s*(?:של\s*)?(\d+(?:\.\d+)?)\s*(?:ש|₪)")
+
+
 def unit_price(reg, pm):
+    """מחיר ליחידה במבצע, או None. מנסים כמה פירושים ולוקחים את הראשון שהגיוני.
+    כל רשת משתמשת בשדות קצת אחרת, ולכן גם התיאור (״2 ב-40״, ״10%״) נבדק."""
     q = pm["minqty"]
+    desc = pm.get("desc", "")
+    cands = []
+    m = _MULTI.search(desc)
+    if m and float(m.group(1)) >= 2:  # "2 ב-40": כמות ומחיר כולל
+        n, tot = float(m.group(1)), float(m.group(2))
+        cands.append((tot / n, int(n) if n == int(n) else 1))
     if pm["per"] > 0:
-        u = pm["per"]
-    elif pm["price"] > 0:
+        cands.append((pm["per"], q))
+    if pm["price"] > 0:
         b = pm["price"] / q
-        u = b if 0.15 * reg <= b < reg else pm["price"]
-    elif pm["rate"] > 0:
-        if pm.get("dtype") == "0" and pm["rate"] < reg:  # הנחה בשקלים
-            u = reg - pm["rate"]
-        else:
-            r = pm["rate"] / 100 if pm["rate"] > 100 else pm["rate"]
-            u = reg * (1 - r / 100)
-    else:
-        return None
-    return round(u, 2) if 0.15 * reg <= u < reg * 0.99 else None
+        cands.append((b if 0.15 * reg <= b < reg else pm["price"], q))
+    m = _PCT.search(desc)
+    if m and 0 < float(m.group(1)) < 90:
+        cands.append((reg * (1 - float(m.group(1)) / 100), q))
+    m = _AMT.search(desc)
+    if m:
+        cands.append((reg - float(m.group(1)), q))
+    for u, qq in cands:
+        if 0.15 * reg <= u < reg * 0.99:
+            pm["minqty"] = max(1, qq)
+            return round(u, 2)
+    return None
 
 
 def latest(folder, word):

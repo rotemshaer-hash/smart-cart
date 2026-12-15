@@ -115,7 +115,7 @@ def parse_promos(path):
         desc = " ".join((f.get("promotiondescription") or "").split())
         cond = (_num(f.get("minpurchaseamnt") or f.get("minpurchaseamount")) > 0
                 or f.get("additionaliscoupon") == "1"
-                or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל")))
+                or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל", "מעל ", "תו זהב", "מועדון", "חברי", "DM", "יוחננוף פלוס", "כרטיס")))
         start = f.get("promotionstartdate") or f.get("promotionstartdatetime") or ""
         end = f.get("promotionenddate") or f.get("promotionenddatetime") or ""
         out.append({
