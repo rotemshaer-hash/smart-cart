@@ -159,6 +159,11 @@ main{padding:0 16px}
  main>*,#res>*,#ord>*{animation:up .35s ease both}
  @keyframes up{from{opacity:0;transform:translateY(10px)}}}
 @media(min-width:700px){header{padding-top:32px}header h1{font-size:42px}}
+.chip .cbody{display:flex;flex-direction:column;gap:4px}
+.cstep{display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:var(--card);border-radius:99px;padding:2px}
+.cstep button{width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:700;color:var(--gtxt)}
+.cstep button:last-child{background:var(--green);color:#fff}
+.cstep b{flex:1;text-align:center;font-size:15px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -253,7 +258,9 @@ function render(){
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
  $('sortrow').innerHTML=r.length?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול לליטר / ק"ג</button>`:'';
  $('chips').innerHTML=r.slice(0,shown).map(p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
-  const n=cover(p);return`<button class="chip${it?' in':''}" data-a="${esc(p[0])}">${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span></button>`}).join('')
+  const n=cover(p);const body=`${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span>`;
+  return it?`<div class="chip in"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
+   :`<button class="chip" data-a="${esc(p[0])}">${body}</button>`}).join('')
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
   +(!$('q').value&&dept<0?'<div class="note">בחר מחלקה או חפש מוצר.</div>':'');
  $('more').classList.toggle('hide',r.length<=shown);
