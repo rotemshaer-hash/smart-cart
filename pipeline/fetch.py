@@ -102,17 +102,25 @@ def main():
     if os.path.isdir(DUMPS):
         shutil.rmtree(DUMPS)
     limit = int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60))
-    chains = [c for c in CFG["chains"] if not ONLY or c["key"] in ONLY]
+    # רשתות שחוסמות גישה מחוץ לישראל רצות בשרת בישראל (--israel), והשאר ב-GitHub
+    il = "--israel" in sys.argv
+    chains = [c for c in CFG["chains"] if (not ONLY or c["key"] in ONLY) and bool(c.get("israel")) == il]
+    par = int(os.environ.get("MAX_PAR", 99))  # בשרת קטן: אחת-אחת
     logs = os.path.join(ROOT, "docs", "debug", "logs")
     os.makedirs(logs, exist_ok=True)
-    procs = {c["key"]: subprocess.Popen([sys.executable, os.path.abspath(__file__), "--one", c["key"]],
-                                        start_new_session=True,
-                                        stdout=open(os.path.join(logs, c["key"] + ".full.log"), "w"),
-                                        stderr=subprocess.STDOUT) for c in chains}
-    start = time.time()
+    def spawn(c):
+        return (subprocess.Popen([sys.executable, os.path.abspath(__file__), "--one", c["key"]],
+                                 start_new_session=True,
+                                 stdout=open(os.path.join(logs, c["key"] + ".full.log"), "w"),
+                                 stderr=subprocess.STDOUT), time.time())
+    waiting = list(chains)
+    procs = {}
     report = {}
-    while procs:
-        for key, pr in list(procs.items()):
+    while procs or waiting:
+        while waiting and len(procs) < par:
+            c = waiting.pop(0)
+            procs[c["key"]] = spawn(c)
+        for key, (pr, start) in list(procs.items()):
             if pr.poll() is not None:
                 del procs[key]
             elif time.time() - start > limit:
@@ -129,8 +137,8 @@ def main():
         report.setdefault(c["key"], {"error": "התהליך נכשל"})
         report[c["key"]]["name"] = c["name"]
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
-    json.dump(report, open(os.path.join(ROOT, "docs", "fetch-report.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+    out = os.path.join(DUMPS, "israel-report.json") if il else os.path.join(ROOT, "docs", "fetch-report.json")
+    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     # שומרים רק שורות אזהרה/שגיאה מכל יומן, כדי שיהיה אפשר לאבחן תקלות
     for c in chains:
         full = os.path.join(logs, c["key"] + ".full.log")

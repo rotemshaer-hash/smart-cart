@@ -14,7 +14,8 @@
     {
       "key": "VICTORY_NEW_SOURCE",
       "name": "ויקטורי",
-      "url": "https://www.victoryonline.co.il/"
+      "url": "https://www.victoryonline.co.il/",
+      "israel": true
     },
     {
       "key": "YOHANANOF",
@@ -29,12 +30,14 @@
     {
       "key": "YAYNO_BITAN_AND_CARREFOUR",
       "name": "קרפור",
-      "url": "https://www.carrefour.co.il/"
+      "url": "https://www.carrefour.co.il/",
+      "israel": true
     },
     {
       "key": "HAZI_HINAM",
       "name": "חצי חינם",
-      "url": "https://shop.hazi-hinam.co.il/"
+      "url": "https://shop.hazi-hinam.co.il/",
+      "israel": true
     },
     {
       "key": "TIV_TAAM",
@@ -44,7 +47,8 @@
     {
       "key": "MAHSANI_ASHUK_NEW_SOURCE",
       "name": "מחסני השוק",
-      "url": "https://www.mck.co.il/"
+      "url": "https://www.mck.co.il/",
+      "israel": true
     }
   ],
   "stores": {},

@@ -30,6 +30,13 @@ jobs:
         run: python pipeline/fetch.py
         continue-on-error: true
         timeout-minutes: 25
+      - name: רשתות מהשרת בישראל
+        continue-on-error: true
+        run: |
+          git fetch -q --depth 1 origin il-dumps
+          git show FETCH_HEAD:il.tgz > /tmp/il.tgz
+          git show FETCH_HEAD:stamp.txt > /tmp/stamp.txt
+          python pipeline/merge_israel.py /tmp/il.tgz /tmp/stamp.txt
       - name: בניית קובץ הנתונים לאפליקציה
         run: cd pipeline && python build.py
       - name: שמירה
