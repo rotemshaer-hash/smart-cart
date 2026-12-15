@@ -297,25 +297,30 @@ try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.
 const saveB=()=>{try{localStorage.setItem('sc2-baskets',JSON.stringify(baskets))}catch(e){}};
 const save=()=>{try{localStorage.setItem('sc2-items',JSON.stringify(items))}catch(e){}};
 const P=id=>BY[id];
-// תמונות מוצרים: צילום אמיתי. קודם לפי ברקוד מ-Open Food Facts, ואם אין, מוויקיפדיה לפי שם המוצר (נטען רק כשהמוצר על המסך, ונשמר בטלפון)
-let PICS={};try{PICS=JSON.parse(localStorage.getItem('sc2-pics2')||'{}')}catch(e){}
+// תמונות מוצרים (נטען רק כשהמוצר על המסך, ונשמר בטלפון)
+let PICS={};try{PICS=JSON.parse(localStorage.getItem('sc2-pics3')||'{}')}catch(e){}
 const EMO=[[/^אבטיח/,'🍉'],[/^אבוקדו/,'🥑'],[/^אגס/,'🍐'],[/^(אשכולי|תפוז|קלמנטינ|מנדרינ|פומלה)/,'🍊'],[/^בננ/,'🍌'],[/^בטט/,'🍠'],[/^בצל ירוק/,'🌿'],[/^בצל/,'🧅'],[/^גזר/,'🥕'],[/^עגבני/,'🍅'],[/^מלפפו/,'🥒'],[/^תפוח(י)? אדמה/,'🥔'],[/^תפוח/,'🍎'],[/^ענב/,'🍇'],[/^לימו/,'🍋'],[/^חציל/,'🍆'],[/^פלפל/,'🫑'],[/^(כרוב|חסה)/,'🥬'],[/^שום/,'🧄'],[/^תות/,'🍓'],[/^(אפרסק|נקטרינ)/,'🍑'],[/^מנגו/,'🥭'],[/^קיווי/,'🥝'],[/^אננס/,'🍍'],[/^(שזיפ|דובדבנ)/,'🍒'],[/^(כרובית|ברוקולי)/,'🥦'],[/^(קישוא|דלעת)/,'🎃'],[/^(פטרוזיליה|כוסברה|שמיר|נענע|בזיליקום)/,'🌿'],[/^(תירס)/,'🌽'],[/^(פטריות|פטריה)/,'🍄'],[/^(עוף|חזה עוף|שוקיים|כנפיים|פרגיות|כרעיים|שניצל)/,'🍗'],[/^(בשר|אנטריקוט|אסאדו|צלעות|פילה|סינטה|כתף|קבב|המבורגר)/,'🥩'],[/^(סלמון|דג|טונה|אמנון|לברק|דניס|בורי)/,'🐟'],[/^ביצ/,'🥚'],[/^(לחם|לחמני|באגט|פיתות|פיתה|חלה)/,'🍞'],[/^(גבינ|גב\.)/,'🧀'],[/^(חלב)/,'🥛'],[/^(יוגורט|מעדן)/,'🥣'],[/^(שוקולד|שוק\.)/,'🍫'],[/^(קפה|נס)/,'☕'],[/^(תה)/,'🍵'],[/^(יין)/,'🍷'],[/^(בירה)/,'🍺'],[/^(מים)/,'💧'],[/^(אורז)/,'🍚'],[/^(פסטה|ספגטי|פתיתים)/,'🍝'],[/^(במבה|ביסלי|צ'יפס|חטיף)/,'🍿'],[/^(עוגיות|עוגה|וופל)/,'🍪'],[/^(גלידה|ארטיק)/,'🍦'],[/^(שמן)/,'🫒'],[/^(דבש)/,'🍯'],[/^(אגוז|שקדים|בוטנים|פיסטוק|קשיו)/,'🥜']];
 const emo=p=>{for(const[r,e]of EMO)if(r.test(p[1]))return e;return ICON[p[2]]||'🛒'};
-const picKey=p=>{const bc=/^\d{8,14}$/.test(p[0])?p[0]:'';let t='';for(const[r]of EMO){const m=p[1].match(new RegExp(r.source+'\\S*'));if(m){t=m[0];break}}
- if(!t)t=(p[1].replace(/["'׳״().,%\d]/g,' ').trim().split(/\s+/)[0]||'');return{bc,t,k:bc||('w:'+t)}};
-const pic=p=>{const{bc,t,k}=picKey(p),u=PICS[k];
+// תמונה רק כשהיא בטוח מתאימה: ירקות, פירות ומוצרים במשקל (צילום מוויקיפדיה לפי שם המוצר הכללי).
+// מוצרים ארוזים: בלי תמונה, עד שיהיה מקור תמונות נקי ומדויק (תמונות המשתמשים במאגרים פתוחים יצאו לא מדויקות)
+const picKey=p=>{if(!String(p[0]).startsWith('g:'))return{bc:'',t:'',k:''};
+ const t=p[1].replace(/\s*במשקל\s*/g,' ').trim();return{bc:'',t,k:'w:'+t}};
+const pic=p=>{const{bc,t,k}=picKey(p);if(!k)return'';const u=PICS[k];
  return `<span class="pic${u?'':' ld'}"${u===undefined?` data-pic="${esc(k)}" data-bc="${bc}" data-t="${esc(t)}"`:''}>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`};
 let picQ=0;const picIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;picIO.unobserve(e.target);loadPic(e.target)}),{rootMargin:'200px'}):null;
 const jget=u=>fetch(u).then(r=>r.ok?r.json():(r.status===404?{}:null)).catch(()=>null);
 // צילום אמיתי מוויקיפדיה (תמונות ברישיון חופשי) לפי שם המוצר: לירקות, פירות ומוצרים בלי תמונה במאגר
-const wikiPic=t=>!t?Promise.resolve(''):(PICS['w:'+t]!==undefined?Promise.resolve(PICS['w:'+t]):jget(`https://he.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(t)}&gsrlimit=4&prop=pageimages&piprop=thumbnail&pithumbsize=200`).then(d=>{if(!d)return null;
- const ps=Object.values((d.query&&d.query.pages)||{}).sort((a,b)=>a.index-b.index);const f=ps.find(x=>x.thumbnail);return f?f.thumbnail.source:''}));
+const WQ='https://he.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=200&redirects=1';
+const thumbOf=d=>{if(!d)return null;const ps=Object.values((d.query&&d.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));const f=ps.find(x=>x.thumbnail);return f?f.thumbnail.source:''};
+// קודם ערך בשם המדויק (למשל "בננה"), ורק אם אין, הערך הראשון בחיפוש
+const wikiPic=t=>!t?Promise.resolve(''):jget(`${WQ}&titles=${encodeURIComponent(t)}`).then(d=>{const u=thumbOf(d);if(u)return u;if(u==null)return null;
+ return jget(`${WQ}&generator=search&gsrlimit=1&gsrsearch=${encodeURIComponent(t)}`).then(thumbOf)});
 function loadPic(el){const k=el.dataset.pic;if(!k)return;if(picQ>5){setTimeout(()=>loadPic(el),400);return}picQ++;
  const bc=el.dataset.bc,t=el.dataset.t;
- (bc?jget(`https://world.openfoodfacts.org/api/v2/product/${bc}?fields=image_front_small_url`).then(d=>d&&d.product&&d.product.image_front_small_url||(d?'':null)):Promise.resolve(''))
+ Promise.resolve('')
  .then(u=>u?u:wikiPic(t).then(w=>{if(w!=null&&t)PICS['w:'+t]=w;return w==null&&u==null?null:w}))
  .then(u=>{picQ--;el.removeAttribute('data-pic');if(u==null)return;PICS[k]=u;
-  try{localStorage.setItem('sc2-pics2',JSON.stringify(PICS))}catch(e){}
+  try{localStorage.setItem('sc2-pics3',JSON.stringify(PICS))}catch(e){}
   el.classList.remove('ld');if(u&&!el.querySelector('img')){const im=new Image();im.alt='';im.onerror=()=>im.remove();im.src=u;el.prepend(im)}})}
 function watchPics(){document.querySelectorAll('.pic[data-pic]').forEach(el=>picIO?picIO.observe(el):loadPic(el))}
 const ICON=['🥦','🥩','🐟','🥛','🥖','🥫','🍝','🍫','☕','🥤','🧊','🧽','🧴','🍼','🐾','🛍️','🥓','🥜','💡'];
