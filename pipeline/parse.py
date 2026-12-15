@@ -51,12 +51,18 @@ def parse_stores(path):
     return out
 
 
-def pick_store(stores, city):
-    city = city.strip()
-    if not city:
-        return None
-    hit = [s for s in stores if city in s["city"] or city in s["name"] or city in s["address"]]
-    return hit[0] if hit else None
+def pick_store(stores, cities):
+    """בוחר סניף לפי סדר העדיפות של רשימת הערים (העיר הראשונה שיש בה סניף)."""
+    if isinstance(cities, str):
+        cities = [cities]
+    for city in cities:
+        city = city.strip()
+        if not city:
+            continue
+        hit = [s for s in stores if city in s["city"] or city in s["name"] or city in s["address"]]
+        if hit:
+            return hit[0]
+    return None
 
 
 def parse_prices(path):
