@@ -12927,5 +12927,141 @@
   "used": 0,
   "sample": [],
   "rejected_sample": []
+ },
+ "סופר ספיר": {
+  "total": 613,
+  "expired": 0,
+  "future": 0,
+  "code_missing": 0,
+  "no_unit": 61,
+  "used": 1766,
+  "sample": [
+   {
+    "codes": [
+     "7290000664002"
+    ],
+    "minqty": 1,
+    "price": 29.9,
+    "per": 0.0,
+    "rate": 16.71,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-07",
+    "end": "2027-01-02",
+    "desc": "קציצות דג/נאגטס/שניצל/צ'ונגו תנובה 29.90"
+   },
+   {
+    "codes": [
+     "6804204"
+    ],
+    "minqty": 4,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 0.0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2025-10-28",
+    "end": "2027-01-02",
+    "desc": "מאפה דונאטס בודד ++ 4ב10"
+   },
+   {
+    "codes": [
+     "7290019635741",
+     "7290019635734"
+    ],
+    "minqty": 2,
+    "price": 20.0,
+    "per": 0.0,
+    "rate": 0.0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-02",
+    "end": "2027-01-02",
+    "desc": "רימילק חלב קפה/וניל 2 ב 20"
+   }
+  ],
+  "rejected_sample": [
+   {
+    "minqty": 1,
+    "price": 14.9,
+    "per": 0.0,
+    "rate": 11.83,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-24",
+    "end": "2027-01-02",
+    "desc": "לאבנה 250 גר רמת הגולן 14.90",
+    "reg": 14.9
+   },
+   {
+    "minqty": 5,
+    "price": 99.9,
+    "per": 0.0,
+    "rate": -234.11,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-30",
+    "end": "2027-01-02",
+    "desc": "כרעיים טרי 5 ק\"ג ב99.90",
+    "reg": 19.9
+   },
+   {
+    "minqty": 1,
+    "price": 29.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-09",
+    "end": "2027-01-02",
+    "desc": "פררו רושה 200 גר' ++29.90",
+    "reg": 29.9
+   },
+   {
+    "minqty": 3,
+    "price": 18.0,
+    "per": 0.0,
+    "rate": 0.0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-06-01",
+    "end": "2027-01-02",
+    "desc": "סלרי/ חסה /סלק ++ 3ב18",
+    "reg": 5.9
+   },
+   {
+    "minqty": 1,
+    "price": 39.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-10-28",
+    "end": "2027-01-02",
+    "desc": "שניצל עוף דק ענק קריספי קלאסי 750 גר'++",
+    "reg": 39.9
+   },
+   {
+    "minqty": 2,
+    "price": 35.0,
+    "per": 0.0,
+    "rate": -17.45,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-07",
+    "end": "2027-01-02",
+    "desc": "תות שדה 2ב35",
+    "reg": 14.9
+   }
+  ]
  }
 }

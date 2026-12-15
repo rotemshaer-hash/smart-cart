@@ -1,0 +1,4 @@
+Logger       2026-12-15 21:28:04,269 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=113,when_date=None
+Logger       2026-12-15 21:28:04,269 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=113,when_date=None
+Logger       2026-12-15 21:28:29,806 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=104,when_date=None
+Logger       2026-12-15 21:28:29,806 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=104,when_date=None

@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root>
+  <ChainID>7290058156016</ChainID>
+  <SubChainID>001</SubChainID>
+  <StoreID>190</StoreID>
+  <BikoretNo>8</BikoretNo>
+  <Items>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>130</ItemCode>
+      <LastSaleDateTime>2026-12-10T07:06:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>לוף/כרישה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>לוף/כרישה</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>12.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>189</ItemCode>
+      <LastSaleDateTime>2026-12-07T07:04:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>עשירית פיתות</ItemName>
+      <ManufactureName>בית מאפה ראש פינה</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>עשירית פיתות</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>16.90</ItemPrice>
+      <UnitOfMeasurePrice>16.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>215</ItemCode>
+      <LastSaleDateTime>2026-12-14T07:33:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בצל אדום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>NL</ManufactureCountry>
+      <ManufactureItemDescription>בצל אדום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.90</ItemPrice>
+      <UnitOfMeasurePrice>5.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>295</ItemCode>
+      <LastSaleDateTime>2026-12-14T07:52:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פלפל כתום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>פלפל כתום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>342</ItemCode>
+      <LastSaleDateTime>2026-12-14T08:11:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוא אדום</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>תפוא אדום</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.90</ItemPrice>
+      <UnitOfMeasurePrice>5.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-11T16:30:00.000</PriceUpdateTime>
+      <ItemCode>402</ItemCode>
+      <LastSaleDateTime>2026-12-11T07:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>לחוח</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>לחוח</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>6.00</ItemPrice>
+      <UnitOfMeasurePrice>6</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-11T16:30:00.000</PriceUpdateTime>
+      <ItemCode>403</ItemCode>
+      <LastSaleDateTime>2026-12-11T08:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>סאלוף</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>סאלוף</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>6.00</ItemPrice>
+      <UnitOfMeasurePrice>6</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-11T13:42:00.000</PriceUpdateTime>
+      <ItemCode>404</ItemCode>
+      <LastSaleDateTime>2026-12-11T07:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חילבה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>חילבה</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>11.00</ItemPrice>
+      <UnitOfMeasurePrice>11</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-11T10:33:00.000</PriceUpdateTime>
+      <ItemCode>405</ItemCode>
+      <LastSaleDateTime>2026-12-11T07:01:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>סחוג</ItemName>
+      <ManufactureName>פרסום ק"ש</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>סחוג</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>15.00</ItemPrice>
+      <UnitOfMeasurePrice>15</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T21:31:00.000</PriceUpdateTime>
+      <ItemCode>557</ItemCode>
+      <LastSaleDateTime>2026-12-11T08:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פריט כללי</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>פריט כללי</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>1000.00</ItemPrice>
+      <UnitOfMeasurePrice>1000</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>727</ItemCode>
+      <LastSaleDateTime>2026-12-14T08:11:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>פלפל שושקה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>פלפל שושקה</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>12.90</ItemPrice>
+      <UnitOfMeasurePrice>12.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>789</ItemCode>
+      <LastSaleDateTime>2026-12-07T07:12:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קישוא עגול בלאדי</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>קישוא עגול בלאדי</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>871</ItemCode>
+      <LastSaleDateTime>2026-12-08T07:07:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>בצל לבן</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>NL</ManufactureCountry>
+      <ManufactureItemDescription>בצל לבן</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>3.90</ItemPrice>
+      <UnitOfMeasurePrice>3.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>970</ItemCode>
+      <LastSaleDateTime>2026-12-14T07:12:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קרמבולה</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>קרמבולה</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>39.90</ItemPrice>
+      <UnitOfMeasurePrice>39.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>1014</ItemCode>
+      <LastSaleDateTime>2026-12-14T07:52:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>8.90</ItemPrice>
+      <UnitOfMeasurePrice>8.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>1015</ItemCode>
+      <LastSaleDateTime>2026-12-13T07:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו ברשת</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו ברשת</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>7.90</ItemPrice>
+      <UnitOfMeasurePrice>7.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T15:26:00.000</PriceUpdateTime>
+      <ItemCode>1036</ItemCode>
+      <LastSaleDateTime>2026-12-11T07:45:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שמיר תפזורת</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>שמיר תפזורת</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>100 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>3.30</ItemPrice>
+      <UnitOfMeasurePrice>3.3</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:04:00.000</PriceUpdateTime>
+      <ItemCode>1038</ItemCode>
+      <LastSaleDateTime>2026-12-14T07:52:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אגס.</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>אגס.</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>13.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-15T00:14:00.000</PriceUpdateTime>
+      <ItemCode>1043</ItemCode>
+      <LastSaleDateTime>2026-12-03T07:12:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>כרוב לבן גלאט</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>כרוב לבן גלאט</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+     
