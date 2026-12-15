@@ -198,6 +198,10 @@ main{padding:0 16px}
 .clubs button{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500}
 .clubs button[aria-pressed=true]{background:var(--green2);border-color:var(--green);color:var(--gtxt);font-weight:700}
 .bk .l2+.l2{font-size:13px}
+.pic{position:relative;flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:26px;font-style:normal}
+.pic i{font-style:normal}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.chip .pic{order:-1;margin-bottom:4px}
+.row .pic{width:44px;height:44px;font-size:22px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -292,6 +296,19 @@ try{items=JSON.parse(localStorage.getItem('sc2-items')||'[]');club=localStorage.
 const saveB=()=>{try{localStorage.setItem('sc2-baskets',JSON.stringify(baskets))}catch(e){}};
 const save=()=>{try{localStorage.setItem('sc2-items',JSON.stringify(items))}catch(e){}};
 const P=id=>BY[id];
+// תמונות מוצרים: לפי ברקוד מ-Open Food Facts (נטען רק כשהמוצר על המסך, ונשמר בטלפון). בלי תמונה: אייקון המחלקה
+let PICS={};try{PICS=JSON.parse(localStorage.getItem('sc2-pics')||'{}')}catch(e){}
+const EMO=[[/^אבטיח/,'🍉'],[/^אבוקדו/,'🥑'],[/^אגס/,'🍐'],[/^(אשכולי|תפוז|קלמנטינ|מנדרינ|פומלה)/,'🍊'],[/^בננ/,'🍌'],[/^בטט/,'🍠'],[/^בצל ירוק/,'🌿'],[/^בצל/,'🧅'],[/^גזר/,'🥕'],[/^עגבני/,'🍅'],[/^מלפפו/,'🥒'],[/^תפוח(י)? אדמה/,'🥔'],[/^תפוח/,'🍎'],[/^ענב/,'🍇'],[/^לימו/,'🍋'],[/^חציל/,'🍆'],[/^פלפל/,'🫑'],[/^(כרוב|חסה)/,'🥬'],[/^שום/,'🧄'],[/^תות/,'🍓'],[/^(אפרסק|נקטרינ)/,'🍑'],[/^מנגו/,'🥭'],[/^קיווי/,'🥝'],[/^אננס/,'🍍'],[/^(שזיפ|דובדבנ)/,'🍒'],[/^(כרובית|ברוקולי)/,'🥦'],[/^(קישוא|דלעת)/,'🎃'],[/^(פטרוזיליה|כוסברה|שמיר|נענע|בזיליקום)/,'🌿'],[/^(תירס)/,'🌽'],[/^(פטריות|פטריה)/,'🍄'],[/^(עוף|חזה עוף|שוקיים|כנפיים|פרגיות|כרעיים|שניצל)/,'🍗'],[/^(בשר|אנטריקוט|אסאדו|צלעות|פילה|סינטה|כתף|קבב|המבורגר)/,'🥩'],[/^(סלמון|דג|טונה|אמנון|לברק|דניס|בורי)/,'🐟'],[/^ביצ/,'🥚'],[/^(לחם|לחמני|באגט|פיתות|פיתה|חלה)/,'🍞'],[/^(גבינ|גב\.)/,'🧀'],[/^(חלב)/,'🥛'],[/^(יוגורט|מעדן)/,'🥣'],[/^(שוקולד|שוק\.)/,'🍫'],[/^(קפה|נס)/,'☕'],[/^(תה)/,'🍵'],[/^(יין)/,'🍷'],[/^(בירה)/,'🍺'],[/^(מים)/,'💧'],[/^(אורז)/,'🍚'],[/^(פסטה|ספגטי|פתיתים)/,'🍝'],[/^(במבה|ביסלי|צ'יפס|חטיף)/,'🍿'],[/^(עוגיות|עוגה|וופל)/,'🍪'],[/^(גלידה|ארטיק)/,'🍦'],[/^(שמן)/,'🫒'],[/^(דבש)/,'🍯'],[/^(אגוז|שקדים|בוטנים|פיסטוק|קשיו)/,'🥜']];
+const emo=p=>{for(const[r,e]of EMO)if(r.test(p[1]))return e;return ICON[p[2]]||'🛒'};
+const pic=p=>{const ic=emo(p),bc=/^\d{8,14}$/.test(p[0])?p[0]:'',u=bc&&PICS[bc];
+ return `<span class="pic"${bc&&u===undefined?` data-pic="${bc}"`:''}>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}<i>${ic}</i></span>`};
+let picQ=0;const picIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;picIO.unobserve(e.target);loadPic(e.target)}),{rootMargin:'200px'}):null;
+function loadPic(el){const bc=el.dataset.pic;if(!bc||picQ>6){if(picQ>6)setTimeout(()=>loadPic(el),400);return}picQ++;
+ fetch(`https://world.openfoodfacts.org/api/v2/product/${bc}?fields=image_front_small_url`).then(r=>r.ok?r.json():(r.status===404?{}:null)).catch(()=>null).then(d=>{picQ--;if(!d){el.removeAttribute('data-pic');return}
+  const u=(d.product&&d.product.image_front_small_url)||'';PICS[bc]=u;
+  try{localStorage.setItem('sc2-pics',JSON.stringify(PICS))}catch(e){}
+  if(u&&!el.querySelector('img')){const im=new Image();im.alt='';im.onerror=()=>im.remove();im.src=u;el.prepend(im)}el.removeAttribute('data-pic')})}
+function watchPics(){document.querySelectorAll('.pic[data-pic]').forEach(el=>picIO?picIO.observe(el):loadPic(el))}
 const ICON=['🥦','🥩','🐟','🥛','🥖','🥫','🍝','🍫','☕','🥤','🧊','🧽','🧴','🍼','🐾','🛍️'];
 const step=p=>p&&p[3]?.5:1;
 const unitTxt=p=>p[3]?'לק"ג':'ליחידה';
@@ -320,7 +337,7 @@ function render(){
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
  $('sortrow').innerHTML=r.length?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול לליטר / ק"ג</button>`:'';
  $('chips').innerHTML=r.slice(0,shown).map(p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
-  const n=cover(p);const body=`${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span>`;
+  const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span>`;
   return it?`<div class="chip in"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
    :`<button class="chip" data-a="${esc(p[0])}">${body}</button>`}).join('')
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
@@ -328,9 +345,9 @@ function render(){
  $('more').classList.toggle('hide',r.length<=shown);
  const g={};items.slice().sort((a,b)=>a.t-b.t).forEach(it=>{const p=P(it.id);const k=p?p[2]:-1;(g[k]=g[k]||[]).push(it)});
  const groups=[...DATA.depts.map((n,i)=>[i,n]),[-1,'לא נמצא במחירון היום']].filter(([k])=>g[k]);
- $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${esc(n)}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P(it.id);return`<div class="row"><div class="nm">${esc(it.name)}<small>${p?(p[3]?'ק"ג · ':'')+'מ-'+nis(minPrice(p))+' '+unitTxt(p)+(upTxt(p)?' · '+upTxt(p):''):'אין מחיר היום'}</small>${altHtml(it)}</div><div class="step"><button data-m="${esc(it.id)}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${esc(it.id)}" aria-label="הוסף">+</button></div>${p?`<span class="lp">~${nis(minPrice(p)*it.qty)}</span>`:''}<button class="del" data-x="${esc(it.id)}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
+ $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${esc(n)}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P(it.id);return`<div class="row">${p?pic(p):''}<div class="nm">${esc(it.name)}<small>${p?(p[3]?'ק"ג · ':'')+'מ-'+nis(minPrice(p))+' '+unitTxt(p)+(upTxt(p)?' · '+upTxt(p):''):'אין מחיר היום'}</small>${altHtml(it)}</div><div class="step"><button data-m="${esc(it.id)}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${esc(it.id)}" aria-label="הוסף">+</button></div>${p?`<span class="lp">~${nis(minPrice(p)*it.qty)}</span>`:''}<button class="del" data-x="${esc(it.id)}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
  :'<div class="empty">הסל ריק. חזור לבחירת מוצרים ולחץ על מה שאתה צריך.</div>';
- $('clear').classList.toggle('hide',!items.length);renderB();
+ $('clear').classList.toggle('hide',!items.length);setTimeout(watchPics,0);renderB();
  const n=items.length;const est=items.reduce((a,it)=>{const p=P(it.id);return a+(p?minPrice(p)*it.qty:0)},0);
  $('cartBtn').disabled=!n;$('cartN').textContent=n;$('cartT').textContent=n?'~'+nis(est):'';
  $('csub').textContent=n?`${n} מוצרים · עבור על הרשימה לפני ההשוואה`:'';
