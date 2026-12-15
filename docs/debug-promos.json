@@ -4,8 +4,8 @@
   "expired": 0,
   "future": 0,
   "code_missing": 303,
-  "no_unit": 4249,
-  "used": 5551,
+  "no_unit": 3742,
+  "used": 6058,
   "sample": [
    {
     "codes": [
@@ -663,7 +663,7 @@
     "rate": 5.0,
     "dtype": "0",
     "club": false,
-    "cond": false,
+    "cond": true,
     "start": "2022-07-27",
     "end": "2031-01-01",
     "desc": "תו זהב 5% הנחה מותג שופרסל"
@@ -698,55 +698,55 @@
    },
    {
     "minqty": 1,
-    "price": 12.26,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 5.0,
+    "rate": 100.0,
     "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-07-27",
-    "end": "2031-01-01",
-    "desc": "תו זהב 5% הנחה מותג שופרסל",
-    "reg": 5.9
+    "cond": true,
+    "start": "2023-01-26",
+    "end": "2028-01-01",
+    "desc": "קופון ח\"ע בצקים מצוננים לאפייה",
+    "reg": 18.9
    },
    {
     "minqty": 1,
-    "price": 12.26,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 5.0,
+    "rate": 100.0,
     "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-07-27",
-    "end": "2031-01-01",
-    "desc": "תו זהב 5% הנחה מותג שופרסל",
-    "reg": 4.9
+    "cond": true,
+    "start": "2023-01-26",
+    "end": "2028-01-01",
+    "desc": "קופון ח\"ע בצקים מצוננים לאפייה",
+    "reg": 16.9
    },
    {
     "minqty": 1,
-    "price": 12.26,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 5.0,
+    "rate": 100.0,
     "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-07-27",
-    "end": "2031-01-01",
-    "desc": "תו זהב 5% הנחה מותג שופרסל",
-    "reg": 5.9
+    "cond": true,
+    "start": "2023-01-26",
+    "end": "2028-01-01",
+    "desc": "קופון ח\"ע בצקים מצוננים לאפייה",
+    "reg": 16.9
    },
    {
     "minqty": 1,
-    "price": 12.26,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 5.0,
+    "rate": 100.0,
     "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-07-27",
-    "end": "2031-01-01",
-    "desc": "תו זהב 5% הנחה מותג שופרסל",
-    "reg": 6.9
+    "cond": true,
+    "start": "2023-01-26",
+    "end": "2028-01-01",
+    "desc": "קופון ח\"ע בצקים מצוננים לאפייה",
+    "reg": 16.9
    }
   ]
  },
@@ -755,8 +755,8 @@
   "expired": 0,
   "future": 0,
   "code_missing": 2368,
-  "no_unit": 3546,
-  "used": 3383,
+  "no_unit": 3507,
+  "used": 3422,
   "sample": [
    {
     "codes": [
@@ -813,19 +813,6 @@
    }
   ],
   "rejected_sample": [
-   {
-    "minqty": 1,
-    "price": 40.0,
-    "per": 0.0,
-    "rate": 19.68,
-    "dtype": "",
-    "club": false,
-    "cond": true,
-    "start": "2026-12-14",
-    "end": "2026-12-21",
-    "desc": "כרעיים עוף טרי 2ב40 מעל 75 מו4",
-    "reg": 24.9
-   },
    {
     "minqty": 1,
     "price": 0.0,
@@ -890,6 +877,19 @@
     "end": "2027-12-31",
     "desc": "קופון נביעות 1.5+לי 3יח מתנה",
     "reg": 9.2
+   },
+   {
+    "minqty": 3,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2022-12-01",
+    "end": "2027-12-31",
+    "desc": "קופון נביעות 1.5+לי 3יח מתנה",
+    "reg": 9.2
    }
   ]
  },
@@ -908,14 +908,14 @@
   "expired": 0,
   "future": 0,
   "code_missing": 34,
-  "no_unit": 117,
-  "used": 4194,
+  "no_unit": 62,
+  "used": 4249,
   "sample": [
    {
     "codes": [
      "400433"
     ],
-    "minqty": 1,
+    "minqty": 2,
     "price": 61.75,
     "per": 0.0,
     "rate": 19.0,
@@ -960,81 +960,81 @@
   "rejected_sample": [
    {
     "minqty": 1,
-    "price": 61.75,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 19.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2018-12-12",
-    "end": "2027-01-30",
-    "desc": "שישליק הודו 2קג ב65- רשתי",
-    "reg": 39.9
+    "cond": true,
+    "start": "2024-07-08",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה דלי יוגורט חלב הארץ 750 גרם",
+    "reg": 18.9
    },
    {
     "minqty": 1,
-    "price": 33.25,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 12.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-09-08",
-    "end": "2027-01-30",
-    "desc": "כנפית טרי 2קג ב35- רשתי",
+    "cond": true,
+    "start": "2024-07-08",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה דלי יוגורט חלב הארץ 750 גרם",
     "reg": 19.9
    },
    {
     "minqty": 1,
-    "price": 114.0,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 8.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2022-12-08",
-    "end": "2027-01-30",
-    "desc": "גולש עגל מעובד מופשר 2קג ב120-רשתי",
-    "reg": 64.9
+    "cond": true,
+    "start": "2024-11-14",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה יוגורט חלב הארץ מתנה",
+    "reg": 5.9
    },
    {
     "minqty": 1,
-    "price": 71.25,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 13.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2023-02-22",
-    "end": "2027-01-30",
-    "desc": "שניצל הודו טרי 2קג ב75- רשתי",
-    "reg": 42.9
+    "cond": true,
+    "start": "2024-11-14",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה יוגורט חלב הארץ מתנה",
+    "reg": 5.9
    },
    {
     "minqty": 1,
-    "price": 76.0,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 16.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2023-11-08",
-    "end": "2027-01-30",
-    "desc": "טחון עוף טרי 2קג ב80- רשתי",
-    "reg": 47.9
+    "cond": true,
+    "start": "2025-06-09",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה יוגורט חלב הארץ 1 ליטר",
+    "reg": 23.5
    },
    {
-    "minqty": 1,
-    "price": 26.6,
+    "minqty": 2,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 17.0,
-    "dtype": "",
+    "rate": 100.0,
+    "dtype": "0",
     "club": false,
-    "cond": false,
-    "start": "2024-02-01",
-    "end": "2027-01-30",
-    "desc": "דואט למרק 2קג ב28- רשתי",
-    "reg": 16.9
+    "cond": true,
+    "start": "2026-01-11",
+    "end": "2026-12-30",
+    "desc": "קופון קבנוס",
+    "reg": 11.9
    }
   ]
  },
@@ -1043,8 +1043,8 @@
   "expired": 0,
   "future": 0,
   "code_missing": 1030,
-  "no_unit": 21,
-  "used": 1769,
+  "no_unit": 15,
+  "used": 1775,
   "sample": [
    {
     "codes": [
@@ -1115,68 +1115,68 @@
   "rejected_sample": [
    {
     "minqty": 1,
-    "price": 114.0,
+    "price": 59.9,
     "per": 0.0,
-    "rate": 14.16,
+    "rate": 14.31,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-09-14",
+    "start": "2026-12-06",
     "end": "2027-01-02",
-    "desc": "בשר עגל טחון טרי 2 ב 120-",
-    "reg": 69.9
+    "desc": "פילה סלמון קפוא 59.90 מוג 4",
+    "reg": 59.9
    },
    {
     "minqty": 1,
-    "price": 0.0,
+    "price": 59.9,
     "per": 0.0,
-    "rate": 100.0,
-    "dtype": "1",
-    "club": false,
-    "cond": false,
-    "start": "2026-11-03",
-    "end": "2027-01-02",
-    "desc": "אמנון קפוא הנחה 1 ש ח",
-    "reg": 19.9
-   },
-   {
-    "minqty": 1,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "dtype": "1",
-    "club": false,
-    "cond": false,
-    "start": "2026-11-03",
-    "end": "2027-01-02",
-    "desc": "אמנון קפוא הנחה 1 ש ח",
-    "reg": 14.9
-   },
-   {
-    "minqty": 1,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "dtype": "1",
-    "club": false,
-    "cond": false,
-    "start": "2026-11-03",
-    "end": "2027-01-02",
-    "desc": "אמנון קפוא הנחה 1 ש ח",
-    "reg": 14.9
-   },
-   {
-    "minqty": 1,
-    "price": 129.5,
-    "per": 0.0,
-    "rate": 22.14,
+    "rate": 14.31,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-01",
+    "start": "2026-12-06",
     "end": "2027-01-02",
-    "desc": "טחון טרי דל שומן 2 ב 140",
-    "reg": 89.9
+    "desc": "פילה סלמון קפוא 59.90 מוג 4",
+    "reg": 59.9
+   },
+   {
+    "minqty": 1,
+    "price": 59.9,
+    "per": 0.0,
+    "rate": 14.31,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-06",
+    "end": "2027-01-02",
+    "desc": "פילה סלמון קפוא 59.90 מוג 4",
+    "reg": 59.9
+   },
+   {
+    "minqty": 1,
+    "price": 59.9,
+    "per": 0.0,
+    "rate": 14.31,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-06",
+    "end": "2027-01-02",
+    "desc": "פילה סלמון קפוא 59.90 מוג 4",
+    "reg": 59.9
+   },
+   {
+    "minqty": 1,
+    "price": 59.9,
+    "per": 0.0,
+    "rate": 14.31,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-06",
+    "end": "2027-01-02",
+    "desc": "פילה סלמון קפוא 59.90 מוג 4",
+    "reg": 59.9
    },
    {
     "minqty": 1,
@@ -1218,8 +1218,8 @@
   "expired": 0,
   "future": 0,
   "code_missing": 7830,
-  "no_unit": 6743,
-  "used": 18408,
+  "no_unit": 6153,
+  "used": 18998,
   "sample": [
    {
     "codes": [
@@ -1235,7 +1235,7 @@
     "rate": 10.0,
     "dtype": "0",
     "club": true,
-    "cond": false,
+    "cond": true,
     "start": "2016-01-01",
     "end": "2030-12-31",
     "desc": "הנחה DM 10%"
@@ -1255,7 +1255,7 @@
     "rate": 0.0,
     "dtype": "",
     "club": true,
-    "cond": false,
+    "cond": true,
     "start": "2018-01-24",
     "end": "2027-01-04",
     "desc": "יין מוני 2 ב 80 מועדון"
@@ -12840,42 +12840,42 @@
   "rejected_sample": [
    {
     "minqty": 1,
-    "price": 602.1,
+    "price": 11.9,
     "per": 0.0,
-    "rate": 10.0,
-    "dtype": "0",
-    "club": true,
-    "cond": false,
-    "start": "2016-01-01",
-    "end": "2030-12-31",
-    "desc": "הנחה DM 10%",
-    "reg": 15.9
+    "rate": 0.0,
+    "dtype": "1",
+    "club": false,
+    "cond": true,
+    "start": "2021-10-10",
+    "end": "2026-12-31",
+    "desc": "קופון מנוהל חדש 50 מעל 249",
+    "reg": 11.9
    },
    {
     "minqty": 1,
-    "price": 602.1,
+    "price": 11.9,
     "per": 0.0,
-    "rate": 10.0,
-    "dtype": "0",
-    "club": true,
-    "cond": false,
-    "start": "2016-01-01",
-    "end": "2030-12-31",
-    "desc": "הנחה DM 10%",
-    "reg": 289.0
+    "rate": 0.0,
+    "dtype": "1",
+    "club": false,
+    "cond": true,
+    "start": "2021-10-10",
+    "end": "2026-12-31",
+    "desc": "קופון מנוהל חדש 50 מעל 249",
+    "reg": 11.9
    },
    {
     "minqty": 1,
-    "price": 602.1,
+    "price": 11.9,
     "per": 0.0,
-    "rate": 10.0,
-    "dtype": "0",
-    "club": true,
-    "cond": false,
-    "start": "2016-01-01",
-    "end": "2030-12-31",
-    "desc": "הנחה DM 10%",
-    "reg": 419.0
+    "rate": 0.0,
+    "dtype": "1",
+    "club": false,
+    "cond": true,
+    "start": "2021-10-10",
+    "end": "2026-12-31",
+    "desc": "קופון מנוהל חדש 50 מעל 249",
+    "reg": 11.9
    },
    {
     "minqty": 1,
