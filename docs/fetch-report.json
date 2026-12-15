@@ -191,7 +191,7 @@
   },
   "stores_found": 416,
   "fallback_any_store": false,
-  "seconds": 42
+  "seconds": 40
  },
  "RAMI_LEVY": {
   "name": "רמי לוי",
@@ -385,7 +385,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 237
+  "seconds": 246
  },
  "YOHANANOF": {
   "name": "יוחננוף",
@@ -554,7 +554,7 @@
   },
   "stores_found": 51,
   "fallback_any_store": false,
-  "seconds": 172
+  "seconds": 168
  },
  "OSHER_AD": {
   "name": "אושר עד",
@@ -717,7 +717,7 @@
   },
   "stores_found": 24,
   "fallback_any_store": false,
-  "seconds": 158
+  "seconds": 156
  },
  "TIV_TAAM": {
   "name": "טיב טעם",
@@ -872,6 +872,6 @@
   },
   "stores_found": 54,
   "fallback_any_store": false,
-  "seconds": 158
+  "seconds": 155
  }
 }
