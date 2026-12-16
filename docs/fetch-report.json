@@ -218,7 +218,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 75
+  "seconds": 76
  },
  "SHUFERSAL": {
   "name": "שופרסל",
@@ -412,7 +412,7 @@
   },
   "stores_found": 416,
   "fallback_any_store": false,
-  "seconds": 33,
+  "seconds": 35,
   "all_branches": 426
  },
  "RAMI_LEVY": {
@@ -607,7 +607,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 473,
+  "seconds": 236,
   "all_branches": 99
  },
  "YOHANANOF": {
@@ -777,7 +777,7 @@
   },
   "stores_found": 51,
   "fallback_any_store": false,
-  "seconds": 310,
+  "seconds": 174,
   "all_branches": 48
  },
  "OSHER_AD": {
@@ -941,7 +941,7 @@
   },
   "stores_found": 24,
   "fallback_any_store": false,
-  "seconds": 288,
+  "seconds": 159,
   "all_branches": 24
  },
  "TIV_TAAM": {
@@ -1097,7 +1097,7 @@
   },
   "stores_found": 54,
   "fallback_any_store": false,
-  "seconds": 288,
+  "seconds": 159,
   "all_branches": 54
  },
  "BAREKET": {
@@ -1186,7 +1186,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 34,
+  "seconds": 35,
   "all_branches": 14
  }
 }
