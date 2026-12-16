@@ -773,17 +773,6 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
-              <ItemCode>7290117380192</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.00</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate></DiscountRate>
-              <DiscountedPrice>10.00</DiscountedPrice>
-              <DiscountedPricePerMida></DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
               <ItemCode>7290117380208</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>10</RewardType>
@@ -1681,12 +1670,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-22T09:45:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T15:15:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>343018</PromotionID>
       <PromotionDescription>נשר מאלט חוזר</PromotionDescription>
       <PromotionStartDateTime>2025-08-03T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -1719,12 +1708,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-22T09:45:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T15:15:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>343024</PromotionID>
       <PromotionDescription>סטארבקס פרפוצ'ינו בקבוק</PromotionDescription>
       <PromotionStartDateTime>2025-08-03T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -2049,44 +2038,6 @@
               <DiscountRate>5</DiscountRate>
               <DiscountedPrice>120.00</DiscountedPrice>
               <DiscountedPricePerMida>8.57</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
-    </Promotion>
-    <Promotion>
-      <PromotionUpdateTime>2026-11-19T15:55:00.000</PromotionUpdateTime>
-      <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
-      <PromotionID>351157</PromotionID>
-      <PromotionDescription>ביטר/גינגר/טוניק 250 מ"ל</PromotionDescription>
-      <PromotionStartDateTime>2026-01-04T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
-      <PromotionStartHour />
-      <PromotionEndHour />
-      <PromotionDays />
-      <RedemptionLimit>0</RedemptionLimit>
-      <MinNoOfItemOffered>10</MinNoOfItemOffered>
-      <ClubID>0 - כלל הלקוחות</ClubID>
-      <IsGiftItem />
-      <AdditionalIsCoupon>0</AdditionalIsCoupon>
-      <AdditionalRestrictions />
-      <Remarks />
-      <Groups>
-        <Group>
-          <GroupID>1</GroupID>
-          <MinPurchaseAmount></MinPurchaseAmount>
-          <DiscountType></DiscountType>
-          <PromotionItems>
-            <PromotionItem>
-              <ItemCode>7290008464628</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.00</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate></DiscountRate>
-              <DiscountedPrice>9.00</DiscountedPrice>
-              <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
           </PromotionItems>
@@ -4787,12 +4738,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-19T15:55:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T15:15:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>359999</PromotionID>
       <PromotionDescription>סודה 250-275 מ"ל</PromotionDescription>
       <PromotionStartDateTime>2026-05-03T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -4847,12 +4798,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-22T09:45:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T15:15:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>360018</PromotionID>
       <PromotionDescription>טוניק 1.5 ליטר</PromotionDescription>
       <PromotionStartDateTime>2026-05-03T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -5239,12 +5190,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-19T15:55:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T15:15:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>360823</PromotionID>
       <PromotionDescription>פפסי/מירנדה/סבן אפ 1.5 ליטר</PromotionDescription>
       <PromotionStartDateTime>2026-05-05T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -5413,66 +5364,6 @@
               <DiscountedPrice>20.00</DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
-    </Promotion>
-    <Promotion>
-      <PromotionUpdateTime>2026-06-29T14:50:00.000</PromotionUpdateTime>
-      <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
-      <PromotionID>360895</PromotionID>
-      <PromotionDescription>כפרית/סלמי טירת צבי 300 גרם ב13 שלישי</PromotionDescription>
-      <PromotionStartDateTime>2026-05-05T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2026-12-31T23:59:00.000</PromotionEndDateTime>
-      <PromotionStartHour />
-      <PromotionEndHour />
-      <PromotionDays>3</PromotionDays>
-      <RedemptionLimit>0</RedemptionLimit>
-      <MinNoOfItemOffered>10</MinNoOfItemOffered>
-      <ClubID>0 - כלל הלקוחות</ClubID>
-      <IsGiftItem>0.5</IsGiftItem>
-      <AdditionalIsCoupon>0</AdditionalIsCoupon>
-      <AdditionalRestrictions />
-      <Remarks />
-      <Groups>
-        <Group>
-          <GroupID>1</GroupID>
-          <MinPurchaseAmount></MinPurchaseAmount>
-          <DiscountType></DiscountType>
-          <PromotionItems>
-            <PromotionItem>
-              <ItemCode>363486</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>0.30</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>28</DiscountRate>
-              <DiscountedPrice>13.00</DiscountedPrice>
-              <DiscountedPricePerMida>43.330</DiscountedPricePerMida>
-              <bIsWeighted>1</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>365268</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>0.30</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>18</DiscountRate>
-              <DiscountedPrice>13.00</DiscountedPrice>
-              <DiscountedPricePerMida>43.330</DiscountedPricePerMida>
-              <bIsWeighted>1</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290003072118</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>0.30</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>28</DiscountRate>
-              <DiscountedPrice>13.00</DiscountedPrice>
-              <DiscountedPricePerMida>43.330</DiscountedPricePerMida>
-              <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
           </PromotionItems>
         </Group>
@@ -5887,12 +5778,12 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-11-19T14:40:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T16:05:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>362098</PromotionID>
       <PromotionDescription>קציצות מאמא עוף</PromotionDescription>
       <PromotionStartDateTime>2026-05-31T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionEndDateTime>2027-01-30T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour />
       <PromotionEndHour />
       <PromotionDays />
@@ -6093,4 +5984,116 @@
         <Group>
           <GroupID>1</GroupID>
           <MinPurchaseAmount></MinPurchaseAmount>
- 
+          <DiscountType></DiscountType>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>7792860006218</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>1</RewardType>
+              <MinQty>6.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate>33</DiscountRate>
+              <DiscountedPrice>10.00</DiscountedPrice>
+              <DiscountedPricePerMida>6.94</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-10-06T17:05:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
+      <PromotionID>362706</PromotionID>
+      <PromotionDescription>בירה קרלסברג/הייניקן פחית</PromotionDescription>
+      <PromotionStartDateTime>2026-05-31T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit>0</RedemptionLimit>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0 - כלל הלקוחות</ClubID>
+      <IsGiftItem />
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount></MinPurchaseAmount>
+          <DiscountType></DiscountType>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>5740600020637</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>3.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate></DiscountRate>
+              <DiscountedPrice>20.00</DiscountedPrice>
+              <DiscountedPricePerMida></DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-05-31T13:05:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
+      <PromotionID>362730</PromotionID>
+      <PromotionDescription>כוסות 100 יח הנמל</PromotionDescription>
+      <PromotionStartDateTime>2026-05-31T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2026-12-31T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit>0</RedemptionLimit>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0 - כלל הלקוחות</ClubID>
+      <IsGiftItem />
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount></MinPurchaseAmount>
+          <DiscountType></DiscountType>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>7290002007890</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>1</RewardType>
+              <MinQty>3.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate>10</DiscountRate>
+              <DiscountedPrice>16.00</DiscountedPrice>
+              <DiscountedPricePerMida>5.33</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-11-24T12:00:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
+      <PromotionID>363306</PromotionID>
+      <PromotionDescription>תבניות עם מכסה ניקול</PromotionDescription>
+      <PromotionStartDateTime>2026-06-03T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit>0</RedemptionLimit>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0 - כלל הלקוחות</ClubID>
+      <IsGiftItem />
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>1</G
