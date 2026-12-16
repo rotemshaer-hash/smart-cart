@@ -127,6 +127,16 @@ main{padding:0 16px}
 .tool{flex:1;min-height:44px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14.5px;color:var(--gtxt)}
 .tool:disabled{opacity:.45}
 .panel{margin-top:10px;background:var(--soft);border-radius:18px;padding:14px}
+.tool.mic,.tool.ai{background:linear-gradient(135deg,#ede9fe,#e0f2fe);color:#4c1d95}
+.tool.mic.on{background:#fee2e2;color:#b91c1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aigrid button{background:var(--card);border-radius:16px;padding:12px 6px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--sh);border:1px solid var(--line);min-height:96px}
+.aigrid i{font-style:normal;font-size:28px}.aigrid small{font-weight:400;font-size:12px;color:var(--mute)}
+#aiRecipe{margin-top:12px}.srv{display:flex;align-items:center;gap:6px;margin:0}.srv input{width:4em}
+#aiMsg:empty{display:none}#aiMsg{margin-top:10px}
+#aiKeyBox{margin-top:10px;font-size:14px}#aiKeyBox summary{cursor:pointer;color:var(--mute)}#aiKey{flex:1;min-width:0}
+.sav{margin-top:10px;background:var(--card);border-radius:14px;padding:12px;border:1px solid var(--line)}.sav b{font-size:18px}.sav .ok{color:var(--gtxt)}
 .panel label{display:block;font-weight:500;margin-bottom:8px;font-size:14.5px}
 .panel textarea,.panel input{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);resize:vertical;outline:none}
 .panel textarea:focus,.panel input:focus{border-color:var(--green)}
@@ -241,6 +251,15 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <section class="add">
 <form class="search" id="sf"><input id="q" placeholder="חיפוש מוצר: חלב, במבה, אורז…" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button>חפש</button></form>
 <div class="tools"><button id="pasteBtn" class="tool">הדבק רשימה</button><button id="saveBtn" class="tool">שמור כסל קבוע</button></div>
+<div class="tools"><button id="micBtn" class="tool mic">🎤 אמור רשימה</button><button id="aiBtn" class="tool ai">✨ עוזר חכם</button></div>
+<div id="aiPanel" class="panel hide">
+<div class="aigrid"><button data-ai="fridge"><i>🧊</i>צלם את המקרר<small>מה חסר?</small></button><button data-ai="recipe"><i>📖</i>מתכון לסל<small>מצרכים בכמויות</small></button><button data-ai="receipt"><i>🧾</i>צלם קבלה<small>כמה חסכת</small></button></div>
+<div id="aiRecipe" class="hide"><label for="recipeTxt">הדבק מתכון, קישור למתכון, או פשוט כתוב "פסטה ברוטב עגבניות"</label><textarea id="recipeTxt" rows="4"></textarea><div class="prow"><label class="srv">מנות <input id="recipeN" type="number" min="1" max="30" value="4" inputmode="numeric"></label><button id="recipeGo" class="pbtn">הפוך לרשימת קניות</button></div></div>
+<input type="file" accept="image/*" capture="environment" id="aiCam" hidden>
+<p id="aiMsg" class="note" role="status"></p>
+<div id="aiSav"></div>
+<details id="aiKeyBox"><summary>⚙️ מפתח Claude</summary><p class="note">העוזר החכם עובד עם Claude. צריך מפתח אישי (בערך 5-10 אגורות לשימוש). המפתח נשמר רק בטלפון שלך ונשלח רק ל-Anthropic. מקבלים אותו כאן: <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a></p><div class="prow"><input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="מפתח Claude"><button id="aiKeySave" class="pbtn">שמור</button></div></details>
+</div>
 <div id="pastePanel" class="panel hide"><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
 <div id="savePanel" class="panel hide"><label for="bname">שם לסל הקבוע</label><input id="bname" placeholder="למשל: שבועי" autocomplete="off"><div class="prow"><button id="saveGo" class="pbtn">שמור</button><button id="saveX" class="pbtn2">ביטול</button></div><p class="note" id="saveNote"></p></div>
 <div class="depts" id="depts" role="toolbar" aria-label="מחלקות"></div>
@@ -398,7 +417,8 @@ function render(){
  const n=items.length;const est=items.reduce((a,it)=>{const p=P(it.id);return a+(p?minPrice(p)*it.qty:0)},0);
  $('cartBtn').disabled=!n;$('cartN').textContent=n;$('cartT').textContent=n?'~'+nis(est):'';
  $('csub').textContent=n?`${n} מוצרים · עבור על הרשימה לפני ההשוואה`:'';
- $('sum').innerHTML=n?`<div class="srow"><span>מוצרים</span><b>${n}</b></div><div class="srow tot"><span>הערכה ראשונית</span><b>~${nis(est)}</b></div><p class="note">לפי המחיר הכי זול של כל מוצר. המחיר הסופי לפי רשת אחת יופיע בהשוואה.</p>`:'';
+ const alts=items.map(it=>[it,altOf(it.id)]).filter(x=>x[1]),save8=alts.reduce((a,[it,x])=>a+(minPrice(P(it.id))-x.m)*it.qty,0);
+ $('sum').innerHTML=n?(alts.length>1?`<button class="alt" data-swall="1">החלף ${alts.length} מוצרים לחלופה זולה וחסוך ~${nis(save8)}</button>`:'')+`<div class="srow"><span>מוצרים</span><b>${n}</b></div><div class="srow tot"><span>הערכה ראשונית</span><b>~${nis(est)}</b></div><p class="note">לפי המחיר הכי זול של כל מוצר. המחיר הסופי לפי רשת אחת יופיע בהשוואה.</p>`:'';
  $('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול'}
 
 function renderB(){
@@ -416,9 +436,13 @@ function drawOut(){const b=baskets[outB];
 const stem=w=>w.length>3?w.replace(/(יות|ות|ים|ה|י)$/,''):w;
 function match(q){const ws=q.split(/\s+/).filter(Boolean);if(!ws.length)return null;
  const hit=p=>ws.every(w=>p[1].includes(w)||p[1].includes(stem(w)));
- const g=DATA.p.find(p=>p[0].startsWith('g:')&&hit(p));if(g)return g;
- const c=DATA.p.filter(hit);if(!c.length)return null;
- const cov=p=>p[4].filter(Boolean).length;c.sort((a,b)=>cov(b)-cov(a)||a[1].length-b[1].length);return c[0]}
+ const rx=ws.map(w=>new RegExp('(^|[\\s"\'(])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[\\s,.)])'));
+ const whole=p=>rx.every(r=>r.test(p[1])),lead=p=>p[1].startsWith(ws[0]+' ')||p[1]===ws[0];
+ const sc=p=>(lead(p)?2:0)+(whole(p)?1:0);
+ const gs=DATA.p.filter(p=>p[0].startsWith('g:')&&hit(p)).sort((a,b)=>sc(b)-sc(a));
+ const c=DATA.p.filter(p=>!p[0].startsWith('g:')&&hit(p));if(!gs.length&&!c.length)return null;
+ const cov=p=>p[4].filter(Boolean).length;c.sort((a,b)=>sc(b)-sc(a)||cov(b)-cov(a)||a[1].length-b[1].length);
+ if(gs.length&&(sc(gs[0])>=(c.length?sc(c[0]):0)||sc(gs[0])>=1))return gs[0];return c[0]}
 function parsePaste(t){t=t.replace(/^\s*\[?\d{1,2}[./]\d{1,2}[./]?\d{0,4},?\s*\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:-\s*)?[^:\n]{1,40}:\s*/gm,'');return t.split(/[\n,،;]+|\s+ו(?=[א-ת]{2})/).map(x=>x.replace(/^[\s•\-*·.]+|\s+$/g,'')).filter(Boolean).map(x=>{
  let qty=null,m;const words={'חצי':.5,'אחד':1,'אחת':1,'שניים':2,'שתיים':2,'שני':2,'שתי':2,'שלושה':3,'שלוש':3,'ארבעה':4,'ארבע':4,'חמישה':5,'חמש':5};
  if(m=x.match(/^(\d+(?:\.\d+)?)\s*(?:x|×|יח'?|ק"ג|קילו|קג)?\s+(.+)$/))qty=+m[1],x=m[2];
@@ -431,10 +455,10 @@ function drawPaste(){$('pasteRes').innerHTML=pasteM.length?`<div class="olist">$
 const sizes=n=>(n.match(/\d+(?:\.\d+)?\s*(?:%|ליטר|ל'|מ"ל|מל|גרם|גר'?|ג'|ק"ג|יח'?|יחידות)/g)||[]).map(x=>x.replace(/\s+/g,''));
 const ALT={};
 function altOf(id){if(id in ALT)return ALT[id];const p=P(id);ALT[id]=null;if(!p||p[3]||id.startsWith('g:'))return null;
- const first=p[1].split(/\s+/)[0];const sz=sizes(p[1]);if(!sz.length||first.length<2)return null;
+ const first=p[1].split(/\s+/)[0];const z7=q=>q[7]?q[7].join(''):'';const sz=sizes(p[1]);if((!sz.length&&!z7(p))||first.length<2)return null;
  const mine=minPrice(p);if(!mine)return null;let best=null;
  for(const q of DATA.p){if(q===p||q[2]!==p[2]||q[3]||!q[1].startsWith(first+' '))continue;const s2=sizes(q[1]);
-  if(sz.join()!==s2.join())continue;const m=minPrice(q);if(m&&m<mine*.92&&mine-m>=.5&&(!best||m<best.m))best={q,m}}
+  if(sz.length?sz.join()!==s2.join():z7(q)!==z7(p))continue;const m=minPrice(q);if(m&&m<mine*.92&&mine-m>=.5&&(!best||m<best.m))best={q,m}}
  return ALT[id]=best}
 function altHtml(it){const a=altOf(it.id);return a?`<button class="alt" data-sw="${esc(it.id)}" data-to="${esc(a.q[0])}">יש זול יותר: ${esc(a.q[1])} מ-${nis(a.m)} (חיסכון ${nis(minPrice(P(it.id))-a.m)}) · החלף</button>`:''}
 
@@ -574,6 +598,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.bl)loadB(+d.bl);else if(d.bo)outView(+d.bo)
  else if(d.bd){if($('baskets').dataset.del===d.bd){baskets.splice(+d.bd,1);saveB();delete $('baskets').dataset.del}else $('baskets').dataset.del=d.bd;renderB()}
  else if(d.ck){outSel.has(d.ck)?outSel.delete(d.ck):outSel.add(d.ck);drawOut()}
+ else if(d.swall){items.forEach(it=>{const a=altOf(it.id);if(a){const ex=items.find(x=>x.id===a.q[0]);if(ex&&ex!==it){ex.qty+=it.qty;it.qty=0}else{it.id=a.q[0];it.name=a.q[1]}}});items=items.filter(x=>x.qty>0);save();render()}
  else if(d.sw){const it=items.find(x=>x.id===d.sw),q=P(d.to);if(it&&q){const ex=items.find(x=>x.id===d.to);if(ex){ex.qty+=it.qty;items=items.filter(x=>x!==it)}else{it.id=d.to;it.name=q[1]}save();render()}}
  else if(b.id==='pasteAdd'){pasteM.filter(m=>m.p&&m.on).forEach(m=>{const it=items.find(x=>x.id===m.p[0]);const q=m.qty||step(m.p);if(it)it.qty=+(it.qty+q).toFixed(1);else items.push({id:m.p[0],name:m.p[1],qty:q,t:Date.now()})});save();pasteM=[];$('pasteTxt').value='';$('pastePanel').classList.add('hide');drawPaste();render()}});
 document.addEventListener('change',e=>{if(e.target.dataset.pk){pasteM[+e.target.dataset.pk].on=e.target.checked;drawPaste()}});
@@ -614,6 +639,68 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]')
 homeChip();
 fetch('stores.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{STORES=d}).catch(()=>{});
 fetch('regions.json',{cache:'no-cache'}).then(r=>r.json()).then(r=>{REG=r;if(!r.regions.some(x=>x.key===region))region=r.default;load()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'});
+// ===== עוזר חכם: קול, מקרר, מתכון, קבלה =====
+const aiMsg=t=>{$('aiMsg').textContent=t||''};
+function toPaste(lines){$('savePanel').classList.add('hide');$('pastePanel').classList.remove('hide');$('pasteTxt').value=lines.join('\n');$('pasteGo').click();$('pastePanel').scrollIntoView({behavior:'smooth',block:'start'})}
+// 1. רשימה בקול
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const b=$('micBtn');
+ if(!SR){b.onclick=()=>alert('הדפדפן הזה לא תומך בהקלטה. נסה בכרום.');return}
+ let rec=null;b.onclick=()=>{if(rec){rec.stop();return}
+  rec=new SR();rec.lang='he-IL';rec.interimResults=true;rec.continuous=true;let txt='';
+  rec.onresult=e=>{txt=[...e.results].map(r=>r[0].transcript).join(' ');b.textContent='🎤 '+(txt.slice(-28)||'מקשיב…')};
+  rec.onend=()=>{rec=null;b.classList.remove('on');b.textContent='🎤 אמור רשימה';if(txt.trim()&&DATA)toPaste([txt.replace(/\s+(גם|ואז|ועוד)\s+/g,', ')])};
+  rec.onerror=e=>{if(e.error==='not-allowed')alert('צריך לאשר גישה למיקרופון.')};
+  b.classList.add('on');b.textContent='🎤 מקשיב… לחץ לסיום';rec.start()}})();
+// Claude
+const KEY=()=>{try{return localStorage.getItem('sc2-ai')||''}catch(e){return''}};
+let SDK=null;
+async function claude(content,schema,system,tools){const k=KEY();if(!k){$('aiKeyBox').open=true;throw new Error('צריך קודם להכניס מפתח Claude (למטה).')}
+ SDK=SDK||(await import('https://esm.sh/@anthropic-ai/sdk')).default;
+ const client=new SDK({apiKey:k,dangerouslyAllowBrowser:true});
+ const req={model:'claude-opus-5-5',max_tokens:8000,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',
+  output_config:{effort:'low',format:{type:'json_schema',schema}},system,messages:[{role:'user',content}]};
+ if(tools)req.tools=tools;
+ let r;try{r=await client.beta.messages.create(req)}catch(e){
+  if(e instanceof SDK.AuthenticationError)throw new Error('המפתח לא תקין. בדוק אותו בהגדרות למטה.');
+  if(e instanceof SDK.RateLimitError)throw new Error('יותר מדי בקשות. נסה שוב בעוד דקה.');
+  if(e instanceof SDK.APIConnectionError)throw new Error('אין חיבור לאינטרנט.');
+  if(e instanceof SDK.APIError)throw new Error('שגיאה מ-Claude: '+(e.message||'').slice(0,120));throw e}
+ if(r.stop_reason==='refusal')throw new Error('Claude לא יכול לעזור עם הבקשה הזו.');
+ const t=r.content.filter(c=>c.type==='text').map(c=>c.text).join('');try{return JSON.parse(t)}catch(e){throw new Error('לא הצלחתי להבין את התשובה. נסה שוב.')}}
+const LIST={type:'object',additionalProperties:false,required:['items'],properties:{items:{type:'array',items:{type:'object',additionalProperties:false,required:['name','qty'],properties:{name:{type:'string'},qty:{type:'number'}}}}}};
+const NAMEHINT='שמות מוצרים בעברית, קצרים וגנריים כמו שמחפשים בסופר (למשל "חלב 3%", "עגבניות", "שמנת מתוקה"), בלי מותגים. qty: מספר יחידות/אריזות, או ק"ג לירקות, פירות ובשר.';
+function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=1280,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL('image/jpeg',.8).split(',')[1])};im.onerror=()=>no(new Error('לא הצלחתי לקרוא את התמונה'));im.src=URL.createObjectURL(file)})}
+const img=d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d}});
+const fmt=it=>`${+it.qty>0?+(+it.qty).toFixed(2)+' ':''}${it.name}`;
+let aiMode='';
+async function run(f){aiMsg('⏳ Claude חושב…');document.querySelectorAll('.aigrid button,#recipeGo').forEach(b=>b.disabled=true);
+ try{await f()}catch(e){aiMsg('⚠️ '+e.message)}finally{document.querySelectorAll('.aigrid button,#recipeGo').forEach(b=>b.disabled=false)}}
+// 5. צלם את המקרר
+async function fridge(d){const reg=[...new Set(baskets.flatMap(b=>b.items.map(x=>x.name)))].slice(0,80);
+ const r=await claude([img(d),{type:'text',text:`זו תמונה של המקרר או המזווה שלי. ${reg.length?'המוצרים שאני קונה בדרך כלל: '+reg.join(', ')+'. ':''}מה חסר או עומד להיגמר וכדאי לקנות? אל תכלול מה שיש בשפע. ${NAMEHINT}`}],LIST,'אתה עוזר קניות לבית בישראל. מחזיר רק מוצרים שבאמת חסרים או כמעט נגמרו.');
+ if(!r.items.length){aiMsg('נראה שהמקרר מלא 👍 לא מצאתי מה חסר.');return}
+ aiMsg(`מצאתי ${r.items.length} מוצרים שחסרים. סמן מה להוסיף:`);toPaste(r.items.map(fmt))}
+// 7. מתכון לסל
+async function recipe(){const t=$('recipeTxt').value.trim(),n=+$('recipeN').value||4;if(!t){aiMsg('כתוב או הדבק מתכון קודם.');return}
+ const url=/^https?:\/\/\S+$/.test(t);
+ const r=await claude([{type:'text',text:`${url?'המתכון בקישור: '+t:'המתכון:\n'+t}\n\nתן רשימת קניות ל-${n} מנות. עגל למעלה לגודל אריזה רגיל בסופר. דלג על מלח, פלפל, מים ותבלינים בסיסיים. ${NAMEHINT}`}],LIST,'אתה הופך מתכונים לרשימת קניות לסופר בישראל.',url?[{type:'web_fetch_20260318',name:'web_fetch',max_uses:2}]:null);
+ aiMsg(`${r.items.length} מצרכים ל-${n} מנות. סמן מה להוסיף:`);toPaste(r.items.map(fmt))}
+// 10. קבלה: כמה שילמת מול המחיר הזול ביותר
+const REC={type:'object',additionalProperties:false,required:['store','date','total','items'],properties:{store:{type:'string'},date:{type:'string'},total:{type:'number'},items:{type:'array',items:{type:'object',additionalProperties:false,required:['name','qty','price'],properties:{name:{type:'string'},qty:{type:'number'},price:{type:'number'}}}}}};
+const SAV=()=>{try{return JSON.parse(localStorage.getItem('sc2-sav')||'[]')}catch(e){return[]}};
+async function receipt(d){const r=await claude([img(d),{type:'text',text:'קרא את הקבלה. store: שם הרשת. date: YYYY-MM-DD. total: הסכום ששולם. items: כל שורת מוצר, name בשם גנרי קצר בעברית בלי מותג, qty כמות, price המחיר הכולל של השורה.'}],REC,'אתה קורא קבלות של סופרמרקטים בישראל במדויק.');
+ let paid=0,best=0,n=0;for(const it of r.items){const p=match(it.name);const m=p&&minPrice(p);if(m&&it.price>0){paid+=it.price;best+=Math.min(it.price,m*(it.qty||1));n++}}
+ const log=SAV();log.push({d:r.date||new Date().toISOString().slice(0,10),s:r.store,t:r.total,p:+paid.toFixed(2),b:+best.toFixed(2)});try{localStorage.setItem('sc2-sav',JSON.stringify(log.slice(-200)))}catch(e){}
+ aiMsg('');drawSav(`🧾 ${esc(r.store||'קבלה')}: שילמת ${nis(r.total||0)}. ${n?`על ${n} מוצרים שזיהיתי, במחיר הזול ביותר היית משלם ${nis(best)} במקום ${nis(paid)} (פער ${nis(paid-best)}).`:'לא הצלחתי להתאים מוצרים למחירון.'}`)}
+function drawSav(top){const mo=new Date().toISOString().slice(0,7),L=SAV().filter(x=>(x.d||'').startsWith(mo));
+ const T=L.reduce((a,x)=>a+(x.t||0),0),G=L.reduce((a,x)=>a+(x.p-x.b),0);
+ $('aiSav').innerHTML=(top?`<div class="sav">${top}</div>`:'')+(L.length?`<div class="sav">📊 החודש: ${L.length} קבלות, סה"כ <b>${nis(T)}</b>${G>0.5?` · <span class="ok">אפשר היה לחסוך עוד ${nis(G)} עם האפליקציה</span>`:' · <span class="ok">קנית במחירים טובים 👍</span>'}</div>`:'')}
+$('aiBtn').onclick=()=>{$('aiPanel').classList.toggle('hide');$('aiKey').value=KEY();if(!KEY())$('aiKeyBox').open=true;drawSav()};
+$('aiKeySave').onclick=()=>{try{localStorage.setItem('sc2-ai',$('aiKey').value.trim())}catch(e){}$('aiKeyBox').open=false;aiMsg('✅ המפתח נשמר בטלפון.')};
+document.querySelectorAll('.aigrid button').forEach(b=>b.onclick=()=>{aiMode=b.dataset.ai;aiMsg('');$('aiRecipe').classList.toggle('hide',aiMode!=='recipe');if(aiMode!=='recipe'){if(!KEY()){$('aiKeyBox').open=true;aiMsg('צריך קודם להכניס מפתח Claude.');return}$('aiCam').click()}});
+$('aiCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;run(async()=>{const d=await shrink(f);await(aiMode==='fridge'?fridge(d):receipt(d))})};
+$('recipeGo').onclick=()=>run(recipe);
+
 }
 </script>
 </body>
