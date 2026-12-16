@@ -1338,19 +1338,19 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-10T00:00:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T00:00:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
-      <PromotionID>0001121987</PromotionID>
-      <PromotionDescription>שישיית בירה  סטלה  2 ב 55 מוג2</PromotionDescription>
-      <PromotionStartDateTime>2026-12-10T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-01T23:59:00.000</PromotionEndDateTime>
+      <PromotionID>0001122309</PromotionID>
+      <PromotionDescription>מגבת נייר  קירקלנד  3 ב 25</PromotionDescription>
+      <PromotionStartDateTime>2026-12-15T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour/>
       <PromotionEndHour/>
       <PromotionDays/>
-      <RedemptionLimit>2</RedemptionLimit>
+      <RedemptionLimit/>
       <MinNoOfItemOffered>10</MinNoOfItemOffered>
       <ClubID>0</ClubID>
-      <IsGiftItem>2</IsGiftItem>
+      <IsGiftItem>3</IsGiftItem>
       <AdditionalIsCoupon>0</AdditionalIsCoupon>
       <AdditionalRestrictions/>
       <Remarks/>
@@ -1361,14 +1361,14 @@
           <DiscountType/>
           <PromotionItems>
             <PromotionItem>
-              <ItemCode>7290019398233</ItemCode>
+              <ItemCode>7290000904900</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>1</RewardType>
-              <MinQty>2</MinQty>
+              <MinQty>3</MinQty>
               <MaxQty/>
-              <DiscountRate>34.37</DiscountRate>
-              <DiscountedPrice>55.00</DiscountedPrice>
-              <DiscountedPricePerMida>13.889</DiscountedPricePerMida>
+              <DiscountRate>29.97</DiscountRate>
+              <DiscountedPrice>25.00</DiscountedPrice>
+              <DiscountedPricePerMida>1.055</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
           </PromotionItems>
@@ -4636,11 +4636,11 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-13T00:00:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-15T00:00:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
-      <PromotionID>0001122017</PromotionID>
-      <PromotionDescription>רביעיית משקאות בטעמים  שוופס / ספ 2 ב 24</PromotionDescription>
-      <PromotionStartDateTime>2026-12-13T00:00:00.000</PromotionStartDateTime>
+      <PromotionID>0001122315</PromotionID>
+      <PromotionDescription>טחון בקר מקפוא עטרה 2 ב 100</PromotionDescription>
+      <PromotionStartDateTime>2026-12-15T00:00:00.000</PromotionStartDateTime>
       <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
       <PromotionStartHour/>
       <PromotionEndHour/>
@@ -4648,7 +4648,7 @@
       <RedemptionLimit/>
       <MinNoOfItemOffered>10</MinNoOfItemOffered>
       <ClubID>0</ClubID>
-      <IsGiftItem>2</IsGiftItem>
+      <IsGiftItem/>
       <AdditionalIsCoupon>0</AdditionalIsCoupon>
       <AdditionalRestrictions/>
       <Remarks/>
@@ -4659,136 +4659,53 @@
           <DiscountType/>
           <PromotionItems>
             <PromotionItem>
-              <ItemCode>7290017023212</ItemCode>
+              <ItemCode>7290000902494</ItemCode>
               <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
+              <RewardType>3</RewardType>
+              <MinQty>1.850</MinQty>
               <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
+              <DiscountRate>8.93</DiscountRate>
+              <DiscountedPrice>92.50</DiscountedPrice>
+              <DiscountedPricePerMida>50.000</DiscountedPricePerMida>
+              <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-15T00:00:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>0001120581</PromotionID>
+      <PromotionDescription>חזה עוף טרי  עוף הכפר 2 ב 70</PromotionDescription>
+      <PromotionStartDateTime>2026-11-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2026-12-21T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour/>
+      <PromotionEndHour/>
+      <PromotionDays/>
+      <RedemptionLimit/>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0</ClubID>
+      <IsGiftItem/>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions/>
+      <Remarks/>
+      <Groups>
+        <Group>
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount>0.00</MinPurchaseAmount>
+          <DiscountType/>
+          <PromotionItems>
             <PromotionItem>
-              <ItemCode>7290017023229</ItemCode>
+              <ItemCode>7290004093020</ItemCode>
               <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
+              <RewardType>3</RewardType>
+              <MinQty>1.850</MinQty>
               <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017023236</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017023663</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017023809</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>12.000</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017023816</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>12.000</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017023823</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>12.000</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017888095</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017888101</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290018471548</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>12.000</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290019153535</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290119777440</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2</MinQty>
-              <MaxQty/>
-              <DiscountRate>12.41</DiscountRate>
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida>9.091</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
+              <DiscountRate>10.03</DiscountRate>
+              <DiscountedPrice>64.75</DiscountedPrice>
+              <DiscountedPricePerMida>35.000</DiscountedPricePerMida>
+              <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
           </PromotionItems>
         </Group>
@@ -5286,6 +5203,44 @@
               <DiscountedPrice>15.00</DiscountedPrice>
               <DiscountedPricePerMida>5.000</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-15T00:00:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>0001120583</PromotionID>
+      <PromotionDescription>פילה עוף טרי  הכפר  2 ב 70</PromotionDescription>
+      <PromotionStartDateTime>2026-11-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2026-12-21T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour/>
+      <PromotionEndHour/>
+      <PromotionDays/>
+      <RedemptionLimit/>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0</ClubID>
+      <IsGiftItem/>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions/>
+      <Remarks/>
+      <Groups>
+        <Group>
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount>0.00</MinPurchaseAmount>
+          <DiscountType/>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>7290002296034</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>3</RewardType>
+              <MinQty>1.850</MinQty>
+              <MaxQty/>
+              <DiscountRate>12.28</DiscountRate>
+              <DiscountedPrice>64.75</DiscountedPrice>
+              <DiscountedPricePerMida>35.000</DiscountedPricePerMida>
+              <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
           </PromotionItems>
         </Group>
@@ -6109,3 +6064,60 @@
               <DiscountRate>8.57</DiscountRate>
               <DiscountedPrice>109.90</DiscountedPrice>
               <DiscountedPricePerMida>109.900</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-07-05T00:00:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>0000173068</PromotionID>
+      <PromotionDescription>קרחון  ריאו  10 ב 10-</PromotionDescription>
+      <PromotionStartDateTime>2023-04-18T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2026-12-31T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour/>
+      <PromotionEndHour/>
+      <PromotionDays/>
+      <RedemptionLimit/>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0</ClubID>
+      <IsGiftItem>10</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions/>
+      <Remarks/>
+      <Groups>
+        <Group>
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount>0.00</MinPurchaseAmount>
+          <DiscountType/>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>7290004575540</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>1</RewardType>
+              <MinQty>10</MinQty>
+              <MaxQty/>
+              <DiscountRate>23.08</DiscountRate>
+              <DiscountedPrice>10.00</DiscountedPrice>
+              <DiscountedPricePerMida>1.220</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-13T00:00:00.000</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>0001121257</PromotionID>
+      <PromotionDescription>מרכך כביסה 1 ל  מקסימה  3 ב 40</PromotionDescription>
+      <PromotionStartDateTime>2026-12-06T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T23:59:00.000</PromotionEndDateTime>
+      <PromotionStartHour/>
+      <PromotionEndHour/>
+      <PromotionDays/>
+      <RedemptionLimit/>
+      <MinNoOfItemOffered>10</MinNoOfItemOffered>
+      <ClubID>0</
