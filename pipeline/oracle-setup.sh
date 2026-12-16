@@ -30,4 +30,6 @@ $PY -m venv /opt/smart-cart/venv && /opt/smart-cart/venv/bin/pip install -q -U p
  && hb 3-pip-ok || hb 3-pip-FAILED
 timedatectl set-timezone UTC
 echo '0 1 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
-/opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1 &
+# הרצה ראשונה מיד, כשירות נפרד, כדי שלא תיסגר כשסקריפט ההתקנה מסתיים
+systemd-run --unit=smart-cart-first /bin/bash -c '/opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' \
+ || (setsid nohup /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1 &)
