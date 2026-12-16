@@ -171,6 +171,7 @@ def main():
     import subprocess, signal
     if os.path.isdir(DUMPS):
         shutil.rmtree(DUMPS)
+    t0 = time.time()
     limit = int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60))
     # רשתות שחוסמות גישה מחוץ לישראל רצות בשרת בישראל (--israel), והשאר ב-GitHub
     il = "--israel" in sys.argv
@@ -200,18 +201,25 @@ def main():
                 report[key] = {"gave_up": f"עבר הזמן המוקצב ({limit} שניות), דילגנו"}
                 print(key, "killed after timeout", flush=True)
         time.sleep(2)
+    def write_report():
+        for c in chains:
+            f = os.path.join(DUMPS, "_reports", c["key"] + ".json")
+            if os.path.exists(f):
+                report[c["key"]] = json.load(open(f, encoding="utf-8"))
+            report.setdefault(c["key"], {"error": "התהליך נכשל"})
+            report[c["key"]]["name"] = c["name"]
+        os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+        out = os.path.join(DUMPS, "israel-report.json") if il else os.path.join(ROOT, "docs", "fetch-report.json")
+        json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    write_report()  # קודם הדוח, כדי שגם אם הדחיסה תיעצר באמצע יהיה דוח עדכני
+    stop = t0 + int(os.environ.get("TOTAL_LIMIT_SEC", 10 ** 9))
     for c in chains:  # רשת שנהרגה באמצע הורדת כל הסניפים: דוחסים את מה שהספיק לרדת
         if os.path.isdir(all_dir(c["key"])):
+            if time.time() > stop:
+                print(c["key"], "skip compaction, out of time", flush=True)
+                continue
             compact_all(c["key"])
-    for c in chains:
-        f = os.path.join(DUMPS, "_reports", c["key"] + ".json")
-        if os.path.exists(f):
-            report[c["key"]] = json.load(open(f, encoding="utf-8"))
-        report.setdefault(c["key"], {"error": "התהליך נכשל"})
-        report[c["key"]]["name"] = c["name"]
-    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
-    out = os.path.join(DUMPS, "israel-report.json") if il else os.path.join(ROOT, "docs", "fetch-report.json")
-    json.dump(report, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    write_report()
     # שומרים רק שורות אזהרה/שגיאה מכל יומן, כדי שיהיה אפשר לאבחן תקלות
     for c in chains:
         full = os.path.join(logs, c["key"] + ".full.log")

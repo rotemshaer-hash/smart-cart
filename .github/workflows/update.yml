@@ -29,9 +29,10 @@ jobs:
       - name: הורדת קבצי מחירים מהרשתות
         run: python pipeline/fetch.py
         env:
-          CHAIN_LIMIT_SEC: "2600"
+          CHAIN_LIMIT_SEC: "2400"
+          TOTAL_LIMIT_SEC: "3900"
         continue-on-error: true
-        timeout-minutes: 55
+        timeout-minutes: 75
       - name: רשתות מהשרת בישראל
         continue-on-error: true
         run: |
