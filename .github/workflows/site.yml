@@ -1,0 +1,24 @@
+name: פרסום מהיר של האתר
+# שינוי בעיצוב או בקוד של האפליקציה עולה תוך דקה, בלי לחכות להורדת המחירים
+on:
+  push:
+    branches: [main]
+    paths: ["docs/index.html", "docs/manifest.json", "docs/*.png"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-fast
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4

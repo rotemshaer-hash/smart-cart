@@ -37,10 +37,6 @@ header p{margin:6px 0 0;opacity:.8;font-weight:400}
 .demo.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgb(74 222 128/.25)}
 main{padding:0 16px}
 .add{background:var(--card);border-radius:var(--r);margin-top:-26px;padding:16px;box-shadow:var(--sh);border:1px solid var(--line);position:relative}
-.search{display:flex;gap:8px;background:var(--soft);border-radius:16px;padding:5px;border:1.5px solid transparent;transition:border-color .2s}
-.search:focus-within{border-color:var(--green)}
-.search input{flex:1;font-size:16px;padding:10px 12px;border:0;background:none;min-height:46px;outline:none}
-.search button{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-weight:700;border-radius:12px;padding:0 20px;min-height:46px}
 .depts{display:flex;gap:8px;overflow-x:auto;margin:16px -16px 0;padding:2px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
 .depts::-webkit-scrollbar{display:none}
 .depts button{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:78px;padding:10px 4px;border-radius:18px;background:var(--soft);font-weight:500;font-size:12.5px;line-height:1.2;text-align:center;scroll-snap-align:start;border:1.5px solid transparent;transition:all .2s}
@@ -124,18 +120,51 @@ main{padding:0 16px}
 .bk .l1{background:var(--green);color:#fff}.bk .l2{background:var(--green2);color:var(--gtxt)}.bk .l3{color:var(--mute);width:40px;padding:0}
 .baskets+.add{margin-top:0}
 .tools{display:flex;gap:8px;margin-top:10px}
-.tool{flex:1;min-height:44px;border-radius:14px;background:var(--soft);font-weight:600;font-size:14.5px;color:var(--gtxt)}
-.tool:disabled{opacity:.45}
 .panel{margin-top:10px;background:var(--soft);border-radius:18px;padding:14px}
-.tool.mic,.tool.ai{background:linear-gradient(135deg,#ede9fe,#e0f2fe);color:#4c1d95}
-.tool.mic.on{background:#fee2e2;color:#b91c1c;animation:pulse 1s infinite}
-@keyframes pulse{50%{opacity:.6}}
-.aigrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.aigrid button{background:var(--card);border-radius:16px;padding:12px 6px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--sh);border:1px solid var(--line);min-height:96px}
-.aigrid i{font-style:normal;font-size:28px}.aigrid small{font-weight:400;font-size:12px;color:var(--mute)}
-#aiRecipe{margin-top:12px}.srv{display:flex;align-items:center;gap:6px;margin:0}.srv input{width:4em}
-#aiMsg:empty{display:none}#aiMsg{margin-top:10px}
-#aiKeyBox{margin-top:10px;font-size:14px}#aiKeyBox summary{cursor:pointer;color:var(--mute)}#aiKey{flex:1;min-width:0}
+
+/* ===== 2026: שורת חיפוש, עוזר חכם, אריחים ===== */
+.search{display:flex;align-items:center;gap:4px;padding:6px;border-radius:99px;background:light-dark(rgb(255 255 255/.75),rgb(255 255 255/.06));backdrop-filter:blur(16px) saturate(1.6);border:1px solid var(--line);box-shadow:0 8px 30px -12px rgb(4 120 87/.35),inset 0 1px 0 rgb(255 255 255/.5);transition:box-shadow .3s,border-color .3s}
+.search:focus-within{border-color:transparent;box-shadow:0 0 0 2px #34d399,0 12px 36px -10px rgb(52 211 153/.55)}
+.search .si{display:grid;place-items:center;width:34px;color:var(--mute)}
+.search input{flex:1;font-size:16px;padding:10px 4px;border:0;background:none;min-height:44px;outline:none}
+.search .mic,.search .go{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
+.search .mic{color:#7c3aed;background:light-dark(#f3efff,#251b3d)}
+.search .mic.on{color:#fff;background:linear-gradient(135deg,#f43f5e,#a855f7);box-shadow:0 0 0 0 rgb(244 63 94/.5);animation:ring 1.3s infinite}
+@keyframes ring{70%{box-shadow:0 0 0 14px rgb(244 63 94/0)}100%{box-shadow:0 0 0 0 rgb(244 63 94/0)}}
+.search .go{color:#fff;background:linear-gradient(135deg,var(--red),var(--red2) 60%,#ffb347);box-shadow:0 6px 16px -6px rgb(255 84 54/.7)}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+.aurora{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;color:#fff;text-align:start;overflow:hidden;
+ background:radial-gradient(120% 140% at 100% 0,#22d3ee 0,transparent 45%),radial-gradient(120% 140% at 0 100%,#f472b6 0,transparent 50%),linear-gradient(120deg,#4f46e5,#7c3aed 50%,#0ea5e9);
+ box-shadow:0 14px 34px -14px rgb(124 58 237/.8)}
+.aurora::before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),#fff0,#fff9,#fff0 30%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 4s linear infinite}
+.aurora::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.22) 50%,transparent 70%);transform:translateX(100%);animation:shine 5s ease-in-out infinite}
+@keyframes spin{to{--a:360deg}}@keyframes shine{50%,100%{transform:translateX(-100%)}}
+.aurora .orb{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:rgb(255 255 255/.18);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.35)}
+.aurora .orb svg{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{transform:scale(1.15) rotate(12deg)}}
+.aurora .at{flex:1;display:flex;flex-direction:column;line-height:1.25}.aurora b{font-size:17px;font-weight:800}.aurora small{opacity:.85;font-size:13px}
+.aurora .ach{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.18);transition:transform .3s}
+.aurora[aria-expanded=true] .ach{transform:rotate(-90deg)}
+.tools{display:flex;gap:8px;margin-top:10px}
+.tool{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:99px;font-weight:600;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px -4px rgb(10 30 20/.15);transition:background .2s,border-color .2s}
+.tool svg{color:var(--gtxt)}.tool:hover{border-color:var(--green)}
+.tool:disabled{opacity:.4;box-shadow:none}
+.aipanel{margin-top:10px;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.aigrid{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.aigrid button{position:relative;overflow:hidden;color:#fff;text-align:start;border-radius:22px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:128px;padding-top:66px;box-shadow:0 10px 24px -12px var(--gl);transition:transform .2s}
+.aigrid button::before{content:"";position:absolute;width:140px;height:140px;border-radius:50%;top:-50px;left:-40px;background:rgb(255 255 255/.16)}
+.aigrid .t1{grid-row:1/3;--gl:#0284c7;background:linear-gradient(160deg,#38bdf8,#0369a1 70%,#0c4a6e)}
+.aigrid .t2{--gl:#ea580c;background:linear-gradient(150deg,#fbbf24,#f97316 55%,#e11d48)}
+.aigrid .t3{--gl:#7c3aed;background:linear-gradient(150deg,#c084fc,#7c3aed 55%,#4338ca)}
+.aigrid .ti{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgb(255 255 255/.2);backdrop-filter:blur(6px);border:1px solid rgb(255 255 255/.35)}
+.aigrid .t1 .ti{width:60px;height:60px;border-radius:18px}
+.aigrid b{font-size:16px;font-weight:800;position:relative}.aigrid small{font-size:12.5px;opacity:.9;line-height:1.3;position:relative}
+.aigrid .cam{position:relative;margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:rgb(255 255 255/.22)}
+.aigrid button:disabled{filter:saturate(.4);opacity:.7}
+#aiRecipe{margin-top:10px;background:var(--soft);border-radius:20px;padding:14px}
+#aiKeyBox summary{display:inline-flex;align-items:center;gap:6px;list-style:none}#aiKeyBox summary::-webkit-details-marker{display:none}
+#aiKeyBox[open]{background:var(--soft);border-radius:20px;padding:12px 14px}
+#aiKeyBox .pbtn{border-radius:99px;flex:none;padding:0 24px}#aiKey{border-radius:99px;border:1px solid var(--line);background:var(--card);padding:0 16px;min-height:46px}
+@media (prefers-reduced-motion:reduce){.aurora::before,.aurora::after,.aurora .orb svg,.search .mic.on{animation:none}}
 .sav{margin-top:10px;background:var(--card);border-radius:14px;padding:12px;border:1px solid var(--line)}.sav b{font-size:18px}.sav .ok{color:var(--gtxt)}
 .panel label{display:block;font-weight:500;margin-bottom:8px;font-size:14.5px}
 .panel textarea,.panel input{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);resize:vertical;outline:none}
@@ -249,16 +278,16 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <main>
 <section class="baskets" id="baskets"></section>
 <section class="add">
-<form class="search" id="sf"><input id="q" placeholder="חיפוש מוצר: חלב, במבה, אורז…" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button>חפש</button></form>
-<div class="tools"><button id="pasteBtn" class="tool">הדבק רשימה</button><button id="saveBtn" class="tool">שמור כסל קבוע</button></div>
-<div class="tools"><button id="micBtn" class="tool mic">🎤 אמור רשימה</button><button id="aiBtn" class="tool ai">✨ עוזר חכם</button></div>
-<div id="aiPanel" class="panel hide">
-<div class="aigrid"><button data-ai="fridge"><i>🧊</i>צלם את המקרר<small>מה חסר?</small></button><button data-ai="recipe"><i>📖</i>מתכון לסל<small>מצרכים בכמויות</small></button><button data-ai="receipt"><i>🧾</i>צלם קבלה<small>כמה חסכת</small></button></div>
+<form class="search" id="sf"><span class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" placeholder="חפש מוצר, או דבר 🎙" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button type="button" id="micBtn" class="mic" aria-label="אמור רשימה בקול"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="go" aria-label="חפש"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></form>
+<button id="aiBtn" class="aurora" aria-expanded="false"><span class="orb"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7zM19 16c.3 1.6 1 2.4 2.5 2.7-1.5.3-2.2 1-2.5 2.6-.3-1.6-1-2.3-2.5-2.6 1.5-.3 2.2-1.1 2.5-2.7z"/></svg></span><span class="at"><b>עוזר חכם</b><small>מקרר · מתכון · קבלה</small></span><span class="ach"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" transform="rotate(180 12 12)"/></svg></span></button>
+<div class="tools"><button id="pasteBtn" class="tool"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg>הדבק רשימה</button><button id="saveBtn" class="tool"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>שמור כסל קבוע</button></div>
+<div id="aiPanel" class="aipanel hide">
+<div class="aigrid"><button data-ai="fridge" class="t1"><span class="ti"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M5 10h14M9 6v1.5M9 13.5v3"/></svg></span><b>צלם את המקרר</b><small>ה-AI מזהה מה חסר ומוסיף לסל</small><span class="cam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> פתח מצלמה</span></button><button data-ai="recipe" class="t2"><span class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 21H20"/><path d="M12 7c-1.5 0-2.5 1-2.5 2.2 0 1.6 2.5 3.3 2.5 3.3s2.5-1.7 2.5-3.3C14.5 8 13.5 7 12 7z"/></svg></span><b>מתכון לסל</b><small>מצרכים בכמויות</small></button><button data-ai="receipt" class="t3"><span class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/></svg></span><b>צלם קבלה</b><small>כמה חסכת החודש</small></button></div>
 <div id="aiRecipe" class="hide"><label for="recipeTxt">הדבק מתכון, קישור למתכון, או פשוט כתוב "פסטה ברוטב עגבניות"</label><textarea id="recipeTxt" rows="4"></textarea><div class="prow"><label class="srv">מנות <input id="recipeN" type="number" min="1" max="30" value="4" inputmode="numeric"></label><button id="recipeGo" class="pbtn">הפוך לרשימת קניות</button></div></div>
 <input type="file" accept="image/*" capture="environment" id="aiCam" hidden>
 <p id="aiMsg" class="note" role="status"></p>
 <div id="aiSav"></div>
-<details id="aiKeyBox"><summary>⚙️ מפתח Claude</summary><p class="note">העוזר החכם עובד עם Claude. צריך מפתח אישי (בערך 5-10 אגורות לשימוש). המפתח נשמר רק בטלפון שלך ונשלח רק ל-Anthropic. מקבלים אותו כאן: <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a></p><div class="prow"><input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="מפתח Claude"><button id="aiKeySave" class="pbtn">שמור</button></div></details>
+<details id="aiKeyBox"><summary><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg> מפתח Claude</summary><p class="note">העוזר החכם עובד עם Claude. צריך מפתח אישי (בערך 5-10 אגורות לשימוש). המפתח נשמר רק בטלפון שלך ונשלח רק ל-Anthropic. מקבלים אותו כאן: <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a></p><div class="prow"><input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="מפתח Claude"><button id="aiKeySave" class="pbtn">שמור</button></div></details>
 </div>
 <div id="pastePanel" class="panel hide"><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
 <div id="savePanel" class="panel hide"><label for="bname">שם לסל הקבוע</label><input id="bname" placeholder="למשל: שבועי" autocomplete="off"><div class="prow"><button id="saveGo" class="pbtn">שמור</button><button id="saveX" class="pbtn2">ביטול</button></div><p class="note" id="saveNote"></p></div>
@@ -647,10 +676,10 @@ function toPaste(lines){$('savePanel').classList.add('hide');$('pastePanel').cla
  if(!SR){b.onclick=()=>alert('הדפדפן הזה לא תומך בהקלטה. נסה בכרום.');return}
  let rec=null;b.onclick=()=>{if(rec){rec.stop();return}
   rec=new SR();rec.lang='he-IL';rec.interimResults=true;rec.continuous=true;let txt='';
-  rec.onresult=e=>{txt=[...e.results].map(r=>r[0].transcript).join(' ');b.textContent='🎤 '+(txt.slice(-28)||'מקשיב…')};
-  rec.onend=()=>{rec=null;b.classList.remove('on');b.textContent='🎤 אמור רשימה';if(txt.trim()&&DATA)toPaste([txt.replace(/\s+(גם|ואז|ועוד)\s+/g,', ')])};
+  const ph=$('q').placeholder;rec.onresult=e=>{txt=[...e.results].map(r=>r[0].transcript).join(' ');$('q').placeholder='🎙 '+(txt.slice(-40)||'מקשיב…')};
+  rec.onend=()=>{rec=null;b.classList.remove('on');$('q').placeholder=ph;if(txt.trim()&&DATA)toPaste([txt.replace(/\s+(גם|ואז|ועוד)\s+/g,', ')])};
   rec.onerror=e=>{if(e.error==='not-allowed')alert('צריך לאשר גישה למיקרופון.')};
-  b.classList.add('on');b.textContent='🎤 מקשיב… לחץ לסיום';rec.start()}})();
+  b.classList.add('on');$('q').placeholder='🎙 מקשיב… דבר ולחץ שוב לסיום';rec.start()}})();
 // Claude
 const KEY=()=>{try{return localStorage.getItem('sc2-ai')||''}catch(e){return''}};
 let SDK=null;
@@ -695,7 +724,7 @@ async function receipt(d){const r=await claude([img(d),{type:'text',text:'קרא
 function drawSav(top){const mo=new Date().toISOString().slice(0,7),L=SAV().filter(x=>(x.d||'').startsWith(mo));
  const T=L.reduce((a,x)=>a+(x.t||0),0),G=L.reduce((a,x)=>a+(x.p-x.b),0);
  $('aiSav').innerHTML=(top?`<div class="sav">${top}</div>`:'')+(L.length?`<div class="sav">📊 החודש: ${L.length} קבלות, סה"כ <b>${nis(T)}</b>${G>0.5?` · <span class="ok">אפשר היה לחסוך עוד ${nis(G)} עם האפליקציה</span>`:' · <span class="ok">קנית במחירים טובים 👍</span>'}</div>`:'')}
-$('aiBtn').onclick=()=>{$('aiPanel').classList.toggle('hide');$('aiKey').value=KEY();if(!KEY())$('aiKeyBox').open=true;drawSav()};
+$('aiBtn').onclick=()=>{const h=$('aiPanel').classList.toggle('hide');$('aiBtn').setAttribute('aria-expanded',!h);$('aiKey').value=KEY();if(!KEY())$('aiKeyBox').open=true;drawSav()};
 $('aiKeySave').onclick=()=>{try{localStorage.setItem('sc2-ai',$('aiKey').value.trim())}catch(e){}$('aiKeyBox').open=false;aiMsg('✅ המפתח נשמר בטלפון.')};
 document.querySelectorAll('.aigrid button').forEach(b=>b.onclick=()=>{aiMode=b.dataset.ai;aiMsg('');$('aiRecipe').classList.toggle('hide',aiMode!=='recipe');if(aiMode!=='recipe'){if(!KEY()){$('aiKeyBox').open=true;aiMsg('צריך קודם להכניס מפתח Claude.');return}$('aiCam').click()}});
 $('aiCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;run(async()=>{const d=await shrink(f);await(aiMode==='fridge'?fridge(d):receipt(d))})};
