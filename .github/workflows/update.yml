@@ -29,9 +29,10 @@ jobs:
       - name: הורדת קבצי מחירים מהרשתות
         run: python pipeline/fetch.py
         env:
-          CHAIN_LIMIT_SEC: "2600"
+          CHAIN_LIMIT_SEC: "2400"
+          TOTAL_LIMIT_SEC: "3900"
         continue-on-error: true
-        timeout-minutes: 55
+        timeout-minutes: 75
       - name: רשתות מהשרת בישראל
         continue-on-error: true
         run: |
@@ -47,7 +48,8 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add -A docs/br; git add docs/stores.json docs/data-*.json docs/hist-*.json docs/regions.json docs/fetch-report.json docs/debug-promos.json docs/debug || true
           git commit -m "עדכון מחירים $(date +%F)" || echo "אין שינוי"
-          git pull --rebase -X theirs -q && git push
+          # אם main התקדם בזמן הריצה: מושכים עם autostash ומנסים שוב, ולא מפילים את הפרסום
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push && break; sleep 5; done || echo "push failed"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
