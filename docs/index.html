@@ -127,11 +127,11 @@ main{padding:0 16px}
 .search:focus-within{border-color:transparent;box-shadow:0 0 0 2px #34d399,0 12px 36px -10px rgb(52 211 153/.55)}
 .search .si{display:grid;place-items:center;width:34px;color:var(--mute)}
 .search input{flex:1;font-size:16px;padding:10px 4px;border:0;background:none;min-height:44px;outline:none}
-.search .mic,.search .go{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
+.search .mic,.search .sgo{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .2s,background .2s}
 .search .mic{color:#7c3aed;background:light-dark(#f3efff,#251b3d)}
 .search .mic.on{color:#fff;background:linear-gradient(135deg,#f43f5e,#a855f7);box-shadow:0 0 0 0 rgb(244 63 94/.5);animation:ring 1.3s infinite}
 @keyframes ring{70%{box-shadow:0 0 0 14px rgb(244 63 94/0)}100%{box-shadow:0 0 0 0 rgb(244 63 94/0)}}
-.search .go{color:#fff;background:linear-gradient(135deg,var(--red),var(--red2) 60%,#ffb347);box-shadow:0 6px 16px -6px rgb(255 84 54/.7)}
+.search .sgo{color:#fff;background:linear-gradient(135deg,var(--red),var(--red2) 60%,#ffb347);box-shadow:0 6px 16px -6px rgb(255 84 54/.7)}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 .aurora{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:22px;color:#fff;text-align:start;overflow:hidden;
  background:radial-gradient(120% 140% at 100% 0,#22d3ee 0,transparent 45%),radial-gradient(120% 140% at 0 100%,#f472b6 0,transparent 50%),linear-gradient(120deg,#4f46e5,#7c3aed 50%,#0ea5e9);
@@ -262,6 +262,65 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 @media (prefers-reduced-motion:reduce){.chip,.chip.in{animation:none}.depts button,.depts button img{transition:none}}
 .popt{grid-column:1/-1;font-size:20px;font-weight:800;margin:4px 2px 2px}
 .credit{margin:28px 0 8px;text-align:center;font-size:11.5px;color:var(--mute)}.credit a{color:inherit}
+
+/* ===== 2026: פס הסל ומסך התוצאות ===== */
+.bar{background:none;pointer-events:none;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.bar .go{pointer-events:auto}
+.cartbar{position:relative;max-width:560px;min-height:64px;padding:0 8px 0 10px;border-radius:99px;color:#fff;font:800 17px Heebo,sans-serif;overflow:hidden;
+ background:linear-gradient(rgb(14 22 19/.86),rgb(14 22 19/.86)) padding-box,conic-gradient(from var(--a),#ff5436,#ffb347,#a855f7,#22d3ee,#ff5436) border-box;
+ border:1.5px solid transparent;backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 18px 40px -12px rgb(0 0 0/.45),0 0 0 1px rgb(255 255 255/.04) inset;animation:spin 6s linear infinite}
+.cartbar:disabled{opacity:1;filter:none;animation:none;background:linear-gradient(rgb(14 22 19/.55),rgb(14 22 19/.55));border-color:transparent;box-shadow:0 10px 30px -14px rgb(0 0 0/.4);color:rgb(255 255 255/.75)}
+.cartbar .cnt{min-width:46px;height:46px;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--red),#ffb347);box-shadow:0 6px 16px -4px rgb(255 84 54/.6)}
+.cartbar:disabled .cnt{background:rgb(255 255 255/.12);box-shadow:none}
+.cartbar span:nth-child(2){font-size:17px}
+.cartbar #cartT{font-size:16px;padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.1)}
+.cartbar #cartT:empty{display:none}
+.cartbar::after{content:"";flex:none;width:46px;height:46px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1613' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center/22px no-repeat}
+.cartbar:disabled::after{opacity:.25}
+.cartbar.bump .cnt{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.3)}}
+/* כרטיס הזוכה */
+.win{color:#fff;border:0;padding:24px 20px 20px;border-radius:30px;
+ background:radial-gradient(90% 70% at 0 0,rgb(255 197 61/.28),transparent 60%),radial-gradient(80% 80% at 100% 100%,rgb(34 211 238/.25),transparent 60%),linear-gradient(155deg,#03241c,#065f46 60%,#0f766e);
+ box-shadow:0 24px 50px -20px rgb(4 120 87/.7)}
+.win::before{content:"🏆 הכי משתלם";left:16px;top:16px;font:800 13px Heebo,sans-serif;padding:6px 12px;border-radius:99px;color:#3a2800;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 6px 16px -6px rgb(245 158 11/.8);opacity:1}
+.win::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-90px;background:rgb(255 255 255/.06);pointer-events:none}
+.win .lbl{color:rgb(255 255 255/.72)}.win .chain{font-size:34px;color:#fff}
+.win .where{color:rgb(255 255 255/.9)}.win .where b{color:#6ee7b7}
+.win .tot{font-size:58px;background:linear-gradient(135deg,#fef3c7,#fbbf24 45%,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgb(251 191 36/.35))}
+.win .save{display:flex;gap:8px;align-items:flex-start;background:rgb(16 185 129/.18);color:#d1fae5;border:1px solid rgb(110 231 183/.35);border-radius:18px;backdrop-filter:blur(6px)}
+.win .save::before{content:"↓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#10b981;color:#fff;font-weight:800}
+.win .warn{background:rgb(255 255 255/.08);color:rgb(255 255 255/.88);border:1px solid rgb(255 255 255/.14);border-radius:18px}
+.win .clubs b{color:#fff}.win .clubs small{color:rgb(255 255 255/.65)}
+.win .clubs button{color:#fff;border-color:rgb(255 255 255/.22);background:rgb(255 255 255/.06)}
+.win .clubs button[aria-pressed=true]{background:#fff;color:#065f46;border-color:#fff}
+.win .thr span{background:rgb(255 255 255/.12)}.win .thr input{color:#fff}
+.homebox{border:0;color:#fff;border-radius:26px;background:radial-gradient(100% 120% at 100% 0,#22d3ee55,transparent 55%),linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 16px 34px -16px rgb(124 58 237/.8)}
+.homebox p{color:rgb(255 255 255/.85)}.homebox .pbtn{background:#fff;color:#4c1d95;border-radius:99px}
+/* יוצאים לקנות */
+.ask{border-radius:30px;background:radial-gradient(90% 120% at 100% 0,rgb(255 179 71/.45),transparent 55%),linear-gradient(140deg,#ff5436,#e11d48 60%,#9d174d);box-shadow:0 20px 40px -18px rgb(225 29 72/.7)}
+.ask .btns a,.ask .btns button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;border-radius:99px;font:800 16px Heebo,sans-serif;text-decoration:none;min-width:8em}
+.ask .btns .yes{background:#fff;color:#be123c;box-shadow:0 10px 24px -10px rgb(0 0 0/.4)}
+.ask .btns button{background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.35);backdrop-filter:blur(8px)}
+/* כל הרשתות */
+.bars{counter-reset:r;padding:8px;border:0;box-shadow:var(--sh);border-radius:26px}
+.br{counter-increment:r;grid-template-columns:2.2em 7em minmax(0,1fr) 5.6em;padding:12px 8px;border-radius:18px;border:0}
+.br::before{content:counter(r);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--soft);color:var(--mute)}
+.br:nth-child(1)::before{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3a2800}
+.br:nth-child(2)::before{background:linear-gradient(135deg,#f1f5f9,#94a3b8);color:#1e293b}
+.br:nth-child(3)::before{background:linear-gradient(135deg,#fed7aa,#c2410c);color:#fff}
+.br+.br{margin-top:2px}
+.br.best{background:linear-gradient(90deg,color-mix(in srgb,var(--red) 10%,var(--card)),var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--red) 45%,transparent)}
+.br .t{height:12px;background:var(--soft)}
+.br .t i{background:linear-gradient(90deg,#34d399,#0d9488);transform-origin:right;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.br.best .t i{background:linear-gradient(90deg,#ffb347,var(--red))}
+@keyframes grow{from{transform:scaleX(0)}}
+.br .v{font-size:16px}
+.sec h2{font-size:22px;letter-spacing:-.02em}
+/* מבצעים */
+.promo{border:0;border-radius:20px!important;margin-bottom:8px;box-shadow:var(--sh);position:relative;overflow:hidden;padding-inline-start:18px}
+.promo::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--gold),var(--red))}
+.promo b{background:var(--green2);padding:2px 8px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){.cartbar,.br .t i{animation:none}}
 </style>
 </head>
 <body>
@@ -278,7 +337,7 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <main>
 <section class="baskets" id="baskets"></section>
 <section class="add">
-<form class="search" id="sf"><span class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" placeholder="חפש מוצר, או דבר 🎙" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button type="button" id="micBtn" class="mic" aria-label="אמור רשימה בקול"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="go" aria-label="חפש"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></form>
+<form class="search" id="sf"><span class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="q" placeholder="חפש מוצר, או דבר 🎙" autocomplete="off" aria-label="חיפוש מוצר" enterkeyhint="search"><button type="button" id="micBtn" class="mic" aria-label="אמור רשימה בקול"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="sgo" aria-label="חפש"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></form>
 <button id="aiBtn" class="aurora" aria-expanded="false"><span class="orb"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7zM19 16c.3 1.6 1 2.4 2.5 2.7-1.5.3-2.2 1-2.5 2.6-.3-1.6-1-2.3-2.5-2.6 1.5-.3 2.2-1.1 2.5-2.7z"/></svg></span><span class="at"><b>עוזר חכם</b><small>מקרר · מתכון · קבלה</small></span><span class="ach"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" transform="rotate(180 12 12)"/></svg></span></button>
 <div class="tools"><button id="pasteBtn" class="tool"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg>הדבק רשימה</button><button id="saveBtn" class="tool"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>שמור כסל קבוע</button></div>
 <div id="aiPanel" class="aipanel hide">
@@ -444,7 +503,7 @@ function render(){
  :'<div class="empty">הסל ריק. חזור לבחירת מוצרים ולחץ על מה שאתה צריך.</div>';
  $('clear').classList.toggle('hide',!items.length);setTimeout(watchPics,0);renderB();
  const n=items.length;const est=items.reduce((a,it)=>{const p=P(it.id);return a+(p?minPrice(p)*it.qty:0)},0);
- $('cartBtn').disabled=!n;$('cartN').textContent=n;$('cartT').textContent=n?'~'+nis(est):'';
+ $('cartBtn').disabled=!n;if(+$('cartN').textContent!==n){$('cartBtn').classList.remove('bump');void $('cartBtn').offsetWidth;$('cartBtn').classList.add('bump')}$('cartN').textContent=n;$('cartT').textContent=n?'~'+nis(est):'';
  $('csub').textContent=n?`${n} מוצרים · עבור על הרשימה לפני ההשוואה`:'';
  const alts=items.map(it=>[it,altOf(it.id)]).filter(x=>x[1]),save8=alts.reduce((a,[it,x])=>a+(minPrice(P(it.id))-x.m)*it.qty,0);
  $('sum').innerHTML=n?(alts.length>1?`<button class="alt" data-swall="1">החלף ${alts.length} מוצרים לחלופה זולה וחסוך ~${nis(save8)}</button>`:'')+`<div class="srow"><span>מוצרים</span><b>${n}</b></div><div class="srow tot"><span>הערכה ראשונית</span><b>~${nis(est)}</b></div><p class="note">לפי המחיר הכי זול של כל מוצר. המחיר הסופי לפי רשת אחת יופיע בהשוואה.</p>`:'';
@@ -579,7 +638,8 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${r.go?esc(r.go.n):''}${r.dist!=null?' · '+kmTxt(r.dist):''}${r.miss.length?` · חסרים ${r.miss.length}`:''}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
  ${off.length?`<p class="note">לא הצלחתי למשוך היום מחירים מ: ${off.map(esc).join(', ')}.</p>`:''}</section>
  <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>{const[t,lb]=kindTag(l.pm);return`<div class="promo"><span class="tag ${t}">${lb}</span><div>${esc(n)} · ${esc(l.note)}<small class="pd">${esc(l.pm[5])}${l.pm[3]?' · עד '+dmy(l.pm[3]):''}</small></div><b>−${nis(l.full-l.cost)}</b></div>`}).join('')}</div>`:'<div class="note">אין מבצעים על המוצרים שלך ברשת הזאת היום.</div>'}</section>`;
- view('res')}
+ view('res');countUp(document.querySelector('.win .tot'))}
+function countUp(el){if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const m=el.textContent.match(/([\d.]+)/);if(!m)return;const end=+m[1],pre=el.textContent.slice(0,m.index),post=el.textContent.slice(m.index+m[1].length),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+(end*e).toFixed(2)+post;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 // רשימת קניות לסניף: מסודרת לפי מחלקות, עם סימון תוך כדי קנייה
 let got=new Set();
