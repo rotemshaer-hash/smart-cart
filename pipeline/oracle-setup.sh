@@ -1,5 +1,7 @@
 #!/bin/bash
-# מדביקים בתיבת "Initialization script" כשיוצרים שרת ב-Oracle.
+# מופעל מתוך סקריפט קצר בתיבת "Initialization script" של Oracle:
+#   export GH_TOKEN=המפתח
+#   curl -fsSL https://raw.githubusercontent.com/rotemshaer-hash/smart-cart/main/pipeline/oracle-setup.sh | bash
 # עובד גם על Ubuntu וגם על Oracle Linux.
 GH_TOKEN=${GH_TOKEN:-PASTE_TOKEN_HERE}
 REPO=rotemshaer-hash/smart-cart

@@ -5,6 +5,18 @@ set -u
 source /etc/smart-cart.env          # GH_TOKEN, REPO
 cd /opt/smart-cart
 git fetch -q origin main && git reset -q --hard origin/main
+# דוח מצב קטן לענף il-status, כדי שנראה מבחוץ שהשרת חי ושהמפתח עובד.
+# המפתח נשלח בכותרת, כך שהוא לא מופיע בכתובת ולא ביומן.
+AUTH="Authorization: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+status() {
+  local D; D=$(mktemp -d)
+  { echo "$1 $(date -u +%FT%TZ)"; echo; tail -n 60 /var/log/smart-cart.log 2>/dev/null; } > "$D/status.txt"
+  ( cd "$D" && git init -q -b il-status && git add -A \
+    && git -c user.name=israel-box -c user.email=israel-box@users.noreply.github.com commit -qm "$1" \
+    && git -c http.extraHeader="$AUTH" push -qf "https://github.com/${REPO}.git" il-status ) || echo "status push failed"
+  rm -rf "$D"
+}
+status started
 ./venv/bin/pip install -q -U il-supermarket-scraper >/dev/null 2>&1
 # מתחילים בחצות UTC, כדי שיהיה זמן לכל הסניפים
 echo '0 0 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
@@ -16,5 +28,7 @@ date -u +%FT%TZ > "$OUT/stamp.txt"
 cp dumps/israel-report.json "$OUT/" 2>/dev/null
 cd "$OUT" && git init -q -b il-dumps && git add -A \
  && git -c user.name=israel-box -c user.email=israel-box@users.noreply.github.com commit -qm "il $(date -u +%F)" \
- && git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" il-dumps
+ && git -c http.extraHeader="$AUTH" push -qf "https://github.com/${REPO}.git" il-dumps \
+ && R=done || R=push-failed
 rm -rf "$OUT"
+status "${R:-push-failed}"
