@@ -227,6 +227,40 @@ def main():
             lines = [l for l in open(full, errors="ignore") if any(w in l for w in ("WARNING", "ERROR", "Error", "Traceback", "Exception"))]
             open(os.path.join(logs, c["key"] + ".txt"), "w").write("".join(lines[-80:]))
             os.remove(full)
+    if il:
+        publish_israel()
+
+
+WWW = "/opt/smart-cart-www"
+PORT = 8080
+
+
+def publish_israel():
+    """בשרת בישראל: מגיש את התוצאות בכתובת http://<השרת>:8080/il.tgz, וה-GitHub Action מוריד משם.
+    כך לא צריך שום מפתח בשרת. אלה מחירים ציבוריים, אין כאן שום סוד."""
+    import tarfile, subprocess, shutil as sh
+    os.makedirs(WWW, exist_ok=True)
+    tmp = os.path.join(WWW, "il.tgz.part")
+    with tarfile.open(tmp, "w:gz") as t:
+        def skip(ti):
+            parts = ti.name.split("/")
+            return None if len(parts) > 1 and parts[0] == "dumps" and parts[1] in ("status", "_all") else ti
+        for d in ("dumps", os.path.join("docs", "debug")):
+            if os.path.exists(os.path.join(ROOT, d)):
+                t.add(os.path.join(ROOT, d), arcname=d, filter=skip)
+    os.replace(tmp, os.path.join(WWW, "il.tgz"))
+    rp = os.path.join(DUMPS, "israel-report.json")
+    if os.path.exists(rp):
+        sh.copy(rp, os.path.join(WWW, "israel-report.json"))
+    open(os.path.join(WWW, "stamp.txt"), "w").write(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+    # פותחים את הפורט בחומת האש של השרת, ומפעילים שרת קבצים קטן (פעם אחת, נשאר עד הפעלה מחדש)
+    subprocess.run("command -v firewall-cmd >/dev/null && firewall-cmd -q --add-port=%d/tcp && firewall-cmd -q --permanent --add-port=%d/tcp" % (PORT, PORT), shell=True)
+    if subprocess.run(["systemctl", "is-active", "--quiet", "il-www"]).returncode != 0:
+        r = subprocess.run(["systemd-run", "--unit=il-www", sys.executable, "-m", "http.server", str(PORT), "--directory", WWW])
+        if r.returncode != 0:
+            subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "--directory", WWW], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("published to", WWW, flush=True)
 
 
 if __name__ == "__main__":

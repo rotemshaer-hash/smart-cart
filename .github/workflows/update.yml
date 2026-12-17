@@ -36,10 +36,17 @@ jobs:
       - name: רשתות מהשרת בישראל
         continue-on-error: true
         run: |
-          git fetch -q --depth 1 origin il-dumps
-          git show FETCH_HEAD:il.tgz > /tmp/il.tgz
-          git show FETCH_HEAD:stamp.txt > /tmp/stamp.txt
+          # השרת בירושלים מגיש את הקבצים בכתובת שלו (בלי מפתח). אם אין, מנסים את הענף il-dumps
+          if curl -fsS --max-time 120 -o /tmp/il.tgz "$IL_URL/il.tgz" && curl -fsS --max-time 30 -o /tmp/stamp.txt "$IL_URL/stamp.txt"; then
+            echo "הורד מהשרת בישראל"
+          else
+            git fetch -q --depth 1 origin il-dumps
+            git show FETCH_HEAD:il.tgz > /tmp/il.tgz
+            git show FETCH_HEAD:stamp.txt > /tmp/stamp.txt
+          fi
           python pipeline/merge_israel.py /tmp/il.tgz /tmp/stamp.txt
+        env:
+          IL_URL: http://129.159.136.29:8080
       - name: בניית קובץ הנתונים לאפליקציה
         run: cd pipeline && python build.py
       - name: שמירה
