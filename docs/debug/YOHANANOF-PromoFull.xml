@@ -2891,17 +2891,6 @@
           <DiscountType></DiscountType>
           <PromotionItems>
             <PromotionItem>
-              <ItemCode>3525490011093</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.00</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate></DiscountRate>
-              <DiscountedPrice>100.00</DiscountedPrice>
-              <DiscountedPricePerMida></DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
               <ItemCode>3525490011109</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>10</RewardType>
@@ -6096,4 +6085,16 @@
       <Remarks />
       <Groups>
         <Group>
-          <GroupID>1</G
+          <GroupID>1</GroupID>
+          <MinPurchaseAmount></MinPurchaseAmount>
+          <DiscountType></DiscountType>
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>7290000197876</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>2.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate></DiscountRate>
+              <DiscountedPrice>16.00</DiscountedPrice>
+           

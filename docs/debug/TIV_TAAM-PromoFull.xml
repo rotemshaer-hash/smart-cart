@@ -1645,12 +1645,12 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>3017800245033</ItemCode>
-              <ItemType></ItemType>
+              <ItemType>1</ItemType>
               <RewardType>0</RewardType>
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPrice></DiscountedPrice>
+              <DiscountedPrice>8.90</DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
@@ -3042,12 +3042,12 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>3760049798166</ItemCode>
-              <ItemType></ItemType>
+              <ItemType>1</ItemType>
               <RewardType>0</RewardType>
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPrice></DiscountedPrice>
+              <DiscountedPrice>23.90</DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
@@ -3889,12 +3889,12 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>3850104008825</ItemCode>
-              <ItemType>1</ItemType>
+              <ItemType></ItemType>
               <RewardType>0</RewardType>
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPrice>15.90</DiscountedPrice>
+              <DiscountedPrice></DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
@@ -5561,12 +5561,12 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>4008400170428</ItemCode>
-              <ItemType></ItemType>
+              <ItemType>1</ItemType>
               <RewardType>0</RewardType>
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPrice></DiscountedPrice>
+              <DiscountedPrice>22.90</DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
@@ -5929,4 +5929,4 @@
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPri
+              <Di

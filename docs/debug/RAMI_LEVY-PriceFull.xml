@@ -5,318 +5,90 @@
   <BikoretNo>7</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2026-04-07T14:50:03.000</PriceUpdateTime>
-      <ItemCode>7290101114239</ItemCode>
-      <LastSaleDateTime>2026-12-08T19:57:41.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-02-26T07:33:26.000</PriceUpdateTime>
+      <ItemCode>7290101551027</ItemCode>
+      <LastSaleDateTime>2026-12-16T21:46:27.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>מאגדת 4 טילון וניל פ</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
+      <ItemName>קפסולות אספרסו 14 חז</ItemName>
+      <ManufactureName>שטראוס</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מאגדת 4 טילון וניל פ</ManufactureItemDescription>
+      <ManufactureItemDescription>קפסולות אספרסו 14 חז</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>280.00</Quantity>
+      <Quantity>50.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>18.90</ItemPrice>
-      <UnitOfMeasurePrice>6.75</UnitOfMeasurePrice>
+      <ItemPrice>16.70</ItemPrice>
+      <UnitOfMeasurePrice>33.40</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-04-01T11:28:56.000</PriceUpdateTime>
-      <ItemCode>80773429</ItemCode>
-      <LastSaleDateTime>2026-12-15T17:50:18.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-09-10T12:25:23.000</PriceUpdateTime>
+      <ItemCode>7290116538921</ItemCode>
+      <LastSaleDateTime>2026-12-16T22:53:50.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>מנטוס תות שדה6X בק'</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>ויטנאם</ManufactureCountry>
-      <ManufactureItemDescription>מנטוס תות שדה6X בק'</ManufactureItemDescription>
+      <ItemName>פיצי שוקו דגני בוקר</ItemName>
+      <ManufactureName>יוניליוור</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>פיצי שוקו דגני בוקר</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>60.00</Quantity>
+      <Quantity>375.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>10.90</ItemPrice>
-      <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>5.31</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-04-23T07:24:49.000</PriceUpdateTime>
-      <ItemCode>5011157730271</ItemCode>
-      <LastSaleDateTime>2026-12-14T10:47:35.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-06-29T09:56:18.000</PriceUpdateTime>
+      <ItemCode>7290108270013</ItemCode>
+      <LastSaleDateTime>2026-12-13T12:58:28.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>טילדה אורז יסמין 1 ק</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>תאילנד</ManufactureCountry>
-      <ManufactureItemDescription>טילדה אורז יסמין 1 ק</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>קילוגרם </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>18.90</ItemPrice>
-      <UnitOfMeasurePrice>18.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-11-30T07:43:22.000</PriceUpdateTime>
-      <ItemCode>7290101111351</ItemCode>
-      <LastSaleDateTime>2026-12-09T22:01:25.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פלדמן פרווה טעם אגוז</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
+      <ItemName>לפתניה זהב 25 יחידות</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>פלדמן פרווה טעם אגוז</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
-      <Quantity>2.00</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <ManufactureItemDescription>לפתניה זהב 25 יחידות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>25.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>21.90</ItemPrice>
-      <UnitOfMeasurePrice>10.95</UnitOfMeasurePrice>
+      <ItemPrice>2.90</ItemPrice>
+      <UnitOfMeasurePrice>0.12</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-04-07T14:49:38.000</PriceUpdateTime>
-      <ItemCode>7290002512257</ItemCode>
-      <LastSaleDateTime>2026-12-14T18:46:53.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-06-29T09:56:18.000</PriceUpdateTime>
+      <ItemCode>7290108270020</ItemCode>
+      <LastSaleDateTime>2026-12-16T21:02:48.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>מלווח מופחת שומן 700</ItemName>
-      <ManufactureName>צנעני</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מלווח מופחת שומן 700</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>700.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <ItemName>לפתניה כסף 25 יחידות</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>לפתניה כסף 25 יחידות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>25.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>17.90</ItemPrice>
-      <UnitOfMeasurePrice>2.56</UnitOfMeasurePrice>
+      <ItemPrice>2.90</ItemPrice>
+      <UnitOfMeasurePrice>0.12</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-04-07T14:48:19.000</PriceUpdateTime>
-      <ItemCode>7290008504072</ItemCode>
-      <LastSaleDateTime>2026-12-04T12:40:58.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-01-26T07:16:50.000</PriceUpdateTime>
+      <ItemCode>7290113470842</ItemCode>
+      <LastSaleDateTime>2026-12-03T10:50:09.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>ג'בטה 4 יחידות</ItemName>
+      <ItemName>ניו יורק מזלג שקוף (</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>ג'בטה 4 יחידות</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>16.30</ItemPrice>
-      <UnitOfMeasurePrice>16.30</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-01-26T07:16:46.000</PriceUpdateTime>
-      <ItemCode>7290108275537</ItemCode>
-      <LastSaleDateTime>2026-12-11T12:46:27.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>סכין לבן 100 יח</ItemName>
-      <ManufactureName>ב.ה. דבליו</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>סכין לבן 100 יח</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>6.90</ItemPrice>
-      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-04-07T14:50:56.000</PriceUpdateTime>
-      <ItemCode>7290016865943</ItemCode>
-      <LastSaleDateTime>2026-11-26T11:13:30.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>אטריות ביצים פטוצ'ינ</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>פולין</ManufactureCountry>
-      <ManufactureItemDescription>אטריות ביצים פטוצ'ינ</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>400.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>14.90</ItemPrice>
-      <UnitOfMeasurePrice>3.73</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-04-07T14:49:57.000</PriceUpdateTime>
-      <ItemCode>7290018441596</ItemCode>
-      <LastSaleDateTime>2026-11-26T21:53:58.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מאגדת פינה קולדה 400</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מאגדת פינה קולדה 400</ManufactureItemDescription>
-      <UnitQty>מיליליטר</UnitQty>
-      <Quantity>400.00</Quantity>
-      <UnitOfMeasure>100 מיליליטר</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>24.90</ItemPrice>
-      <UnitOfMeasurePrice>6.22</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-03-19T12:37:26.000</PriceUpdateTime>
-      <ItemCode>7290019056133</ItemCode>
-      <LastSaleDateTime>2026-11-02T10:26:35.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>סודה נענע ליים שוופס</ItemName>
-      <ManufactureName>יפאורה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>סודה נענע ליים שוופס</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
-      <Quantity>1.50</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>3.90</ItemPrice>
-      <UnitOfMeasurePrice>2.60</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-07-17T07:26:04.000</PriceUpdateTime>
-      <ItemCode>7290000136486</ItemCode>
-      <LastSaleDateTime>2026-11-19T21:21:20.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>ג'אמפ דיאט אשכולית 1</ItemName>
-      <ManufactureName>טמפו</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>ג'אמפ דיאט אשכולית 1</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
-      <Quantity>1.50</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>6.70</ItemPrice>
-      <UnitOfMeasurePrice>4.47</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-04-07T14:48:39.000</PriceUpdateTime>
-      <ItemCode>7290015856355</ItemCode>
-      <LastSaleDateTime>2026-12-14T19:44:51.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>קרקר 110 גרם מלח ים</ItemName>
-      <ManufactureName>אפיפית</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>קרקר 110 גרם מלח ים</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>110.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>3.00</ItemPrice>
-      <UnitOfMeasurePrice>2.73</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-09-29T09:49:49.000</PriceUpdateTime>
-      <ItemCode>7290004064297</ItemCode>
-      <LastSaleDateTime>2026-12-09T19:34:03.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מלח מועשר ביוד צנצנת</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מלח מועשר ביוד צנצנת</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>קילוגרם </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>7.90</ItemPrice>
-      <UnitOfMeasurePrice>7.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-01-26T07:16:46.000</PriceUpdateTime>
-      <ItemCode>7290108275544</ItemCode>
-      <LastSaleDateTime>2026-12-15T10:10:57.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מזלג 100 יח לבן</ItemName>
-      <ManufactureName>ב.ה. דבליו</ManufactureName>
-      <ManufactureCountry>טורקיה</ManufactureCountry>
-      <ManufactureItemDescription>מזלג 100 יח לבן</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>6.90</ItemPrice>
-      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-02-15T13:20:50.000</PriceUpdateTime>
-      <ItemCode>7290000101934</ItemCode>
-      <LastSaleDateTime>2026-12-01T18:38:07.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מיקס פירות יער מוקפא</ItemName>
-      <ManufactureName>סנפרוסט</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מיקס פירות יער מוקפא</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>300.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>12.90</ItemPrice>
-      <UnitOfMeasurePrice>4.30</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-07-03T08:29:28.000</PriceUpdateTime>
-      <ItemCode>7290108505689</ItemCode>
-      <LastSaleDateTime>2026-11-18T18:37:31.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>גבינת גרנה פדנו קשה</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>איטליה</ManufactureCountry>
-      <ManufactureItemDescription>גבינת גרנה פדנו קשה</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>90.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>11.90</ItemPrice>
-      <UnitOfMeasurePrice>13.22</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-07-16T08:27:28.000</PriceUpdateTime>
-      <ItemCode>7290121048392</ItemCode>
-      <LastSaleDateTime>2026-10-09T11:16:57.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>עט מעוצב אסטרונאוט</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>עט מעוצב אסטרונאוט</ManufactureItemDescription>
+      <ManufactureItemDescription>ניו יורק מזלג שקוף (</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>1.00</Quantity>
       <UnitOfMeasure>יחידות  </UnitOfMeasure>
@@ -328,6 +100,234 @@
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-08-24T07:42:37.000</PriceUpdateTime>
-      <ItemCode>7290018718629</ItemCode>
-      <LastSaleDateTime>2026-09-22T12:38:08.
+      <PriceUpdateTime>2025-07-13T13:58:50.000</PriceUpdateTime>
+      <ItemCode>5566774569143</ItemCode>
+      <LastSaleDateTime>2026-12-16T17:33:26.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מטרפת סיליקון איכרות</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>מטרפת סיליקון איכרות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>11.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:18:11.000</PriceUpdateTime>
+      <ItemCode>7290108270433</ItemCode>
+      <LastSaleDateTime>2026-12-16T19:00:43.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>כוסות שתיה קרה רמי ל</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>כוסות שתיה קרה רמי ל</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:16:42.000</PriceUpdateTime>
+      <ItemCode>7290108270440</ItemCode>
+      <LastSaleDateTime>2026-10-08T11:45:39.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>כוס מרוקאי זהב (40 י</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>כוס מרוקאי זהב (40 י</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>40.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>8.90</ItemPrice>
+      <UnitOfMeasurePrice>0.22</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:45:53.000</PriceUpdateTime>
+      <ItemCode>7290108270686</ItemCode>
+      <LastSaleDateTime>2026-12-08T22:05:37.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קערה מרובעת בינונית</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קערה מרובעת בינונית</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>7.90</ItemPrice>
+      <UnitOfMeasurePrice>7.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:16:43.000</PriceUpdateTime>
+      <ItemCode>7290108270693</ItemCode>
+      <LastSaleDateTime>2026-12-11T12:16:57.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קערה מרובעת גדולה</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קערה מרובעת גדולה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>9.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:18:11.000</PriceUpdateTime>
+      <ItemCode>7290108270709</ItemCode>
+      <LastSaleDateTime>2026-12-15T08:43:57.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קערה עגולה גדולה</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קערה עגולה גדולה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>8.90</ItemPrice>
+      <UnitOfMeasurePrice>8.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:52:14.000</PriceUpdateTime>
+      <ItemCode>7290108270716</ItemCode>
+      <LastSaleDateTime>2026-12-14T16:38:01.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קערה עגולה בינונית</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>קערה עגולה בינונית</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>7.90</ItemPrice>
+      <UnitOfMeasurePrice>7.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:16:43.000</PriceUpdateTime>
+      <ItemCode>7290108270730</ItemCode>
+      <LastSaleDateTime>2026-12-16T18:58:16.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מגש מרובע</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>מגש מרובע</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>3.90</ItemPrice>
+      <UnitOfMeasurePrice>3.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-04-07T14:55:19.000</PriceUpdateTime>
+      <ItemCode>4023800122105</ItemCode>
+      <LastSaleDateTime>2026-12-15T13:17:12.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מרציפן לא מצופה 82 ג</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>צכיה</ManufactureCountry>
+      <ManufactureItemDescription>מרציפן לא מצופה 82 ג</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>82.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>7.40</ItemPrice>
+      <UnitOfMeasurePrice>9.02</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:18:14.000</PriceUpdateTime>
+      <ItemCode>7290108275551</ItemCode>
+      <LastSaleDateTime>2026-12-16T22:18:13.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>כף לבנה 100 יחידות</ItemName>
+      <ManufactureName>ב.ה. דבליו</ManufactureName>
+      <ManufactureCountry>טורקיה</ManufactureCountry>
+      <ManufactureItemDescription>כף לבנה 100 יחידות</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>6.90</ItemPrice>
+      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:18:11.000</PriceUpdateTime>
+      <ItemCode>7290108271164</ItemCode>
+      <LastSaleDateTime>2026-12-16T21:43:30.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מגשיות אלומיניום קטנ</ItemName>
+      <ManufactureName>ב.ה. דבליו</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>מגשיות אלומיניום קטנ</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>6.90</ItemPrice>
+      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-26T07:18:11.000</PriceUpdateTime>
+      <ItemCode>7290108271171</ItemCode>
+      <LastSaleDateTime>2026-12-15T08:43:57.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מגשיות אלומיניום גדו</ItemName>
+      <ManufactureName>חגיגית</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>מגשיות אלומיניום גדו</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>6.90</ItemPrice>
+      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-14T08:07:00.000</PriceUpdateTime>
+      <ItemCode>7290108271355</ItemCode>
+      <
