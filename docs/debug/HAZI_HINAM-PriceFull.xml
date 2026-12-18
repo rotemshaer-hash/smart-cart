@@ -1,0 +1,296 @@
+﻿<Root>
+    <ChainID>7290700100008</ChainID>
+    <SubChainID>000</SubChainID>
+    <StoreID>202</StoreID>
+    <BikoretNo>4</BikoretNo>
+    <Items>
+        <Item>
+            <PriceUpdateTime>2025-01-01T03:23:28.000</PriceUpdateTime>
+            <ItemCode>7290005427763</ItemCode>
+            <LastSaleDateTime>2026-12-17T17:51:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>אל סבון כיף 2 ליטר</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>אל סבון כיף 2 ליטר</ManufactureItemDescription>
+            <UnitQty>ליטר</UnitQty>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>1ליטר</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>23.20</ItemPrice>
+            <UnitOfMeasurePrice>11.60</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-05-04T15:28:24.000</PriceUpdateTime>
+            <ItemCode>8850206112029</ItemCode>
+            <LastSaleDateTime>2026-12-08T12:16:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>רוטב צ&apos;ילי 700 מ&quot;ל חריף</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>רוטב צ&apos;ילי 700 מ&quot;ל חריף</ManufactureItemDescription>
+            <UnitQty>מיליליטר</UnitQty>
+            <Quantity>700</Quantity>
+            <UnitOfMeasure>100מיליליטר</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>15.90</ItemPrice>
+            <UnitOfMeasurePrice>2.27</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-01T03:23:29.000</PriceUpdateTime>
+            <ItemCode>7290000060828</ItemCode>
+            <LastSaleDateTime>2026-12-17T15:02:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>פסטה אסם קרניים בינוניות 500ג&apos;</ItemName>
+            <ManufactureName>פסטה זארה</ManufactureName>
+            <ManufactureCountry>IT</ManufactureCountry>
+            <ManufactureItemDescription>פסטה אסם קרניים בינוניות 500ג&apos;</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>6.80</ItemPrice>
+            <UnitOfMeasurePrice>1.36</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-15T13:30:31.000</PriceUpdateTime>
+            <ItemCode>7290000943077</ItemCode>
+            <LastSaleDateTime>2026-12-09T17:55:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>שום פרסי</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>שום פרסי</ManufactureItemDescription>
+            <UnitQty>קילוגרם</UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+            <bIsWeighted>1</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>43.00</ItemPrice>
+            <UnitOfMeasurePrice>43.00</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-15T10:21:29.000</PriceUpdateTime>
+            <ItemCode>7290010300594</ItemCode>
+            <LastSaleDateTime>2026-12-10T15:38:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>גלטין טהור קופסא</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>גלטין טהור קופסא</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>24</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>12.10</ItemPrice>
+            <UnitOfMeasurePrice>50.42</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-02T09:32:26.000</PriceUpdateTime>
+            <ItemCode>7290001305188</ItemCode>
+            <LastSaleDateTime>2026-12-15T12:26:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>נוזל לכלים פלמוליב 750 מ&quot;ל-לימון</ItemName>
+            <ManufactureName>קולגייט פלמוליב</ManufactureName>
+            <ManufactureCountry>GR</ManufactureCountry>
+            <ManufactureItemDescription>נוזל לכלים פלמוליב 750 מ&quot;ל-לימון</ManufactureItemDescription>
+            <UnitQty>מיליליטר</UnitQty>
+            <Quantity>750</Quantity>
+            <UnitOfMeasure>100מיליליטר</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>13.10</ItemPrice>
+            <UnitOfMeasurePrice>1.75</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2026-12-08T17:08:24.000</PriceUpdateTime>
+            <ItemCode>7290000245072</ItemCode>
+            <LastSaleDateTime>2026-12-01T11:53:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>מרכך כביסה בייבי סוד 4 ליטר</ItemName>
+            <ManufactureName>הנקל סוד בע&quot;מ</ManufactureName>
+            <ManufactureCountry>IL</ManufactureCountry>
+            <ManufactureItemDescription>מרכך כביסה בייבי סוד 4 ליטר</ManufactureItemDescription>
+            <UnitQty>ליטר</UnitQty>
+            <Quantity>4</Quantity>
+            <UnitOfMeasure>1ליטר</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>19.90</ItemPrice>
+            <UnitOfMeasurePrice>4.98</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-01T03:23:30.000</PriceUpdateTime>
+            <ItemCode>7290000060842</ItemCode>
+            <LastSaleDateTime>2026-12-17T19:39:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>פסטה אסם צדפים גדולים 500ג&apos;</ItemName>
+            <ManufactureName>פסטה זארה</ManufactureName>
+            <ManufactureCountry>IT</ManufactureCountry>
+            <ManufactureItemDescription>פסטה אסם צדפים גדולים 500ג&apos;</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>6.80</ItemPrice>
+            <UnitOfMeasurePrice>1.36</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-06-15T03:22:19.000</PriceUpdateTime>
+            <ItemCode>7290005992018</ItemCode>
+            <LastSaleDateTime>2026-12-17T09:13:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>יוגורט עזים 3% 500 מ&quot;ל.</ItemName>
+            <ManufactureName>מיוצר ע&quot;י קוד יצרן MKN משווק ע&quot;י מחלבות גד בע&quot;מ, ה</ManufactureName>
+            <ManufactureCountry>IL</ManufactureCountry>
+            <ManufactureItemDescription>יוגורט עזים 3% 500 מ&quot;ל.</ManufactureItemDescription>
+            <UnitQty>מיליליטר</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100מיליליטר</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>16.90</ItemPrice>
+            <UnitOfMeasurePrice>3.38</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2024-01-08T09:46:58.000</PriceUpdateTime>
+            <ItemCode>7290003485666</ItemCode>
+            <LastSaleDateTime>2026-12-17T21:49:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>חומוס גרגרים 500 גרם</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>חומוס גרגרים 500 גרם</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>7.90</ItemPrice>
+            <UnitOfMeasurePrice>1.58</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-01T03:23:31.000</PriceUpdateTime>
+            <ItemCode>50000429844</ItemCode>
+            <LastSaleDateTime>2026-11-27T12:04:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>מזון לח לחתול פנסי פיסט מעדן הודו ועוף</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>מזון לח לחתול פנסי פיסט מעדן הודו ועוף</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>85</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>7.00</ItemPrice>
+            <UnitOfMeasurePrice>8.24</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-12T13:25:22.000</PriceUpdateTime>
+            <ItemCode>7290002881742</ItemCode>
+            <LastSaleDateTime>2026-12-16T19:44:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>לבבות דקל פרוסות</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>לבבות דקל פרוסות</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>400</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>10.00</ItemPrice>
+            <UnitOfMeasurePrice>2.50</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-08T09:35:27.000</PriceUpdateTime>
+            <ItemCode>7290006251589</ItemCode>
+            <LastSaleDateTime>2026-12-17T19:39:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>תה ירוק עלי נענע 50 שקיק</ItemName>
+            <ManufactureName>בית ויסוצקי</ManufactureName>
+            <ManufactureCountry>IL</ManufactureCountry>
+            <ManufactureItemDescription>תה ירוק עלי נענע 50 שקיק</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>75</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>40.30</ItemPrice>
+            <UnitOfMeasurePrice>53.73</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2026-12-16T12:05:27.000</PriceUpdateTime>
+            <ItemCode>7290000900049</ItemCode>
+            <LastSaleDateTime>2026-12-16T16:59:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>גולאש עגל טרי</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>גולאש עגל טרי</ManufactureItemDescription>
+            <UnitQty>קילוגרם</UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+            <bIsWeighted>1</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>89.90</ItemPrice>
+            <UnitOfMeasurePrice>89.90</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2024-01-09T00:02:43.000</PriceUpdateTime>
+            <ItemCode>7290003485543</ItemCode>
+            <LastSaleDateTime>2026-12-17T20:11:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>אפונה 500 גרם</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>אפונה 500 גרם</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>4.90</ItemPrice>
+            <UnitOfMeasurePrice>0.98</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-01T03:23:33.000</PriceUpdateTime>
+            <ItemCode>7290001594865</ItemCode>
+            <LastSaleDateTime>2026-12-17T17:15:00.000</LastSaleDateTime>
+ 

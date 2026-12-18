@@ -45,7 +45,7 @@
     <Item>
       <PriceUpdateTime>2025-12-28T06:51:00</PriceUpdateTime>
       <ItemCode>10900302814</ItemCode>
-      <LastSaleDateTime>2026-10-29T17:44:42</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T10:50:13</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>ניילון נצמד 30ס"מ30* מטר</ItemName>
       <ManufactureName>ריינולדס</ManufactureName>
@@ -140,7 +140,7 @@
     <Item>
       <PriceUpdateTime>2024-12-15T11:13:00</PriceUpdateTime>
       <ItemCode>11210698055</ItemCode>
-      <LastSaleDateTime>2026-12-10T09:49:35</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T19:47:39</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>טבסקו סרירצה 566 מ"ל</ItemName>
       <ManufactureName>מקאילהייני</ManufactureName>
@@ -178,7 +178,7 @@
     <Item>
       <PriceUpdateTime>2026-11-23T19:23:00</PriceUpdateTime>
       <ItemCode>1230000292023</ItemCode>
-      <LastSaleDateTime>2026-12-16T19:15:38</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T14:04:07</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>מארז אוכמניות  125 גרם</ItemName>
       <ManufactureName>אגרקסקו בליברי</ManufactureName>
@@ -219,7 +219,7 @@
       <LastSaleDateTime>2026-12-10T16:18:48</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>דגני פייבר וואן 555 גרם</ItemName>
-      <ManufactureName>ג'\נרל מילס</ManufactureName>
+      <ManufactureName>ג\נרל מילס</ManufactureName>
       <ManufactureCountry>US</ManufactureCountry>
       <ManufactureItemDescription>דגני פייבר וואן 555 גרם</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
@@ -235,7 +235,7 @@
     <Item>
       <PriceUpdateTime>2024-12-19T10:52:00</PriceUpdateTime>
       <ItemCode>16000423534</ItemCode>
-      <LastSaleDateTime>2026-12-16T15:02:47</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T22:11:21</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חטיף שיבולת ושוקולד5</ItemName>
       <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
@@ -254,7 +254,7 @@
     <Item>
       <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
       <ItemCode>16000548404</ItemCode>
-      <LastSaleDateTime>2026-12-08T19:50:13</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T14:17:57</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חטיף נייטשר וואלי דבש5יח</ItemName>
       <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
@@ -273,7 +273,7 @@
     <Item>
       <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
       <ItemCode>16000548503</ItemCode>
-      <LastSaleDateTime>2026-12-14T12:50:24</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T12:05:55</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נייטשר וואלי מייפל 5יח</ItemName>
       <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
@@ -292,7 +292,7 @@
     <Item>
       <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
       <ItemCode>16000548909</ItemCode>
-      <LastSaleDateTime>2026-12-15T11:26:49</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T14:30:14</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חט.נייטשר וואלי מעורב5יח</ItemName>
       <ManufactureName>גנרל מילס סאן אדריאן</ManufactureName>
@@ -333,4 +333,4 @@
       <LastSaleDateTime>2026-12-04T10:48:28</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>מי קוקוס 330 מ"ל</ItemName>
-      <ManufactureNa
+      <ManufactureNam

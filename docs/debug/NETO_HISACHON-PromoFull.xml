@@ -6,7 +6,219 @@
   <BikoretNo>0</BikoretNo>
   <Promotions>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.616</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.534</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>123499907</PromotionID>
+      <PromotionDescription>קואטרה מיני קרקרים ++2ב15</PromotionDescription>
+      <PromotionStartDateTime>2026-12-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit />
+      <MinNoOfItemOffered />
+      <ClubID>0</ClubID>
+      <IsGiftItem>2.0000</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>001</GroupID>
+          <MinPurchaseAmount />
+          <DiscountType />
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>8434165466333</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>2.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>15.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
+              <ItemCode>8434165466326</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>2.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>15.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
+              <ItemCode>8434165671140</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>2.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>15.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-18T00:18:09.565</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>123499893</PromotionID>
+      <PromotionDescription>לקקן תות /ענבים שקית עשירייה 3ב12</PromotionDescription>
+      <PromotionStartDateTime>2026-12-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-31T00:00:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit />
+      <MinNoOfItemOffered />
+      <ClubID>0</ClubID>
+      <IsGiftItem>3.0000</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>001</GroupID>
+          <MinPurchaseAmount />
+          <DiscountType />
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>211234799176</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>3.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>12.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-18T00:18:09.578</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>123499889</PromotionID>
+      <PromotionDescription>בלו ווין גוורצטמינר/רוזה++ 2ב75</PromotionDescription>
+      <PromotionStartDateTime>2026-12-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit />
+      <MinNoOfItemOffered />
+      <ClubID>0</ClubID>
+      <IsGiftItem>2.0000</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>001</GroupID>
+          <MinPurchaseAmount />
+          <DiscountType />
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>4022025261002</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>2.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>75.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-18T00:18:09.596</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>123499877</PromotionID>
+      <PromotionDescription>משחת שיניים קולגייט מקס פרש 100 מ''ל ++2</PromotionDescription>
+      <PromotionStartDateTime>2026-12-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-31T00:00:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit />
+      <MinNoOfItemOffered />
+      <ClubID>0</ClubID>
+      <IsGiftItem>2.0000</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>001</GroupID>
+          <MinPurchaseAmount />
+          <DiscountType />
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>8718951291010</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>1</RewardType>
+              <MinQty>2.0000</MinQty>
+              <MaxQty />
+              <DiscountRate>24.24</DiscountRate>
+              <DiscountedPrice>15.00</DiscountedPrice>
+              <DiscountedPricePerMida>7.50</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-18T00:18:09.608</PromotionUpdateTime>
+      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
+      <PromotionID>123499876</PromotionID>
+      <PromotionDescription>קוואקר שיבולת שועל 500 גר ++5.90</PromotionDescription>
+      <PromotionStartDateTime>2026-12-17T00:00:00.000</PromotionStartDateTime>
+      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
+      <PromotionStartHour />
+      <PromotionEndHour />
+      <PromotionDays />
+      <RedemptionLimit />
+      <MinNoOfItemOffered />
+      <ClubID>0</ClubID>
+      <IsGiftItem>1.0000</IsGiftItem>
+      <AdditionalIsCoupon>0</AdditionalIsCoupon>
+      <AdditionalRestrictions />
+      <Remarks />
+      <Groups>
+        <Group>
+          <GroupID>001</GroupID>
+          <MinPurchaseAmount />
+          <DiscountType />
+          <PromotionItems>
+            <PromotionItem>
+              <ItemCode>5000108478119</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>3</RewardType>
+              <MinQty>1.0000</MinQty>
+              <MaxQty />
+              <DiscountRate>54.26</DiscountRate>
+              <DiscountedPrice>5.90</DiscountedPrice>
+              <DiscountedPricePerMida>1.18</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+          </PromotionItems>
+        </Group>
+      </Groups>
+    </Promotion>
+    <Promotion>
+      <PromotionUpdateTime>2026-12-18T00:18:09.614</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499866</PromotionID>
       <PromotionDescription>שריר מס8 בעדני ++39.90</PromotionDescription>
@@ -44,7 +256,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.659</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.617</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499865</PromotionID>
       <PromotionDescription>מקאלן דאבל קאסק 12 שנים 700 מ"ל ++239.90</PromotionDescription>
@@ -82,7 +294,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.659</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.624</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499864</PromotionID>
       <PromotionDescription>סוכריות על מקל 400 גר ++2ב22</PromotionDescription>
@@ -120,7 +332,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.659</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.624</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499863</PromotionID>
       <PromotionDescription>תרסיס שמן פאם ++12.9</PromotionDescription>
@@ -180,7 +392,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.659</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.634</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499862</PromotionID>
       <PromotionDescription>קופסאות פלסטיק גביע++ 4ב18</PromotionDescription>
@@ -240,7 +452,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.674</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.634</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499858</PromotionID>
       <PromotionDescription>סכו"ם קרם/שקוף 50יח ר.שמאי ++4ב12</PromotionDescription>
@@ -311,7 +523,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.674</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.646</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499856</PromotionID>
       <PromotionDescription>קעריות אובלי צבעוני 25 יח' שמאי++ 4ב10</PromotionDescription>
@@ -349,7 +561,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.656</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499855</PromotionID>
       <PromotionDescription>דפי אורז 400 גר' 22 ס''מ מזרח ומערב ++2ב</PromotionDescription>
@@ -387,7 +599,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.656</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499854</PromotionID>
       <PromotionDescription>סלמון נורווגי ללא עור מנות 500 גרם+ 49.9</PromotionDescription>
@@ -425,7 +637,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.666</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499853</PromotionID>
       <PromotionDescription>משחת שינים קולגייט אדומה 100 מל ++2ב12</PromotionDescription>
@@ -453,7 +665,7 @@
               <RewardType>1</RewardType>
               <MinQty>2.0000</MinQty>
               <MaxQty />
-              <DiscountRate>24.05</DiscountRate>
+              <DiscountRate>13.04</DiscountRate>
               <DiscountedPrice>12.00</DiscountedPrice>
               <DiscountedPricePerMida>6.00</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
@@ -463,7 +675,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.666</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499852</PromotionID>
       <PromotionDescription>שמפו/מרכך הד&amp;שולדרס 400 מל ++9.9</PromotionDescription>
@@ -501,7 +713,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.678</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499851</PromotionID>
       <PromotionDescription>שמן זית נטו חיסכון 750 מל ++17.90</PromotionDescription>
@@ -550,7 +762,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.678</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499850</PromotionID>
       <PromotionDescription>וניש אבקה גולד 1.5 ק"ג ++29.90</PromotionDescription>
@@ -599,7 +811,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.678</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499849</PromotionID>
       <PromotionDescription>מאגדת אנרג'י++ 2ב20</PromotionDescription>
@@ -681,7 +893,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.695</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499813</PromotionID>
       <PromotionDescription>תות שדה 2ב30</PromotionDescription>
@@ -719,7 +931,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.690</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.706</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499809</PromotionID>
       <PromotionDescription>ממרח תמרים 450 ג' טעמי הגולן והגליל ++2ב</PromotionDescription>
@@ -757,7 +969,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.706</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499769</PromotionID>
       <PromotionDescription>תפוח עץ פינקריספי לק"ג ב-7.90</PromotionDescription>
@@ -795,7 +1007,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.717</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499768</PromotionID>
       <PromotionDescription>תפוח עץ סמיט לק"ג ב-6.90</PromotionDescription>
@@ -833,7 +1045,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.723</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499767</PromotionID>
       <PromotionDescription>רימון לק"ג ב-7.90</PromotionDescription>
@@ -871,7 +1083,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.724</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499766</PromotionID>
       <PromotionDescription>קיווי לק"ג ב-9.90</PromotionDescription>
@@ -909,7 +1121,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.734</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499765</PromotionID>
       <PromotionDescription>קולורבי לק"ג ב-4.90</PromotionDescription>
@@ -947,7 +1159,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.734</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499764</PromotionID>
       <PromotionDescription>פלפל כתום לק"ג ב-5.90</PromotionDescription>
@@ -985,7 +1197,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.734</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499763</PromotionID>
       <PromotionDescription>פלפל בהיר לק"ג ב-5.90</PromotionDescription>
@@ -1023,7 +1235,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.746</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499762</PromotionID>
       <PromotionDescription>לפת לק"ג ב-4.90</PromotionDescription>
@@ -1061,7 +1273,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.706</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.756</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499761</PromotionID>
       <PromotionDescription>אשכולית לבנה לק"ג ב-3.90</PromotionDescription>
@@ -1099,7 +1311,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.759</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499760</PromotionID>
       <PromotionDescription>אגס לק"ג ב-7.90</PromotionDescription>
@@ -1137,7 +1349,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.766</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499759</PromotionID>
       <PromotionDescription>קישואים לק"ג ב-5.90</PromotionDescription>
@@ -1175,7 +1387,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.766</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499758</PromotionID>
       <PromotionDescription>לימון לק"ג ב-4.60</PromotionDescription>
@@ -1213,7 +1425,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.778</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499757</PromotionID>
       <PromotionDescription>אפרסמון לק"ג ב-9.90</PromotionDescription>
@@ -1251,7 +1463,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.778</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499756</PromotionID>
       <PromotionDescription>אבוקדו לק"ג ב-4.90</PromotionDescription>
@@ -1289,7 +1501,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.721</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.795</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499686</PromotionID>
       <PromotionDescription>יין בלו ווין /מבעבע ++ 2ב80</PromotionDescription>
@@ -1311,17 +1523,6 @@
           <MinPurchaseAmount />
           <DiscountType />
           <PromotionItems>
-            <PromotionItem>
-              <ItemCode>4022025261002</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>80.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
             <PromotionItem>
               <ItemCode>4022025001905</ItemCode>
               <ItemType>1</ItemType>
@@ -1349,7 +1550,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.737</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.795</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499685</PromotionID>
       <PromotionDescription>חטיף רפאלס 150 גר ++2ב25</PromotionDescription>
@@ -1420,7 +1621,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.739</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.808</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499684</PromotionID>
       <PromotionDescription>לשון בקר אשפר/בעדני ++39.90</PromotionDescription>
@@ -1469,7 +1670,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.817</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499681</PromotionID>
       <PromotionDescription>כרובית/ברוקולי שארית/אגודת ישראל ++2ב25</PromotionDescription>
@@ -1540,7 +1741,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.817</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499680</PromotionID>
       <PromotionDescription>אגו מיקס כרמית 55 גר ++3ב10.90</PromotionDescription>
@@ -1655,7 +1856,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.824</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499679</PromotionID>
       <PromotionDescription>תירס גמדי 410 גר ''שדות'' ++2ב12</PromotionDescription>
@@ -1693,7 +1894,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.833</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499677</PromotionID>
       <PromotionDescription>יינות אסטייט 2 ב66</PromotionDescription>
@@ -1764,7 +1965,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.835</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499675</PromotionID>
       <PromotionDescription>יין וירטואוז' היוצר 750 מ"ל ++2ב80</PromotionDescription>
@@ -1813,7 +2014,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.847</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499672</PromotionID>
       <PromotionDescription>צ'יפס קלאסי ויליגר 1 ק"ג ++2ב22</PromotionDescription>
@@ -1851,7 +2052,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.855</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499671</PromotionID>
       <PromotionDescription>צ'יפס ווינרפוד קפוא 1.5 ק"ג ++2ב35</PromotionDescription>
@@ -1889,7 +2090,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.855</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499670</PromotionID>
       <PromotionDescription>פח חכם 60 ל' שחור++199.90</PromotionDescription>
@@ -1927,7 +2128,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.866</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499669</PromotionID>
       <PromotionDescription>סוכריות לוקיטוס 170 גר' ++3 ב 10</PromotionDescription>
@@ -1965,7 +2166,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.740</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.866</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499668</PromotionID>
       <PromotionDescription>מפיות 150 יח שווה ++2ב12</PromotionDescription>
@@ -2003,7 +2204,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.866</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499667</PromotionID>
       <PromotionDescription>טופי בטעמי פירות לוקיטוס 500 גר' ++8.90</PromotionDescription>
@@ -2041,7 +2242,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.878</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499664</PromotionID>
       <PromotionDescription>חטיף שאשא תות בננה 10 גרם ++20ב10</PromotionDescription>
@@ -2079,7 +2280,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.878</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499663</PromotionID>
       <PromotionDescription>בד"צ בון בון 270 גר' צהוב++ 14.90</PromotionDescription>
@@ -2117,7 +2318,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.895</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499662</PromotionID>
       <PromotionDescription>אורז יסמין מדליה 5 ק"ג ++41.90</PromotionDescription>
@@ -2155,7 +2356,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.913</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499644</PromotionID>
       <PromotionDescription>שוקולד מריר מעולה 54% רביעיה 100 גר 24.9</PromotionDescription>
@@ -2193,7 +2394,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.756</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.917</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499637</PromotionID>
       <PromotionDescription>שמן קנולה מילומור 1 ליטר ++2ב18</PromotionDescription>
@@ -2231,7 +2432,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.924</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499625</PromotionID>
       <PromotionDescription>מקלות ביסקוויט עם שוקולד טנטה ++ 3ב20</PromotionDescription>
@@ -2269,7 +2470,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.924</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499624</PromotionID>
       <PromotionDescription>שישיית פחיות קולה/זירו 330 מ"ל ++2ב38</PromotionDescription>
@@ -2351,7 +2552,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.934</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499622</PromotionID>
       <PromotionDescription>לבבות דקל פרוסות ''שדות'' 400 גרם 2ב10</PromotionDescription>
@@ -2389,7 +2590,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.947</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499600</PromotionID>
       <PromotionDescription>איטריות להקפצה נודלס 200 ג 3ב10</PromotionDescription>
@@ -2438,7 +2639,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.947</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499599</PromotionID>
       <PromotionDescription>תחליב רחצה דאב 750 מל ++2ב28</PromotionDescription>
@@ -2460,17 +2661,6 @@
           <MinPurchaseAmount />
           <DiscountType />
           <PromotionItems>
-            <PromotionItem>
-              <ItemCode>8712561594608</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>28.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
             <PromotionItem>
               <ItemCode>8720181885556</ItemCode>
               <ItemType>1</ItemType>
@@ -2553,7 +2743,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.959</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499595</PromotionID>
       <PromotionDescription>וניש קליה ספריי 750 מ"ל ++9.90</PromotionDescription>
@@ -2613,7 +2803,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.768</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:09.966</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499594</PromotionID>
       <PromotionDescription>עוגות SHAY     ב2ב45</PromotionDescription>
@@ -2651,7 +2841,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.784</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.017</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499585</PromotionID>
       <PromotionDescription>דגני בוקר עוגי 500גר++ 2ב30</PromotionDescription>
@@ -2689,7 +2879,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.784</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.023</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499583</PromotionID>
       <PromotionDescription>נייר מגבת נשלף רביעיה ר. שמאי++14.90</PromotionDescription>
@@ -2727,7 +2917,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.784</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.023</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499582</PromotionID>
       <PromotionDescription>לחמניות המבורגר אמריקאיות אנג'ל ++2ב22</PromotionDescription>
@@ -2765,7 +2955,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.799</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.034</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499580</PromotionID>
       <PromotionDescription>קרם לחות פנטן 300 מ״ל ++9.90</PromotionDescription>
@@ -2814,7 +3004,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.034</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499578</PromotionID>
       <PromotionDescription>הד&amp;שולדרס 1 ליטר ++28.90</PromotionDescription>
@@ -2885,7 +3075,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.046</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499576</PromotionID>
       <PromotionDescription>קטשופ היינץ 907 גרם ++2ב25</PromotionDescription>
@@ -2923,7 +3113,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.046</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499574</PromotionID>
       <PromotionDescription>וודקה בלוגה 700 מ"ל ++110</PromotionDescription>
@@ -2961,7 +3151,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.055</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499572</PromotionID>
       <PromotionDescription>גרעיני תירס מתוק/קל פרי ניר 2ב12</PromotionDescription>
@@ -2999,7 +3189,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.055</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499571</PromotionID>
       <PromotionDescription>מיני קרוטונים אסם ++17.90</PromotionDescription>
@@ -3037,7 +3227,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.068</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499570</PromotionID>
       <PromotionDescription>חרוזית/טבעות זיתים בית השיטה ++12.50</PromotionDescription>
@@ -3086,7 +3276,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.068</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499569</PromotionID>
       <PromotionDescription>שקדי מרק אוסם ++8.90</PromotionDescription>
@@ -3124,7 +3314,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.077</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499568</PromotionID>
       <PromotionDescription>עוגיות מזרחיות אחווה 400 גר' ++2ב18</PromotionDescription>
@@ -3184,7 +3374,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.077</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499564</PromotionID>
       <PromotionDescription>וויסקי ג'וני ווקר אדום 1 ל ++79.90</PromotionDescription>
@@ -3222,7 +3412,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.095</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499563</PromotionID>
       <PromotionDescription>וויסקי גוני ווקר אדום 750 מל ++59.90</PromotionDescription>
@@ -3260,7 +3450,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.800</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.107</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499562</PromotionID>
       <PromotionDescription>שישיית טונה פיל טונה ++2ב55</PromotionDescription>
@@ -3320,7 +3510,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.107</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499561</PromotionID>
       <PromotionDescription>מחית עגבניות 700 ג ++11.90</PromotionDescription>
@@ -3353,23 +3543,12 @@
               <DiscountedPricePerMida>1.70</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290017513485</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>3</RewardType>
-              <MinQty>1.0000</MinQty>
-              <MaxQty />
-              <DiscountRate>14.39</DiscountRate>
-              <DiscountedPrice>11.90</DiscountedPrice>
-              <DiscountedPricePerMida>1.75</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
           </PromotionItems>
         </Group>
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.117</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499560</PromotionID>
       <PromotionDescription>ארל גריי 50 שק ++16.90</PromotionDescription>
@@ -3407,7 +3586,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.124</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499559</PromotionID>
       <PromotionDescription>פלמוליב תחליב רחצה 750 מ"ל ++2ב28</PromotionDescription>
@@ -3566,7 +3745,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.124</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499558</PromotionID>
       <PromotionDescription>זוג קולגייט אדומה ביטיוב 100 מ"ל ++14.90</PromotionDescription>
@@ -3604,7 +3783,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.134</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499557</PromotionID>
       <PromotionDescription>ביסקוויט שוקולד במילוי צ'וקטה ++2ב10.90</PromotionDescription>
@@ -3664,7 +3843,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.134</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499556</PromotionID>
       <PromotionDescription>גומי 500 גרם טנטה++ 3ב25</PromotionDescription>
@@ -3955,7 +4134,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.146</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499555</PromotionID>
       <PromotionDescription>כוסות בסגנון יהלום 75 יחידות שוה++3ב12</PromotionDescription>
@@ -3993,7 +4172,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.146</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499554</PromotionID>
       <PromotionDescription>מיקס חטיפים עלית ++2ב50</PromotionDescription>
@@ -4031,7 +4210,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.156</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499553</PromotionID>
       <PromotionDescription>בפלות בטעם שוקולד משפחתי 800 גרם++16.90</PromotionDescription>
@@ -4069,7 +4248,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.816</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.159</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499551</PromotionID>
       <PromotionDescription>מסטיק מאסט צנצנת ++3ב20</PromotionDescription>
@@ -4290,6 +4469,17 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
+              <ItemCode>7290119386123</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>10</RewardType>
+              <MinQty>3.0000</MinQty>
+              <MaxQty />
+              <DiscountRate />
+              <DiscountedPrice>20.00</DiscountedPrice>
+              <DiscountedPricePerMida />
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
               <ItemCode>7290119384075</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>10</RewardType>
@@ -4327,7 +4517,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.165</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499550</PromotionID>
       <PromotionDescription>יטבתה משקה קאופרי 3% 1 ליטר ++2ב16</PromotionDescription>
@@ -4365,7 +4555,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.165</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499549</PromotionID>
       <PromotionDescription>משקאות חלב יוטבתה ליטר ++2ב18</PromotionDescription>
@@ -4469,7 +4659,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.178</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499547</PromotionID>
       <PromotionDescription>וניש ג'ל 2.75 ל' ++2ב50</PromotionDescription>
@@ -4518,7 +4708,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.178</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499546</PromotionID>
       <PromotionDescription>נוטלה פרווה 350 גרם ++2ב36</PromotionDescription>
@@ -4556,7 +4746,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.178</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499498</PromotionID>
       <PromotionDescription>תפוח עץ גאלה לק"ג ב-8.90</PromotionDescription>
@@ -4594,7 +4784,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.194</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499497</PromotionID>
       <PromotionDescription>תפוח אדמה לבן ארוז לק"ג ב-3.90</PromotionDescription>
@@ -4632,7 +4822,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.195</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499496</PromotionID>
       <PromotionDescription>תפוח אדמה אדום ארוז לק"ג ב-4.90</PromotionDescription>
@@ -4670,7 +4860,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.195</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499495</PromotionID>
       <PromotionDescription>תפוזים בתפזורת לק"ג ב-3.90</PromotionDescription>
@@ -4708,7 +4898,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.209</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499494</PromotionID>
       <PromotionDescription>קלמנטינה לק"ג ב-4.50</PromotionDescription>
@@ -4746,7 +4936,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.216</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499493</PromotionID>
       <PromotionDescription>פומלית לק"ג ב-3.90</PromotionDescription>
@@ -4784,7 +4974,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.831</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.217</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499492</PromotionID>
       <PromotionDescription>פומלה לק"ג ב-5.90</PromotionDescription>
@@ -4822,7 +5012,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.224</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499491</PromotionID>
       <PromotionDescription>עגבניות לק"ג ב-3.90</PromotionDescription>
@@ -4860,7 +5050,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.224</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499490</PromotionID>
       <PromotionDescription>כרוב לבן לק"ג ב-1.00</PromotionDescription>
@@ -4898,7 +5088,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.234</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499489</PromotionID>
       <PromotionDescription>חצילים לק"ג ב-3.40</PromotionDescription>
@@ -4936,7 +5126,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.234</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499488</PromotionID>
       <PromotionDescription>גזר ארוז לק"ג ב-1.00</PromotionDescription>
@@ -4974,7 +5164,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.247</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499487</PromotionID>
       <PromotionDescription>בצל יבש לק"ג ב-3.90</PromotionDescription>
@@ -5012,7 +5202,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.251</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499486</PromotionID>
       <PromotionDescription>בצל אדום לק"ג ב-4.90</PromotionDescription>
@@ -5050,7 +5240,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.847</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.255</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499485</PromotionID>
       <PromotionDescription>בננות לק"ג ב-6.80</PromotionDescription>
@@ -5088,7 +5278,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.862</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.255</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499484</PromotionID>
       <PromotionDescription>בטטה לק"ג ב-3.90</PromotionDescription>
@@ -5126,7 +5316,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.862</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.265</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499483</PromotionID>
       <PromotionDescription>אשכולית אדומה לק"ג ב-3.90</PromotionDescription>
@@ -5164,7 +5354,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.278</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499482</PromotionID>
       <PromotionDescription>לימון לק"ג ב-6.70</PromotionDescription>
@@ -5202,7 +5392,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.295</PromotionUpdateTime>
       <AllowMultipleDiscounts />
       <PromotionID>123499481</PromotionID>
       <PromotionDescription>פלפל אדום לק"ג ב-5.90</PromotionDescription>
@@ -5240,7 +5430,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.295</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499403</PromotionID>
       <PromotionDescription>רוטב עגבניות פריניר 260 גר' ++4ב12</PromotionDescription>
@@ -5278,7 +5468,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.307</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499402</PromotionID>
       <PromotionDescription>רצועות צ'ונגו 29.90</PromotionDescription>
@@ -5338,7 +5528,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.317</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499401</PromotionID>
       <PromotionDescription>שניצל דובונים/דינוזאור/קריספי סטיק++34.9</PromotionDescription>
@@ -5398,7 +5588,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.867</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.324</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499400</PromotionID>
       <PromotionDescription>שניצלונים עוף טוב++2ב30</PromotionDescription>
@@ -5447,7 +5637,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.333</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499399</PromotionID>
       <PromotionDescription>קרמה מן ג'ל רחצה 700 מ''ל ++2ב26</PromotionDescription>
@@ -5496,7 +5686,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.337</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499398</PromotionID>
       <PromotionDescription>נוזל רצפות פוליויקס 2 ליטר ++17.90</PromotionDescription>
@@ -5545,7 +5735,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.337</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499397</PromotionID>
       <PromotionDescription>מרסס כביסה למייבש מקסימה ++2ב28</PromotionDescription>
@@ -5649,7 +5839,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.346</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499396</PromotionID>
       <PromotionDescription>מטליות לריצפה ריצפז ++2ב20</PromotionDescription>
@@ -5764,7 +5954,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.356</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499395</PromotionID>
       <PromotionDescription>ג'ל אורנים/נוזל 1 ליטר++ 11.90</PromotionDescription>
@@ -5835,7 +6025,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.360</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499394</PromotionID>
       <PromotionDescription>מגוון כריות/ספוג/מטליות סנו סושי ++2ב16</PromotionDescription>
@@ -5939,7 +6129,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.366</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499393</PromotionID>
       <PromotionDescription>ג'ל כביסה אוקסיגן 3 ל' ++2ב50</PromotionDescription>
@@ -5999,7 +6189,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-18T00:18:10.366</PromotionUpdateTime>
       <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
       <PromotionID>123499391</PromotionID>
       <PromotionDescription>שמפו/מרכך שיער/תחליב כיף ++3ב24</PromotionDescription>
@@ -6312,192 +6502,4 @@
               <ItemType>1</ItemType>
               <RewardType>10</RewardType>
               <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108353327</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108353266</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108353259</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108358568</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108359572</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>3.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>24.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
-    </Promotion>
-    <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
-      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
-      <PromotionID>123499390</PromotionID>
-      <PromotionDescription>נייר אפיה עלמה 50 יח' ++4ב20</PromotionDescription>
-      <PromotionStartDateTime>2026-12-14T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
-      <PromotionStartHour />
-      <PromotionEndHour />
-      <PromotionDays />
-      <RedemptionLimit />
-      <MinNoOfItemOffered />
-      <ClubID>0</ClubID>
-      <IsGiftItem>4.0000</IsGiftItem>
-      <AdditionalIsCoupon>0</AdditionalIsCoupon>
-      <AdditionalRestrictions />
-      <Remarks />
-      <Groups>
-        <Group>
-          <GroupID>001</GroupID>
-          <MinPurchaseAmount />
-          <DiscountType />
-          <PromotionItems>
-            <PromotionItem>
-              <ItemCode>7290001713105</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>1</RewardType>
-              <MinQty>4.0000</MinQty>
-              <MaxQty />
-              <DiscountRate>43.82</DiscountRate>
-              <DiscountedPrice>20.00</DiscountedPrice>
-              <DiscountedPricePerMida>5.00</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
-    </Promotion>
-    <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
-      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
-      <PromotionID>123499389</PromotionID>
-      <PromotionDescription>א.קאלק מרסס כללי4ב-1 ++11.90</PromotionDescription>
-      <PromotionStartDateTime>2026-12-13T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
-      <PromotionStartHour />
-      <PromotionEndHour />
-      <PromotionDays />
-      <RedemptionLimit />
-      <MinNoOfItemOffered />
-      <ClubID>0</ClubID>
-      <IsGiftItem>1.0000</IsGiftItem>
-      <AdditionalIsCoupon>0</AdditionalIsCoupon>
-      <AdditionalRestrictions />
-      <Remarks />
-      <Groups>
-        <Group>
-          <GroupID>001</GroupID>
-          <MinPurchaseAmount />
-          <DiscountType />
-          <PromotionItems>
-            <PromotionItem>
-              <ItemCode>7290011598211</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>3</RewardType>
-              <MinQty>1.0000</MinQty>
-              <MaxQty />
-              <DiscountRate>29.59</DiscountRate>
-              <DiscountedPrice>11.90</DiscountedPrice>
-              <DiscountedPricePerMida>1.70</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
-    </Promotion>
-    <Promotion>
-      <PromotionUpdateTime>2026-12-17T06:45:10.883</PromotionUpdateTime>
-      <AllowMultipleDiscounts>0</AllowMultipleDiscounts>
-      <PromotionID>123499388</PromotionID>
-      <PromotionDescription>סנו אוקסיג'ן 750 מ"ל ++2ב28</PromotionDescription>
-      <PromotionStartDateTime>2026-12-13T00:00:00.000</PromotionStartDateTime>
-      <PromotionEndDateTime>2027-01-02T00:00:00.000</PromotionEndDateTime>
-      <PromotionStartHour />
-      <PromotionEndHour />
-      <PromotionDays />
-      <RedemptionLimit />
-      <MinNoOfItemOffered />
-      <ClubID>0</ClubID>
-      <IsGiftItem>2.0000</IsGiftItem>
-      <AdditionalIsCoupon>0</AdditionalIsCoupon>
-      <AdditionalRestrictions />
-      <Remarks />
-      <Groups>
-        <Group>
-          <GroupID>001</GroupID>
-          <MinPurchaseAmount />
-          <DiscountType />
-          <PromotionItems>
-            <PromotionItem>
-              <ItemCode>7290005430602</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>28.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290108357295</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>10</RewardType>
-              <MinQty>2.0000</MinQty>
-              <MaxQty />
-              <DiscountRate />
-              <DiscountedPrice>28.00</DiscountedPrice>
-              <DiscountedPricePerMida />
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-          </PromotionItems>
-        </Group>
-      </Groups>
+              <M

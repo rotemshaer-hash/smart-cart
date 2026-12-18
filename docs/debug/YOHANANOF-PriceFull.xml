@@ -7,7 +7,7 @@
     <Item>
       <PriceUpdateTime>2025-11-02T18:49:00</PriceUpdateTime>
       <ItemCode>101114</ItemCode>
-      <LastSaleDateTime>2026-12-11T13:33:31</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T19:48:11</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>תרומה לבית אלמוג שיל</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -26,7 +26,7 @@
     <Item>
       <PriceUpdateTime>2026-08-03T09:42:00</PriceUpdateTime>
       <ItemCode>1022788</ItemCode>
-      <LastSaleDateTime>2026-12-11T13:48:29</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T16:01:40</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>*מבצע* גבינת פקורינו</ItemName>
       <ManufactureName>אלפאסטור</ManufactureName>
@@ -45,7 +45,7 @@
     <Item>
       <PriceUpdateTime>2026-02-20T07:54:00</PriceUpdateTime>
       <ItemCode>1022801</ItemCode>
-      <LastSaleDateTime>2026-12-11T12:42:58</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T16:05:43</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>גבינה צהובה קלאסית 2</ItemName>
       <ManufactureName>גולד פרוסט</ManufactureName>
@@ -64,7 +64,7 @@
     <Item>
       <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
       <ItemCode>1022825</ItemCode>
-      <LastSaleDateTime>2026-12-10T15:54:02</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T10:00:29</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>גבינה קשה ומחית פטרי</ItemName>
       <ManufactureName>אלפסטור</ManufactureName>
@@ -178,7 +178,7 @@
     <Item>
       <PriceUpdateTime>2026-08-10T07:08:00</PriceUpdateTime>
       <ItemCode>105307</ItemCode>
-      <LastSaleDateTime>2026-12-11T13:09:48</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T16:09:12</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>סנדוויץ רוסטיק 4  יח</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -254,7 +254,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:34:00</PriceUpdateTime>
       <ItemCode>11210000094</ItemCode>
-      <LastSaleDateTime>2026-12-11T10:31:26</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T19:30:47</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו 60 מ"ל   </ItemName>
       <ManufactureName>מקאילהייני קו</ManufactureName>
@@ -273,7 +273,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:36:00</PriceUpdateTime>
       <ItemCode>11210007253</ItemCode>
-      <LastSaleDateTime>2026-12-10T11:40:56</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T19:47:52</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו שום 60 מ"</ItemName>
       <ManufactureName>חב' מקאילהייני</ManufactureName>
@@ -292,7 +292,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:44:00</PriceUpdateTime>
       <ItemCode>11210009387</ItemCode>
-      <LastSaleDateTime>2026-12-09T18:12:57</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-17T16:56:35</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו פלפל ירוק</ItemName>
       <ManufactureName>חב' מקאילהייני</ManufactureName>
@@ -328,18 +328,18 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2026-07-26T15:03:00</PriceUpdateTime>
-      <ItemCode>1215215210994</ItemCode>
-      <LastSaleDateTime>2026-09-17T12:32:51</LastSaleDateTime>
+      <PriceUpdateTime>2026-06-08T14:46:00</PriceUpdateTime>
+      <ItemCode>1215221511009</ItemCode>
+      <LastSaleDateTime>2026-10-19T15:20:05</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>עגלת שטח אוסטרליין ב</ItemName>
+      <ItemName>מראה עם מסגרת זהב 15</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>AX</ManufactureCountry>
-      <ManufactureItemDescription>עגלת שטח אוסטרליין ב</ManufactureItemDescription>
+      <ManufactureItemDescription>מראה עם מסגרת זהב 15</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>1.00</Quantity>
       <UnitOfMeasure>יחידות</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>0</QtyInPackage>
-      <ItemPrice>199.00</ItemPrice>
-      <UnitOfMeasurePric
+      <ItemPrice>129.00</ItemPrice>
+      <UnitOfMeasurePrice>129.

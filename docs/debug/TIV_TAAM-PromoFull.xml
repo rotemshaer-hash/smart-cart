@@ -2701,12 +2701,12 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>3608580162599</ItemCode>
-              <ItemType>1</ItemType>
+              <ItemType></ItemType>
               <RewardType>0</RewardType>
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <DiscountedPrice>19.90</DiscountedPrice>
+              <DiscountedPrice></DiscountedPrice>
               <DiscountedPricePerMida></DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
@@ -5929,4 +5929,4 @@
               <MinQty>1</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate></DiscountRate>
-              <Di
+              <Discount
