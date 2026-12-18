@@ -326,6 +326,7 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .snap #snapCam:active{transform:scale(.97)}.snap .ti{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgb(255 255 255/.2)}
 .snap b{display:block;font-size:16px;font-weight:800}.snap small{font-size:12.5px;opacity:.9}.snap #snapPick{flex:0 0 88px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;padding:8px 4px;font-size:13px}
 .snap button:disabled{opacity:.6;filter:saturate(.5)}
+.pic.off{background:#fff}.pic.off img{object-fit:contain;padding:3px}
 </style>
 </head>
 <body>
@@ -442,7 +443,10 @@ const picKey=p=>{if(!String(p[0]).startsWith('g:'))return{bc:'',t:'',k:''};
  const t=p[1].replace(/\s*במשקל\s*/g,' ').trim();return{bc:'',t,k:'w:'+t}};
 // מוצר ארוז: צילום יפה של תת-המחלקה (לא האריזה המדויקת), ואם אין, של המחלקה
 const subPic=p=>{const id=SUBPH[p[2]+','+(p[6]||0)]||DPH[p[2]];return id?`<span class="pic sub"><img src="${UPH(id,120)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
-const pic=p=>{const{bc,t,k}=picKey(p);if(!k)return subPic(p);const u=PICS[k];
+// תמונה מקורית של האריזה (Open Food Facts, לפי ברקוד), ואם אין: צילום של תת-המחלקה
+let OFFP={};fetch('pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{OFFP=d||{};if(DATA&&Object.keys(OFFP).length)render()}).catch(()=>{});
+const offPic=p=>{const u=OFFP[p[0]];return u?`<span class="pic off"><img src="https://images.openfoodfacts.org/images/products/${esc(u)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
+const pic=p=>{const{bc,t,k}=picKey(p);if(!k)return offPic(p)||subPic(p);const u=PICS[k];
  return `<span class="pic${u?'':' ld'}"${u===undefined?` data-pic="${esc(k)}" data-bc="${bc}" data-t="${esc(t)}"`:''}>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`};
 let picQ=0;const picIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;picIO.unobserve(e.target);loadPic(e.target)}),{rootMargin:'200px'}):null;
 const jget=u=>fetch(u).then(r=>r.ok?r.json():(r.status===404?{}:null)).catch(()=>null);
