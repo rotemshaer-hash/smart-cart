@@ -119,10 +119,48 @@ def _conv(unit):
     return None, None
 
 
+# מוצרים שמשווים לפי מספר יחידות ולא לפי משקל: (סוג המוצר, לא כולל, שם היחידה, איך כתוב המספר)
+_CNT = [
+    (r"נייר טואלט|מגבות? נייר|מגבת מטבח|נייר מגבת", r"\bלח\b|לחים|מגבונ", "גליל",
+     r"(\d+)\s*(?:גלילים|גליל|גל['׳]?|ג['׳]?|יח['׳]?|יחידות)(?![א-ת])"),
+    (r"חיתול|טיטול|האגיס|פמפרס|בייבי סיטר", r"משטח|מגבונ|מגב\.|מגבו|קרם|משחה|שמפו|סבון|תחליב|שקיות", "חיתול", r"(\d+)\s*(?:יח['׳]?|יחידות|חיתולים)(?![א-ת])|\((\d+)\)"),
+    (r"^ביצים|^ביצי |^\d+\s*ביצים", r"שוקולד|קינדר|הפתעה|איטריות|פסטה|דג|גר|קוויאר|סלט", "ביצה",
+     r"(\d+)\s*(?:יח['׳]?|יחידות|ביצים)?(?![א-ת\d%])"),
+    (r"טבליות|קפסולות", r"ויטמין|תוסף|מסטיק|סוכרזית|ממתיק", "יחידה",
+     r"(\d+)\s*(?:טבליות|קפסולות|יח['׳]?|יחידות)(?![א-ת])"),
+    (r"מגבונים", r"נייר טואלט", "מגבון", r"(\d+)\s*(?:מגבונים|יח['׳]?|יחידות)?(?![א-ת\d%])"),
+]
+_MUL = re.compile(r"(\d+)\s*[*xX×]\s*(\d+)")
+
+
+def count_of(name, v=None):
+    """[מספר, "u:<יחידה>"] למוצרים כמו נייר טואלט (לגליל), חיתולים, ביצים, טבליות, מגבונים. אחרת None."""
+    for kind, bad, unit, rx in _CNT:
+        if not re.search(kind, name) or re.search(bad, name):
+            continue
+        m = _MUL.search(name)  # מארז: 3*72 מגבונים
+        if m:
+            n = int(m.group(1)) * int(m.group(2))
+        else:
+            n = next((int(g) for x in re.finditer(rx, name) for g in x.groups() if g), 0)
+        lo = {"ביצה": 6, "מגבון": 10}.get(unit, 2)
+        if not n and v and re.search(r"יח", str(v.get("unit") or "")):
+            n = int(_num_(v.get("qty")))  # הרשת כתבה בשדה הכמות כמה יחידות יש באריזה
+        if lo <= n <= 400:
+            return [float(n), "u:" + unit]
+        return None
+    return None
+
+
 def size_of(v):
-    """גודל המוצר ביחידות בסיס: [כמות, "l" או "kg"], או None."""
+    """גודל המוצר ביחידות בסיס: [כמות, "l" או "kg" או "u:<יחידה>"], או None."""
     if v["weighted"]:
         return [1.0, "kg"]
+    c = count_of(v["name"], v)
+    if c:
+        return c
+    if any(re.search(k, v["name"]) and not re.search(b, v["name"]) for k, b, _, _ in _CNT):
+        return None  # מוצר שנמדד ביחידות אבל לא כתוב כמה: עדיף בלי מחיר ליחידה מאשר מחיר לק"ג שגוי
     # 1. מהשם (כולל מארזים כמו 6*1.5 ליטר)
     # "יוגורט חלבון 25 גרם": זו כמות החלבון, לא גודל האריזה
     nm = v["name"]
@@ -382,19 +420,26 @@ def build_region(reg, report):
 
 
 def save_history(rk, out_p, N, keep=63):
-    """docs/hist-<אזור>.json: לכל מוצר, המחיר הכי זול היום בין הרשתות (כולל מבצע שאינו מועדון), ל-9 שבועות אחרונים.
-    משמש רק להמלצה "באיזה יום בשבוע הסל הכי זול"."""
+    """docs/hist-<אזור>.json, ל-9 שבועות אחרונים:
+    v: לכל מוצר, המחיר הכי זול היום בין הרשתות (כולל מבצע שאינו מועדון). להמלצה "באיזה יום בשבוע הסל הכי זול".
+    r: לכל מוצר, המחיר הרגיל הכי זול (בלי מבצע). לזיהוי "מבצע" שהוא בעצם המחיר הרגיל של לפני כמה ימים."""
     fn = os.path.join(ROOT, "docs", f"hist-{rk}.json")
     try:
         h = json.load(open(fn, encoding="utf-8"))
     except Exception:
         h = {"d": [], "v": {}}
+    h.setdefault("r", {})
     if h["d"] and h["d"][-1] == TODAY:  # ריצה חוזרת באותו יום: מחליפים את היום
         h["d"].pop()
-        for v in h["v"].values():
-            v.pop()
-    today = {}
+        for key in ("v", "r"):
+            for v in h[key].values():
+                if len(v) > len(h["d"]):
+                    v.pop()
+    today, reg_today = {}, {}
     for row in out_p:
+        regs = [x for x in row[4] if x]
+        if regs:
+            reg_today[row[0]] = round(min(regs), 2)
         best = None
         for i in range(N):
             reg = row[4][i]
@@ -405,16 +450,20 @@ def save_history(rk, out_p, N, keep=63):
         if best:
             today[row[0]] = round(best, 2)
     n = len(h["d"])
-    for pid in today:
-        h["v"].setdefault(pid, [None] * n)
-    for pid, v in h["v"].items():
-        v.append(today.get(pid))
+    for key, vals in (("v", today), ("r", reg_today)):
+        for pid in vals:
+            h[key].setdefault(pid, [None] * n)
+        for pid, v in h[key].items():
+            v[:] = ([None] * (n - len(v)) + v)[-n:] if n else []
+            v.append(vals.get(pid))
     h["d"].append(TODAY)
     if len(h["d"]) > keep:
         cut = len(h["d"]) - keep
         h["d"] = h["d"][cut:]
-        h["v"] = {k: v[cut:] for k, v in h["v"].items()}
-    h["v"] = {k: v for k, v in h["v"].items() if any(x is not None for x in v)}
+        for key in ("v", "r"):
+            h[key] = {k: v[cut:] for k, v in h[key].items()}
+    for key in ("v", "r"):
+        h[key] = {k: v for k, v in h[key].items() if any(x is not None for x in v)}
     json.dump(h, open(fn, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 

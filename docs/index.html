@@ -327,6 +327,11 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .snap b{display:block;font-size:16px;font-weight:800}.snap small{font-size:12.5px;opacity:.9}.snap #snapPick{flex:0 0 88px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;padding:8px 4px;font-size:13px}
 .snap button:disabled{opacity:.6;filter:saturate(.5)}
 .pic.off{background:#fff}.pic.off img{object-fit:contain;padding:3px}
+.gh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:14px}.gh small{font-size:13px;font-weight:600;color:var(--mute)}
+.gm{grid-column:1/-1;margin:0 0 6px}
+.chip .hb{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;white-space:nowrap}
+.deal{display:block;order:4;font-size:11.5px;font-weight:700;line-height:1.3;padding:4px 8px;border-radius:10px;margin-top:2px}
+.deal.ok{background:#ecfdf5;color:#047857}.deal.bad{background:#fff7ed;color:#c2410c}.deal.up{background:#fef2f2;color:#b91c1c}
 </style>
 </head>
 <body>
@@ -482,8 +487,33 @@ function setQty(id,d){const it=items.find(x=>x.id===id);if(!it)return;
  it.qty=+(it.qty+d*step(P(id))).toFixed(1);if(it.qty<=0)items=items.filter(x=>x!==it);save();render()}
 
 const up=p=>{const z=p[7];const m=minPrice(p);return z&&m?m/z[0]:0};
-const upTxt=p=>{const v=up(p);if(!v||p[3])return'';return nis(v)+(p[7][1]==='l'?' לליטר':' לק"ג')};
+const unitName=k=>k==='l'?'לליטר':k==='kg'?'לק"ג':'ל'+String(k).slice(2);
+const upTxt=p=>{const v=up(p);if(!v||p[3])return'';return nis(v)+' '+unitName(p[7][1])};
 const cover=p=>p[4].filter((v,i)=>v&&CH[i].ok).length;
+// --- רשימה מסודרת לפי סוגים, מותג הרשת וגלאי מבצעים ---
+const NONFOOD=new Set([11,12,13,14,18]);
+const clean=w=>w.replace(/[^א-תa-zA-Z]/g,'');
+const UNITW=/^(גרם|גר|מל|ליטר|קג|יח|יחידות|ל|ג|מארז|בקבוק|שקית|אריזה|במשקל|חדש|ענק|גדול|קטן|של|עם|ללא|בטעם|כתית|מעולה|טבעי)$/;
+// הסוג של מוצר בתוך חיפוש: "שמן" + המילה שאחריו (קנולה, זית...)
+function typeOf(p,q){const ws=p[1].split(/[\s+,.()\/-]+/).map(clean).filter(Boolean);const qs=q.split(/\s+/).map(clean).filter(Boolean);
+ let i=ws.findIndex(w=>w.startsWith(qs[qs.length-1]));if(i<0)return'';for(let j=i+1;j<ws.length&&j<i+3;j++){const w=ws[j];if(w.length>1&&!UNITW.test(w))return w}return''}
+const HOUSE=/שופרסל|רמי לוי|יוחננוף|ויקטורי|טיב טעם|אושר עד|חצי חינם|קרפור|יינות ביתן|ברקת|מחסני השוק|סופר יודה|סיטי מרקט|נטו/;
+const house=p=>cover(p)===1&&HOUSE.test(p[1]);
+// מחיר ליחידה של מבצע: המחיר למוצר אחד במבצע, חלקי הגודל
+function bestDeal(p){let b=null;p[5].forEach((arr,i)=>{if(!CH[i]||!CH[i].ok||!p[4][i])return;(arr||[]).forEach(x=>{const[q,u,isClub]=x;if(isClub&&!CLUBS.has(CH[i].k||CH[i].n))return;if(u>0&&u<p[4][i]&&(!b||u<b.u))b={i,q,u,reg:p[4][i]}})});return b}
+let TYPEIX=null;const k2=p=>p[1].split(/\s+/).slice(0,2).map(clean).join(' ');
+function typeIx(){if(TYPEIX)return TYPEIX;TYPEIX={};for(const p of DATA.p){if(!p[7]||p[3]||!minPrice(p))continue;(TYPEIX[k2(p)+'|'+p[7][1]]=TYPEIX[k2(p)+'|'+p[7][1]]||[]).push(p)}return TYPEIX}
+// ✅ מבצע אמיתי · ⚠️ לא שווה (יש זול יותר בלי מבצע) · 📈 המחיר "במבצע" היה המחיר הרגיל לפני כמה ימים
+function dealVerdict(p){const d=bestDeal(p);if(!d)return null;const ch=CH[d.i].n,need=d.q>1?` (צריך לקנות ${d.q})`:'';
+ const others=p[4].map((v,j)=>[v,j]).filter(([v,j])=>v&&j!==d.i&&CH[j].ok).sort((a,b)=>a[0]-b[0]);
+ if(others.length&&others[0][0]<=d.u)return{c:'bad',t:`⚠️ לא שווה: ב${CH[others[0][1]].n} זה ${nis(others[0][0])} גם בלי מבצע`};
+ if(p[7]&&!p[3]){const mine=d.u/p[7][0];let alt=null;for(const o of typeIx()[k2(p)+'|'+p[7][1]]||[]){if(o===p)continue;const r=minPrice(o)/o[7][0];if(r<mine*0.9&&(!alt||r<alt.r))alt={o,r}}
+  if(alt)return{c:'bad',t:`⚠️ לא שווה (${nis(mine)} ${unitName(p[7][1])}). זול יותר בלי מבצע: ${alt.o[1].slice(0,24)} ב-${nis(alt.r)}`}}
+ const h=HIST[region];const rr=h&&h.r&&h.r[p[0]];if(rr){const n=rr.length,from=Math.max(0,n-31);let lo=null,at=0;for(let j=from;j<n-1;j++)if(rr[j]&&(lo==null||rr[j]<lo)){lo=rr[j];at=j}
+  if(lo!=null&&lo<=d.u+0.01)return{c:'up',t:`📈 מבצע מנופח: לפני ${n-1-at} ימים זה עלה ${nis(lo)} בלי מבצע`}}
+ return{c:'ok',t:`✅ מבצע אמיתי ב${ch}: ${d.q>1?d.q+' ב-'+nis(d.q*d.u):nis(d.u)}${p[7]&&!p[3]?' · '+nis(d.u/p[7][0])+' '+unitName(p[7][1]):''}${need}`}}
+const dealHtml=p=>{const v=dealVerdict(p);return v?`<span class="deal ${v.c}">${esc(v.t)}</span>`:''};
+let OPENG=new Set();
 function results(){const q=$('q').value.trim();let r;
  if(q){const ws=q.split(/\s+/);r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w)))}
  else if(dept<0){// דף הבית: המוצרים הנפוצים ביותר מכל המחלקות
@@ -493,20 +523,45 @@ function results(){const q=$('q').value.trim();let r;
  if(sortBy==='cheap')r=r.slice().sort((a,b)=>minPrice(a)-minPrice(b));
  if(sortBy==='unit')r=r.slice().sort((a,b)=>(up(a)||1e9)-(up(b)||1e9));
  return r}
+// חיפוש כללי ("שמן"): קבוצה לכל סוג (שמן זית, שמן קנולה...), בתוכה כל המותגים מכל הרשתות לפי המחיר האמיתי ליחידה.
+// חיפוש של שתי מילים ("נייר טואלט"): רשימה אחת של כל המותגים לפי מחיר ליחידה (לגליל).
+// מוצרים שרק מכילים את המילה (טונה בשמן) ומוצרים מעולם אחר (שמן לתינוק כשמחפשים אוכל) יורדים לסוף.
+function qpos(p,qs){const ws=p[1].split(/[\s+,.()\/-]+/).map(clean).filter(Boolean);
+ for(let i=0;i+qs.length<=ws.length;i++)if(qs.every((q,j)=>ws[i+j]===q||(j===qs.length-1&&ws[i+j].startsWith(q)&&ws[i+j].length<=q.length+2)))return i;return-1}
+function groupsOf(r,q){const qs=q.split(/\s+/).map(clean).filter(Boolean);if(r.length<12||!qs.length||qs.length>2)return null;
+ const food=r.filter(p=>!NONFOOD.has(p[2])).length>=r.length/2;const m={},add=(k,p,o)=>(m[k]=m[k]||{k,ps:[],...o}).ps.push(p);
+ for(const p of r){const i=qpos(p,qs),nf=food&&NONFOOD.has(p[2]);
+  if(nf)add(q+' · טיפוח ובית',p,{ord:2});
+  else if(qs.length===1&&i===0){const t=typeOf(p,q);add(t?q+' '+t:q,p,{ord:0})}
+  else if(qs.length>1&&i>=0&&i<=2)add(q,p,{ord:0});
+  else add('מוצרים עם "'+q+'"',p,{ord:3})}
+ let gs=Object.values(m);const small=gs.filter(g=>g.ord===0&&g.ps.length<2);
+ if(small.length&&gs.length>small.length+1){gs=gs.filter(g=>!small.includes(g));gs.push({k:'עוד סוגים של '+q,ord:1,ps:small.flatMap(g=>g.ps)})}
+ if(gs.length<2&&!(qs.length>1&&gs.length===1))return null;
+ const ukey=p=>up(p)||1e9;
+ for(const g of gs){const kinds={};g.ps.forEach(p=>{if(p[7]&&!p[3])kinds[p[7][1]]=(kinds[p[7][1]]||0)+1});g.kind=Object.keys(kinds).sort((a,b)=>kinds[b]-kinds[a])[0]||'';
+  g.ps.sort((a,b)=>((a[7]&&a[7][1]===g.kind?0:1)-(b[7]&&b[7][1]===g.kind?0:1))||ukey(a)-ukey(b)||minPrice(a)-minPrice(b));
+  const u=g.ps.filter(p=>p[7]&&p[7][1]===g.kind&&!p[3]).map(up).filter(Boolean);g.lo=u.length?Math.min(...u):0}
+ return gs.sort((a,b)=>(a.ord-b.ord)||b.ps.length-a.ps.length)}
 function render(){
  if(!DATA)return;
  $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}" style="--c:${DCOL[i]||'#047857'}">${DPH[i]?`<img src="${UPH(DPH[i],180)}" alt="" loading="lazy">`:''}<span>${esc(n)}</span></button>`).join('');
  const r=results();const qv=$('q').value.trim();
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
- $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">הכי נפוץ</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול לליטר / ק"ג</button>`:'';
- $('chips').innerHTML=r.slice(0,shown).map(p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
-  const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ברשת אחת'}</span>`;
+ $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">${qv?'לפי סוגים':'הכי נפוץ'}</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול ליחידה</button>`:'';
+ const chip=p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
+  const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])}${house(p)?' <i class="hb">מותג הרשת</i>':''} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ב'+esc(CH[p[4].findIndex((v,i)=>v&&CH[i].ok)].n)}</span>${dealHtml(p)}`;
   return it?`<div class="chip in" style="--c:${DCOL[p[2]]||'#047857'}"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
-   :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`}).join('')
+   :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`};
+ const G=qv&&sortBy==='pop'?groupsOf(r,qv):null;
+ $('chips').innerHTML=(G?G.map(g=>{const op=OPENG.has(g.k),lst=op?g.ps:g.ps.slice(0,6);
+   return`<h2 class="popt gh">${esc(g.k)}<small>${g.ps.length} מוצרים${g.lo?' · מ-'+nis(g.lo)+' '+unitName(g.kind):''}</small></h2>${lst.map(chip).join('')}${g.ps.length>6?`<button class="more gm" data-g="${esc(g.k)}">${op?'פחות':'הצג את כל '+g.ps.length}</button>`:''}`}).join('')
+  :r.slice(0,shown).map(chip).join(''))
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
   +'';
- if(!qv&&dept<0&&r.length)$('chips').insertAdjacentHTML('afterbegin','<h2 class="popt">🔥 הכי נקנים עכשיו</h2>');
- $('more').classList.toggle('hide',r.length<=shown);
+ if(G)$('more').classList.add('hide');
+ if(!G&&!qv&&dept<0&&r.length)$('chips').insertAdjacentHTML('afterbegin','<h2 class="popt">🔥 הכי נקנים עכשיו</h2>');
+ $('more').classList.toggle('hide',!!G||r.length<=shown);
  const g={};items.slice().sort((a,b)=>a.t-b.t).forEach(it=>{const p=P(it.id);const k=p?p[2]:-1;(g[k]=g[k]||[]).push(it)});
  const groups=[...DATA.depts.map((n,i)=>[i,n]),[-1,'לא נמצא במחירון היום']].filter(([k])=>g[k]);
  $('list').innerHTML=groups.length?groups.map(([k,n])=>`<div class="grp"><h3>${esc(n)}<span>${g[k].length} מוצרים</span></h3>${g[k].map(it=>{const p=P(it.id);return`<div class="row">${p?pic(p):''}<div class="nm">${esc(it.name)}<small>${p?(p[3]?'ק"ג · ':'')+'מ-'+nis(minPrice(p))+' '+unitTxt(p)+(upTxt(p)?' · '+upTxt(p):''):'אין מחיר היום'}</small>${altHtml(it)}</div><div class="step"><button data-m="${esc(it.id)}" aria-label="הפחת">−</button><b>${it.qty}</b><button data-p="${esc(it.id)}" aria-label="הוסף">+</button></div>${p?`<span class="lp">~${nis(minPrice(p)*it.qty)}</span>`:''}<button class="del" data-x="${esc(it.id)}" aria-label="הסר">✕</button></div>`}).join('')}</div>`).join('')
@@ -683,6 +738,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.d!=null){dept=+d.d;sub=-1;$('q').value='';shown=40;render()}
  else if(d.sub!=null){sub=+d.sub;shown=40;render()}
  else if(d.sort){sortBy=d.sort;shown=40;render()}
+ else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);render()}
  else if(d.a)add(d.a);
  else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
  else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);save();render();if(it)toast(it)}
@@ -736,7 +792,7 @@ let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{
 
 function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.key)}" aria-pressed="${r.key===region}">${esc(r.name)}</button>`).join('')}
 function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
- fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
+ fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;TYPEIX=null;const rg=region;if(!HIST[rg])fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{if(h&&!HIST[rg]){HIST[rg]=h;if(DATA)render()}});for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
  const ok=CH.filter(c=>c.ok).length;const dt=new Date(d.updated);
  $('stamp').textContent=ok?`${d.region}: מחירים מ-${ok} רשתות · עודכן ${dt.toLocaleDateString('he-IL')} ${dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`:`${d.region}: עוד אין מחירים לאזור הזה`;
  $('stamp').classList.toggle('live',ok>0);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
