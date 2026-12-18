@@ -321,6 +321,11 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .promo::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(var(--gold),var(--red))}
 .promo b{background:var(--green2);padding:2px 8px;border-radius:99px}
 @media (prefers-reduced-motion:reduce){.cartbar,.br .t i{animation:none}}
+.snap{display:flex;gap:8px;margin-bottom:12px}
+.snap #snapCam{flex:1;display:flex;align-items:center;gap:12px;text-align:start;color:#fff;padding:12px 14px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#db2777 60%,#f97316);box-shadow:0 12px 26px -12px rgb(219 39 119/.8);transition:transform .2s}
+.snap #snapCam:active{transform:scale(.97)}.snap .ti{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgb(255 255 255/.2)}
+.snap b{display:block;font-size:16px;font-weight:800}.snap small{font-size:12.5px;opacity:.9}.snap #snapPick{flex:0 0 88px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;padding:8px 4px;font-size:13px}
+.snap button:disabled{opacity:.6;filter:saturate(.5)}
 </style>
 </head>
 <body>
@@ -348,7 +353,7 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <div id="aiSav"></div>
 <details id="aiKeyBox"><summary><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/></svg> מפתח Claude</summary><p class="note">העוזר החכם עובד עם Claude. צריך מפתח אישי (בערך 5-10 אגורות לשימוש). המפתח נשמר רק בטלפון שלך ונשלח רק ל-Anthropic. מקבלים אותו כאן: <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a></p><div class="prow"><input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off" aria-label="מפתח Claude"><button id="aiKeySave" class="pbtn">שמור</button></div></details>
 </div>
-<div id="pastePanel" class="panel hide"><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
+<div id="pastePanel" class="panel hide"><div class="snap"><button type="button" id="snapCam"><span class="ti"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></span><span><b>צלם רשימה בכתב יד</b><small>מפרק אותה למוצרים</small></span></button><button type="button" id="snapPick" class="pbtn2"><span style="font-size:22px">🖼</span>מהגלריה</button></div><input type="file" accept="image/*" capture="environment" id="snapIn" hidden><input type="file" accept="image/*" id="snapIn2" hidden><p class="note" id="snapMsg"></p><label for="pasteTxt">הדבק או הקלד רשימה: מוצר בכל שורה או מופרד בפסיקים. אפשר מספר לפני המוצר, למשל "2 לחם".</label><textarea id="pasteTxt" rows="5" placeholder="חלב, 2 לחם, עגבניות, במבה"></textarea><div class="prow"><button id="pasteGo" class="pbtn">זהה מוצרים</button><button id="pasteX" class="pbtn2">ביטול</button></div><div id="pasteRes"></div></div>
 <div id="savePanel" class="panel hide"><label for="bname">שם לסל הקבוע</label><input id="bname" placeholder="למשל: שבועי" autocomplete="off"><div class="prow"><button id="saveGo" class="pbtn">שמור</button><button id="saveX" class="pbtn2">ביטול</button></div><p class="note" id="saveNote"></p></div>
 <div class="depts" id="depts" role="toolbar" aria-label="מחלקות"></div>
 <div class="subs" id="subs"></div>
@@ -796,6 +801,16 @@ $('aiKeySave').onclick=()=>{try{localStorage.setItem('sc2-ai',$('aiKey').value.t
 document.querySelectorAll('.aigrid button').forEach(b=>b.onclick=()=>{aiMode=b.dataset.ai;aiMsg('');$('aiRecipe').classList.toggle('hide',aiMode!=='recipe');if(aiMode!=='recipe'){if(!KEY()){$('aiKeyBox').open=true;aiMsg('צריך קודם להכניס מפתח Claude.');return}$('aiCam').click()}});
 $('aiCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;run(async()=>{const d=await shrink(f);await(aiMode==='fridge'?fridge(d):receipt(d))})};
 $('recipeGo').onclick=()=>run(recipe);
+// צילום רשימה בכתב יד: Claude קורא אותה ומפרק למוצרים, ואז "זהה מוצרים" כרגיל
+function snapAsk(inp){if(!KEY()){$('snapMsg').textContent='צריך קודם להכניס מפתח Claude, פעם אחת. פתחתי לך את המקום למעלה.';$('aiPanel').classList.remove('hide');$('aiBtn').setAttribute('aria-expanded',true);$('aiKeyBox').open=true;$('aiKeyBox').scrollIntoView({behavior:'smooth',block:'center'});return}$(inp).click()}
+$('snapCam').onclick=()=>snapAsk('snapIn');$('snapPick').onclick=()=>snapAsk('snapIn2');
+['snapIn','snapIn2'].forEach(id=>$(id).onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const bs=['snapCam','snapPick'].map($);bs.forEach(b=>b.disabled=true);$('snapMsg').textContent='⏳ Claude קורא את הרשימה…';
+ try{const d=await shrink(f);
+  const r=await claude([img(d),{type:'text',text:`זו תמונה של רשימת קניות, כנראה בכתב יד. קרא כל שורה ופרק למוצרים. אם כתוב מספר או כמות ליד מוצר (למשל "2 חלב", "חלב x2", "1 ק\"ג עגבניות") שים אותו ב-qty, אחרת qty=1. מוצרים שנמחקו או סומנו כקנויים - דלג. אם מילה לא ברורה, נחש את המוצר הסביר ביותר בסופר. ${NAMEHINT}`}],LIST,'אתה קורא רשימות קניות בכתב יד בעברית במדויק, גם בכתב לא ברור.');
+  if(!r.items.length){$('snapMsg').textContent='לא הצלחתי לקרוא מוצרים בתמונה. נסה לצלם קרוב יותר ובאור טוב.';return}
+  $('snapMsg').textContent=`✅ קראתי ${r.items.length} מוצרים. אפשר לתקן בטקסט, ולסמן מה להוסיף:`;toPaste(r.items.map(fmt))}
+ catch(err){$('snapMsg').textContent='⚠️ '+err.message}finally{bs.forEach(b=>b.disabled=false)}});
 
 }
 </script>
