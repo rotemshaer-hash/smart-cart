@@ -18,8 +18,8 @@ status() {
 }
 status started
 ./venv/bin/pip install -q -U il-supermarket-scraper >/dev/null 2>&1
-# מתחילים בחצות UTC, כדי שיהיה זמן לכל הסניפים
-echo '0 0 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
+# מתחילים ב-03:00 UTC (05:00 בישראל): אז כל הרשתות כבר פרסמו את קובץ המחירים המלא
+echo '0 3 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
 rm -rf docs/debug
 MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)

@@ -169,6 +169,14 @@ def main():
     """כל רשת בתהליך נפרד עם תקרת זמן. הספרייה עושה לפעמים קריאות רשת חוסמות,
     ולכן רק הריגת תהליך מבטיחה ששרת תקוע לא יתקע את הכל."""
     import subprocess, signal
+    if "--israel" in sys.argv:
+        # ויקטורי, קרפור ומחסני השוק עוד לא מפרסמים את קובץ המחירים המלא אחרי חצות,
+        # ולכן בשרת בישראל מחכים עד 03:00 UTC (05:00 שעון ישראל) לפני ההורדה.
+        g = time.gmtime()
+        wait = (3 * 3600) - (g.tm_hour * 3600 + g.tm_min * 60 + g.tm_sec)
+        if 0 < wait < 4 * 3600:
+            print(f"waiting {wait}s until 03:00 UTC", flush=True)
+            time.sleep(wait)
     if os.path.isdir(DUMPS):
         shutil.rmtree(DUMPS)
     t0 = time.time()
