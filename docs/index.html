@@ -538,22 +538,34 @@ function groupsOf(r,q){const qs=q.split(/\s+/).map(clean).filter(Boolean);if(r.l
  let gs=Object.values(m);const small=gs.filter(g=>g.ord===0&&g.ps.length<2);
  if(small.length&&gs.length>small.length+1){gs=gs.filter(g=>!small.includes(g));gs.push({k:'עוד סוגים של '+q,ord:1,ps:small.flatMap(g=>g.ps)})}
  if(gs.length<2&&!(qs.length>1&&gs.length===1))return null;
- const ukey=p=>up(p)||1e9;
+ return finishGroups(gs)}
+function finishGroups(gs){const ukey=p=>up(p)||1e9;
  for(const g of gs){const kinds={};g.ps.forEach(p=>{if(p[7]&&!p[3])kinds[p[7][1]]=(kinds[p[7][1]]||0)+1});g.kind=Object.keys(kinds).sort((a,b)=>kinds[b]-kinds[a])[0]||'';
   g.ps.sort((a,b)=>((a[7]&&a[7][1]===g.kind?0:1)-(b[7]&&b[7][1]===g.kind?0:1))||ukey(a)-ukey(b)||minPrice(a)-minPrice(b));
   const u=g.ps.filter(p=>p[7]&&p[7][1]===g.kind&&!p[3]).map(up).filter(Boolean);g.lo=u.length?Math.min(...u):0}
  return gs.sort((a,b)=>(a.ord-b.ord)||b.ps.length-a.ps.length)}
+// בתוך תת-מחלקה (למשל "שמנים"): קבוצה לכל סוג לפי המילה הראשונה, וקבוצה גדולה מתחלקת לפי המילה השנייה (שמן זית, שמן קנולה)
+function groupsSub(r){if(r.length<12)return null;const m={},MIN=Math.max(3,Math.round(r.length/120)),MAXG=14;
+ for(const p of r){const w=clean(p[1].split(/\s+/)[0]||'');(m[w]=m[w]||[]).push(p)}
+ let gs=[],rest=[];
+ for(const[w,ps]of Object.entries(m)){if(!w||ps.length<MIN){rest.push(...ps);continue}
+  if(ps.length>=20){const s2={};ps.forEach(p=>{const t=typeOf(p,w);(s2[t]=s2[t]||[]).push(p)});const big=Object.entries(s2).filter(([t,x])=>t&&x.length>=Math.max(5,MIN));
+   if(big.length>=2){const left=ps.filter(p=>!big.some(([,x])=>x.includes(p)));big.forEach(([t,x])=>gs.push({k:w+' '+t,ord:0,ps:x}));if(left.length)gs.push({k:w+' (שונים)',ord:0.5,ps:left});continue}}
+  gs.push({k:w,ord:0,ps})}
+ gs.sort((a,b)=>b.ps.length-a.ps.length);if(gs.length>MAXG){gs.slice(MAXG).forEach(g=>rest.push(...g.ps));gs=gs.slice(0,MAXG)}
+ if(rest.length)gs.push({k:'עוד מוצרים',ord:1,ps:rest});
+ return gs.length<2?null:finishGroups(gs)}
 function render(){
  if(!DATA)return;
  $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}" style="--c:${DCOL[i]||'#047857'}">${DPH[i]?`<img src="${UPH(DPH[i],180)}" alt="" loading="lazy">`:''}<span>${esc(n)}</span></button>`).join('');
  const r=results();const qv=$('q').value.trim();
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
- $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">${qv?'לפי סוגים':'הכי נפוץ'}</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול ליחידה</button>`:'';
+ $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">${qv||sub>=0?'לפי סוגים':'הכי נפוץ'}</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול ליחידה</button>`:'';
  const chip=p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
   const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])}${house(p)?' <i class="hb">מותג הרשת</i>':''} <small>${m?'מ-'+nis(m)+(p[3]?' לק"ג':''):''}</small><span class="cn">${upTxt(p)?upTxt(p)+' · ':''}${n>1?'ב-'+n+' רשתות':'רק ב'+esc(CH[p[4].findIndex((v,i)=>v&&CH[i].ok)].n)}</span>${dealHtml(p)}`;
   return it?`<div class="chip in" style="--c:${DCOL[p[2]]||'#047857'}"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
    :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`};
- const G=qv&&sortBy==='pop'?groupsOf(r,qv):null;
+ const G=sortBy==='pop'?(qv?groupsOf(r,qv):dept>=0&&sub>=0?groupsSub(r):null):null;
  $('chips').innerHTML=(G?G.map(g=>{const op=OPENG.has(g.k),lst=op?g.ps:g.ps.slice(0,6);
    return`<h2 class="popt gh">${esc(g.k)}<small>${g.ps.length} מוצרים${g.lo?' · מ-'+nis(g.lo)+' '+unitName(g.kind):''}</small></h2>${lst.map(chip).join('')}${g.ps.length>6?`<button class="more gm" data-g="${esc(g.k)}">${op?'פחות':'הצג את כל '+g.ps.length}</button>`:''}`}).join('')
   :r.slice(0,shown).map(chip).join(''))
