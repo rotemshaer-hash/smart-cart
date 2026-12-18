@@ -124,7 +124,10 @@ def size_of(v):
     if v["weighted"]:
         return [1.0, "kg"]
     # 1. מהשם (כולל מארזים כמו 6*1.5 ליטר)
-    m = _SZ.search(v["name"])
+    # "יוגורט חלבון 25 גרם": זו כמות החלבון, לא גודל האריזה
+    nm = v["name"]
+    m = next((x for x in _SZ.finditer(nm)
+              if not re.search(r"חלבון\s*$", nm[:x.start()]) and not re.match(r"\s*חלבון", nm[x.end():])), None)
     if m:
         cnt = float(m.group(1)) if m.group(1) else 1.0
         kind, mul = _conv(m.group(3))
@@ -317,6 +320,11 @@ def build_region(reg, report):
 
     for pid, v in products.items():
         v["sz"] = 0
+        # קודם לפי השם שמוצג באפליקציה, כדי שהיחידה (ליטר / ק"ג) תתאים למה שכתוב
+        z = size_of({"name": v["name"], "weighted": v["w"] != 0})
+        if z:
+            v["sz"] = z
+            continue
         for i, code in enumerate(v["chain_code"]):
             if code and code in prices[i]:
                 z = size_of(prices[i][code] if v["w"] == 0 else {**prices[i][code], "weighted": True})
