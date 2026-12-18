@@ -1,80 +1,80 @@
-Logger       2026-12-17 10:36:47,080 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260823-053938.GZ, downloaded=False
-Logger       2026-12-17 10:36:47,080 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260823-053938.GZ
-Logger       2026-12-17 10:36:47,103 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260824-053733.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260824-053733.GZ
-Logger       2026-12-17 10:36:47,103 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260824-053733.GZ, downloaded=False
-Logger       2026-12-17 10:36:47,103 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:19,984 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260824-053733.GZ, downloaded=False
+Logger       2026-12-18 07:06:19,984 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260824-053733.GZ
-Logger       2026-12-17 10:36:47,760 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260822-054011.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260822-054011.GZ
-Logger       2026-12-17 10:36:47,760 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260822-054011.GZ, downloaded=False
-Logger       2026-12-17 10:36:47,760 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:20,110 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260823-053938.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260823-053938.GZ
+Logger       2026-12-18 07:06:20,110 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260823-053938.GZ, downloaded=False
+Logger       2026-12-18 07:06:20,110 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260823-053938.GZ
+Logger       2026-12-18 07:06:20,155 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260822-054011.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260822-054011.GZ
+Logger       2026-12-18 07:06:20,155 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260822-054011.GZ, downloaded=False
+Logger       2026-12-18 07:06:20,155 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260822-054011.GZ
-Logger       2026-12-17 10:36:48,128 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260821-054121.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260821-054121.GZ
-Logger       2026-12-17 10:36:48,128 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260821-054121.GZ, downloaded=False
-Logger       2026-12-17 10:36:48,128 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:20,726 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260821-054121.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260821-054121.GZ
+Logger       2026-12-18 07:06:20,726 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260821-054121.GZ, downloaded=False
+Logger       2026-12-18 07:06:20,726 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260821-054121.GZ
-Logger       2026-12-17 10:36:48,288 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260820-052823.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260820-052823.GZ
-Logger       2026-12-17 10:36:48,288 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260820-052823.GZ, downloaded=False
-Logger       2026-12-17 10:36:48,288 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:21,513 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260820-052823.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260820-052823.GZ
+Logger       2026-12-18 07:06:21,513 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260820-052823.GZ, downloaded=False
+Logger       2026-12-18 07:06:21,513 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260820-052823.GZ
-Logger       2026-12-17 10:36:49,166 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260819-052800.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260819-052800.GZ
-Logger       2026-12-17 10:36:49,166 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260819-052800.GZ, downloaded=False
-Logger       2026-12-17 10:36:49,166 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:22,314 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260819-052800.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260819-052800.GZ
+Logger       2026-12-18 07:06:22,314 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260819-052800.GZ, downloaded=False
+Logger       2026-12-18 07:06:22,314 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260819-052800.GZ
-Logger       2026-12-17 10:36:49,193 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260818-052932.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260818-052932.GZ
-Logger       2026-12-17 10:36:49,193 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260818-052932.GZ, downloaded=False
-Logger       2026-12-17 10:36:49,193 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260818-052932.GZ
-Logger       2026-12-17 10:36:49,998 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260817-052413.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260817-052413.GZ
-Logger       2026-12-17 10:36:49,998 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260817-052413.GZ, downloaded=False
-Logger       2026-12-17 10:36:49,998 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:22,335 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260817-052413.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260817-052413.GZ
+Logger       2026-12-18 07:06:22,335 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260817-052413.GZ, downloaded=False
+Logger       2026-12-18 07:06:22,335 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260817-052413.GZ
-Logger       2026-12-17 10:36:50,068 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260816-052712.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260816-052712.GZ
-Logger       2026-12-17 10:36:50,068 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260816-052712.GZ, downloaded=False
-Logger       2026-12-17 10:36:50,068 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:22,407 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260818-052932.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260818-052932.GZ
+Logger       2026-12-18 07:06:22,407 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260818-052932.GZ, downloaded=False
+Logger       2026-12-18 07:06:22,407 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260818-052932.GZ
+Logger       2026-12-18 07:06:22,849 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260816-052712.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260816-052712.GZ
+Logger       2026-12-18 07:06:22,849 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260816-052712.GZ, downloaded=False
+Logger       2026-12-18 07:06:22,849 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260816-052712.GZ
-Logger       2026-12-17 10:36:50,414 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260815-052720.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260815-052720.GZ
-Logger       2026-12-17 10:36:50,414 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260815-052720.GZ, downloaded=False
-Logger       2026-12-17 10:36:50,414 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:23,709 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260815-052720.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260815-052720.GZ
+Logger       2026-12-18 07:06:23,709 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260815-052720.GZ, downloaded=False
+Logger       2026-12-18 07:06:23,709 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260815-052720.GZ
-Logger       2026-12-17 10:36:51,164 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260813-052241.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260813-052241.GZ
-Logger       2026-12-17 10:36:51,164 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260813-052241.GZ, downloaded=False
-Logger       2026-12-17 10:36:51,164 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:24,418 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260813-052241.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260813-052241.GZ
+Logger       2026-12-18 07:06:24,418 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260813-052241.GZ, downloaded=False
+Logger       2026-12-18 07:06:24,418 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260813-052241.GZ
-Logger       2026-12-17 10:36:52,015 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260812-052316.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260812-052316.GZ
-Logger       2026-12-17 10:36:52,015 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260812-052316.GZ, downloaded=False
-Logger       2026-12-17 10:36:52,015 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260812-052316.GZ
-Logger       2026-12-17 10:36:52,135 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260814-052410.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260814-052410.GZ
-Logger       2026-12-17 10:36:52,135 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260814-052410.GZ, downloaded=False
-Logger       2026-12-17 10:36:52,135 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-18 07:06:24,424 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260814-052410.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260814-052410.GZ
+Logger       2026-12-18 07:06:24,424 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260814-052410.GZ, downloaded=False
+Logger       2026-12-18 07:06:24,424 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260814-052410.GZ
-Logger       2026-12-17 10:37:48,594 WARNING  [asyncio_5] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-001-047-20260925-040228.GZ: received 106496 of 276234 bytes
-Logger       2026-12-17 10:37:48,673 WARNING  [asyncio_7] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-001-047-20260924-050217.GZ: received 114688 of 276083 bytes
-Logger       2026-12-17 10:37:48,726 WARNING  [asyncio_2] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-001-047-20260923-035910.GZ: received 16384 of 274426 bytes
+Logger       2026-12-18 07:06:24,501 WARNING  [MainThread] logger.py:warning Error downloading http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260812-052316.GZ: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260812-052316.GZ
+Logger       2026-12-18 07:06:24,501 ERROR    [MainThread] logger.py:error Error processing http://supersapir.binaprojects.com//Download.aspx?FileNm=PriceFull7290058156016-008-048-20260812-052316.GZ, downloaded=False
+Logger       2026-12-18 07:06:24,501 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://supersapir.binaprojects.com/Download/PriceFull7290058156016-008-048-20260812-052316.GZ
+Logger       2026-12-18 07:06:30,162 WARNING  [asyncio_7] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-003-051-20261201-053236.GZ: received 8192 of 304018 bytes
+Logger       2026-12-18 07:06:30,390 WARNING  [asyncio_3] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-003-051-20261130-053045.GZ: received 16384 of 302970 bytes
+Logger       2026-12-18 07:06:30,522 WARNING  [asyncio_0] logger.py:warning download deadline of 1200 s exceeded for https://supersapir.binaprojects.com/Download/PriceFull7290058156016-003-051-20261202-053629.GZ: received 73728 of 292915 bytes
