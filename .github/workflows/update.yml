@@ -47,13 +47,17 @@ jobs:
           python pipeline/merge_israel.py /tmp/il.tgz /tmp/stamp.txt
         env:
           IL_URL: http://129.159.136.29:8080
+      - name: איתור סניפים לפי רחוב
+        run: cd pipeline && python geocode.py
+        timeout-minutes: 20
+        continue-on-error: true
       - name: בניית קובץ הנתונים לאפליקציה
         run: cd pipeline && python build.py
       - name: שמירה
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A docs/br; git add docs/stores.json docs/data-*.json docs/hist-*.json docs/regions.json docs/fetch-report.json docs/debug-promos.json docs/debug || true
+          git add -A docs/br; git add docs/stores.json docs/data-*.json docs/hist-*.json docs/regions.json docs/fetch-report.json docs/debug-promos.json docs/debug || true; git add pipeline/geocache.json 2>/dev/null || true
           git commit -m "עדכון מחירים $(date +%F)" || echo "אין שינוי"
           # אם main התקדם בזמן הריצה: מושכים עם autostash ומנסים שוב, ולא מפילים את הפרסום
           for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push && break; sleep 5; done || echo "push failed"

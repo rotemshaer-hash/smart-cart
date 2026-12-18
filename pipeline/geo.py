@@ -67,4 +67,24 @@ def locate(store, codes):
     if not c:
         return None
     lat, lon, _ = CITIES[c]
+    # מיקום מדויק לפי רחוב, אם כבר אותר (geocode.py), ורק אם הוא באמת באותה עיר
+    hit = STREET.get(street_key(c, store.get("address", "")))
+    if hit and abs(hit[0] - lat) < 0.2 and abs(hit[1] - lon) < 0.2:
+        return c, hit[0], hit[1]
     return c, lat, lon
+
+
+STREET_P = os.path.join(HERE, "geocache.json")
+STREET = json.load(open(STREET_P, encoding="utf-8")) if os.path.exists(STREET_P) else {}
+
+
+def clean_addr(a):
+    """כתובת בלי שם העיר ובלי 'ישראל', בלי סוגריים ומספרי סניף."""
+    a = re.sub(r"\(.*?\)", " ", str(a or ""))
+    a = re.sub(r",?\s*ישראל\s*$", "", a)
+    a = a.split(",")[0]
+    return re.sub(r"\s+", " ", a).strip()
+
+
+def street_key(city, addr):
+    return city + "|" + clean_addr(addr)

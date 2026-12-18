@@ -382,10 +382,11 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 </div></header>
 <main><section class="add">
 <button class="pbtn gps" id="gps">📡 השתמש במיקום שלי עכשיו</button>
-<p class="note" style="text-align:center">או כתוב את העיר:</p>
-<form class="search" id="hf"><input id="homeCity" list="cityList" placeholder="למשל: חולון" autocomplete="off" aria-label="עיר"><button>שמור</button></form>
+<p class="note" style="text-align:center">או כתוב רחוב ועיר (או רק עיר):</p>
+<form class="search" id="hf"><input id="homeCity" list="cityList" placeholder="למשל: הרצל 20, תל אביב" autocomplete="off" aria-label="רחוב ועיר"><button>שמור</button></form>
 <datalist id="cityList"></datalist>
 <p class="note" id="homeMsg"></p>
+<p class="note" style="opacity:.7">כתובת שכתבת נבדקת במפה של OpenStreetMap כדי למצוא את הנקודה, ונשמרת רק בטלפון שלך.</p>
 </section></main>
 </div>
 <div class="toast hide" id="toast"><span id="toastT"></span><button id="undo">בטל</button></div>
@@ -559,7 +560,7 @@ function line(i,p,qty,reg){reg=reg===undefined?p[4][i]:reg;if(!reg)return null;l
  return{reg,cost,full:qty*reg,pm,note}}
 // מרחק בק"מ
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
-const kmTxt=v=>v<1?'פחות מ-1 ק"מ':Math.round(v)+' ק"מ';
+const kmTxt=v=>v<1?Math.max(200,Math.round(v*10)*100)+' מטר':v<10?v.toFixed(1)+' ק"מ':Math.round(v)+' ק"מ';
 let HOME=null,STORES=null,thr=20;
 try{HOME=JSON.parse(localStorage.getItem('sc2-home')||'null');thr=+(localStorage.getItem('sc2-thr')||20)}catch(e){}
 function nearestStore(k){if(!HOME||!STORES)return null;const c=STORES.chains.find(x=>x.k===k);if(!c)return null;let best=null;
@@ -705,12 +706,18 @@ document.addEventListener('change',e=>{if(e.target.id==='thr'){thr=Math.max(0,+e
 $('gps').onclick=()=>{if(!navigator.geolocation){$('homeMsg').textContent='הטלפון לא מאפשר מיקום. כתוב את העיר.';return}
  $('homeMsg').textContent='מאתר מיקום…';
  navigator.geolocation.getCurrentPosition(p=>{const lat=p.coords.latitude,lon=p.coords.longitude;let label='המיקום שלי';
-  if(STORES){let best=null;STORES.chains.forEach(c=>c.s.forEach(s=>{const d=km(lat,lon,s[4],s[5]);if(!best||d<best.d)best={d,c:s[2]}}));if(best)label=best.c}
-  setHome({lat,lon,label})},()=>{$('homeMsg').textContent='לא קיבלתי מיקום. אפשר לכתוב את העיר.'},{timeout:15000})};
-$('hf').addEventListener('submit',e=>{e.preventDefault();const v=$('homeCity').value.trim();if(!v||!STORES)return;
- let hit=null;STORES.chains.forEach(c=>c.s.forEach(s=>{if(!hit&&(s[2]===v||s[2].includes(v)||v.includes(s[2])))hit=s}));
- if(!hit){$('homeMsg').textContent='לא מצאתי עיר כזאת עם סניפים. נסה עיר קרובה.';return}
- setHome({lat:hit[4],lon:hit[5],label:hit[2]})});
+  if(STORES){let best=null;STORES.chains.forEach(c=>c.s.forEach(s=>{const d=km(lat,lon,s[4],s[5]);if(!best||d<best.d)best={d,c:s[2]}}));if(best)label='המיקום שלי · '+best.c}
+  setHome({lat,lon,label,exact:1})},()=>{$('homeMsg').textContent='לא קיבלתי מיקום. אפשר לכתוב את העיר.'},{timeout:15000})};
+$('hf').addEventListener('submit',async e=>{e.preventDefault();const v=$('homeCity').value.trim();if(!v||!STORES)return;
+ const cityHit=t=>{let h=null;STORES.chains.forEach(c=>c.s.forEach(s=>{if(!h&&(s[2]===t||s[2].includes(t)||t.includes(s[2])))h=s}));return h};
+ const cities=new Set(STORES.chains.flatMap(c=>c.s.map(s=>s[2])));
+ // רק עיר: מרכז העיר. רחוב ועיר: המיקום המדויק, דרך המפה של OpenStreetMap
+ if(cities.has(v)){const h=cityHit(v);setHome({lat:h[4],lon:h[5],label:h[2]});return}
+ $('homeMsg').textContent='מחפש את הכתובת…';
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:v,format:'jsonv2',countrycodes:'il',limit:'1','accept-language':'he'}));
+  const d=await r.json();if(d&&d[0]){setHome({lat:+d[0].lat,lon:+d[0].lon,label:v,exact:1});return}}catch(err){}
+ const h=cityHit(v);if(h){setHome({lat:h[4],lon:h[5],label:h[2]});return}
+ $('homeMsg').textContent='לא מצאתי את הכתובת. נסה לכתוב: רחוב ומספר, עיר.'});
 $('cartBtn').onclick=()=>{view('cart');render()};
 $('undo').onclick=()=>{if(undoIt&&!items.some(x=>x.id===undoIt.id)){items.push(undoIt);save();render()}$('toast').classList.add('hide')};
 $('more').onclick=()=>{shown+=60;render()};
