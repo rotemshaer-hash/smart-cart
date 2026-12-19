@@ -1,6 +1,6 @@
-Logger       2026-12-18 00:02:08,836 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=85,when_date=None
-Logger       2026-12-18 00:02:08,911 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=64,when_date=None
-Logger       2026-12-18 00:02:08,949 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=422,when_date=None
-Logger       2026-12-18 00:02:09,028 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=91,when_date=None
-Logger       2026-12-18 00:02:09,097 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=140,when_date=None
-Logger       2026-12-18 00:02:09,139 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=117,when_date=None
+Logger       2026-12-19 03:00:09,864 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=85,when_date=None
+Logger       2026-12-19 03:00:09,904 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=64,when_date=None
+Logger       2026-12-19 03:00:09,941 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=422,when_date=None
+Logger       2026-12-19 03:00:09,982 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=91,when_date=None
+Logger       2026-12-19 03:00:10,025 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=140,when_date=None
+Logger       2026-12-19 03:00:10,072 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=117,when_date=None

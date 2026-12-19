@@ -1,2 +1,5 @@
-Logger       2026-12-18 00:02:28,072 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PROMO_FULL_FILE'],limit=None,store_id=202,when_date=None
-Logger       2026-12-18 00:23:59,893 WARNING  [asyncio_0] logger.py:warning download deadline of 1200 s exceeded for https://hazihinamprod01.blob.core.windows.net/regulatories/PriceFull7290700100008-000-203-20261218-002121.gz: received 1032192 of 1045670 bytes
+Logger       2026-12-19 03:00:23,532 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=202,when_date=None
+Logger       2026-12-19 03:00:32,317 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=201,when_date=None
+Logger       2026-12-19 03:00:32,381 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=201,when_date=None
+Logger       2026-12-19 03:00:38,989 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=210,when_date=None
+Logger       2026-12-19 03:00:40,159 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=203,when_date=None

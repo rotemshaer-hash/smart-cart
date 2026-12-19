@@ -765,7 +765,7 @@
               <RewardType>10</RewardType>
               <MinQty>2</MinQty>
               <MaxQty/>
-              <DiscountRate>32.43</DiscountRate>
+              <DiscountRate>21.38</DiscountRate>
               <DiscountedPrice>25.00</DiscountedPrice>
               <DiscountedPricePerMida>0.017</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
@@ -776,7 +776,7 @@
               <RewardType>10</RewardType>
               <MinQty>2</MinQty>
               <MaxQty/>
-              <DiscountRate>32.43</DiscountRate>
+              <DiscountRate>21.38</DiscountRate>
               <DiscountedPrice>25.00</DiscountedPrice>
               <DiscountedPricePerMida>0.017</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
@@ -2308,7 +2308,7 @@
               <RewardType>3</RewardType>
               <MinQty>0.010</MinQty>
               <MaxQty/>
-              <DiscountRate>43.48</DiscountRate>
+              <DiscountRate>13.78</DiscountRate>
               <DiscountedPrice>16.90</DiscountedPrice>
               <DiscountedPricePerMida>16.900</DiscountedPricePerMida>
               <bIsWeighted>1</bIsWeighted>
@@ -5837,7 +5837,7 @@
               <RewardType>3</RewardType>
               <MinQty>1</MinQty>
               <MaxQty/>
-              <DiscountRate>20.02</DiscountRate>
+              <DiscountRate>11.12</DiscountRate>
               <DiscountedPrice>79.90</DiscountedPrice>
               <DiscountedPricePerMida>79.900</DiscountedPricePerMida>
               <bIsWeighted>0</bIsWeighted>
