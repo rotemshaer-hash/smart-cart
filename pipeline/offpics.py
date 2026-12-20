@@ -103,6 +103,47 @@ def bulk(cache, pop, names):
     print(f"pics bulk: {seen} Israeli products in the database, {hit} pictures matched", flush=True)
 
 
+def export(cache, pop, names):
+    """פעם בשבוע: הקובץ המלא של כל המאגר (בערך 1GB דחוס), ומחפשים בו בבת אחת את כל הברקודים שלנו.
+    בלי מגבלת בקשות ובלי לחכות שבועות. גם למאגרי הטיפוח ומוצרי הבית."""
+    import csv, gzip, io, sys
+    meta_p = os.path.join(HERE, "offpics-export.txt")
+    last = float(open(meta_p).read().strip() or 0) if os.path.exists(meta_p) else 0
+    if time.time() - last < 6 * 86400:
+        return
+    csv.field_size_limit(sys.maxsize)
+    want = {c.lstrip("0"): c for c in pop}
+    hit = 0
+    for mark, url in (("", "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz"),
+                      ("b:", "https://static.openbeautyfacts.org/data/en.openbeautyfacts.org.products.csv"),
+                      ("p:", "https://static.openproductsfacts.org/data/en.openproductsfacts.org.products.csv")):
+        pre = DBS[mark][1]
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120)
+            raw = gzip.GzipFile(fileobj=r) if url.endswith(".gz") else r
+            rd = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8", errors="replace", newline=""), delimiter="\t")
+            n = 0
+            for row in rd:
+                code = want.get(str(row.get("code", "")).lstrip("0"))
+                if not code or cache.get(code):
+                    continue
+                img = row.get("image_url") or ""
+                if not img.startswith(pre):
+                    continue
+                he = " ".join(row.get(k) or "" for k in ("product_name", "generic_name", "brands"))
+                if re.search(r"[א-ת]", he) and not (words(names[code]) & words(he)):
+                    continue  # שם בעברית שלא דומה בכלל: כנראה ברקוד של מוצר אחר
+                cache[code] = mark + img[len(pre):]
+                n += 1
+            hit += n
+            print(f"pics export {mark or 'food'}: {n} new pictures", flush=True)
+        except Exception as e:
+            print("pics export error:", url, type(e).__name__, e, flush=True)
+            return
+    open(meta_p, "w").write(str(time.time()))
+    print(f"pics export: {hit} new pictures in total", flush=True)
+
+
 def main():
     pop, names, depts = {}, {}, {}
     for f in glob.glob(os.path.join(ROOT, "docs", "data-*.json")):
@@ -117,6 +158,7 @@ def main():
     if cache.get("_v") != VERSION:  # כללים חדשים: מה שנשאר בלי תמונה נבדק שוב
         cache = {k: v.replace(".200.jpg", ".400.jpg") for k, v in cache.items() if v and not k.startswith("_")}
         cache["_v"] = VERSION
+    export(cache, pop, names)
     bulk(cache, pop, names)
     todo = sorted((c for c in pop if c not in cache), key=lambda c: -pop[c])
     print(f"pics: {len(cache)} checked, {len(todo)} to check", flush=True)
