@@ -5,330 +5,328 @@
   <BikoretNo>7</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2026-04-07T14:52:43.000</PriceUpdateTime>
-      <ItemCode>3014409005471</ItemCode>
-      <LastSaleDateTime>2026-12-14T15:26:44.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230333</ItemCode>
+      <LastSaleDateTime>2026-12-13T09:17:34.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>פסטיס פרדו 1לי</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>צרפת</ManufactureCountry>
-      <ManufactureItemDescription>פסטיס פרדו 1לי</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>101.00</ItemPrice>
-      <UnitOfMeasurePrice>101.00</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-04-01T11:28:43.000</PriceUpdateTime>
-      <ItemCode>7290002881278</ItemCode>
-      <LastSaleDateTime>2026-12-18T10:01:56.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>ליפתן חצאי אפרסקים ת</ItemName>
-      <ManufactureName>תומר</ManufactureName>
-      <ManufactureCountry>סרביה</ManufactureCountry>
-      <ManufactureItemDescription>ליפתן חצאי אפרסקים ת</ManufactureItemDescription>
+      <ItemName>מקלות בורקס פילו תפו</ItemName>
+      <ManufactureName>נטו מלינדה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מקלות בורקס פילו תפו</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>470.00</Quantity>
+      <Quantity>600.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>9.90</ItemPrice>
-      <UnitOfMeasurePrice>2.11</UnitOfMeasurePrice>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-08-04T13:30:24.000</PriceUpdateTime>
-      <ItemCode>721688438748</ItemCode>
-      <LastSaleDateTime>2026-12-18T11:25:53.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230340</ItemCode>
+      <LastSaleDateTime>2026-12-13T09:17:34.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>במיה קפוא 1 ק"ג</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>מצרים</ManufactureCountry>
-      <ManufactureItemDescription>במיה קפוא 1 ק"ג</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>קילוגרם </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>7.90</ItemPrice>
-      <UnitOfMeasurePrice>7.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-06-28T10:33:29.000</PriceUpdateTime>
-      <ItemCode>7290015745482</ItemCode>
-      <LastSaleDateTime>2026-09-25T14:51:21.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>כיסא ים כתום</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>כיסא ים כתום</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>19.90</ItemPrice>
-      <UnitOfMeasurePrice>19.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-02-05T07:45:59.000</PriceUpdateTime>
-      <ItemCode>7290018394335</ItemCode>
-      <LastSaleDateTime>2026-12-18T12:52:18.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>בייבי ברוקולי חוות ת</ItemName>
-      <ManufactureName>חוות פטריות תקוע</ManufactureName>
+      <ItemName>מקלות בורקס פילו תרד</ItemName>
+      <ManufactureName>נטו מלינדה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>בייבי ברוקולי חוות ת</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>13.90</ItemPrice>
-      <UnitOfMeasurePrice>13.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-11-03T14:12:23.000</PriceUpdateTime>
-      <ItemCode>7290019153504</ItemCode>
-      <LastSaleDateTime>2026-12-18T14:05:59.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>סודה מי עדן שישייה 1</ItemName>
-      <ManufactureName>מי</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>סודה מי עדן שישייה 1</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
-      <Quantity>9.00</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>16.90</ItemPrice>
-      <UnitOfMeasurePrice>1.88</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-06-17T07:21:27.000</PriceUpdateTime>
-      <ItemCode>7290018711286</ItemCode>
-      <LastSaleDateTime>2026-12-16T18:51:17.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מרק בטעם עוף רמי לוי</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מרק בטעם עוף רמי לוי</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>קילוגרם </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>11.90</ItemPrice>
-      <UnitOfMeasurePrice>11.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-03-02T12:34:46.000</PriceUpdateTime>
-      <ItemCode>3073781190595</ItemCode>
-      <LastSaleDateTime>2026-12-18T13:17:37.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>גבינה לואשקירי 240גר</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>צרפת</ManufactureCountry>
-      <ManufactureItemDescription>גבינה לואשקירי 240גר</ManufactureItemDescription>
+      <ManufactureItemDescription>מקלות בורקס פילו תרד</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>240.00</Quantity>
+      <Quantity>600.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>26.90</ItemPrice>
-      <UnitOfMeasurePrice>11.21</UnitOfMeasurePrice>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-04-27T08:40:36.000</PriceUpdateTime>
-      <ItemCode>7290014581050</ItemCode>
-      <LastSaleDateTime>2026-10-13T13:57:16.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230357</ItemCode>
+      <LastSaleDateTime>2026-12-09T18:21:43.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>מנגל נירוסטה ענק</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>מנגל נירוסטה ענק</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>79.90</ItemPrice>
-      <UnitOfMeasurePrice>79.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-04-03T08:27:53.000</PriceUpdateTime>
-      <ItemCode>5054563124272</ItemCode>
-      <LastSaleDateTime>2026-12-15T20:18:25.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מברשות א.פרש*3</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>הודו</ManufactureCountry>
-      <ManufactureItemDescription>מברשות א.פרש*3</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>12.80</ItemPrice>
-      <UnitOfMeasurePrice>12.80</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-05-13T10:17:15.000</PriceUpdateTime>
-      <ItemCode>7290121042536</ItemCode>
-      <LastSaleDateTime>2026-11-22T10:53:20.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>קופסה אקריליק מעושן</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>קופסה אקריליק מעושן</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>25.90</ItemPrice>
-      <UnitOfMeasurePrice>25.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-02-18T09:59:36.000</PriceUpdateTime>
-      <ItemCode>3046920110341</ItemCode>
-      <LastSaleDateTime>2026-12-14T18:59:41.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>לינדט אקסלנס אורנג'</ItemName>
-      <ManufactureName>לינדט</ManufactureName>
-      <ManufactureCountry>צרפת</ManufactureCountry>
-      <ManufactureItemDescription>לינדט אקסלנס אורנג'</ManufactureItemDescription>
+      <ItemName>מקלות בורקס פילו גבי</ItemName>
+      <ManufactureName>נטו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מקלות בורקס פילו גבי</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>50.00</Quantity>
+      <Quantity>600.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>22.70</ItemPrice>
-      <UnitOfMeasurePrice>45.40</UnitOfMeasurePrice>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-13T11:08:17.000</PriceUpdateTime>
-      <ItemCode>884400187178</ItemCode>
-      <LastSaleDateTime>2026-12-18T12:02:06.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230364</ItemCode>
+      <LastSaleDateTime>2026-12-15T20:23:19.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>אוכמניות 125 גרם</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>פרו</ManufactureCountry>
-      <ManufactureItemDescription>אוכמניות 125 גרם</ManufactureItemDescription>
+      <ItemName>מקלות בורקס פילו צרפ</ItemName>
+      <ManufactureName>נטו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מקלות בורקס פילו צרפ</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>125.00</Quantity>
+      <Quantity>600.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230371</ItemCode>
+      <LastSaleDateTime>2026-12-17T15:48:17.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מקלות בורקס פילו פיצ</ItemName>
+      <ManufactureName>נטו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מקלות בורקס פילו פיצ</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>600.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-04-07T14:49:43.000</PriceUpdateTime>
+      <ItemCode>7290004230944</ItemCode>
+      <LastSaleDateTime>2026-12-17T14:24:55.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מקלות בורקס פילו 600</ItemName>
+      <ManufactureName>שלושת האופים</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מקלות בורקס פילו 600</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>600.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>2.80</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-03-17T14:11:55.000</PriceUpdateTime>
+      <ItemCode>7290004323882</ItemCode>
+      <LastSaleDateTime>2026-12-03T16:51:25.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>הודו אדום טחון 500 ג</ItemName>
+      <ManufactureName>טיבון ויל</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>הודו אדום טחון 500 ג</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>500.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>14.90</ItemPrice>
-      <UnitOfMeasurePrice>11.92</UnitOfMeasurePrice>
+      <UnitOfMeasurePrice>2.98</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-11-26T12:19:39.000</PriceUpdateTime>
-      <ItemCode>721688438397</ItemCode>
-      <LastSaleDateTime>2026-12-18T09:38:51.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-12-21T07:10:14.000</PriceUpdateTime>
+      <ItemCode>7290004324605</ItemCode>
+      <LastSaleDateTime>2026-12-17T15:00:34.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>גרעיני תירס 800 ג</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>פולין</ManufactureCountry>
-      <ManufactureItemDescription>גרעיני תירס 800 ג</ManufactureItemDescription>
+      <ItemName>גבינה מותכת למריחה ב</ItemName>
+      <ManufactureName>מון בלאן</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>גבינה מותכת למריחה ב</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>800.00</Quantity>
+      <Quantity>120.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>11.90</ItemPrice>
+      <UnitOfMeasurePrice>9.92</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-06-10T09:29:35.000</PriceUpdateTime>
+      <ItemCode>7290004324858</ItemCode>
+      <LastSaleDateTime>2026-12-18T12:25:25.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>קבב כבש טיבון ויל 50</ItemName>
+      <ManufactureName>טיבון ויל</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>קבב כבש טיבון ויל 50</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>500.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>21.90</ItemPrice>
+      <UnitOfMeasurePrice>4.38</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:33:57.000</PriceUpdateTime>
+      <ItemCode>7290005938238</ItemCode>
+      <LastSaleDateTime>2026-12-17T13:51:08.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב צ'ימיצ'ורי פרסק</ItemName>
+      <ManufactureName>פרסקו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>רוטב צ'ימיצ'ורי פרסק</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>220.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>8.14</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:33:57.000</PriceUpdateTime>
+      <ItemCode>7290005938245</ItemCode>
+      <LastSaleDateTime>2026-12-18T08:24:16.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ממרח פסטו קלאסי פרסק</ItemName>
+      <ManufactureName>פרסקו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>ממרח פסטו קלאסי פרסק</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>220.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>8.14</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:33:57.000</PriceUpdateTime>
+      <ItemCode>7290005938603</ItemCode>
+      <LastSaleDateTime>2026-12-17T20:35:56.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טפנד זיתים שחורים 22</ItemName>
+      <ManufactureName>נטו מלינדה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>טפנד זיתים שחורים 22</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>220.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>8.14</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:33:57.000</PriceUpdateTime>
+      <ItemCode>7290005938610</ItemCode>
+      <LastSaleDateTime>2026-12-15T21:45:58.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>טפנד זיתים ירוקים 22</ItemName>
+      <ManufactureName>נטו מלינדה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>טפנד זיתים ירוקים 22</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>220.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>8.14</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:33:57.000</PriceUpdateTime>
+      <ItemCode>7290005938627</ItemCode>
+      <LastSaleDateTime>2026-12-17T21:41:45.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>ממרח עגבניות מיובשות</ItemName>
+      <ManufactureName>פרסקו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>ממרח עגבניות מיובשות</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>220.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>8.14</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-04-21T09:46:25.000</PriceUpdateTime>
+      <ItemCode>7290008333115</ItemCode>
+      <LastSaleDateTime>2026-12-18T11:38:15.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבקת גלטין טהור נטו</ItemName>
+      <ManufactureName>ויליגר</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>אבקת גלטין טהור נטו</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>28.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>9.90</ItemPrice>
-      <UnitOfMeasurePrice>1.24</UnitOfMeasurePrice>
+      <UnitOfMeasurePrice>35.36</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-10-04T13:04:18.000</PriceUpdateTime>
-      <ItemCode>7290020238030</ItemCode>
-      <LastSaleDateTime>2026-12-18T10:40:06.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-04-07T14:49:47.000</PriceUpdateTime>
+      <ItemCode>7290008343466</ItemCode>
+      <LastSaleDateTime>2026-12-18T13:00:01.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>קינואה 1 ק"ג רמי לוי</ItemName>
-      <ManufactureName>מיה</ManufactureName>
+      <ItemName>בצק פילו שלושת האופי</ItemName>
+      <ManufactureName>שלושת האופים</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>קינואה 1 ק"ג רמי לוי</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>קילוגרם </UnitOfMeasure>
+      <ManufactureItemDescription>בצק פילו שלושת האופי</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>500.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>22.90</ItemPrice>
-      <UnitOfMeasurePrice>22.90</UnitOfMeasurePrice>
+      <ItemPrice>16.80</ItemPrice>
+      <UnitOfMeasurePrice>3.36</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-09-29T09:49:39.000</PriceUpdateTime>
-      <ItemCode>9780201370133</ItemCode>
-      <LastSaleDateTime>2026-10-19T12:33:40.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-05-05T14:40:09.000</PriceUpdateTime>
+      <ItemCode>7290008343503</ItemCode>
+      <LastSaleDateTime>2026-12-17T17:54:30.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>שואב שוטף NEOVIX NV-</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>שואב שוטף NEOVIX NV-</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>499.90</ItemPrice>
-      <UnitOfMeasurePrice>499.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-09-09T14:09:37.000</PriceUpdateTime>
-      <ItemCode>7290119422227</ItemCode>
-      <LastSaleDateTime>2026-12-09T18:30:42.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פלפל אנגלי שלם 25 גר</ItemName>
-      <ManufactureName>א.ל ייצור ושיווק תבל</ManufactureName>
+      <ItemName>ג'חנון אפוי למיקרוגל</ItemName>
+      <ManufactureName>שלושת האופים</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>פלפל אנגלי שלם 25 גר</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <ManufactureItemDescription>ג'חנון אפוי למיקרוגל</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>650.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>10.80</ItemPrice>
-      <UnitOfMeasurePrice>10.80</UnitOfMeasurePrice>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>2.75</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-09-04T12:32:44.000</PriceUpdateTime>
-      <ItemCode>6971212230339</ItemCode>
-      <LastSaleDateTime>2026-10-01T22:38:50.000</LastSaleDateTime>
-      <Ite
+      <PriceUpdateTime>2026-04-07T14:49:47.000</PriceUpdateTime>
+      <ItemCode>7290008343510</ItemCode

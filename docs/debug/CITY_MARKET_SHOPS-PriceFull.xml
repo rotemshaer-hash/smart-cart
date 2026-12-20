@@ -1,0 +1,324 @@
+﻿<Root>
+    <ChainId>7290000000003</ChainId>
+    <SubChainId>001</SubChainId>
+    <StoreId>015</StoreId>
+    <BikoretNo>4</BikoretNo>
+    <Items Count="33511">
+        <Item>
+            <PriceUpdateDate>2022-12-08 06:29</PriceUpdateDate>
+            <ItemCode>1</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>פריט כללי</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>פריט כללי</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>9.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-06 17:17</PriceUpdateDate>
+            <ItemCode>2</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>שקיל כללי</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>שקיל כללי</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>1</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>0.00</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 10:37</PriceUpdateDate>
+            <ItemCode>3</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>ליפטון  קינמון מתובל</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>ליפטון  קינמון מתובל</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>15.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:14</PriceUpdateDate>
+            <ItemCode>4</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגה אנגלית אחווה </ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגה אנגלית אחווה </ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>9.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:15</PriceUpdateDate>
+            <ItemCode>5</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגת שוקולד ציפס אחווה </ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגת שוקולד ציפס אחווה </ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>9.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:15</PriceUpdateDate>
+            <ItemCode>6</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגת שמרים שוקוד אחווה</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגת שמרים שוקוד אחווה</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>12.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:17</PriceUpdateDate>
+            <ItemCode>7</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגת בראוניז שוקולד מריר</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגת בראוניז שוקולד מריר</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>18.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:18</PriceUpdateDate>
+            <ItemCode>8</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגה לחמי שמרים שוקולד</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגה לחמי שמרים שוקולד</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:19</PriceUpdateDate>
+            <ItemCode>9</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגה לחמי שמרים טריפל שוקולד</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגה לחמי שמרים טריפל שוקולד</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 12:19</PriceUpdateDate>
+            <ItemCode>10</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגה לחמי בראוניז</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגה לחמי בראוניז</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 14:01</PriceUpdateDate>
+            <ItemCode>11</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגת הבית בראוניס פאדג אוסם</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגת הבית בראוניס פאדג אוסם</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 14:02</PriceUpdateDate>
+            <ItemCode>12</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגת הבית שוקו פירורים אוסם</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגת הבית שוקו פירורים אוסם</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 14:03</PriceUpdateDate>
+            <ItemCode>13</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגיות סנדוויץ בטעם תות שדה </ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגיות סנדוויץ בטעם תות שדה </ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>3.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-07 14:04</PriceUpdateDate>
+            <ItemCode>14</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>עוגיות סנדוויץ בטעם דובדובן</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>עוגיות סנדוויץ בטעם דובדובן</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>3.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-08 18:28</PriceUpdateDate>
+            <ItemCode>15</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>שרתון</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>שרתון</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>28.00</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-08 18:40</PriceUpdateDate>
+            <ItemCode>16</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>ממרח פלפל צ&apos;ומה</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>ממרח פלפל צ&apos;ומה</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity>0</Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>12.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2019-01-08 21:10</PriceUpdateDate>
+            <ItemCode>17</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>רוטב צ&apos;ילי מתוק וכפיר ליים </ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>רוטב צ&apos;ילי מתוק וכפיר ליים </ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+            <BisWeighted>0</BisWeighted>
+            <QtyInPackage>1</QtyInPackage>
+            <ItemPrice>12.90</ItemPrice>
+            <UnitOfMeasurePrice></UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateDate>2024-01-25 13:34</PriceUpdateDate>
+            <ItemCode>18</ItemCode>
+            <ItemType>0</ItemType>
+            <ItemName>באלי שאג וירג&apos;יניה</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>באלי שאג וירג&apos;יניה</ManufactureItemDescription>
+            <UnitQty></UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure></UnitOfMeasure>
+ 

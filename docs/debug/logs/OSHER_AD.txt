@@ -1,3 +1,1 @@
-Logger       2026-12-19 10:52:35,968 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=16,when_date=None
-Logger       2026-12-19 10:52:35,968 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=16,when_date=None
-Logger       2026-12-19 10:53:18,215 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=5,when_date=None
+{"OSHER_AD": {"name": "אושר עד", "stores_error": "ParseError: no element found: line 1, column 0", "fallback_any_store": true, "seconds": 121}}

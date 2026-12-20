@@ -1,13 +1,13 @@
 <Root>
   <ChainID>7290661400001</ChainID>
   <SubChainID>002</SubChainID>
-  <StoreID>054</StoreID>
+  <StoreID>015</StoreID>
   <BikoretNo>0</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2026-06-16T08:25:09.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:20.000</PriceUpdateTime>
       <ItemCode>1</ItemCode>
-      <LastSaleDateTime>2026-12-03T17:41:12.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-19T20:33:38.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>משלוח</ItemName>
       <ManufactureName />
@@ -24,9 +24,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2025-06-29T05:38:34.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:21.000</PriceUpdateTime>
       <ItemCode>2</ItemCode>
-      <LastSaleDateTime>2026-12-16T18:42:19.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-08T11:15:35.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>עמלת החזרת צ ק 14ש"ח</ItemName>
       <ManufactureName />
@@ -37,15 +37,15 @@
       <UnitOfMeasure />
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>26.9</ItemPrice>
-      <UnitOfMeasurePrice>26.9</UnitOfMeasurePrice>
+      <ItemPrice>25.9</ItemPrice>
+      <UnitOfMeasurePrice>25.9</UnitOfMeasurePrice>
       <AllowDiscount>0</AllowDiscount>
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:39.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:22.000</PriceUpdateTime>
       <ItemCode>4</ItemCode>
-      <LastSaleDateTime>2026-12-18T09:20:04.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-10-15T08:11:55.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>משלוח מוסדות</ItemName>
       <ManufactureName />
@@ -56,15 +56,15 @@
       <UnitOfMeasure />
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>25</ItemPrice>
-      <UnitOfMeasurePrice>25</UnitOfMeasurePrice>
+      <ItemPrice>23</ItemPrice>
+      <UnitOfMeasurePrice>23</UnitOfMeasurePrice>
       <AllowDiscount>0</AllowDiscount>
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:40.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:23.000</PriceUpdateTime>
       <ItemCode>5</ItemCode>
-      <LastSaleDateTime>2026-12-07T10:06:53.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-16T20:24:46.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>עמלת החזרת צ ק 28ש"ח</ItemName>
       <ManufactureName />
@@ -81,9 +81,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:41.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:24.000</PriceUpdateTime>
       <ItemCode>7</ItemCode>
-      <LastSaleDateTime>2026-11-11T11:55:49.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-03T22:24:53.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>תוספת למשלוח בקלקר</ItemName>
       <ManufactureName />
@@ -100,9 +100,47 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:56.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:24.000</PriceUpdateTime>
+      <ItemCode>8</ItemCode>
+      <LastSaleDateTime>2026-12-14T15:17:49.000</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>משלוח פנסיונר</ItemName>
+      <ManufactureName />
+      <ManufactureCountry />
+      <ManufactureItemDescription />
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>25.9</ItemPrice>
+      <UnitOfMeasurePrice>25.9</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-17T17:04:25.000</PriceUpdateTime>
+      <ItemCode>9</ItemCode>
+      <LastSaleDateTime>2026-12-09T18:07:53.000</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>משלוח מעל 300 ש"ח</ItemName>
+      <ManufactureName />
+      <ManufactureCountry />
+      <ManufactureItemDescription />
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>7.9</ItemPrice>
+      <UnitOfMeasurePrice>7.9</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-17T17:04:43.000</PriceUpdateTime>
       <ItemCode>10</ItemCode>
-      <LastSaleDateTime>2026-12-09T15:58:18.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-03T13:46:31.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>כרטיס מועדון</ItemName>
       <ManufactureName />
@@ -119,28 +157,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T12:03:52.000</PriceUpdateTime>
-      <ItemCode>11</ItemCode>
-      <LastSaleDateTime>2026-11-20T08:19:05.000</LastSaleDateTime>
-      <ItemType>0</ItemType>
-      <ItemName>חצי משלוח</ItemName>
-      <ManufactureName />
-      <ManufactureCountry />
-      <ManufactureItemDescription />
-      <UnitQty />
-      <Quantity />
-      <UnitOfMeasure />
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>25.3</ItemPrice>
-      <UnitOfMeasurePrice>25.3</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
-      <ItemStatus />
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-02-28T13:51:22.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T19:06:15.000</PriceUpdateTime>
       <ItemCode>12</ItemCode>
-      <LastSaleDateTime>2026-12-18T12:10:10.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-11-04T17:05:59.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>שתיה קרה בקבוק חצי ליטר 500</ItemName>
       <ManufactureName />
@@ -157,9 +176,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:58.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:44.000</PriceUpdateTime>
       <ItemCode>15</ItemCode>
-      <LastSaleDateTime>2026-12-15T13:22:02.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-08T20:36:24.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>משלוח לשדה בוקר</ItemName>
       <ManufactureName />
@@ -176,9 +195,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T13:51:21.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T19:06:13.000</PriceUpdateTime>
       <ItemCode>16</ItemCode>
-      <LastSaleDateTime>2026-11-26T10:01:11.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-08T12:08:02.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>תרומה לנזקקים</ItemName>
       <ManufactureName />
@@ -195,9 +214,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T11:50:59.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:45.000</PriceUpdateTime>
       <ItemCode>19</ItemCode>
-      <LastSaleDateTime>2026-11-08T17:56:09.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-10-07T15:54:50.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>מבצע התרמה משפחות נזקקות.</ItemName>
       <ManufactureName />
@@ -214,9 +233,9 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T17:04:41.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T22:25:55.000</PriceUpdateTime>
       <ItemCode>20</ItemCode>
-      <LastSaleDateTime>2026-11-01T19:08:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-13T12:33:38.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>לילות סדר ישראלים</ItemName>
       <ManufactureName />
@@ -233,9 +252,28 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T15:01:14.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:04:46.000</PriceUpdateTime>
+      <ItemCode>24</ItemCode>
+      <LastSaleDateTime>2026-10-28T19:59:12.000</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>מונית מקרית גת לקרית מלאכי/חסום </ItemName>
+      <ManufactureName />
+      <ManufactureCountry />
+      <ManufactureItemDescription />
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>80</ItemPrice>
+      <UnitOfMeasurePrice>80</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-17T20:21:29.000</PriceUpdateTime>
       <ItemCode>39</ItemCode>
-      <LastSaleDateTime>2026-12-09T14:15:24.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-18T12:26:07.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>ב  39 תו קניה</ItemName>
       <ManufactureName />
@@ -252,28 +290,28 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T13:51:19.000</PriceUpdateTime>
-      <ItemCode>56</ItemCode>
-      <LastSaleDateTime>2026-12-15T20:28:24.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-07-17T18:15:53.000</PriceUpdateTime>
+      <ItemCode>87</ItemCode>
+      <LastSaleDateTime>2026-11-25T18:16:30.000</LastSaleDateTime>
       <ItemType>0</ItemType>
-      <ItemName>פילה מדומה  בשר לא מוכשר.</ItemName>
+      <ItemName>תרומה להצלת חיים של דניאל</ItemName>
       <ManufactureName />
       <ManufactureCountry />
       <ManufactureItemDescription />
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>42.9</ItemPrice>
-      <UnitOfMeasurePrice>42.9</UnitOfMeasurePrice>
+      <ItemPrice>5</ItemPrice>
+      <UnitOfMeasurePrice>5</UnitOfMeasurePrice>
       <AllowDiscount>0</AllowDiscount>
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T13:51:21.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T19:06:14.000</PriceUpdateTime>
       <ItemCode>99</ItemCode>
-      <LastSaleDateTime>2026-12-10T09:32:52.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-15T17:23:55.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>ראשי סלומון ארוז</ItemName>
       <ManufactureName />
@@ -290,11 +328,11 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T12:51:27.000</PriceUpdateTime>
-      <ItemCode>123</ItemCode>
-      <LastSaleDateTime>2026-12-18T10:11:35.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-07-17T17:02:07.000</PriceUpdateTime>
+      <ItemCode>100</ItemCode>
+      <LastSaleDateTime>2026-12-07T18:09:48.000</LastSaleDateTime>
       <ItemType>0</ItemType>
-      <ItemName>קומקום חשמלי קנור</ItemName>
+      <ItemName>מיץ סחוט תפוזים</ItemName>
       <ManufactureName />
       <ManufactureCountry />
       <ManufactureItemDescription />
@@ -303,15 +341,53 @@
       <UnitOfMeasure />
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>49.9</ItemPrice>
-      <UnitOfMeasurePrice>49.9</UnitOfMeasurePrice>
+      <ItemPrice>10.6</ItemPrice>
+      <UnitOfMeasurePrice>10.6</UnitOfMeasurePrice>
       <AllowDiscount>0</AllowDiscount>
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T12:52:07.000</PriceUpdateTime>
+      <PriceUpdateTime>2026-07-17T17:02:09.000</PriceUpdateTime>
+      <ItemCode>116</ItemCode>
+      <LastSaleDateTime>2026-11-11T10:55:44.000</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>שקית שרות קופה גופיה</ItemName>
+      <ManufactureName />
+      <ManufactureCountry />
+      <ManufactureItemDescription />
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>0.1</ItemPrice>
+      <UnitOfMeasurePrice>0.1</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-17T18:04:43.000</PriceUpdateTime>
+      <ItemCode>132</ItemCode>
+      <LastSaleDateTime>2026-10-27T20:18:24.000</LastSaleDateTime>
+      <ItemType>0</ItemType>
+      <ItemName>סלסלה מרובעת 22 ש"ח</ItemName>
+      <ManufactureName />
+      <ManufactureCountry />
+      <ManufactureItemDescription />
+      <UnitQty />
+      <Quantity />
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>1</QtyInPackage>
+      <ItemPrice>22</ItemPrice>
+      <UnitOfMeasurePrice>22</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-07-17T18:06:51.000</PriceUpdateTime>
       <ItemCode>151</ItemCode>
-      <LastSaleDateTime>2026-12-18T11:20:03.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-18T12:43:14.000</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>עוף טחון טרי  {קצביה]**</ItemName>
       <ManufactureName />
@@ -328,11 +404,11 @@
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-02-28T13:47:46.000</PriceUpdateTime>
-      <ItemCode>233</ItemCode>
-      <LastSaleDateTime>2026-11-17T08:59:17.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-07-17T17:03:20.000</PriceUpdateTime>
+      <ItemCode>252</ItemCode>
+      <LastSaleDateTime>2026-10-29T09:37:37.000</LastSaleDateTime>
       <ItemType>0</ItemType>
-      <ItemName>תרומה 2 ש"ח</ItemName>
+      <ItemName>סוכר 10 ב -19.99ש"ח</ItemName>
       <ManufactureName />
       <ManufactureCountry />
       <ManufactureItemDescription />
@@ -341,81 +417,11 @@
       <UnitOfMeasure />
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>2</ItemPrice>
-      <UnitOfMeasurePrice>2</UnitOfMeasurePrice>
+      <ItemPrice>20.2</ItemPrice>
+      <UnitOfMeasurePrice>20.2</UnitOfMeasurePrice>
       <AllowDiscount>0</AllowDiscount>
       <ItemStatus />
     </Item>
     <Item>
-      <PriceUpdateTime>2024-09-02T10:48:10.000</PriceUpdateTime>
-      <ItemCode>283</ItemCode>
-      <LastSaleDateTime>2026-09-24T11:10:53.000</LastSaleDateTime>
-      <ItemType>0</ItemType>
-      <ItemName>דג בורי XL טרי</ItemName>
-      <ManufactureName />
-      <ManufactureCountry />
-      <ManufactureItemDescription />
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>54.9</ItemPrice>
-      <UnitOfMeasurePrice>54.9</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus />
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-12-07T15:29:25.000</PriceUpdateTime>
-      <ItemCode>328</ItemCode>
-      <LastSaleDateTime>2026-12-18T13:18:21.000</LastSaleDateTime>
-      <ItemType>0</ItemType>
-      <ItemName>ערמונים פירות  ירקות</ItemName>
-      <ManufactureName />
-      <ManufactureCountry />
-      <ManufactureItemDescription />
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>14.9</ItemPrice>
-      <UnitOfMeasurePrice>14.9</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
-      <ItemStatus />
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-02-28T13:12:13.000</PriceUpdateTime>
-      <ItemCode>353</ItemCode>
-      <LastSaleDateTime>2026-12-18T13:49:13.000</LastSaleDateTime>
-      <ItemType>0</ItemType>
-      <ItemName>גינגר תפזורת</ItemName>
-      <ManufactureName />
-      <ManufactureCountry />
-      <ManufactureItemDescription />
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>39.9</ItemPrice>
-      <UnitOfMeasurePrice>39.9</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
-      <ItemStatus />
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-12-09T17:22:10.000</PriceUpdateTime>
-      <ItemCode>377</ItemCode>
-      <LastSaleDateTime>2026-12-18T13:00:06.000</LastSaleDateTime>
-      <ItemType>0</ItemType>
-      <ItemName>תו סיבוס</ItemName>
-      <ManufactureName />
-      <ManufactureCountry />
-      <ManufactureItemDescription />
-      <UnitQty />
-      <Quantity />
-      <UnitOfMeasure />
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>1</QtyInPackage>
-      <ItemPrice>0.01</ItemPrice>
-      <UnitOfMeas
+      <PriceUpdateTime>2026-07-17T17:03:22.000</PriceUpdateTime>
+     
