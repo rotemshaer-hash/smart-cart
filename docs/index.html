@@ -203,6 +203,13 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .chip .note,.chips .note,.gm{grid-column:1/-1}
 .hb{align-self:flex-start;font-style:normal;font-size:var(--fs-xs);font-weight:700;padding:1px var(--s2);border-radius:var(--r-full);background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap}
 .deal{display:block;order:4;margin-top:var(--s1);font-size:var(--fs-xs);font-weight:700;line-height:1.4;padding:var(--s1) var(--s2);border-radius:var(--r-sm)}
+.deal.club{background:var(--soft);color:var(--ink);border:1px dashed var(--line)}
+.smartb{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--tap);padding:var(--s3) var(--s4);margin:0 0 var(--s3);border-radius:var(--r-pill);font-weight:800;font-size:var(--fs-md,1rem);color:#fff;background:var(--deep)}
+.smart{background:var(--brand-soft);border:1px solid var(--brand);border-radius:var(--r-lg);padding:var(--s4);margin:0 0 var(--s3);display:grid;gap:var(--s1)}
+.smart b{font-size:var(--fs-lg,1.125rem);font-weight:800;color:var(--brand-ink)}.smart span{font-weight:700}.smart small{color:var(--mute);font-size:var(--fs-sm)}
+.smr{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}.smr i{font-style:normal;font-size:var(--fs-sm);padding:var(--s1) var(--s3);border-radius:var(--r-pill);background:var(--card);border:1px solid var(--line);font-variant-numeric:tabular-nums}.smr i.w{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:700}
+.clubs2{margin-top:var(--s4);display:grid;gap:var(--s1)}.clubs2 small{color:var(--mute);font-size:var(--fs-sm)}.clubs2 div{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s1)}
+.clubs2 button{min-height:var(--tap);padding:0 var(--s4);border-radius:var(--r-pill);border:1px solid var(--line);background:var(--card);font-weight:600}.clubs2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .deal.ok{background:var(--brand-soft);color:var(--brand-ink)}.deal.bad{background:var(--warn-soft);color:var(--warn)}.deal.up{background:var(--price-soft);color:var(--price)}
 /* תמונות */
 .pic{position:relative;flex:none;width:3.5rem;height:3.5rem;border-radius:var(--r-md);background:var(--soft);display:grid;place-items:center;overflow:hidden;font-size:1.5rem;font-style:normal}
@@ -545,7 +552,9 @@ function typeOf(p,q){const ws=p[1].split(/[\s+,.()\/-]+/).map(clean).filter(Bool
 const HOUSE=/שופרסל|רמי לוי|יוחננוף|ויקטורי|טיב טעם|אושר עד|חצי חינם|קרפור|יינות ביתן|ברקת|מחסני השוק|סופר יודה|סיטי מרקט|נטו/;
 const house=p=>cover(p)===1&&HOUSE.test(p[1]);
 // מחיר ליחידה של מבצע: המחיר למוצר אחד במבצע, חלקי הגודל
-function bestDeal(p){let b=null;p[5].forEach((arr,i)=>{if(!CH[i]||!CH[i].ok||!p[4][i])return;(arr||[]).forEach(x=>{const[q,u,isClub]=x;if(isClub&&!CLUBS.has(CH[i].k||CH[i].n))return;if(u>0&&u<p[4][i]&&(!b||u<b.u))b={i,q,u,reg:p[4][i]}})});return b}
+function bestDeal(p){let b=null;p[5].forEach((arr,i)=>{if(!CH[i]||!CH[i].ok||!p[4][i])return;(arr||[]).forEach(x=>{const[q,u,isClub]=x;if(isClub&&!CLUBS.has(CH[i].k||CH[i].n))return;if(u>0&&u<p[4][i]&&(!b||u<b.u))b={i,q,u,reg:p[4][i],club:isClub,end:x[3],kind:x[4]}})});return b}
+// מחיר מועדון ברשת שלא סימנת שאתה חבר בה: מוצג כמידע, לא נכנס לחישוב
+function clubDeal(p){let b=null;p[5].forEach((arr,i)=>{if(!CH[i]||!CH[i].ok||!p[4][i])return;(arr||[]).forEach(x=>{const[q,u,isClub]=x;if(!isClub||CLUBS.has(CH[i].k||CH[i].n))return;if(u>0&&u<p[4][i]&&(!b||u<b.u))b={i,q,u}})});const m=minPrice(p);return b&&b.u<m-0.05?b:null}
 let TYPEIX=null;const k2=p=>p[1].split(/\s+/).slice(0,2).map(clean).join(' ');
 function typeIx(){if(TYPEIX)return TYPEIX;TYPEIX={};for(const p of DATA.p){if(!p[7]||p[3]||!minPrice(p))continue;(TYPEIX[k2(p)+'|'+p[7][1]]=TYPEIX[k2(p)+'|'+p[7][1]]||[]).push(p)}return TYPEIX}
 // ✅ מבצע אמיתי · ⚠️ לא שווה (יש זול יותר בלי מבצע) · 📈 המחיר "במבצע" היה המחיר הרגיל לפני כמה ימים
@@ -556,9 +565,9 @@ function dealVerdict(p){const d=bestDeal(p);if(!d)return null;const ch=CH[d.i].n
   if(alt)return{c:'bad',t:`⚠️ לא שווה (${uText(p,mine,p[7][1])}). זול יותר בלי מבצע: ${alt.o[1].slice(0,24)} ב-${uText(p,alt.r,p[7][1])}`}}
  const h=HIST[region];const rr=h&&h.r&&h.r[p[0]];if(rr){const n=rr.length,from=Math.max(0,n-31);let lo=null,at=0;for(let j=from;j<n-1;j++)if(rr[j]&&(lo==null||rr[j]<lo)){lo=rr[j];at=j}
   if(lo!=null&&lo<=d.u+0.01)return{c:'up',t:`📈 מבצע מנופח: לפני ${n-1-at} ימים זה עלה ${nis(lo)} בלי מבצע`}}
- return{c:'ok',t:`✅ מבצע אמיתי ב${ch}: ${p[3]?(NUT(p)?nis(d.u/10)+' ל-100 גרם':nis(d.u)+' לק"ג'):d.q>1?d.q+' ב-'+nis(d.q*d.u):nis(d.u)}${p[7]&&!p[3]?' · '+uText(p,d.u/p[7][0],p[7][1]):''}${need}`}}
-const dealHtml=p=>{const v=dealVerdict(p);return v?`<span class="deal ${v.c}">${esc(v.t)}</span>`:''};
-let OPENG=new Set(),BRF={};
+ return{c:'ok',t:`✅ ${d.club?'מבצע מועדון':d.kind==='d'?'מבצע יומי':'מבצע חודשי'}${d.end?' עד '+dmy(d.end):''} ב${ch}: ${p[3]?(NUT(p)?nis(d.u/10)+' ל-100 גרם':nis(d.u)+' לק"ג'):d.q>1?d.q+' ב-'+nis(d.q*d.u):nis(d.u)}${p[7]&&!p[3]?' · '+uText(p,d.u/p[7][0],p[7][1]):''}${need}`}}
+const dealHtml=p=>{const v=dealVerdict(p),c=clubDeal(p);return(v?`<span class="deal ${v.c}">${esc(v.t)}</span>`:'')+(c?`<span class="deal club">💳 לחברי מועדון ${esc(CH[c.i].n)}: ${c.q>1?c.q+' ב-'+nis(c.q*c.u):nis(c.u)}</span>`:'')};
+let OPENG=new Set(),BRF={},SMARTC=null;
 // חברה (יצרן) של מוצר, ומותג הרשת בנפרד
 const bn=p=>house(p)?'מותג הרשת':(DATA.b&&p[8]>=0&&DATA.b[p[8]])||'';
 function brandPills(ps,key){const c={};ps.forEach(p=>{const b=bn(p);if(b)c[b]=(c[b]||0)+1});
@@ -641,7 +650,7 @@ function render(){
  $('cartBtn').disabled=!n;if(+$('cartN').textContent!==n){$('cartBtn').classList.remove('bump');void $('cartBtn').offsetWidth;$('cartBtn').classList.add('bump')}$('cartN').textContent=n;$('cartT').textContent=n?'~'+nis(est):'';
  $('csub').textContent=n?`${n} מוצרים · עבור על הרשימה לפני ההשוואה`:'';
  const alts=items.map(it=>[it,altOf(it.id)]).filter(x=>x[1]),save8=alts.reduce((a,[it,x])=>a+(minPrice(P(it.id))-x.m)*it.qty,0);
- $('sum').innerHTML=n?(alts.length>1?`<button class="alt" data-swall="1">החלף ${alts.length} מוצרים לחלופה זולה וחסוך ~${nis(save8)}</button>`:'')+`<div class="srow"><span>מוצרים</span><b>${n}</b></div><div class="srow tot"><span>הערכה ראשונית</span><b>~${nis(est)}</b></div><p class="note">לפי המחיר הכי זול של כל מוצר. המחיר הסופי לפי רשת אחת יופיע בהשוואה.</p>`:'';
+ $('sum').innerHTML=n?`<button class="smartb" id="smartCart">✨ הרכב לי את הסל הכי זול שאפשר</button>${smartHtml(SMARTC)}`+(alts.length>1?`<button class="alt" data-swall="1">החלף ${alts.length} מוצרים לחלופה זולה וחסוך ~${nis(save8)}</button>`:'')+`<div class="srow"><span>מוצרים</span><b>${n}</b></div><div class="srow tot"><span>הערכה ראשונית</span><b>~${nis(est)}</b></div><p class="note">לפי המחיר הכי זול של כל מוצר. המחיר הסופי לפי רשת אחת יופיע בהשוואה.</p><div class="clubs2"><b>💳 מועדונים שאני חבר בהם</b><small>מחירי מועדון ייכנסו לחישוב רק ברשתות שתסמן</small><div>${CH.filter(c=>c.ok).map(c=>`<button data-club="${esc(c.k||c.n)}" aria-pressed="${CLUBS.has(c.k||c.n)}">${CLUBS.has(c.k||c.n)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div></div>`:'';
  $('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול'}
 
 function renderB(){
@@ -680,8 +689,25 @@ const TOP=[
 const rer=()=>{render();if(!$('v-out').classList.contains('hide'))drawOut()};
 function starter(){const BULK=/\d+ ?[*xX] ?\d|שישי|מארז/,out=[],seen=new Set();
  for(const[re,q]of TOP){const R=new RegExp(re);let c=DATA.p.filter(p=>R.test(p[1])&&!BULK.test(p[1])&&minPrice(p)&&!seen.has(p[0]));if(!c.length)continue;
-  const mx=Math.max(...c.map(cover));c=c.filter(p=>cover(p)>=mx-1);cheapSort(c);const p=c[0];seen.add(p[0]);out.push({id:p[0],name:p[1],qty:q})}
+  const mx=Math.max(...c.map(cover));c=c.filter(p=>cover(p)>=mx-1);cheapSort(c);const p=c[0];seen.add(p[0]);out.push({id:p[0],name:p[1],qty:q,re})}
  return{name:'סל מוכן',items:out,starter:1}}
+// ===== הסל הכי זול שאפשר =====
+// לכל שורה בסל יש "צורך" (שמן קנולה, נוזל כלים...). לכל רשת בוחרים את המוצר הכי זול שעונה על הצורך באותה רשת
+// (אותו סוג, גודל דומה: חצי עד כפול, כולל מבצעים), מסכמים את כל הסל, ובוחרים את הרשת שבה הסל כולו הכי זול.
+// מוצר שהמשתמש בחר בעצמו ב"סוגים" (fix) לא מוחלף.
+const SBULK=/\d+ ?[*xX] ?\d|שישי|מארז/;
+function smartCands(x){const ref=P(x.id);if(!ref)return[];if(x.fix)return[ref];let c;
+ if(x.re){const R=new RegExp(x.re);c=DATA.p.filter(p=>R.test(p[1])&&!SBULK.test(p[1]))}
+ else{const k=k2(ref);c=DATA.p.filter(p=>p[2]===ref[2]&&p[6]===ref[6]&&k2(p)===k)}
+ if(ref[3])c=c.filter(p=>p[3]);else if(ref[7])c=c.filter(p=>!p[3]&&p[7]&&p[7][1]===ref[7][1]&&p[7][0]>=ref[7][0]*.5&&p[7][0]<=ref[7][0]*2);else c=c.filter(p=>!p[3]&&!p[7]);
+ if(!c.includes(ref))c.push(ref);return c}
+function smartRows(list,fixed){const idx=CH.map((c,i)=>i).filter(i=>CH[i].ok);const cs=list.map(x=>[x,fixed?[P(x.id)].filter(Boolean):smartCands(x)]);
+ return idx.map(i=>{let tot=0,miss=0;const picks=[];for(const[x,c]of cs){let best=null;for(const p of c){const l=line(i,p,x.qty);if(l&&(!best||l.cost<best.l.cost))best={p,l}}
+   if(best){tot+=best.l.cost;picks.push([x,best.p])}else{miss++;const r=P(x.id);tot+=(r?minPrice(r):0)*x.qty*1.15}}return{i,tot,miss,picks}}).sort((a,b)=>a.tot-b.tot)}
+function smartBasket(list){if(!list.length)return null;const before=smartRows(list,true)[0],rows=smartRows(list,false),w=rows[0];if(!w)return null;let sw=0;
+ for(const[x,p]of w.picks){if(x.id!==p[0])sw++;x.id=p[0];x.name=p[1]}
+ return{chain:CH[w.i].n,tot:w.tot,miss:w.miss,sw,before:before?before.tot:0,bchain:before?CH[before.i].n:'',rows:rows.slice(0,4).map(r=>({n:CH[r.i].n,tot:r.tot,miss:r.miss}))}}
+const smartHtml=m=>m?`<div class="smart"><b>✨ הסל הכי זול: ${esc(m.chain)} · ${m.miss?'~':''}${nis(m.tot)}</b>${m.before-m.tot>0.5?`<span>חסכת ${nis(m.before-m.tot)} לעומת הסל הקודם (${nis(m.before)} ב${esc(m.bchain)})</span>`:'<span>הסל שלך כבר היה הכי זול שאפשר</span>'}<small>${m.sw?`הוחלפו ${m.sw} מוצרים בזולים יותר מאותו סוג ובגודל דומה. `:''}${m.miss?`${m.miss} מוצרים אין ברשת הזו, ולהם הוספנו הערכה. `:''}</small><div class="smr">${m.rows.map((r,j)=>`<i${j?'':' class="w"'}>${esc(r.n)} ${nis(r.tot)}</i>`).join('')}</div></div>`:'';
 const curB=()=>typeof outB==='object'&&outB?outB:baskets[outB];
 function outView(i){outB=i;PICK=null;outSel=new Set();$('outTitle').textContent='מה נגמר? · '+baskets[i].name;$('outHint').textContent='סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.';drawOut();view('out')}
 let PICK=null;
@@ -698,7 +724,7 @@ function drawOut(){const b=curB();
  const row=x=>{const p=P(x.id),w=p&&p[3];return`<div class="ckr"><button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}<small>${p&&minPrice(p)?nis(minPrice(p)*x.qty):''}${p&&szTxt(p)?' · '+szTxt(p):''}</small></span></button>${p?`<button class="swp" data-px="${esc(x.id)}" aria-expanded="${PICK===x.id}">${PICK===x.id?'סגור':'סוגים'}</button>`:''}<div class="ost"><button data-oq="${esc(x.id)}" data-dv="-1" aria-label="פחות">−</button><b>${+x.qty.toFixed(2)}${w?'<em>ק"ג</em>':''}</b><button data-oq="${esc(x.id)}" data-dv="1" aria-label="יותר">+</button></div></div>`};
  if(b.starter){const g={};b.items.forEach(x=>{const p=P(x.id);const k=p?p[2]:99;(g[k]=g[k]||[]).push(x)});
   const tot=b.items.filter(x=>outSel.has(x.id)).reduce((a,x)=>{const p=P(x.id);return a+(p?minPrice(p)*x.qty:0)},0);
-  $('outList').innerHTML=`<p class="note" style="margin:8px 0">מסומנים ${outSel.size} · בערך ${nis(tot)}</p>`+Object.keys(g).sort((a,b)=>a-b).map(k=>`<h3 class="olh">${esc(DATA.depts[k]||'שונות')}</h3>`+g[k].map(row).join('')).join('')}
+  $('outList').innerHTML=`<button class="smartb" id="smartGo">✨ הרכב לי את הסל הכי זול שאפשר</button>${smartHtml(b.smart)}<p class="note" style="margin:8px 0">מסומנים ${outSel.size} · בערך ${nis(tot)}</p>`+Object.keys(g).sort((a,b)=>a-b).map(k=>`<h3 class="olh">${esc(DATA.depts[k]||'שונות')}</h3>`+g[k].map(row).join('')).join('')}
  else $('outList').innerHTML=b.items.map(row).join('');
  if(PICK){const el=$('outList').querySelector(`[data-px="${CSS.escape(PICK)}"]`);if(el)el.closest('.ckr').insertAdjacentHTML('afterend',pickHtml(PICK))}
  $('outAdd').classList.toggle('hide',!b.starter);
@@ -855,12 +881,14 @@ function view(v){['list','cart','res','ord','out','home'].forEach(x=>$('v-'+x).c
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='starterBtn'){starterView();return}
+ if(b.id==='smartGo'){const B=curB(),sel=B.items.filter(x=>outSel.has(x.id));const m=smartBasket(sel);if(m){B.smart=m;outSel=new Set(sel.map(x=>x.id))}PICK=null;drawOut();scrollTo(0,0);return}
+ if(b.id==='smartCart'){const m=smartBasket(items);if(m){const seen={};items=items.filter(x=>{if(seen[x.id]){seen[x.id].qty+=x.qty;return false}seen[x.id]=x;return true});SMARTC=m;save()}render();scrollTo(0,0);return}
  if(b.id==='stamp'){const o=$('fresh').classList.toggle('hide');b.setAttribute('aria-expanded',!o);return}
  if(d.d!=null){dept=+d.d;sub=-1;$('q').value='';shown=40;BRF={};render()}
  else if(d.sub!=null){sub=+d.sub;shown=40;BRF={};render()}
  else if(d.bf!=null){if(!d.bn||BRF[d.bf]===d.bn)delete BRF[d.bf];else BRF[d.bf]=d.bn;OPENG.add(d.bf);shown=40;rer()}
  else if(d.px){PICK=PICK===d.px?null:d.px;drawOut()}
- else if(d.pk){const x=curB().items.find(y=>y.id===PICK);const q=P(d.pk);if(x&&q){const was=P(x.id);if(was&&!!was[3]!==!!q[3])x.qty=1;outSel.delete(x.id);x.id=q[0];x.name=q[1];outSel.add(q[0])}PICK=null;drawOut()}
+ else if(d.pk){const x=curB().items.find(y=>y.id===PICK);const q=P(d.pk);if(x&&q){const was=P(x.id);if(was&&!!was[3]!==!!q[3])x.qty=1;outSel.delete(x.id);x.id=q[0];x.name=q[1];x.fix=1;outSel.add(q[0])}PICK=null;drawOut()}
  else if(d.oa){const b=curB();if(!b.items.some(x=>x.id===d.oa)){const q=P(d.oa);b.items.unshift({id:q[0],name:q[1],qty:1});outSel.add(q[0])}outSearch();drawOut()}
  else if(d.sort){sortBy=d.sort;shown=40;render()}
  else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);rer()}
@@ -869,7 +897,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);save();render();if(it)toast(it)}
  else if('cart' in d){view('cart');render()}
  else if('home' in d)homeView()
- else if(d.club){CLUBS.has(d.club)?CLUBS.delete(d.club):CLUBS.add(d.club);try{localStorage.setItem('sc2-clubs',JSON.stringify([...CLUBS]))}catch(err){}showRes()}
+ else if(d.club){CLUBS.has(d.club)?CLUBS.delete(d.club):CLUBS.add(d.club);try{localStorage.setItem('sc2-clubs',JSON.stringify([...CLUBS]))}catch(err){}TYPEIX=null;if($('v-res').classList.contains('hide'))render();else showRes()}
  else if(d.bc){items=baskets[+d.bc].items.map(x=>({...x,t:Date.now()}));save();render();showRes()}
  else if(d.got){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':''}
  else if('back' in d){view('list');render()}
