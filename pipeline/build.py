@@ -128,6 +128,8 @@ _CNT = [
      r"(\d+)\s*(?:יח['׳]?|יחידות|ביצים)?(?![א-ת\d%])"),
     (r"טבליות|קפסולות", r"ויטמין|תוסף|מסטיק|סוכרזית|ממתיק", "יחידה",
      r"(\d+)\s*(?:טבליות|קפסולות|יח['׳]?|יחידות)(?![א-ת])"),
+    (r"^תה |^ויסוצקי|הגן הקסום|חליטת|חליטה", r"קר|בקבוק|משקה|ליטר|מל\b", "שקית",
+     r"(\d+)\s*(?:שקיות|שקיקים|יח['׳]*|יחידות)(?![א-ת])"),
     (r"מגבונים", r"נייר טואלט", "מגבון", r"(\d+)\s*(?:מגבונים|יח['׳]?|יחידות)?(?![א-ת\d%])"),
 ]
 _MUL = re.compile(r"(\d+)\s*[*xX×]\s*(\d+)")
@@ -173,12 +175,12 @@ def size_of(v):
             amt = cnt * float(m.group(2)) * mul
             if 0.005 <= amt <= 60:
                 return [round(amt, 4), kind]
-    # 2. משדות הכמות של הרשת
+    # 2. משדות הכמות של הרשת (פחות מ-20 גרם / 20 מ"ל כמעט תמיד שגיאה בשדה)
     q = _num_(v.get("qty"))
     kind, mul = _conv(v.get("unit") or "")
     if kind and q > 0:
         amt = q * mul
-        if 0.005 <= amt <= 60:
+        if 0.02 <= amt <= 60:
             return [round(amt, 4), kind]
     return None
 
@@ -192,6 +194,7 @@ def _num_(x):
 
 _MULTI = re.compile(r"(\d+(?:\.\d+)?)\s*(?:יח'?|יחידות|קג|ק\"ג|קילו)?\s*ב\s*-?\s*(\d+(?:\.\d+)?)")
 _PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+_COND = re.compile(r"קופון|אשראי|דיל שלי|SBOX|הטבת|ביטוח|לא לשילוט|תו זהב|יוניברס|לחברי|ארנק|אפליקציה|בקנייה מעל|בקניה מעל|בקנייה ב|בקניה ב")
 _AMT = re.compile(r"הנחה\s*(?:של\s*)?(\d+(?:\.\d+)?)\s*(?:ש|₪)")
 
 
@@ -200,11 +203,19 @@ def unit_price(reg, pm):
     כל רשת משתמשת בשדות קצת אחרת, ולכן גם התיאור (״2 ב-40״, ״10%״) נבדק."""
     q = pm["minqty"]
     desc = pm.get("desc", "")
+    # מבצעים בתנאי (קופון, כרטיס אשראי, הטבה לחברי ביטוח, תו זהב): לא מחיר שכל אחד משלם בקופה
+    if _COND.search(desc):
+        return None
     cands = []
     m = _MULTI.search(desc)
-    if m and float(m.group(1)) >= 2:  # "2 ב-40": כמות ומחיר כולל
+    if m and float(m.group(1)) >= 50:  # "200ב25" במוצר במשקל: 200 גרם ב-25 ש"ח, כלומר 125 לק"ג
+        cands.append((float(m.group(2)) * 1000 / float(m.group(1)), 1))
+    elif m and float(m.group(1)) >= 2:  # "2 ב-40": כמות ומחיר כולל
         n, tot = float(m.group(1)), float(m.group(2))
         cands.append((tot / n, int(n) if n == int(n) else 1))
+    p = _PCT.search(desc)
+    if p and not m and 0 < float(p.group(1)) < 90:  # "10% הנחה": קודם האחוז, לפני שדות המחיר של הרשת
+        cands.append((reg * (1 - float(p.group(1)) / 100), q))
     if pm["per"] > 0:
         cands.append((pm["per"], q))
     if pm["price"] > 0:
@@ -217,7 +228,7 @@ def unit_price(reg, pm):
     if m:
         cands.append((reg - float(m.group(1)), q))
     for u, qq in cands:
-        if 0.15 * reg <= u < reg * 0.99:
+        if 0.25 * reg <= u < reg * 0.99:
             pm["minqty"] = max(1, qq)
             return round(u, 2)
     return None

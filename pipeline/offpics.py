@@ -45,6 +45,43 @@ def ask(code):
     return d.get("product") if d.get("status") == 1 else None
 
 
+def bulk(cache, pop, names):
+    """פעם בשבוע: כל המוצרים של ישראל במאגר, בכמה עשרות בקשות גדולות במקום בקשה לכל ברקוד.
+    מגבלת המאגר לחיפוש: 10 בקשות לדקה, ולכן 7 שניות בין עמוד לעמוד."""
+    meta_p = os.path.join(HERE, "offpics-bulk.txt")
+    last = open(meta_p).read().strip() if os.path.exists(meta_p) else ""
+    if last and time.time() - float(last) < 6 * 86400:
+        return
+    t0, page, seen, hit = time.time(), 1, 0, 0
+    while time.time() - t0 < LIMIT and page <= 400:
+        url = ("https://world.openfoodfacts.org/api/v2/search?countries_tags_en=israel"
+               f"&fields={FIELDS}&page_size=200&page={page}")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                prods = json.load(r).get("products") or []
+        except Exception as e:
+            print("pics bulk error:", page, e, flush=True)
+            time.sleep(30)
+            page += 1
+            continue
+        if not prods:
+            break
+        for prod in prods:
+            code = str(prod.get("code", ""))
+            seen += 1
+            for c in (code, code.lstrip("0")):
+                if c in pop:
+                    cache[c] = pick(prod, c, names[c])
+                    hit += bool(cache[c])
+        page += 1
+        time.sleep(7)
+    else:
+        print(f"pics bulk: stopped at page {page}", flush=True)
+        return
+    open(meta_p, "w").write(str(time.time()))
+    print(f"pics bulk: {seen} Israeli products in the database, {hit} pictures matched", flush=True)
+
+
 def main():
     pop, names = {}, {}
     for f in glob.glob(os.path.join(ROOT, "docs", "data-*.json")):
@@ -55,6 +92,7 @@ def main():
             pop[code] = max(pop.get(code, 0), sum(1 for x in p[4] if x))
             names[code] = p[1]
     cache = json.load(open(CACHE_P, encoding="utf-8")) if os.path.exists(CACHE_P) else {}
+    bulk(cache, pop, names)
     todo = sorted((c for c in pop if c not in cache), key=lambda c: -pop[c])
     print(f"pics: {len(cache)} checked, {len(todo)} to check", flush=True)
     # המאגר עונה לאט (כמה שניות לבקשה), ולכן 3 בקשות במקביל, ועדיין מתחת ל-100 בקשות לדקה שהוא מבקש
