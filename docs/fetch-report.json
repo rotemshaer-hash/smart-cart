@@ -218,7 +218,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 88
+  "seconds": 93
  },
  "SHUFERSAL": {
   "name": "שופרסל",
@@ -412,7 +412,7 @@
   },
   "stores_found": 417,
   "fallback_any_store": false,
-  "seconds": 45,
+  "seconds": 41,
   "all_branches": 427
  },
  "RAMI_LEVY": {
@@ -451,7 +451,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 946,
+  "seconds": 947,
   "all_branches": 0
  },
  "YOHANANOF": {
@@ -490,7 +490,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 946,
+  "seconds": 947,
   "all_branches": 0
  },
  "OSHER_AD": {
@@ -529,7 +529,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 946,
+  "seconds": 947,
   "all_branches": 0
  },
  "TIV_TAAM": {
@@ -568,7 +568,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 946,
+  "seconds": 947,
   "all_branches": 0
  },
  "BAREKET": {
@@ -657,7 +657,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 42,
+  "seconds": 43,
   "all_branches": 14
  },
  "SUPER_YUDA": {
@@ -696,7 +696,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 946,
+  "seconds": 947,
   "all_branches": 0
  },
  "CITY_MARKET_SHOPS": {
@@ -774,7 +774,7 @@
   },
   "stores_found": 72,
   "fallback_any_store": false,
-  "seconds": 45,
+  "seconds": 25,
   "all_branches": 28
  },
  "VICTORY_NEW_SOURCE": {

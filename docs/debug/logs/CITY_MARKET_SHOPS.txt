@@ -1,25 +1,25 @@
-Logger       2026-12-20 10:52:43,523 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=041&t=1&f=1: the page listed no files
-Logger       2026-12-20 10:52:43,524 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=41,when_date=None
-Logger       2026-12-20 10:52:43,524 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=41,when_date=None
-Logger       2026-12-20 10:52:43,524 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=41,when_date=None
-Logger       2026-12-20 10:52:43,524 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=41,when_date=None
-Logger       2026-12-20 10:52:46,918 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=066&t=1&f=1: the page listed no files
-Logger       2026-12-20 10:52:46,918 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=66,when_date=None
-Logger       2026-12-20 10:52:46,918 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=66,when_date=None
-Logger       2026-12-20 10:52:46,919 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=66,when_date=None
-Logger       2026-12-20 10:52:46,919 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=66,when_date=None
-Logger       2026-12-20 10:52:48,699 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=011&t=1&f=1: the page listed no files
-Logger       2026-12-20 10:52:48,699 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=11,when_date=None
-Logger       2026-12-20 10:52:48,699 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=11,when_date=None
-Logger       2026-12-20 10:52:48,700 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=11,when_date=None
-Logger       2026-12-20 10:52:48,700 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=11,when_date=None
-Logger       2026-12-20 10:52:50,983 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=053&t=1&f=1: the page listed no files
-Logger       2026-12-20 10:52:50,983 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=53,when_date=None
-Logger       2026-12-20 10:52:50,983 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=53,when_date=None
-Logger       2026-12-20 10:52:50,984 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=53,when_date=None
-Logger       2026-12-20 10:52:50,984 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=53,when_date=None
-Logger       2026-12-20 10:53:02,296 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=027&t=1&f=1: the page listed no files
-Logger       2026-12-20 10:53:02,296 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=27,when_date=None
-Logger       2026-12-20 10:53:02,296 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=27,when_date=None
-Logger       2026-12-20 10:53:02,297 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=27,when_date=None
-Logger       2026-12-20 10:53:02,297 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=27,when_date=None
+Logger       2026-12-20 12:14:31,416 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=041&t=1&f=1: the page listed no files
+Logger       2026-12-20 12:14:31,416 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=41,when_date=None
+Logger       2026-12-20 12:14:31,416 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=41,when_date=None
+Logger       2026-12-20 12:14:31,417 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=41,when_date=None
+Logger       2026-12-20 12:14:31,417 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=41,when_date=None
+Logger       2026-12-20 12:14:33,260 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=066&t=1&f=1: the page listed no files
+Logger       2026-12-20 12:14:33,260 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=66,when_date=None
+Logger       2026-12-20 12:14:33,260 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=66,when_date=None
+Logger       2026-12-20 12:14:33,260 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=66,when_date=None
+Logger       2026-12-20 12:14:33,260 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=66,when_date=None
+Logger       2026-12-20 12:14:35,701 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=011&t=1&f=1: the page listed no files
+Logger       2026-12-20 12:14:35,701 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=11,when_date=None
+Logger       2026-12-20 12:14:35,701 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=11,when_date=None
+Logger       2026-12-20 12:14:35,702 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=11,when_date=None
+Logger       2026-12-20 12:14:35,702 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=11,when_date=None
+Logger       2026-12-20 12:14:37,524 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=053&t=1&f=1: the page listed no files
+Logger       2026-12-20 12:14:37,524 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=53,when_date=None
+Logger       2026-12-20 12:14:37,525 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=53,when_date=None
+Logger       2026-12-20 12:14:37,525 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=53,when_date=None
+Logger       2026-12-20 12:14:37,525 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=53,when_date=None
+Logger       2026-12-20 12:14:46,530 WARNING  [MainThread] logger.py:warning listing page http://www.citymarket-shops.co.il/?d=&s=027&t=1&f=1: the page listed no files
+Logger       2026-12-20 12:14:46,531 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=27,when_date=None
+Logger       2026-12-20 12:14:46,531 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=27,when_date=None
+Logger       2026-12-20 12:14:46,531 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=27,when_date=None
+Logger       2026-12-20 12:14:46,531 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=27,when_date=None
