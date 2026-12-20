@@ -337,7 +337,10 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .starter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgb(255 255 255/.28),transparent 45%);pointer-events:none}
 .starter .sic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgb(255 255 255/.2);backdrop-filter:blur(6px)}
 .starter b{display:block;font-size:16px;font-weight:800}.starter small{display:block;font-size:13px;opacity:.92;margin-top:2px;line-height:1.35}.starter .sar{margin-inline-start:auto;font-size:26px;font-weight:300}
-.ckr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.ckr:last-child{border:0}.ckr .ck{border:0;flex:1;min-width:0}
+/* שורה במסך הסל המוכן: השם על כל הרוחב, והכפתורים בשורה מתחת (לא דוחסים את השם לעמודה צרה) */
+.ckr{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}.ckr:last-child{border:0}
+.ckr .ck{border:0;flex:1 1 100%;min-width:0;padding-bottom:4px;min-height:0}.ckr .ck span{line-height:1.35}
+.ckr .swp{margin-inline-start:40px}.ckr .ost{margin-inline-start:auto}
 .ck span small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-top:2px}
 .ost{flex:none;display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px}
 .ost button{width:34px;height:34px;border-radius:50%;font-size:20px;font-weight:600;color:var(--gtxt);display:grid;place-items:center}.ost button:active{background:var(--green2)}
