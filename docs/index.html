@@ -332,6 +332,13 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .chip .hb{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;white-space:nowrap}
 .deal{display:block;order:4;font-size:11.5px;font-weight:700;line-height:1.3;padding:4px 8px;border-radius:10px;margin-top:2px}
 .deal.ok{background:#ecfdf5;color:#047857}.deal.bad{background:#fff7ed;color:#c2410c}.deal.up{background:#fef2f2;color:#b91c1c}
+.baskets{flex-wrap:nowrap;align-items:stretch}
+.bkh{flex:none;align-self:center;writing-mode:horizontal-tb;margin:0;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ea580c);padding:10px 14px;border-radius:18px;box-shadow:0 8px 20px -10px rgb(234 88 12/.7);white-space:nowrap}
+.bkh small{margin-inline-start:6px;background:rgb(255 255 255/.3);padding:1px 8px;border-radius:99px;font-size:12px}
+.bk0{width:calc(100vw - 170px);max-width:420px;font-size:13px;line-height:1.45;color:var(--mute);border-style:dashed}.bk0 b{font-weight:800;color:var(--ink,#111);display:inline;flex:none;min-width:0;font-size:13.5px}.bk0 b::before{content:none}
+.savec{margin:12px 0;padding:14px;border-radius:var(--r);background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a}
+.savec b{display:block;font-size:16px;font-weight:800}.savec small{display:block;color:var(--mute);margin:2px 0 8px}
+.savec input{flex:1;min-height:46px;border-radius:14px;border:1px solid var(--line);padding:0 12px;background:#fff}
 </style>
 </head>
 <body>
@@ -381,6 +388,7 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <main>
 <section class="list" id="list"></section>
 <div class="sum" id="sum"></div>
+<div class="savec hide" id="savec"><b>⭐ לשמור את הסל הזה?</b><small>כך תוכל לטעון אותו שוב בלחיצה אחת, בכל שבוע.</small><div class="prow"><input id="bname2" placeholder="שם לסל, למשל: שבועי" autocomplete="off" aria-label="שם לסל"><button class="pbtn" id="saveGo2">שמור</button></div><p class="note" id="saveNote2"></p></div>
 <button class="clear hide" id="clear">ניקוי הסל</button>
 </main>
 <div class="bar"><button class="go" id="go" disabled>מצא לי את הסל הכי זול</button></div>
@@ -587,8 +595,8 @@ function render(){
  $('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול'}
 
 function renderB(){
- $('baskets').innerHTML=baskets.map((b,i)=>`<div class="bk"><b>${esc(b.name)}<small>${b.items.length} מוצרים</small></b><button class="l1" data-bl="${i}">טען הכל</button><button class="l2" data-bo="${i}">מה נגמר?</button><button class="l2" data-bc="${i}">איפה זול השבוע?</button><button class="l3" data-bd="${i}" aria-label="מחק סל">${$('baskets').dataset.del==i?'מחק?':'✕'}</button></div>`).join('');
- $('saveBtn').disabled=!items.length}
+ $('baskets').innerHTML=`<h2 class="bkh">⭐ הסלים שלי${baskets.length?`<small>${baskets.length}</small>`:''}</h2>`+(baskets.length?'':`<div class="bk bk0"><span>עוד אין לך סל שמור.<br>בוחרים מוצרים, נכנסים ל<b>"לסל שלי"</b> למטה, ולוחצים <b>"שמור"</b>. בפעם הבאה טוענים את כל הסל בלחיצה.</span></div>`)+baskets.map((b,i)=>`<div class="bk"><b>${esc(b.name)}<small>${b.items.length} מוצרים</small></b><button class="l1" data-bl="${i}">טען הכל</button><button class="l2" data-bo="${i}">מה נגמר?</button><button class="l2" data-bc="${i}">איפה זול השבוע?</button><button class="l3" data-bd="${i}" aria-label="מחק סל">${$('baskets').dataset.del==i?'מחק?':'✕'}</button></div>`).join('');
+ $('saveBtn').disabled=!items.length;$('savec').classList.toggle('hide',!items.length)}
 let undoIt=null,tTm;
 function toast(it){undoIt=it;$('toastT').textContent='הוסר: '+it.name;$('toast').classList.remove('hide');clearTimeout(tTm);tTm=setTimeout(()=>$('toast').classList.add('hide'),4000)}
 function loadB(i){baskets[i].items.forEach(x=>{const it=items.find(y=>y.id===x.id);if(it)it.qty=Math.max(it.qty,x.qty);else items.push({id:x.id,name:x.name,qty:x.qty,t:Date.now()})});save();render();view('cart')}
@@ -774,6 +782,7 @@ $('pasteX').onclick=()=>{$('pastePanel').classList.add('hide');pasteM=[];drawPas
 $('pasteGo').onclick=()=>{if(!DATA)return;pasteM=parsePaste($('pasteTxt').value).map(m=>({...m,on:!!m.p}));drawPaste()};
 $('saveBtn').onclick=()=>{$('pastePanel').classList.add('hide');$('savePanel').classList.toggle('hide');$('saveNote').textContent=baskets.length?'אם תבחר שם של סל קיים, הוא יתעדכן לרשימה הנוכחית.':'';$('bname').focus()};
 $('saveX').onclick=()=>$('savePanel').classList.add('hide');
+$('saveGo2').onclick=()=>{const n=$('bname2').value.trim()||'הסל הקבוע';const b={name:n,items:items.map(x=>({id:x.id,name:x.name,qty:x.qty}))};const i=baskets.findIndex(x=>x.name===n);if(i>=0)baskets[i]=b;else baskets.push(b);saveB();$('bname2').value='';renderB();$('saveNote2').textContent=`✅ נשמר "${n}". תמצא אותו במסך הראשי, ב"הסלים שלי".`};
 $('saveGo').onclick=()=>{const n=$('bname').value.trim()||'הסל הקבוע';const b={name:n,items:items.map(x=>({id:x.id,name:x.name,qty:x.qty}))};const i=baskets.findIndex(x=>x.name===n);if(i>=0)baskets[i]=b;else baskets.push(b);saveB();$('bname').value='';$('savePanel').classList.add('hide');renderB()};
 $('outAll').onclick=()=>{const b=baskets[outB];outSel=outSel.size===b.items.length?new Set():new Set(b.items.map(x=>x.id));drawOut()};
 $('outGo').onclick=()=>{baskets[outB].items.filter(x=>outSel.has(x.id)).forEach(x=>{const it=items.find(y=>y.id===x.id);if(it)it.qty=Math.max(it.qty,x.qty);else items.push({id:x.id,name:x.name,qty:x.qty,t:Date.now()})});save();view('cart');render()};
