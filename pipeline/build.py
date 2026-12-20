@@ -388,13 +388,22 @@ def build_region(reg, report):
             if ps_ and min(ps_) / z[0] > 450:
                 v["sz"] = 0
     out_p = []
+    brands, brand_ix = [], {}
     for pid, v in products.items():
         row_prices, row_promos = [], []
         for i in range(N):
             code = v["chain_code"][i]
             row_prices.append(prices[i][code]["price"] if code else 0)
             row_promos.append([best[i][(code, c)] for c in (0, 1) if code and (code, c) in best[i]])
-        out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos, v["s"], v["sz"]])
+        mk = Counter(maker_of(prices[i][c].get("maker")) for i, c in enumerate(v["chain_code"]) if c and c in prices[i])
+        mk.pop("", None)
+        bi = -1
+        if mk and not pid.startswith("g:"):
+            nm = mk.most_common(1)[0][0]
+            if nm not in brand_ix:
+                brand_ix[nm] = len(brands); brands.append(nm)
+            bi = brand_ix[nm]
+        out_p.append([pid, v["name"], v["d"], v["w"], row_prices, row_promos, v["s"], v["sz"], bi])
     out_p.sort(key=lambda r: (not r[0].startswith("g:"), -sum(1 for x in r[4] if x), r[1]))
     # לכל סניף: רק המחירים ששונים מהסניף הראשי (0 = אין בסניף הזה)
     for i in range(N):
@@ -421,7 +430,7 @@ def build_region(reg, report):
         chains[i]["all"] = write_branch_files(rk, i, CFG["chains"][i]["key"], out_p, products)
 
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
-            "today": TODAY, "region": reg["name"], "chains": chains, "depts": [d[0] for d in DEPTS], "subs": [d[1] for d in DEPTS], "p": out_p}
+            "today": TODAY, "region": reg["name"], "chains": chains, "depts": [d[0] for d in DEPTS], "subs": [d[1] for d in DEPTS], "b": brands, "p": out_p}
     if rk == CFG["regions"][0]["key"]:
         json.dump({c["n"]: dg for c, dg in zip(chains, diag)}, open(os.path.join(ROOT, "docs", "debug-promos.json"), "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1, default=str)
@@ -436,6 +445,19 @@ def build_region(reg, report):
     ctr = [round(sum(x[0] for x in pts) / len(pts), 4), round(sum(x[1] for x in pts) / len(pts), 4)] if pts else None
     return {"key": rk, "name": reg["name"], "chains": ok, "products": len(out_p), "ctr": ctr}
 
+
+
+# שם החברה (יצרן/יבואן) מתוך קבצי המחירים: מנקים "בע\"מ", מרכאות ומילים כלליות
+_MK_JUNK = re.compile(r'^(לא ידוע|ללא|כללי|אחר|שונים|unknown|none|null|n/?a|-|0|יצרן|ספק)$', re.I)
+def maker_of(raw):
+    m = str(raw or "").replace('"', "").replace("'", "").replace("״", "").replace("׳", "")
+    m = re.sub(r"\(.*?\)", " ", m)
+    m = re.sub(r"\b(בעמ|בע מ|ltd|inc|בעמ\.|שיווק|שווק|יבוא|ויבוא|והפצה|הפצה|תעשיות|בעם)\b", " ", m, flags=re.I)
+    m = re.sub(r"[^\w\s&-]", " ", m)
+    m = " ".join(m.split()).strip(" -&")
+    if len(m) < 2 or m.isdigit() or _MK_JUNK.match(m):
+        return ""
+    return m[:22]
 
 def save_history(rk, out_p, N, keep=63):
     """docs/hist-<אזור>.json, ל-9 שבועות אחרונים:
