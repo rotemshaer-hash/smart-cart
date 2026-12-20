@@ -1,24 +1,16 @@
-Logger       2026-12-20 20:17:18,642 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:18,642 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:18,642 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:20,278 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:20,278 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:20,278 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:21,849 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:21,849 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:21,850 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:23,578 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:23,578 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:23,578 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:25,076 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:25,076 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:25,076 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:26,769 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:26,770 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:26,770 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:28,393 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:28,393 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:28,393 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
-Logger       2026-12-20 20:17:29,922 ERROR    [MainThread] logger.py:error LISTING_FAILED SuperYuda (temporary:unknown): error_perm: 550 No such directory. The next scrape lists again.
-Logger       2026-12-20 20:17:29,922 WARNING  [MainThread] logger.py:warning DumpFolderNames.SUPER_YUDA: stopping the scrape (temporary:unknown): a listing request failed: 550 No such directory. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 20:17:29,922 WARNING  [MainThread] logger.py:warning SuperYuda: scrape stopped early (temporary:unknown); 0 files not attempted
+Logger       2026-12-20 21:46:05,422 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:05,423 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:07,897 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:07,897 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:10,520 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:10,520 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:13,165 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:13,165 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:15,601 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:15,601 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:18,311 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:18,311 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:20,781 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:20,781 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 21:46:23,463 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
+Logger       2026-12-20 21:46:23,463 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
