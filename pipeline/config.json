@@ -9,7 +9,8 @@
   {
    "key": "RAMI_LEVY",
    "name": "רמי לוי",
-   "url": "https://www.rami-levy.co.il/"
+   "url": "https://www.rami-levy.co.il/",
+   "backup": true
   },
   {
    "key": "VICTORY_NEW_SOURCE",
@@ -20,12 +21,14 @@
   {
    "key": "YOHANANOF",
    "name": "יוחננוף",
-   "url": "https://yochananof.co.il/"
+   "url": "https://yochananof.co.il/",
+   "backup": true
   },
   {
    "key": "OSHER_AD",
    "name": "אושר עד",
-   "url": ""
+   "url": "",
+   "backup": true
   },
   {
    "key": "YAYNO_BITAN_AND_CARREFOUR",
@@ -42,7 +45,8 @@
   {
    "key": "TIV_TAAM",
    "name": "טיב טעם",
-   "url": "https://www.tivtaam.co.il/"
+   "url": "https://www.tivtaam.co.il/",
+   "backup": true
   },
   {
    "key": "MAHSANI_ASHUK_NEW_SOURCE",
@@ -71,12 +75,14 @@
   {
    "key": "SUPER_YUDA",
    "name": "סופר יודה",
-   "url": ""
+   "url": "",
+   "backup": true
   },
   {
    "key": "CITY_MARKET_SHOPS",
    "name": "סיטי מרקט",
-   "url": ""
+   "url": "",
+   "backup": true
   }
  ],
  "stores": {},

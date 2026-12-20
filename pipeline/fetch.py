@@ -183,7 +183,9 @@ def main():
     limit = int(os.environ.get("CHAIN_LIMIT_SEC", 15 * 60))
     # רשתות שחוסמות גישה מחוץ לישראל רצות בשרת בישראל (--israel), והשאר ב-GitHub
     il = "--israel" in sys.argv
-    chains = [c for c in CFG["chains"] if (not ONLY or c["key"] in ONLY) and bool(c.get("israel")) == il]
+    # backup: רשתות שרצות ב-GitHub, אבל השרת בישראל מוריד גם אותן, למקרה שהאתר שלהן חוסם או נופל מחו"ל
+    chains = [c for c in CFG["chains"] if (not ONLY or c["key"] in ONLY)
+              and (bool(c.get("israel")) == il or (il and c.get("backup")))]
     par = int(os.environ.get("MAX_PAR", 99))  # בשרת קטן: אחת-אחת
     logs = os.path.join(ROOT, "docs", "debug", "logs")
     os.makedirs(logs, exist_ok=True)
