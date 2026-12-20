@@ -238,11 +238,32 @@ def main():
             open(os.path.join(logs, c["key"] + ".txt"), "w").write("".join(lines[-80:]))
             os.remove(full)
     if il:
+        probe()
         publish_israel()
 
 
 WWW = "/opt/smart-cart-www"
 PORT = 8080
+
+
+def probe():
+    """בדיקה קטנה מהשרת בישראל, למה ויקטורי וקרפור ריקות: מה האתרים שלהן מחזירים בפועל.
+    נשמר ב-docs/debug/probe.txt (נכנס לחבילה שה-Action מוריד)."""
+    import urllib.request
+    out = []
+    for url in ["https://laibcatalog.co.il/webapi/api/getbranches?edi=7290696200003",
+                "https://laibcatalog.co.il/webapi/api/getbranches?edi=7290058103393",
+                "https://laibcatalog.co.il/webapi/api/getbranches?edi=7290661400001",
+                "https://laibcatalog.co.il/",
+                "https://prices.carrefour.co.il/"]:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+                body = r.read(6000).decode("utf-8", "replace")
+                out.append(f"== {url}\n{r.status}\n{body}")
+        except Exception as e:
+            out.append(f"== {url}\nERROR {e}")
+    os.makedirs(os.path.join(ROOT, "docs", "debug"), exist_ok=True)
+    open(os.path.join(ROOT, "docs", "debug", "probe.txt"), "w", encoding="utf-8").write("\n\n".join(out))
 
 
 def publish_israel():
