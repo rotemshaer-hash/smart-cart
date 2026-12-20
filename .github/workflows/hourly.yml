@@ -1,0 +1,48 @@
+name: עדכון מחירים כל שעה
+# הרשתות מפרסמות במהלך היום קבצי עדכון עם המחירים שהשתנו. כל שעה מורידים רק אותם ומעדכנים את האתר.
+on:
+  schedule:
+    - cron: "43 5-20 * * *"   # 07:43 עד 22:43 שעון ישראל (חורף), אחרי שהשרת בישראל הכין את העדכונים שלו
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: התקנה
+        run: pip install -q il-supermarket-scraper
+      - name: הורדת קבצי העדכון ועדכון המחירים
+        run: python pipeline/hourly.py
+        env:
+          GRAB_SEC: "150"
+          IL_URL: http://129.159.136.29:8080
+        timeout-minutes: 30
+      - name: שמירה
+        id: save
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add docs/data-*.json
+          if git commit -qm "עדכון מחירים שעתי $(TZ=Asia/Jerusalem date '+%F %H:%M')"; then
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "אין שינוי במחירים"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == '1'
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        if: steps.save.outputs.changed == '1'

@@ -21,8 +21,10 @@ status started
 # שתי ריצות ביום: 03:00 UTC (05:00 בישראל) לרוב הרשתות, ו-07:15 UTC (09:15 בישראל) שוב,
 # כי ויקטורי מציגה את הקבצים של היום רק אחרי 09:00, ורשתות שנפלו בבוקר מקבלות עוד ניסיון.
 # flock: ריצה לא מתחילה אם הקודמת עוד רצה.
-echo '0 3 * * * root flock -n /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
-15 7 * * * root flock -n /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
+# ובנוסף כל שעה (בדקה 20, 07:20 עד 22:20 בישראל): רק קבצי העדכון של היום, ל-upd.tgz. ה-Action השעתי לוקח אותם בדקה 43.
+echo '0 3 * * * root flock -w 3600 /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
+15 7 * * * root flock -w 3600 /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
+20 5-20 * * * root flock -n /run/smart-cart.lock bash -c "cd /opt/smart-cart && git fetch -q origin main && git reset -q --hard origin/main && ./venv/bin/python pipeline/hourly.py --box" > /var/log/smart-cart-hourly.log 2>&1' > /etc/cron.d/smart-cart
 rm -rf docs/debug
 MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)
