@@ -334,6 +334,11 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .starter::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgb(255 255 255/.28),transparent 45%);pointer-events:none}
 .starter .sic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgb(255 255 255/.2);backdrop-filter:blur(6px)}
 .starter b{display:block;font-size:16px;font-weight:800}.starter small{display:block;font-size:13px;opacity:.92;margin-top:2px;line-height:1.35}.starter .sar{margin-inline-start:auto;font-size:26px;font-weight:300}
+.ckr{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}.ckr:last-child{border:0}.ckr .ck{border:0;flex:1;min-width:0}
+.ck span small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-top:2px}
+.ost{flex:none;display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px}
+.ost button{width:34px;height:34px;border-radius:50%;font-size:20px;font-weight:600;color:var(--gtxt);display:grid;place-items:center}.ost button:active{background:var(--green2)}
+.ost b{min-width:38px;text-align:center;font-size:15px;line-height:1.05}.ost em{display:block;font-style:normal;font-size:10px;font-weight:600;color:var(--mute)}
 .olh{font-size:14px;font-weight:800;color:var(--gtxt);margin:14px 0 0}
 .chip small em.sz{display:block;white-space:nowrap;font-style:normal;font-size:.72em;font-weight:600;color:var(--mute)}
 .bpl{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 0 2px}.bpl::-webkit-scrollbar{display:none}
@@ -664,7 +669,7 @@ const curB=()=>typeof outB==='object'&&outB?outB:baskets[outB];
 function outView(i){outB=i;outSel=new Set();$('outTitle').textContent='מה נגמר? · '+baskets[i].name;$('outHint').textContent='סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.';drawOut();view('out')}
 function starterView(){outB=starter();outSel=new Set(outB.items.map(x=>x.id));$('outTitle').textContent='🧺 סל מוכן · '+outB.items.length+' מוצרים';$('outHint').textContent='הכל כבר מסומן. הורד את הסימון ממה שלא צריך, ולחץ למטה. בכל מוצר נבחר הכי זול.';drawOut();view('out')}
 function drawOut(){const b=curB();
- const row=x=>{const p=P(x.id);return`<button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}</span><small>× ${x.qty}${p&&p[3]?' ק"ג':''}${p&&minPrice(p)?' · '+nis(minPrice(p)*x.qty):''}</small></button>`};
+ const row=x=>{const p=P(x.id),w=p&&p[3];return`<div class="ckr"><button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}<small>${p&&minPrice(p)?nis(minPrice(p)*x.qty):''}</small></span></button><div class="ost"><button data-oq="${esc(x.id)}" data-dv="-1" aria-label="פחות">−</button><b>${+x.qty.toFixed(2)}${w?'<em>ק"ג</em>':''}</b><button data-oq="${esc(x.id)}" data-dv="1" aria-label="יותר">+</button></div></div>`};
  if(b.starter){const g={};b.items.forEach(x=>{const p=P(x.id);const k=p?p[2]:99;(g[k]=g[k]||[]).push(x)});
   const tot=b.items.filter(x=>outSel.has(x.id)).reduce((a,x)=>{const p=P(x.id);return a+(p?minPrice(p)*x.qty:0)},0);
   $('outList').innerHTML=`<p class="note" style="margin:8px 0">מסומנים ${outSel.size} · בערך ${nis(tot)}</p>`+Object.keys(g).sort((a,b)=>a-b).map(k=>`<h3 class="olh">${esc(DATA.depts[k]||'שונות')}</h3>`+g[k].map(row).join('')).join('')}
@@ -840,6 +845,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.o)showOrd()
  else if(d.bl)loadB(+d.bl);else if(d.bo)outView(+d.bo)
  else if(d.bd){if($('baskets').dataset.del===d.bd){baskets.splice(+d.bd,1);saveB();delete $('baskets').dataset.del}else $('baskets').dataset.del=d.bd;renderB()}
+ else if(d.oq){const x=curB().items.find(y=>y.id===d.oq);if(x){const p=P(x.id),dv=+d.dv,st=p&&p[3]?(x.qty+(dv<0?-.01:0)>=2?1:.5):1;x.qty=Math.max(st===1&&p&&p[3]?.5:st,+(x.qty+st*dv).toFixed(2));outSel.add(x.id);drawOut()}}
  else if(d.ck){outSel.has(d.ck)?outSel.delete(d.ck):outSel.add(d.ck);drawOut()}
  else if(d.swall){items.forEach(it=>{const a=altOf(it.id);if(a){const ex=items.find(x=>x.id===a.q[0]);if(ex&&ex!==it){ex.qty+=it.qty;it.qty=0}else{it.id=a.q[0];it.name=a.q[1]}}});items=items.filter(x=>x.qty>0);save();render()}
  else if(d.sw){const it=items.find(x=>x.id===d.sw),q=P(d.to);if(it&&q){const ex=items.find(x=>x.id===d.to);if(ex){ex.qty+=it.qty;items=items.filter(x=>x!==it)}else{it.id=d.to;it.name=q[1]}save();render()}}
