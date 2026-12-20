@@ -345,6 +345,9 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .pk span{flex:1;min-width:0;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}.pk span img{width:34px;height:34px;object-fit:contain;border-radius:8px;flex:none}
 .pk b{flex:none;text-align:end;font-size:15px;color:var(--red)}.pk b em,.pk b small{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
 #outAdd{margin:0 0 10px}#outR{margin-top:8px}
+.fresh{margin:10px 0 0;padding:12px 14px;border-radius:18px;background:rgb(255 255 255/.1);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.18);font-size:13px;line-height:1.45}
+.fresh p{margin:0 0 8px;opacity:.9}.fresh .fn{margin:8px 0 0;opacity:.75}.fr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid rgb(255 255 255/.12)}.fr.n{opacity:.65}.fr span{text-align:end}
+button.demo{cursor:pointer}
 .olh{font-size:14px;font-weight:800;color:var(--gtxt);margin:14px 0 0}
 .chip small em.sz{display:block;white-space:nowrap;font-style:normal;font-size:.72em;font-weight:600;color:var(--mute)}
 .bpl{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 0 2px}.bpl::-webkit-scrollbar{display:none}
@@ -372,7 +375,8 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <p>בוחרים מוצרים, ואני מוצא את הסניף הכי משתלם ליד הבית.</p>
 <button class="homechip" id="homeBtn" data-home>📍 הגדר את הבית שלך</button>
 <div class="regs" id="regs" role="toolbar" aria-label="אזור"></div>
-<span class="demo" id="stamp">טוען מחירים מהרשתות…</span>
+<button class="demo" id="stamp" aria-expanded="false" aria-controls="fresh">טוען מחירים מהרשתות…</button>
+<div id="fresh" class="fresh hide"></div>
 </div></header>
 <main>
 <div class="stw"><button class="starter" id="starterBtn"><span class="sic">🧺</span><span><b>סל מוכן: 100 המוצרים שכולם קונים</b><small>ירקות, פירות, חלב, בשר, ניקיון. מורידים את מה שלא צריך, והסל מוכן.</small></span><span class="sar">‹</span></button></div>
@@ -812,7 +816,7 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  <section class="ask"><h2>יוצאים לקנות ב${esc(w.c.n)}?</h2>
  <div class="btns">${w.go?`<a class="yes" href="${waze(w)}" target="_blank" rel="noopener">🧭 נווט בוויז</a>`:''}<button data-o="1">📝 רשימת קניות</button></div></section>
  ${(()=>{if(!split)return'';const A=rows.find(r=>r.i===split.a),B=rows.find(r=>r.i===split.b);const ex=HOME&&A&&B&&A.dist!=null&&B.dist!=null?Math.min(A.dist,B.dist)*2:0;const cost=ex*0.8;const need=HOME?thr+cost:10;return splitGain>need?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}${HOME?`. גם אחרי דלק לנסיעה הנוספת (כ-${nis(cost)}) זה משתלם לך`:'. שווה אם שתיהן קרובות אליך'}.</div></section>`:''})()}${false&&splitGain>10?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}. שווה אם שתיהן קרובות אליך.</div></section>`:''}
- <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${r.go?esc(r.go.n):''}${r.dist!=null?' · '+kmTxt(r.dist):''}${r.miss.length?` · חסרים ${r.miss.length}`:''}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
+ <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${r.go?esc(r.go.n):''}${r.dist!=null?' · '+kmTxt(r.dist):''}${r.miss.length?` · חסרים ${r.miss.length}`:''}${ftime(r.c)?` · מחירון ${ftime(r.c).t}`:''}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
  ${off.length?`<p class="note">לא הצלחתי למשוך היום מחירים מ: ${off.map(esc).join(', ')}.</p>`:''}</section>
  <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>{const[t,lb]=kindTag(l.pm);return`<div class="promo"><span class="tag ${t}">${lb}</span><div>${esc(n)} · ${esc(l.note)}<small class="pd">${esc(l.pm[5])}${l.pm[3]?' · עד '+dmy(l.pm[3]):''}</small></div><b>−${nis(l.full-l.cost)}</b></div>`}).join('')}</div>`:'<div class="note">אין מבצעים על המוצרים שלך ברשת הזאת היום.</div>'}</section>`;
  view('res');countUp(document.querySelector('.win .tot'))}
@@ -848,6 +852,7 @@ function view(v){['list','cart','res','ord','out','home'].forEach(x=>$('v-'+x).c
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='starterBtn'){starterView();return}
+ if(b.id==='stamp'){const o=$('fresh').classList.toggle('hide');b.setAttribute('aria-expanded',!o);return}
  if(d.d!=null){dept=+d.d;sub=-1;$('q').value='';shown=40;BRF={};render()}
  else if(d.sub!=null){sub=+d.sub;shown=40;BRF={};render()}
  else if(d.bf!=null){if(!d.bn||BRF[d.bf]===d.bn)delete BRF[d.bf];else BRF[d.bf]=d.bn;OPENG.add(d.bf);shown=40;rer()}
@@ -911,10 +916,14 @@ $('outQ').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(outSearch
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{shown=40;BRF={};render()},200)});
 
 function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.key)}" aria-pressed="${r.key===region}">${esc(r.name)}</button>`).join('')}
+// השעה של קובץ המחירים, מתוך שם הקובץ (למשל PriceFull…-20261220-030000.xml)
+function ftime(c){const m=/-(\d{4})(\d{2})(\d{2})-?(\d{2})(\d{2})/.exec(c.file||'');if(!m)return null;const t=new Date(),td=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
+ return{d:m[3]+'/'+m[2],t:m[4]+':'+m[5],today:m[1]+m[2]+m[3]===td}}
 function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
  fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;TYPEIX=null;const rg=region;if(!HIST[rg])fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{if(h&&!HIST[rg]){HIST[rg]=h;if(DATA)render()}});for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
- const ok=CH.filter(c=>c.ok).length;const dt=new Date(d.updated);
- $('stamp').textContent=ok?`${d.region}: מחירים מ-${ok} רשתות · עודכן ${dt.toLocaleDateString('he-IL')} ${dt.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}`:`${d.region}: עוד אין מחירים לאזור הזה`;
+ const ok=CH.filter(c=>c.ok).length,no=CH.length-ok;
+ $('stamp').textContent=ok?`${d.region}: ${ok} רשתות עם מחירון של היום${no?` · ${no} עוד לא נכנסו`:''} · פרטים ›`:`${d.region}: עוד אין מחירים לאזור הזה`;
+ $('fresh').innerHTML=`<p>המחירים נלקחים מהמחירונים הרשמיים שהרשתות חייבות לפרסם כל יום לפי חוק שקיפות המחירים. רשת שלא הצלחנו להוריד את המחירון שלה היום לא נכנסת להשוואה, כדי שלא נשווה מחירים ישנים.</p>`+CH.slice().sort((a,b)=>b.ok-a.ok).map(c=>{const f=ftime(c);return`<div class="fr ${c.ok?'y':'n'}"><b>${c.ok?'✅':'⛔'} ${esc(c.n)}</b><span>${c.ok&&f?`מחירון ${f.today?'מהיום':'מ-'+f.d} בשעה ${f.t}`:'לא הצלחנו להוריד היום · לא בהשוואה'}</span></div>`}).join('')+`<p class="fn">המחיר שקובע הוא המחיר על המדף ובקופה. אם יש הבדל, מגיע לך המחיר הנמוך מביניהם.</p>`;
  $('stamp').classList.toggle('live',ok>0);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;region=b.dataset.r;try{localStorage.setItem('sc2-region',region)}catch(err){}load()});
 homeChip();

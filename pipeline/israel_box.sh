@@ -18,8 +18,11 @@ status() {
 }
 status started
 ./venv/bin/pip install -q -U il-supermarket-scraper >/dev/null 2>&1
-# מתחילים ב-03:00 UTC (05:00 בישראל): אז כל הרשתות כבר פרסמו את קובץ המחירים המלא
-echo '0 3 * * * root /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
+# שתי ריצות ביום: 03:00 UTC (05:00 בישראל) לרוב הרשתות, ו-07:15 UTC (09:15 בישראל) שוב,
+# כי ויקטורי מציגה את הקבצים של היום רק אחרי 09:00, ורשתות שנפלו בבוקר מקבלות עוד ניסיון.
+# flock: ריצה לא מתחילה אם הקודמת עוד רצה.
+echo '0 3 * * * root flock -n /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
+15 7 * * * root flock -n /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1' > /etc/cron.d/smart-cart
 rm -rf docs/debug
 MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)
