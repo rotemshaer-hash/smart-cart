@@ -339,6 +339,12 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .ost{flex:none;display:flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:2px}
 .ost button{width:34px;height:34px;border-radius:50%;font-size:20px;font-weight:600;color:var(--gtxt);display:grid;place-items:center}.ost button:active{background:var(--green2)}
 .ost b{min-width:38px;text-align:center;font-size:15px;line-height:1.05}.ost em{display:block;font-style:normal;font-size:10px;font-weight:600;color:var(--mute)}
+.swp{flex:none;min-height:34px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:700;color:var(--gtxt);background:var(--green2)}
+.pick{background:var(--bg);border-radius:16px;padding:8px 10px 10px;margin:0 0 8px;border:1px solid var(--line)}.pick h4{font-size:14px;font-weight:800;margin:10px 2px 4px;display:flex;gap:6px;align-items:baseline}.pick h4 small{font-weight:500;color:var(--mute)}
+.pk{display:flex;align-items:center;gap:8px;width:100%;text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);min-height:48px}.pk:last-child{border:0}.pk.on{background:var(--green2);border-radius:12px}
+.pk span{flex:1;min-width:0;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}.pk span img{width:34px;height:34px;object-fit:contain;border-radius:8px;flex:none}
+.pk b{flex:none;text-align:end;font-size:15px;color:var(--red)}.pk b em,.pk b small{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--mute)}
+#outAdd{margin:0 0 10px}#outR{margin-top:8px}
 .olh{font-size:14px;font-weight:800;color:var(--gtxt);margin:14px 0 0}
 .chip small em.sz{display:block;white-space:nowrap;font-style:normal;font-size:.72em;font-weight:600;color:var(--mute)}
 .bpl{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 0 2px}.bpl::-webkit-scrollbar{display:none}
@@ -441,7 +447,7 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 <h1 id="outTitle"></h1>
 <p id="outHint">סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.</p>
 </div></header>
-<main><div id="outList" class="olist"></div><div class="acts"><button class="a2" id="outAll">סמן הכל</button></div></main>
+<main><div id="outAdd" class="hide"><form class="search" id="outF"><input id="outQ" placeholder="➕ להוסיף עוד מוצר לסל? חפש כאן" autocomplete="off" aria-label="הוסף מוצר"></form><div id="outR" class="olist hide"></div></div><div id="outList" class="olist"></div><div class="acts"><button class="a2" id="outAll">סמן הכל</button></div></main>
 <div class="bar"><button class="go" id="outGo">הוסף לרשימה</button></div>
 </div>
 
@@ -597,6 +603,9 @@ function groupsSub(r){if(r.length<12)return null;const m={},MIN=Math.max(3,Math.
  gs.sort((a,b)=>b.ps.length-a.ps.length);if(gs.length>MAXG){gs.slice(MAXG).forEach(g=>rest.push(...g.ps));gs=gs.slice(0,MAXG)}
  if(rest.length)gs.push({k:'עוד מוצרים',ord:1,ps:rest});
  return gs.length<2?null:finishGroups(gs)}
+// מחלקה שלמה ("בשר ועוף" בלי תת-מחלקה): קבוצה לכל תת-מחלקה, מהזולה ליקרה
+function groupsDept(r){if(r.length<12)return null;const m={};r.forEach(p=>{const k=(DATA.subs[p[2]]||[])[p[6]]||'שונות';(m[k]=m[k]||[]).push(p)});
+ const gs=Object.entries(m).map(([k,ps])=>({k,ord:k==='שונות'?1:0,ps}));return gs.length<2?null:finishGroups(gs)}
 function render(){
  if(!DATA)return;
  $('depts').innerHTML=DATA.depts.map((n,i)=>`<button data-d="${i}" aria-pressed="${i===dept&&!$('q').value}" style="--c:${DCOL[i]||'#047857'}">${DPH[i]?`<img src="${UPH(DPH[i],180)}" alt="" loading="lazy">`:''}<span>${esc(n)}</span></button>`).join('');
@@ -607,7 +616,7 @@ function render(){
   const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])}${house(p)?' <i class="hb">מותג הרשת</i>':''} <small>${m?'מ-'+(p[3]&&NUT(p)?nis(m/10)+' ל-100 גרם':nis(m)+(p[3]?' לק"ג':szTxt(p)?' <em class="sz">ל-'+szTxt(p)+'</em>':'')):''}</small><span class="cn">${upTxt(p)?'('+upTxt(p)+') · ':''}${n>1?'ב-'+n+' רשתות':'רק ב'+esc(CH[p[4].findIndex((v,i)=>v&&CH[i].ok)].n)}</span>${dealHtml(p)}`;
   return it?`<div class="chip in" style="--c:${DCOL[p[2]]||'#047857'}"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
    :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`};
- const G=sortBy==='pop'?(qv?groupsOf(r,qv):dept>=0&&sub>=0?groupsSub(r):null):null;
+ const G=sortBy==='pop'?(qv?groupsOf(r,qv):dept>=0&&sub>=0?groupsSub(r):dept>=0?groupsDept(r):null):null;
  $('chips').innerHTML=(G?G.map(g=>{const op=OPENG.has(g.k),ps=byBrand(g.ps,g.k),lst=op?ps:ps.slice(0,6);
    return`<h2 class="popt gh">${esc(g.k)}<small>${g.ps.length} מוצרים${g.lo&&szTxt(g.ps[0])?` · הכי משתלם: ${nis(minPrice(g.ps[0]))} ל-${szTxt(g.ps[0])} (${uText(g.ps[0],g.lo,g.kind)})`:g.lo?' · מ-'+uText(g.ps[0],g.lo,g.kind):''}</small></h2>${brandPills(g.ps,g.k)}${lst.map(chip).join('')}${ps.length>6?`<button class="more gm" data-g="${esc(g.k)}">${op?'פחות':'הצג את כל '+ps.length}</button>`:''}`}).join('')
   :(qv||dept>=0?brandPills(r,'*'):'')+byBrand(r,'*').slice(0,shown).map(chip).join(''))
@@ -661,19 +670,31 @@ const TOP=[
 // טיפוח
 ['^סבון ידיים|^סבון נוזלי',1],['^שמפו',1],['^משחת שיניים',1],['^דאודורנט',1],
 ];
+const rer=()=>{render();if(!$('v-out').classList.contains('hide'))drawOut()};
 function starter(){const BULK=/\d+ ?[*xX] ?\d|שישי|מארז/,out=[],seen=new Set();
  for(const[re,q]of TOP){const R=new RegExp(re);let c=DATA.p.filter(p=>R.test(p[1])&&!BULK.test(p[1])&&minPrice(p)&&!seen.has(p[0]));if(!c.length)continue;
   const mx=Math.max(...c.map(cover));c=c.filter(p=>cover(p)>=mx-1);cheapSort(c);const p=c[0];seen.add(p[0]);out.push({id:p[0],name:p[1],qty:q})}
  return{name:'סל מוכן',items:out,starter:1}}
 const curB=()=>typeof outB==='object'&&outB?outB:baskets[outB];
-function outView(i){outB=i;outSel=new Set();$('outTitle').textContent='מה נגמר? · '+baskets[i].name;$('outHint').textContent='סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.';drawOut();view('out')}
-function starterView(){outB=starter();outSel=new Set(outB.items.map(x=>x.id));$('outTitle').textContent='🧺 סל מוכן · '+outB.items.length+' מוצרים';$('outHint').textContent='הכל כבר מסומן. הורד את הסימון ממה שלא צריך, ולחץ למטה. בכל מוצר נבחר הכי זול.';drawOut();view('out')}
+function outView(i){outB=i;PICK=null;outSel=new Set();$('outTitle').textContent='מה נגמר? · '+baskets[i].name;$('outHint').textContent='סמן מה נגמר בבית. רק מה שתסמן ייכנס לרשימה.';drawOut();view('out')}
+let PICK=null;
+// כל הסוגים של אותו מוצר: לפי תת-מחלקה, סוג וחברה, מהזול ליקר
+function pickHtml(id){const p=P(id);if(!p)return'';const r=DATA.p.filter(q=>q[2]===p[2]&&q[6]===p[6]&&minPrice(q));
+ const G=groupsSub(r)||finishGroups([{k:(DATA.subs[p[2]]||[])[p[6]]||'סוגים',ord:0,ps:r}]);const mine=G.find(g=>g.ps.includes(p));if(mine){G.splice(G.indexOf(mine),1);G.unshift(mine)}
+ return`<div class="pick"><p class="note">בחר בדיוק מה אתה רוצה. מסודר מהזול ליקר לפי מחיר לק"ג / לליטר / ליחידה.</p>`+G.map(g=>{const key='x:'+g.k,ps=byBrand(g.ps,key),op=OPENG.has(key),lst=op?ps:ps.slice(0,5);
+  return`<h4>${esc(g.k)}<small>${g.ps.length}</small></h4>${brandPills(g.ps,key)}${lst.map(q=>`<button class="pk${q[0]===id?' on':''}" data-pk="${esc(q[0])}"><span>${pic(q)}${esc(q[1])}${house(q)?' <i class="hb">מותג הרשת</i>':''}</span><b>${q[3]?nis(minPrice(q))+' לק"ג':nis(minPrice(q))}${szTxt(q)?'<em>ל-'+szTxt(q)+'</em>':''}<small>${upTxt(q)?'('+upTxt(q)+')':''}</small></b></button>`).join('')}${ps.length>5?`<button class="more gm" data-g="${esc(key)}">${op?'פחות':'הצג את כל '+ps.length}</button>`:''}`}).join('')+'</div>'}
+function outSearch(){const q=$('outQ').value.trim(),el=$('outR');if(q.length<2){el.classList.add('hide');return}const ws=q.split(/\s+/);
+ const r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w))&&minPrice(p));cheapSort(r);const b=curB();
+ el.innerHTML=r.slice(0,10).map(p=>{const has=b.items.some(x=>x.id===p[0]);return`<button class="pk${has?' on':''}" data-oa="${esc(p[0])}"><span>${has?'✓ ':'+ '}${esc(p[1])}</span><b>${nis(minPrice(p))}${p[3]?' לק"ג':szTxt(p)?'<em>ל-'+szTxt(p)+'</em>':''}<small>${upTxt(p)?'('+upTxt(p)+')':''}</small></b></button>`}).join('')||'<p class="note">לא נמצא</p>';el.classList.remove('hide')}
+function starterView(){PICK=null;$('outQ').value='';$('outR').classList.add('hide');outB=starter();outSel=new Set(outB.items.map(x=>x.id));$('outTitle').textContent='🧺 סל מוכן · '+outB.items.length+' מוצרים';$('outHint').textContent='הכל כבר מסומן. הורד את הסימון ממה שלא צריך, ולחץ למטה. בכל מוצר נבחר הכי זול.';drawOut();view('out')}
 function drawOut(){const b=curB();
- const row=x=>{const p=P(x.id),w=p&&p[3];return`<div class="ckr"><button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}<small>${p&&minPrice(p)?nis(minPrice(p)*x.qty):''}</small></span></button><div class="ost"><button data-oq="${esc(x.id)}" data-dv="-1" aria-label="פחות">−</button><b>${+x.qty.toFixed(2)}${w?'<em>ק"ג</em>':''}</b><button data-oq="${esc(x.id)}" data-dv="1" aria-label="יותר">+</button></div></div>`};
+ const row=x=>{const p=P(x.id),w=p&&p[3];return`<div class="ckr"><button class="ck" data-ck="${esc(x.id)}" aria-pressed="${outSel.has(x.id)}"><i>${outSel.has(x.id)?'✓':''}</i><span>${esc(x.name)}<small>${p&&minPrice(p)?nis(minPrice(p)*x.qty):''}${p&&szTxt(p)?' · '+szTxt(p):''}</small></span></button>${p?`<button class="swp" data-px="${esc(x.id)}" aria-expanded="${PICK===x.id}">${PICK===x.id?'סגור':'סוגים'}</button>`:''}<div class="ost"><button data-oq="${esc(x.id)}" data-dv="-1" aria-label="פחות">−</button><b>${+x.qty.toFixed(2)}${w?'<em>ק"ג</em>':''}</b><button data-oq="${esc(x.id)}" data-dv="1" aria-label="יותר">+</button></div></div>`};
  if(b.starter){const g={};b.items.forEach(x=>{const p=P(x.id);const k=p?p[2]:99;(g[k]=g[k]||[]).push(x)});
   const tot=b.items.filter(x=>outSel.has(x.id)).reduce((a,x)=>{const p=P(x.id);return a+(p?minPrice(p)*x.qty:0)},0);
   $('outList').innerHTML=`<p class="note" style="margin:8px 0">מסומנים ${outSel.size} · בערך ${nis(tot)}</p>`+Object.keys(g).sort((a,b)=>a-b).map(k=>`<h3 class="olh">${esc(DATA.depts[k]||'שונות')}</h3>`+g[k].map(row).join('')).join('')}
  else $('outList').innerHTML=b.items.map(row).join('');
+ if(PICK){const el=$('outList').querySelector(`[data-px="${CSS.escape(PICK)}"]`);if(el)el.closest('.ckr').insertAdjacentHTML('afterend',pickHtml(PICK))}
+ $('outAdd').classList.toggle('hide',!b.starter);
  $('outGo').textContent=outSel.size?`הוסף ${outSel.size} מוצרים לרשימה`:'סמן מה נגמר';$('outGo').disabled=!outSel.size;
  $('outAll').textContent=outSel.size===b.items.length?'נקה סימון':'סמן הכל'}
 // זיהוי רשימה מודבקת
@@ -829,9 +850,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id==='starterBtn'){starterView();return}
  if(d.d!=null){dept=+d.d;sub=-1;$('q').value='';shown=40;BRF={};render()}
  else if(d.sub!=null){sub=+d.sub;shown=40;BRF={};render()}
- else if(d.bf!=null){if(!d.bn||BRF[d.bf]===d.bn)delete BRF[d.bf];else BRF[d.bf]=d.bn;OPENG.add(d.bf);shown=40;render()}
+ else if(d.bf!=null){if(!d.bn||BRF[d.bf]===d.bn)delete BRF[d.bf];else BRF[d.bf]=d.bn;OPENG.add(d.bf);shown=40;rer()}
+ else if(d.px){PICK=PICK===d.px?null:d.px;drawOut()}
+ else if(d.pk){const x=curB().items.find(y=>y.id===PICK);const q=P(d.pk);if(x&&q){const was=P(x.id);if(was&&!!was[3]!==!!q[3])x.qty=1;outSel.delete(x.id);x.id=q[0];x.name=q[1];outSel.add(q[0])}PICK=null;drawOut()}
+ else if(d.oa){const b=curB();if(!b.items.some(x=>x.id===d.oa)){const q=P(d.oa);b.items.unshift({id:q[0],name:q[1],qty:1});outSel.add(q[0])}outSearch();drawOut()}
  else if(d.sort){sortBy=d.sort;shown=40;render()}
- else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);render()}
+ else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);rer()}
  else if(d.a)add(d.a);
  else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
  else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);save();render();if(it)toast(it)}
@@ -883,6 +907,7 @@ $('undo').onclick=()=>{if(undoIt&&!items.some(x=>x.id===undoIt.id)){items.push(u
 $('more').onclick=()=>{shown+=60;render()};
 $('clear').onclick=()=>{if($('clear').dataset.sure){items=[];save();delete $('clear').dataset.sure;$('clear').textContent='ניקוי הרשימה';render()}else{$('clear').dataset.sure=1;$('clear').textContent='בטוח? לחץ שוב לניקוי'}};
 $('sf').addEventListener('submit',e=>{e.preventDefault();$('q').blur();shown=40;render()});
+$('outQ').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(outSearch,200)});$('outF').onsubmit=e=>{e.preventDefault();outSearch()};
 let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{shown=40;BRF={};render()},200)});
 
 function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.key)}" aria-pressed="${r.key===region}">${esc(r.name)}</button>`).join('')}
