@@ -327,6 +327,9 @@ header.hero h1{font-size:38px;font-weight:900;margin-top:6px;text-shadow:0 2px 1
 .snap b{display:block;font-size:16px;font-weight:800}.snap small{font-size:12.5px;opacity:.9}.snap #snapPick{flex:0 0 88px;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:20px;padding:8px 4px;font-size:13px}
 .snap button:disabled{opacity:.6;filter:saturate(.5)}
 .pic.off{background:#fff}.pic.off img{object-fit:contain;padding:3px}
+/* תמונה אמיתית של המוצר: גדולה ונקייה בכרטיס, כי קונים לפי העין */
+.chip .pic.off{width:100%;height:128px;border-radius:16px;margin-bottom:8px;box-shadow:inset 0 0 0 1px var(--line)}.chip .pic.off img{width:100%;height:100%;padding:8px}
+.pk .pic.off{width:44px;height:44px;border-radius:10px}
 .gh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:14px}.gh small{font-size:13px;font-weight:600;color:var(--mute)}
 .gm{grid-column:1/-1;margin:0 0 6px}
 .stw{margin:-26px 0 0;position:relative;z-index:2}.stw+.baskets{margin-top:0}
@@ -485,7 +488,10 @@ const picKey=p=>{if(!String(p[0]).startsWith('g:'))return{bc:'',t:'',k:''};
 const subPic=p=>{const id=SUBPH[p[2]+','+(p[6]||0)]||DPH[p[2]];return id?`<span class="pic sub"><img src="${UPH(id,120)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
 // תמונה מקורית של האריזה (Open Food Facts, לפי ברקוד), ואם אין: צילום של תת-המחלקה
 let OFFP={};fetch('pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{OFFP=d||{};if(DATA&&Object.keys(OFFP).length)render()}).catch(()=>{});
-const offPic=p=>{const u=OFFP[p[0]];return u?`<span class="pic off"><img src="https://images.openfoodfacts.org/images/products/${esc(u)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
+// תמונה אמיתית של המוצר מהמאגרים הפתוחים: מזון, טיפוח (b:), מוצרי בית (p:)
+const OFFH={'b:':'openbeautyfacts','p:':'openproductsfacts'};
+const offUrl=u=>{const m=OFFH[u.slice(0,2)];return`https://images.${m||'openfoodfacts'}.org/images/products/${m?u.slice(2):u}`.replace('.200.jpg','.400.jpg')};
+const offPic=p=>{const u=OFFP[p[0]];return u?`<span class="pic off"><img src="${esc(offUrl(u))}" alt="${esc(p[1])}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`:''};
 const pic=p=>{const{bc,t,k}=picKey(p);if(!k)return offPic(p)||subPic(p);const u=PICS[k];
  return `<span class="pic${u?'':' ld'}"${u===undefined?` data-pic="${esc(k)}" data-bc="${bc}" data-t="${esc(t)}"`:''}>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`};
 let picQ=0;const picIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;picIO.unobserve(e.target);loadPic(e.target)}),{rootMargin:'200px'}):null;

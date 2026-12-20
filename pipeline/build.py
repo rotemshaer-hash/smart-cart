@@ -387,6 +387,30 @@ def build_region(reg, report):
             ps_ = [prices[i][c]["price"] for i, c in enumerate(v["chain_code"]) if c and c in prices[i] and prices[i][c]["price"]]
             if ps_ and min(ps_) / z[0] > 450:
                 v["sz"] = 0
+    # ההפך: "במבה 40*60 גרם" במחיר של שקית אחת (4.50) נראה כאילו זה ₪1.88 לק"ג. כשהמחיר ליחידה של מארז גדול (8 ומעלה)
+    # זול פי 5 ויותר מהחציון של אותה תת-מחלקה, המחיר הוא כנראה של יחידה אחת: משתמשים בגודל של יחידה אחת.
+    groups = {}
+    for pid, v in products.items():
+        z = v["sz"]
+        if z and z[1] in ("kg", "l") and v["w"] == 0:
+            ps_ = [prices[i][c]["price"] for i, c in enumerate(v["chain_code"]) if c and c in prices[i] and prices[i][c]["price"]]
+            if ps_:
+                v["_u"] = max(ps_) / z[0]
+                groups.setdefault((v["d"], v["s"], z[1]), []).append(v["_u"])
+    meds = {k: sorted(x)[len(x) // 2] for k, x in groups.items() if len(x) >= 5}
+    fixed = 0
+    for pid, v in products.items():
+        u = v.pop("_u", None)
+        z = v["sz"]
+        if u is None:
+            continue
+        med = meds.get((v["d"], v["s"], z[1]))
+        m = _SZ.search(v["name"])
+        cnt = float(m.group(1)) if m and m.group(1) else 0
+        if med and cnt >= 8 and u < med / 5:
+            v["sz"] = [round(z[0] / cnt, 4), z[1]]
+            fixed += 1
+    print("multipack sizes fixed (price was for one unit):", fixed)
     out_p = []
     brands, brand_ix = [], {}
     for pid, v in products.items():

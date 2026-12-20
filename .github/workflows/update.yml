@@ -56,7 +56,7 @@ jobs:
         run: cd pipeline && python build.py
       - name: תמונות מקוריות של מוצרים
         run: cd pipeline && python offpics.py
-        timeout-minutes: 35
+        timeout-minutes: 45
         continue-on-error: true
       - name: שמירה
         run: |
