@@ -108,7 +108,7 @@ _UNIT = [  # (ביטוי, סוג, מכפיל לליטר/ק"ג)
     (r"קילו|ק\"ג|קג|ק''ג|ק\'ג", "kg", 1.0), (r"גרם|גר'?$|^ג'?$|^ג׳$|^גר׳$", "kg", 0.001),
 ]
 _NUM = r"(\d+(?:\.\d+)?)"
-_SZ = re.compile(r"(?:" + _NUM + r"\s*[*xX×]\s*)?" + _NUM + r"\s*(מ\"ל|מ''ל|מל|ליטר|ל'|ל׳|ל(?=[\s\d)]|$)|ק\"ג|קג|קילו|גרם|גר'?|גר׳|ג'|ג׳|ג(?=[\s\d)*]|$))")
+_SZ = re.compile(r"(?:" + _NUM + r"\s*(?:יח['׳]?|יחידות)?\s*[*xX×]\s*)?" + _NUM + r"\s*(מ\"ל|מ''ל|מל|ליטר|ל'|ל׳|ל(?=[\s\d)]|$)|ק\"ג|קג|קילו|גרם|גר'?|גר׳|ג'|ג׳|ג(?=[\s\d)*]|$))")
 
 
 def _conv(unit):
@@ -380,6 +380,13 @@ def build_region(reg, report):
                 if z:
                     v["sz"] = z
                     break
+    # גודל שנותן מחיר לא הגיוני (יותר מ-450 ש"ח לק"ג או לליטר) הוא כמעט תמיד גודל של יחידה אחת במארז: בלי מחיר ליחידה
+    for pid, v in products.items():
+        z = v["sz"]
+        if z and z[1] in ("kg", "l") and v["w"] == 0:
+            ps_ = [prices[i][c]["price"] for i, c in enumerate(v["chain_code"]) if c and c in prices[i] and prices[i][c]["price"]]
+            if ps_ and min(ps_) / z[0] > 450:
+                v["sz"] = 0
     out_p = []
     for pid, v in products.items():
         row_prices, row_promos = [], []
