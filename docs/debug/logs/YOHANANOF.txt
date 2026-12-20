@@ -1,24 +1,16 @@
-Logger       2026-12-20 12:16:40,779 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:16:40,779 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:16:40,779 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:18:55,946 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:18:55,946 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:18:55,946 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:21:11,114 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:21:11,114 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:21:11,114 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:23:26,282 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:23:26,282 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:23:26,282 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:25:41,450 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:25:41,450 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:25:41,450 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:27:56,618 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:27:56,618 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:27:56,618 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:30:11,789 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:30:11,790 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:30:11,790 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:32:26,955 ERROR    [MainThread] logger.py:error LISTING_FAILED Yohananof (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:32:26,955 WARNING  [MainThread] logger.py:warning DumpFolderNames.YOHANANOF: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:32:26,955 WARNING  [MainThread] logger.py:warning Yohananof: scrape stopped early (temporary:host_stalled); 0 files not attempted
+Logger       2026-12-20 20:17:19,098 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:19,099 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,385 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,385 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,784 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,784 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,077 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,077 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,397 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,397 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,590 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,590 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:32,776 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:32,776 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:34,937 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
+Logger       2026-12-20 20:17:34,937 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None

@@ -1,24 +1,16 @@
-Logger       2026-12-20 12:16:40,778 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:16:40,778 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:16:40,778 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:18:55,947 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:18:55,947 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:18:55,947 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:21:11,114 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:21:11,114 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:21:11,114 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:23:26,282 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:23:26,282 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:23:26,282 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:25:41,450 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:25:41,450 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:25:41,450 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:27:56,619 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:27:56,619 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:27:56,619 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:30:11,787 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:30:11,787 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:30:11,787 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:32:26,954 ERROR    [MainThread] logger.py:error LISTING_FAILED TivTaam (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:32:26,954 WARNING  [MainThread] logger.py:warning DumpFolderNames.TIV_TAAM: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:32:26,954 WARNING  [MainThread] logger.py:warning TivTaam: scrape stopped early (temporary:host_stalled); 0 files not attempted
+Logger       2026-12-20 20:17:19,272 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:19,272 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,579 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,579 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,941 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,941 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,281 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,282 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,426 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,426 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,751 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,751 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:33,062 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:33,062 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:35,353 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
+Logger       2026-12-20 20:17:35,353 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None

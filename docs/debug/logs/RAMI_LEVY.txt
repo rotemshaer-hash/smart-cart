@@ -1,24 +1,16 @@
-Logger       2026-12-20 12:16:40,778 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:16:40,778 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:16:40,778 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:18:55,946 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:18:55,946 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:18:55,946 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:21:11,115 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:21:11,115 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:21:11,115 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:23:26,283 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:23:26,283 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:23:26,283 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:25:41,451 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:25:41,451 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:25:41,451 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:27:56,618 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:27:56,618 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:27:56,618 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:30:11,791 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:30:11,791 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:30:11,791 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
-Logger       2026-12-20 12:32:26,954 ERROR    [MainThread] logger.py:error LISTING_FAILED RamiLevy (temporary:host_stalled): TimeoutError: [Errno 110] Connection timed out. The next scrape lists again.
-Logger       2026-12-20 12:32:26,954 WARNING  [MainThread] logger.py:warning DumpFolderNames.RAMI_LEVY: stopping the scrape (temporary:host_stalled): a listing request failed: [Errno 110] Connection timed out. Files not attempted are recorded as failed; other chains go on.
-Logger       2026-12-20 12:32:26,954 WARNING  [MainThread] logger.py:warning RamiLevy: scrape stopped early (temporary:host_stalled); 0 files not attempted
+Logger       2026-12-20 20:17:19,272 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:19,272 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,648 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:21,648 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,926 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:23,926 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,077 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:26,077 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,433 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:28,433 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,762 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:30,762 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:33,085 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:33,085 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=None,when_date=None
+Logger       2026-12-20 20:17:35,411 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
+Logger       2026-12-20 20:17:35,411 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=None
