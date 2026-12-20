@@ -921,10 +921,18 @@ function ftime(c,f){const m=/-(\d{4})(\d{2})(\d{2})-?(\d{2})(\d{2})/.exec((f||c.
  return{d:m[3]+'/'+m[2],t:m[4]+':'+m[5],today:m[1]+m[2]+m[3]===td}}
 function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
  fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;TYPEIX=null;const rg=region;if(!HIST[rg])fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{if(h&&!HIST[rg]){HIST[rg]=h;if(DATA)render()}});for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
+ applyUpd(d,()=>{if(DATA===d){for(const k in ALT)delete ALT[k];TYPEIX=null;stampTxt(d);render()}});stampTxt(d);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
+// עדכונים מהשעה האחרונה (קובץ קטן upd-<אזור>.json): רק אם הם על המחירון המלא שבאתר
+function applyUpd(d,done){fetch(`upd-${region}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(u=>{if(!u||!u.c||DATA!==d)return;let n=0;
+ d.chains.forEach((c,i)=>{const e=u.c[c.k];if(!e||!c.ok||e.base!==c.file)return;c.upd=e.upd;c.chg=e.chg;for(const[code,v]of Object.entries(e.p||{})){const p=BY[code];if(p){p[4][i]=v;n++}}});
+ if(n||u.c)done()})}
+function stampTxt(d){
  const ok=CH.filter(c=>c.ok).length,no=CH.length-ok;
  $('stamp').textContent=ok?`${d.region}: ${ok} רשתות עם מחירון של היום${no?` · ${no} עוד לא נכנסו`:''} · פרטים ›`:`${d.region}: עוד אין מחירים לאזור הזה`;
  $('fresh').innerHTML=`<p>המחירים נלקחים מהמחירונים הרשמיים שהרשתות חייבות לפרסם לפי חוק שקיפות המחירים: מחירון מלא כל בוקר, ועדכון תוך שעה מכל שינוי. אנחנו בודקים עדכונים כל שעה. רשת שלא הצלחנו להוריד את המחירון שלה היום לא נכנסת להשוואה, כדי שלא נשווה מחירים ישנים.</p>`+CH.slice().sort((a,b)=>b.ok-a.ok).map(c=>{const f=ftime(c);return`<div class="fr ${c.ok?'y':'n'}"><b>${c.ok?'✅':'⛔'} ${esc(c.n)}</b><span>${c.ok&&f?(c.upd?`עודכן ${f.today?'היום':f.d} ב-${f.t}${c.chg?` · ${c.chg} מחירים השתנו היום`:''}`:`מחירון ${f.today?'מהיום':'מ-'+f.d} בשעה ${f.t}`):'לא הצלחנו להוריד היום · לא בהשוואה'}</span></div>`}).join('')+`<p class="fn">המחיר שקובע הוא המחיר על המדף ובקופה. אם יש הבדל, מגיע לך המחיר הנמוך מביניהם.</p>`;
- $('stamp').classList.toggle('live',ok>0);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
+ $('stamp').classList.toggle('live',ok>0)}
+// אפליקציה שנשארה פתוחה: כשחוזרים אליה אחרי חצי שעה, טוענים מחירים טריים
+let LOADED=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-LOADED>30*60e3&&!$('v-list').classList.contains('hide')){LOADED=Date.now();load()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;region=b.dataset.r;try{localStorage.setItem('sc2-region',region)}catch(err){}load()});
 homeChip();
 fetch('stores.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{STORES=d}).catch(()=>{});

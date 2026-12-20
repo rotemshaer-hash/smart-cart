@@ -31,12 +31,22 @@ def cfg(key):
 
 def grab(key, sids):
     """מוריד את קבצי העדכון של היום לסניפים של רשת אחת אל dumps/upd/KEY/"""
-    from fetch import grab as g
+    from il_supermarket_scarper.scrapper_runner import _scrape_one
     from il_supermarket_scarper.utils import FileTypesFilters as FT
+    from il_supermarket_scarper.utils.databases import create_file_output_for_scraper, create_status_database_for_scraper
     skey = (cfg(key) or {}).get("scraper", key)
+    # רק קבצים של היום (לפי שעון ישראל). בלי תקרה על מספר הקבצים: בספרייה התקרה נחתכת לפני סינון התאריך,
+    # ואז באתרים שמציגים קודם קבצים ישנים היינו מקבלים קבצים של אתמול במקום של היום.
+    from zoneinfo import ZoneInfo
+    il_now = datetime.datetime.now(ZoneInfo("Asia/Jerusalem"))
+    today = datetime.datetime(il_now.year, il_now.month, il_now.day)
     for sid in sids:
+        sub = os.path.join("upd", key, str(sid))
+        out = create_file_output_for_scraper(skey, {"output_mode": "disk", "base_storage_path": os.path.join(DUMPS, sub)})
+        db = create_status_database_for_scraper(skey, {"database_type": "json", "base_path": os.path.join(DUMPS, "status", sub)})
         try:
-            asyncio.run(g(skey, FT.PRICE_FILE, os.path.join("upd", key, str(sid)), store_id=int(sid), limit=40, timeout=GRAB_SEC - 20))
+            asyncio.run(asyncio.wait_for(_scrape_one(skey, limit=None, single_pass=True, files_types=[FT.PRICE_FILE.name], store_id=int(sid),
+                                                     when_date=today, file_output=out, status_database=db), GRAB_SEC - 20))
             print(key, sid, "ok", flush=True)
         except Exception as e:
             print(key, sid, "error", type(e).__name__, str(e)[:150], flush=True)
@@ -94,45 +104,58 @@ def stores_needed(skip_box):
 
 
 def apply():
+    """לא נוגעים בקבצי data-*.json הגדולים. השינויים נכתבים לקובץ קטן docs/upd-<אזור>.json:
+    {"t": זמן, "c": {KEY: {"base": המחירון המלא, "upd": קובץ העדכון האחרון, "chg": כמה השתנו, "p": {ברקוד: מחיר}}}}
+    האפליקציה מחילה אותו רק אם "base" הוא בדיוק המחירון שבאתר (אחרי מחירון חדש בבוקר, העדכונים הישנים נזרקים)."""
     total = 0
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
     for fn in data_files():
         d = json.load(open(fn, encoding="utf-8"))
+        uf = fn.replace("data-", "upd-")
+        u = json.load(open(uf, encoding="utf-8")) if os.path.exists(uf) else {}
+        old = u.get("c", {})
+        cs = {}
         ix = {p[0]: p for p in d["p"] if not p[0].startswith("g:")}
-        changed = 0
         for i, c in enumerate(d["chains"]):
-            if not c.get("ok"):
+            if not c.get("ok") or not c.get("file"):
                 continue
-            sid = c.get("storeId") or store_of(c.get("file") or "")
-            if sid is None:
-                continue
-            base = max(ftime(c.get("file")), ftime(c.get("upd")))
-            for f in files_for(c["k"], int(sid)):
-                t = ftime(f)
-                if t <= base or t[:8] != ftime(c.get("file"))[:8]:
-                    continue  # רק עדכונים של היום שאחרי המחירון המלא ואחרי מה שכבר הוחל
-                try:
-                    pr = parse_prices(f)
-                except Exception as e:
-                    print("parse error", f, e)
-                    continue
-                n = 0
-                for code, v in pr.items():
-                    p = ix.get(code)
-                    if p is None or not v["price"]:
+            e = old.get(c["k"]) if old.get(c["k"], {}).get("base") == c["file"] else None
+            e = e or {"base": c["file"], "upd": "", "chg": 0, "p": {}}
+            sid = c.get("storeId") or store_of(c["file"])
+            if sid is not None:
+                base = max(ftime(c["file"]), ftime(e["upd"]))
+                for f in files_for(c["k"], int(sid)):
+                    t = ftime(f)
+                    if t <= base or t[:8] != ftime(c["file"])[:8]:
+                        continue  # רק עדכונים של היום, אחרי המחירון המלא ואחרי מה שכבר נקלט
+                    try:
+                        pr = parse_prices(f)
+                    except Exception as ex:
+                        print("parse error", f, ex)
                         continue
-                    if abs((p[4][i] or 0) - v["price"]) > 0.001:
-                        p[4][i] = v["price"]
-                        n += 1
-                c["chg"] = (c.get("chg", 0) if ftime(c.get("upd"))[:8] == t[:8] else 0) + n
-                c["upd"] = os.path.basename(f)
-                base = t
-                changed += n
-                print(os.path.basename(fn), c["n"], os.path.basename(f), "changes:", n, flush=True)
-        if any(c.get("upd") for c in d["chains"]):
-            d["fresh"] = now
-            json.dump(d, open(fn, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        total += changed
+                    n = 0
+                    for code, v in pr.items():
+                        p = ix.get(code)
+                        if p is None or not v["price"]:
+                            continue
+                        cur = e["p"].get(code, p[4][i])
+                        if abs((cur or 0) - v["price"]) > 0.001:
+                            n += 1
+                        if abs((p[4][i] or 0) - v["price"]) > 0.001:
+                            e["p"][code] = v["price"]
+                        else:
+                            e["p"].pop(code, None)  # חזר למחיר של הבוקר
+                    e["upd"] = os.path.basename(f)
+                    e["chg"] += n
+                    base = t
+                    total += n
+                    print(os.path.basename(fn), c["n"], os.path.basename(f), "changes:", n, flush=True)
+            if e["upd"]:
+                cs[c["k"]] = e
+        if cs or os.path.exists(uf):
+            new = {"t": now if cs != old else u.get("t", now), "c": cs}
+            if new != u:
+                json.dump(new, open(uf, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("total price changes:", total)
 
 
