@@ -57,18 +57,27 @@ def main():
     cache = json.load(open(CACHE_P, encoding="utf-8")) if os.path.exists(CACHE_P) else {}
     todo = sorted((c for c in pop if c not in cache), key=lambda c: -pop[c])
     print(f"pics: {len(cache)} checked, {len(todo)} to check", flush=True)
+    # המאגר עונה לאט (כמה שניות לבקשה), ולכן 3 בקשות במקביל, ועדיין מתחת ל-100 בקשות לדקה שהוא מבקש
+    from concurrent.futures import ThreadPoolExecutor
     t0, n, errs = time.time(), 0, 0
-    for code in todo:
-        if time.time() - t0 > LIMIT or errs > 20:
-            break
-        try:
-            cache[code] = pick(ask(code), code, names[code])
-            n += 1
-        except Exception as e:
-            errs += 1
-            print("pics error:", code, e, flush=True)
-            time.sleep(10)
-        time.sleep(0.7)  # המאגר מבקש עד 100 בקשות לדקה
+
+    def job(code):
+        time.sleep(0.2)
+        return code, pick(ask(code), code, names[code])
+    with ThreadPoolExecutor(3) as ex:
+        for i in range(0, len(todo), 30):
+            if time.time() - t0 > LIMIT or errs > 40:
+                break
+            t1 = time.time()
+            for f in [ex.submit(job, c) for c in todo[i:i + 30]]:
+                try:
+                    code, url = f.result()
+                    cache[code] = url
+                    n += 1
+                except Exception as e:
+                    errs += 1
+                    print("pics error:", e, flush=True)
+            time.sleep(max(0, 20 - (time.time() - t1)))  # לכל היותר 30 בקשות ב-20 שניות = 90 לדקה
     json.dump(cache, open(CACHE_P, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     out = {c: u for c, u in cache.items() if u and c in pop}
     json.dump(out, open(OUT_P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

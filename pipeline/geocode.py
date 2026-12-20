@@ -1,6 +1,6 @@
 """מאתר כל סניף לפי הרחוב שלו (OpenStreetMap / Nominatim), כדי שהסניף הקרוב יחושב לפי שכונה ולא רק לפי עיר.
 שומר ב-pipeline/geocache.json, ולכן כל כתובת נבדקת פעם אחת בלבד. מכבדים את מדיניות השירות: בקשה אחת בשנייה."""
-import glob, json, os, sys, time, urllib.parse, urllib.request
+import glob, json, os, re, sys, time, urllib.parse, urllib.request
 import geo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,14 +31,21 @@ def main():
         k = geo.street_key(loc[0], a)
         if k not in cache and k not in todo:
             todo.append(k)
+        elif cache.get(k) is None and "2|" + k not in cache and k not in todo:
+            todo.append(k)  # לא נמצא בפעם הראשונה: ננסה שוב בלי מספר הבית
     print(f"geocode: {len(cache)} cached, {len(todo)} new", flush=True)
     t0, done, found = time.time(), 0, 0
     for k in todo:
         if time.time() - t0 > LIMIT:
             break
         city, a = k.split("|", 1)
+        retry = k in cache
+        if retry:
+            a = re.sub(r"\d+[א-ת]?", " ", a).strip() or a
         try:
             hit = ask(f"{a}, {city}")
+            if retry:
+                cache["2|" + k] = 1
         except Exception as e:
             print("geocode error:", e, flush=True)
             time.sleep(5)

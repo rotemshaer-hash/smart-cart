@@ -69,7 +69,7 @@ def locate(store, codes):
     lat, lon, _ = CITIES[c]
     # מיקום מדויק לפי רחוב, אם כבר אותר (geocode.py), ורק אם הוא באמת באותה עיר
     hit = STREET.get(street_key(c, store.get("address", "")))
-    if hit and abs(hit[0] - lat) < 0.2 and abs(hit[1] - lon) < 0.2:
+    if hit and isinstance(hit, list) and abs(hit[0] - lat) < 0.2 and abs(hit[1] - lon) < 0.2:
         return c, hit[0], hit[1]
     return c, lat, lon
 
