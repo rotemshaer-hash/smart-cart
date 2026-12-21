@@ -1,80 +1,80 @@
     raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260914-092325.GZ
-Logger       2026-12-20 21:56:53,064 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260913-092137.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260913-092137.GZ
-Logger       2026-12-20 21:56:53,064 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260913-092137.GZ, downloaded=False
-Logger       2026-12-20 21:56:53,064 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260913-092137.GZ
-Logger       2026-12-20 21:56:53,469 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260912-092128.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260912-092128.GZ
-Logger       2026-12-20 21:56:53,469 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260912-092128.GZ, downloaded=False
-Logger       2026-12-20 21:56:53,469 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260912-092128.GZ
-Logger       2026-12-20 21:56:53,617 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260911-092205.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260911-092205.GZ
-Logger       2026-12-20 21:56:53,617 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260911-092205.GZ, downloaded=False
-Logger       2026-12-20 21:56:53,617 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260911-092205.GZ
-Logger       2026-12-20 21:56:54,280 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260910-092303.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260910-092303.GZ
-Logger       2026-12-20 21:56:54,280 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260910-092303.GZ, downloaded=False
-Logger       2026-12-20 21:56:54,280 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260910-092303.GZ
-Logger       2026-12-20 21:57:03,793 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260918-045904.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260918-045904.GZ
-Logger       2026-12-20 21:57:03,793 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260918-045904.GZ, downloaded=False
-Logger       2026-12-20 21:57:03,793 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260918-045904.GZ
-Logger       2026-12-20 21:57:04,038 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260917-055905.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260917-055905.GZ
-Logger       2026-12-20 21:57:04,038 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260917-055905.GZ, downloaded=False
-Logger       2026-12-20 21:57:04,038 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260917-055905.GZ
-Logger       2026-12-20 21:57:04,601 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260916-095934.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260916-095934.GZ
-Logger       2026-12-20 21:57:04,601 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260916-095934.GZ, downloaded=False
-Logger       2026-12-20 21:57:04,601 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260916-095934.GZ
-Logger       2026-12-20 21:57:05,223 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260915-092313.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260915-092313.GZ
-Logger       2026-12-20 21:57:05,223 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260915-092313.GZ, downloaded=False
-Logger       2026-12-20 21:57:05,223 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260915-092313.GZ
-Logger       2026-12-20 21:57:05,371 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260914-092325.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260914-092325.GZ
-Logger       2026-12-20 21:57:05,371 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260914-092325.GZ, downloaded=False
-Logger       2026-12-20 21:57:05,371 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260914-092325.GZ
-Logger       2026-12-20 21:57:05,548 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260913-092137.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260913-092137.GZ
-Logger       2026-12-20 21:57:05,548 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260913-092137.GZ, downloaded=False
-Logger       2026-12-20 21:57:05,548 ERROR    [MainThread] logger.py:error_execption got an execption:
-Traceback (most recent call last):
-    raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260913-092137.GZ
-Logger       2026-12-20 21:57:05,636 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260912-092128.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260912-092128.GZ
-Logger       2026-12-20 21:57:05,637 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260912-092128.GZ, downloaded=False
-Logger       2026-12-20 21:57:05,637 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-20 23:23:29,810 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260912-092128.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260912-092128.GZ
+Logger       2026-12-20 23:23:29,810 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260912-092128.GZ, downloaded=False
+Logger       2026-12-20 23:23:29,810 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260912-092128.GZ
-Logger       2026-12-20 21:57:06,218 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260911-092205.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260911-092205.GZ
-Logger       2026-12-20 21:57:06,218 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260911-092205.GZ, downloaded=False
-Logger       2026-12-20 21:57:06,218 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-20 23:23:30,431 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260911-092205.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260911-092205.GZ
+Logger       2026-12-20 23:23:30,431 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260911-092205.GZ, downloaded=False
+Logger       2026-12-20 23:23:30,431 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260911-092205.GZ
-Logger       2026-12-20 21:57:06,812 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260910-092303.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260910-092303.GZ
-Logger       2026-12-20 21:57:06,812 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260910-092303.GZ, downloaded=False
-Logger       2026-12-20 21:57:06,812 ERROR    [MainThread] logger.py:error_execption got an execption:
+Logger       2026-12-20 23:23:30,956 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260910-092303.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260910-092303.GZ
+Logger       2026-12-20 23:23:30,956 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-002-065-20260910-092303.GZ, downloaded=False
+Logger       2026-12-20 23:23:30,956 ERROR    [MainThread] logger.py:error_execption got an execption:
 Traceback (most recent call last):
     raise HTTPError(http_error_msg, response=self)
 requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-002-065-20260910-092303.GZ
+Logger       2026-12-20 23:23:43,722 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260919-055923.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260919-055923.GZ
+Logger       2026-12-20 23:23:43,722 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260919-055923.GZ, downloaded=False
+Logger       2026-12-20 23:23:43,723 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260919-055923.GZ
+Logger       2026-12-20 23:23:43,740 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260918-045904.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260918-045904.GZ
+Logger       2026-12-20 23:23:43,741 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260918-045904.GZ, downloaded=False
+Logger       2026-12-20 23:23:43,741 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260918-045904.GZ
+Logger       2026-12-20 23:23:44,912 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260917-055905.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260917-055905.GZ
+Logger       2026-12-20 23:23:44,912 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260917-055905.GZ, downloaded=False
+Logger       2026-12-20 23:23:44,912 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260917-055905.GZ
+Logger       2026-12-20 23:23:45,424 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260916-095934.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260916-095934.GZ
+Logger       2026-12-20 23:23:45,424 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260916-095934.GZ, downloaded=False
+Logger       2026-12-20 23:23:45,424 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260916-095934.GZ
+Logger       2026-12-20 23:23:45,721 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260915-092313.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260915-092313.GZ
+Logger       2026-12-20 23:23:45,722 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260915-092313.GZ, downloaded=False
+Logger       2026-12-20 23:23:45,722 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260915-092313.GZ
+Logger       2026-12-20 23:23:45,732 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260913-092137.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260913-092137.GZ
+Logger       2026-12-20 23:23:45,732 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260913-092137.GZ, downloaded=False
+Logger       2026-12-20 23:23:45,732 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260913-092137.GZ
+Logger       2026-12-20 23:23:45,791 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260914-092325.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260914-092325.GZ
+Logger       2026-12-20 23:23:45,792 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260914-092325.GZ, downloaded=False
+Logger       2026-12-20 23:23:45,792 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260914-092325.GZ
+Logger       2026-12-20 23:23:46,943 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260912-092128.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260912-092128.GZ
+Logger       2026-12-20 23:23:46,943 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260912-092128.GZ, downloaded=False
+Logger       2026-12-20 23:23:46,943 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260912-092128.GZ
+Logger       2026-12-20 23:23:47,421 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260911-092205.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260911-092205.GZ
+Logger       2026-12-20 23:23:47,421 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260911-092205.GZ, downloaded=False
+Logger       2026-12-20 23:23:47,421 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260911-092205.GZ
+Logger       2026-12-20 23:23:47,782 WARNING  [MainThread] logger.py:warning Error downloading http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260910-092303.GZ: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260910-092303.GZ
+Logger       2026-12-20 23:23:47,782 ERROR    [MainThread] logger.py:error Error processing http://superbareket.binaprojects.com//Download.aspx?FileNm=PriceFull7290875100001-001-066-20260910-092303.GZ, downloaded=False
+Logger       2026-12-20 23:23:47,782 ERROR    [MainThread] logger.py:error_execption got an execption:
+Traceback (most recent call last):
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://superbareket.binaprojects.com/Download/PriceFull7290875100001-001-066-20260910-092303.GZ

@@ -787,11 +787,11 @@
  },
  "חצי חינם": {
   "total": 999,
-  "expired": 0,
+  "expired": 43,
   "future": 0,
-  "code_missing": 4901,
-  "no_unit": 51,
-  "used": 3709,
+  "code_missing": 4877,
+  "no_unit": 42,
+  "used": 3634,
   "sample": [
    {
     "codes": [
@@ -1245,11 +1245,11 @@
  },
  "סופר ברקת": {
   "total": 743,
-  "expired": 0,
+  "expired": 16,
   "future": 0,
   "code_missing": 0,
   "no_unit": 9,
-  "used": 1865,
+  "used": 1846,
   "sample": [
    {
     "codes": [
