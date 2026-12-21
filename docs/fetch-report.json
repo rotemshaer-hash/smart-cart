@@ -60,7 +60,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 47
+  "seconds": 34
  },
  "NETO_HISACHON": {
   "name": "נטו חיסכון",
@@ -218,7 +218,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 137
+  "seconds": 113
  },
  "SHUFERSAL": {
   "name": "שופרסל",
@@ -412,7 +412,7 @@
   },
   "stores_found": 417,
   "fallback_any_store": false,
-  "seconds": 60,
+  "seconds": 64,
   "all_branches": 427
  },
  "RAMI_LEVY": {
@@ -452,8 +452,8 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 83,
-  "all_branches": 96
+  "seconds": 23,
+  "all_branches": 98
  },
  "YOHANANOF": {
   "name": "יוחננוף",
@@ -622,7 +622,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 706,
+  "seconds": 240,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -662,7 +662,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 53,
+  "seconds": 18,
   "all_branches": 24
  },
  "TIV_TAAM": {
@@ -818,7 +818,7 @@
   },
   "stores_found": 54,
   "fallback_any_store": false,
-  "seconds": 679,
+  "seconds": 209,
   "all_branches": 54
  },
  "BAREKET": {
@@ -907,7 +907,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 66,
+  "seconds": 54,
   "all_branches": 14
  },
  "SUPER_YUDA": {
@@ -946,8 +946,9 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 47,
-  "all_branches": 0
+  "seconds": 22,
+  "all_branches": 0,
+  "from": "israel-box"
  },
  "CITY_MARKET_SHOPS": {
   "name": "סיטי מרקט",
@@ -1024,7 +1025,242 @@
   },
   "stores_found": 72,
   "fallback_any_store": false,
-  "seconds": 41,
+  "seconds": 39,
   "all_branches": 26
+ },
+ "VICTORY_NEW_SOURCE": {
+  "name": "ויקטורי",
+  "regions": {
+   "center": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "sharon": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "shfela": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "jerusalem": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "north": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "south": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   }
+  },
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 3,
+  "all_branches": 0,
+  "from": "israel-box"
+ },
+ "YAYNO_BITAN_AND_CARREFOUR": {
+  "name": "קרפור",
+  "regions": {
+   "center": {
+    "ok": false,
+    "store": {
+     "id": 85,
+     "name": "קרפור סיטי  מנחם בגין 152 תא",
+     "city": "5000",
+     "address": "מנחם בגין 152"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "sharon": {
+    "ok": false,
+    "store": {
+     "id": 64,
+     "name": "קרפור סיטי  הרצליה ליד הבית",
+     "city": "6400",
+     "address": "רבי עקיבא 50"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "shfela": {
+    "ok": false,
+    "store": {
+     "id": 422,
+     "name": "קרפור סיטי  גני העיר רחובות (2190)",
+     "city": "8400",
+     "address": "15 דרך ירושלים"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "jerusalem": {
+    "ok": false,
+    "store": {
+     "id": 91,
+     "name": "קרפור מרקט ריינס",
+     "city": "3000",
+     "address": "ריינס 6 שכונת קרית משה"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "north": {
+    "ok": false,
+    "store": {
+     "id": 140,
+     "name": "קרפור סיטי  גרינברג חיפה",
+     "city": "4000",
+     "address": "20 א.צ גרינברג"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "south": {
+    "ok": false,
+    "store": {
+     "id": 117,
+     "name": "סינמה סיטי",
+     "city": "9000",
+     "address": "סינמה סיטי"
+    },
+    "note": "לא נמצא קובץ מחירים לסניף"
+   }
+  },
+  "stores_found": 147,
+  "fallback_any_store": false,
+  "seconds": 0,
+  "all_branches": 2,
+  "from": "israel-box"
+ },
+ "HAZI_HINAM": {
+  "name": "חצי חינם",
+  "regions": {
+   "center": {
+    "ok": true,
+    "store": {
+     "id": 202,
+     "name": "כל בו חצי חינם כישור",
+     "city": "6600",
+     "address": "כישור 22, חולון, ישראל"
+    },
+    "price_file": "PriceFull7290700100008-000-202-20261221-004514.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-202-20261221-004519.gz.xml",
+    "extra": [
+     {
+      "id": 204,
+      "name": "כל בו חצי חינם מרכבה",
+      "city": "6600",
+      "address": "המרכבה 31, חולון, ישראל"
+     },
+     {
+      "id": 209,
+      "name": "כל בו חצי חינם אם המושבות",
+      "city": "7900",
+      "address": "ראשון לציון 1 , פ\"ת , ישראל"
+     },
+     {
+      "id": 201,
+      "name": "כל בו חצי חינם הכשרת הישוב",
+      "city": "8300",
+      "address": "הכשרת הישוב 3 , ראשון לציון , ישראל"
+     }
+    ]
+   },
+   "sharon": {
+    "ok": true,
+    "store": {
+     "id": 206,
+     "name": "כל בו חצי חינם שרונים",
+     "city": "9700",
+     "address": "הרקון 2 הוד השרון"
+    },
+    "price_file": "PriceFull7290700100008-000-206-20261221-002823.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-206-20261221-002850.gz.xml",
+    "extra": [
+     {
+      "id": 210,
+      "name": "תוצרת חקלאית ירקות שרונים",
+      "city": "9700",
+      "address": "הרקון 2 , הוד השרון , ישראל"
+     }
+    ]
+   },
+   "shfela": {
+    "ok": true,
+    "store": {
+     "id": 203,
+     "name": "כל בו חצי חינם - רחובות",
+     "city": "8400",
+     "address": "דרך הים 1 , רחובות"
+    },
+    "price_file": "PriceFull7290700100008-000-203-20261220-004721.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-203-20261221-000722.gz.xml",
+    "extra": []
+   },
+   "jerusalem": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "north": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "south": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   }
+  },
+  "stores_found": 13,
+  "fallback_any_store": false,
+  "seconds": 18,
+  "all_branches": 13,
+  "from": "israel-box"
+ },
+ "MAHSANI_ASHUK_NEW_SOURCE": {
+  "name": "מחסני השוק",
+  "regions": {
+   "center": {
+    "ok": true,
+    "store": null,
+    "price_file": "PriceFull7290661400001-003-263-20261112-041306.xml",
+    "promo_file": ""
+   },
+   "sharon": {
+    "ok": true,
+    "same_as": "center",
+    "store": null
+   },
+   "shfela": {
+    "ok": true,
+    "same_as": "center",
+    "store": null
+   },
+   "jerusalem": {
+    "ok": true,
+    "same_as": "center",
+    "store": null
+   },
+   "north": {
+    "ok": true,
+    "same_as": "center",
+    "store": null
+   },
+   "south": {
+    "ok": true,
+    "same_as": "center",
+    "store": null
+   }
+  },
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 1,
+  "all_branches": 33,
+  "from": "israel-box"
  }
 }
