@@ -71,18 +71,6 @@
    "url": "https://www.google.com/search?q=%D7%A0%D7%98%D7%95+%D7%97%D7%99%D7%A1%D7%9B%D7%95%D7%9F",
    "scraper": "SUPER_SAPIR",
    "only": "נטו"
-  },
-  {
-   "key": "SUPER_YUDA",
-   "name": "סופר יודה",
-   "url": "",
-   "backup": true
-  },
-  {
-   "key": "CITY_MARKET_SHOPS",
-   "name": "סיטי מרקט",
-   "url": "",
-   "backup": true
   }
  ],
  "stores": {},

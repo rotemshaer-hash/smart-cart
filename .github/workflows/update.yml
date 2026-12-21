@@ -59,6 +59,14 @@ jobs:
           python pipeline/merge_israel.py /tmp/il.tgz /tmp/stamp.txt
         env:
           IL_URL: http://129.159.136.29:8080
+      - uses: actions/cache@v4
+        with:
+          path: keep
+          key: keep-${{ github.run_id }}
+          restore-keys: keep-
+      - name: רשת שלא ירדה היום נשארת עם המחירים האחרונים שלה
+        run: python pipeline/keep.py
+        continue-on-error: true
       - name: איתור סניפים לפי רחוב
         run: cd pipeline && python geocode.py
         timeout-minutes: 20
