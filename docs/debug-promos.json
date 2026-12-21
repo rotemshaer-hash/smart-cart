@@ -13489,25 +13489,5 @@
     "reg": 13.9
    }
   ]
- },
- "סופר יודה": {
-  "total": 0,
-  "expired": 0,
-  "future": 0,
-  "code_missing": 0,
-  "no_unit": 0,
-  "used": 0,
-  "sample": [],
-  "rejected_sample": []
- },
- "סיטי מרקט": {
-  "total": 0,
-  "expired": 0,
-  "future": 0,
-  "code_missing": 0,
-  "no_unit": 0,
-  "used": 0,
-  "sample": [],
-  "rejected_sample": []
  }
 }
