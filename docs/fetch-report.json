@@ -60,7 +60,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 23
+  "seconds": 33
  },
  "NETO_HISACHON": {
   "name": "נטו חיסכון",
@@ -218,7 +218,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 79
+  "seconds": 111
  },
  "SHUFERSAL": {
   "name": "שופרסל",
@@ -412,7 +412,7 @@
   },
   "stores_found": 417,
   "fallback_any_store": false,
-  "seconds": 37,
+  "seconds": 54,
   "all_branches": 427
  },
  "RAMI_LEVY": {
@@ -452,7 +452,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 37,
+  "seconds": 21,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -622,7 +622,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 312,
+  "seconds": 248,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -662,164 +662,8 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 31,
+  "seconds": 19,
   "all_branches": 24
- },
- "TIV_TAAM": {
-  "name": "טיב טעם",
-  "regions": {
-   "center": {
-    "ok": true,
-    "store": {
-     "id": 19,
-     "name": "רמת החייל",
-     "city": "5000",
-     "address": "דבורה הנביאה 122"
-    },
-    "price_file": "PriceFull7290873255550-000-019-20261221-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-019-20261221-004004.xml",
-    "extra": [
-     {
-      "id": 56,
-      "name": "טופ דן",
-      "city": "5000",
-      "address": "פנחס רוזן 72"
-     },
-     {
-      "id": 88,
-      "name": "רמת אפעל",
-      "city": "8600",
-      "address": "דרך שיבא 16"
-     },
-     {
-      "id": 68,
-      "name": "סירקין 13",
-      "city": "6300",
-      "address": "סירקין 13"
-     }
-    ]
-   },
-   "sharon": {
-    "ok": true,
-    "store": {
-     "id": 52,
-     "name": "הרצליה",
-     "city": "6400",
-     "address": "בן גוריון 56 פינת בר כוכבא"
-    },
-    "price_file": "PriceFull7290873255550-000-052-20261221-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-052-20261221-004004.xml",
-    "extra": [
-     {
-      "id": 51,
-      "name": "דלי רעננה",
-      "city": "8700",
-      "address": "אחוזה 269 פארק מול"
-     },
-     {
-      "id": 93,
-      "name": "כפר סבא הירוקה",
-      "city": "6900",
-      "address": "נעמי שמר 15"
-     },
-     {
-      "id": 24,
-      "name": "הוד השרון",
-      "city": "9700",
-      "address": "סוקולוב 46 כיכר המושבה"
-     }
-    ]
-   },
-   "shfela": {
-    "ok": true,
-    "store": {
-     "id": 18,
-     "name": "רחובות",
-     "city": "8400",
-     "address": "אופנהימר 2"
-    },
-    "price_file": "PriceFull7290873255550-000-018-20261221-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-018-20261221-004004.xml",
-    "extra": [
-     {
-      "id": 17,
-      "name": "מודיעין ישפרו",
-      "city": "1200",
-      "address": "שדרות המלאכות 12"
-     }
-    ]
-   },
-   "jerusalem": {
-    "ok": false,
-    "note": "אין סניף באזור"
-   },
-   "north": {
-    "ok": true,
-    "store": {
-     "id": 12,
-     "name": "חוצות המפרץ (קריות)",
-     "city": "4000",
-     "address": "החרושת 10 מתחם חוצות המפרץ"
-    },
-    "price_file": "PriceFull7290873255550-000-012-20261221-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-012-20261221-004004.xml",
-    "extra": [
-     {
-      "id": 92,
-      "name": "מחניים",
-      "city": "4000",
-      "address": "מחניים 4"
-     },
-     {
-      "id": 94,
-      "name": "קרית מוצקין",
-      "city": "8200",
-      "address": "ש\"י עגנון 16"
-     },
-     {
-      "id": 10,
-      "name": "כרמיאל",
-      "city": "1139",
-      "address": "מעלה כמון 3 מתחם ביג"
-     }
-    ]
-   },
-   "south": {
-    "ok": true,
-    "store": {
-     "id": 15,
-     "name": "באר שבע חדש",
-     "city": "9000",
-     "address": "יצחק נפחא 25 מתחם מבנה"
-    },
-    "price_file": "PriceFull7290873255550-000-015-20261221-004004.xml",
-    "promo_file": "PromoFull7290873255550-000-015-20261221-004004.xml",
-    "extra": [
-     {
-      "id": 515,
-      "name": "ליקוט טיב באר שבע",
-      "city": "9000",
-      "address": ""
-     },
-     {
-      "id": 3,
-      "name": "אשדוד",
-      "city": "70",
-      "address": "ז'בוטינסקי 45 מתחם סטאר סנטר"
-     },
-     {
-      "id": 7,
-      "name": "אשקלון",
-      "city": "7100",
-      "address": "התחיה 1"
-     }
-    ]
-   }
-  },
-  "stores_found": 54,
-  "fallback_any_store": false,
-  "seconds": 272,
-  "all_branches": 54
  },
  "BAREKET": {
   "name": "סופר ברקת",
@@ -907,7 +751,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 37,
+  "seconds": 52,
   "all_branches": 14
  },
  "VICTORY_NEW_SOURCE": {
@@ -1102,6 +946,46 @@
   "fallback_any_store": false,
   "seconds": 18,
   "all_branches": 13,
+  "from": "israel-box"
+ },
+ "TIV_TAAM": {
+  "name": "טיב טעם",
+  "regions": {
+   "center": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "sharon": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "shfela": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "jerusalem": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "north": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   },
+   "south": {
+    "ok": false,
+    "store": null,
+    "note": "לא נמצא קובץ מחירים לסניף"
+   }
+  },
+  "stores_found": 0,
+  "fallback_any_store": true,
+  "seconds": 2,
+  "all_branches": 0,
   "from": "israel-box"
  },
  "MAHSANI_ASHUK_NEW_SOURCE": {
