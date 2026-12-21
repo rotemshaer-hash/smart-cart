@@ -254,7 +254,7 @@ def probe():
     for url in ["https://laibcatalog.co.il/webapi/api/getbranches?edi=7290696200003",
                 "https://laibcatalog.co.il/webapi/api/getbranches?edi=7290058103393",
                 "https://laibcatalog.co.il/webapi/api/getbranches?edi=7290661400001",
-                "https://laibcatalog.co.il/",
+                "https://laibcatalog.co.il/webapi/api/getfiles?edi=7290696200003",
                 "https://prices.carrefour.co.il/"]:
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:

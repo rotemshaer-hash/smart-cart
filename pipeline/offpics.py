@@ -108,8 +108,10 @@ def export(cache, pop, names):
     בלי מגבלת בקשות ובלי לחכות שבועות. גם למאגרי הטיפוח ומוצרי הבית."""
     import csv, gzip, io, sys
     meta_p = os.path.join(HERE, "offpics-export.txt")
-    last = float(open(meta_p).read().strip() or 0) if os.path.exists(meta_p) else 0
-    if time.time() - last < 6 * 86400:
+    meta = (open(meta_p).read().split() if os.path.exists(meta_p) else []) + ["0", "0"]
+    last, seen = float(meta[0]), int(float(meta[1]))
+    # פעם בשבוע, או מיד כשנוספו הרבה מוצרים חדשים (רשת חדשה נכנסה): אחרת הם מחכים שבוע לתמונה
+    if time.time() - last < 6 * 86400 and len(pop) < seen * 1.15:
         return
     csv.field_size_limit(sys.maxsize)
     want = {c.lstrip("0"): c for c in pop}
@@ -140,7 +142,7 @@ def export(cache, pop, names):
         except Exception as e:
             print("pics export error:", url, type(e).__name__, e, flush=True)
             return
-    open(meta_p, "w").write(str(time.time()))
+    open(meta_p, "w").write(f"{time.time()} {len(pop)}")
     print(f"pics export: {hit} new pictures in total", flush=True)
 
 

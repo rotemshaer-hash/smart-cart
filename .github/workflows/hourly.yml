@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "43 5-20 * * *"   # 07:43 עד 22:43 שעון ישראל (חורף), אחרי שהשרת בישראל הכין את העדכונים שלו
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [".github/workflows/hourly.yml"]
 permissions:
   contents: write
   pages: write
