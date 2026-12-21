@@ -24,7 +24,9 @@ status started
 # ובנוסף כל שעה (בדקה 20, 07:20 עד 22:20 בישראל): רק קבצי העדכון של היום, ל-upd.tgz. ה-Action השעתי לוקח אותם בדקה 43.
 echo '0 3 * * * root flock -w 3600 /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
 15 7 * * * root flock -w 3600 /run/smart-cart.lock /opt/smart-cart/pipeline/israel_box.sh > /var/log/smart-cart.log 2>&1
-20 5-20 * * * root flock -n /run/smart-cart.lock bash -c "cd /opt/smart-cart && git fetch -q origin main && git reset -q --hard origin/main && ./venv/bin/python pipeline/hourly.py --box" > /var/log/smart-cart-hourly.log 2>&1' > /etc/cron.d/smart-cart
+20 5-20 * * * root flock -n /run/smart-cart.lock bash -c "cd /opt/smart-cart && git fetch -q origin main && git reset -q --hard origin/main && ./venv/bin/python pipeline/hourly.py --box" > /var/log/smart-cart-hourly.log 2>&1
+*/10 * * * * root (date -u; uptime; free -m; echo; tail -n 40 /var/log/smart-cart.log; echo; tail -n 15 /var/log/smart-cart-hourly.log; echo; ls -la /opt/smart-cart-www) > /opt/smart-cart-www/status.txt 2>&1
+' > /etc/cron.d/smart-cart
 rm -rf docs/debug
 MAX_PAR=1 CHAIN_LIMIT_SEC=2700 ./venv/bin/python pipeline/fetch.py --israel
 OUT=$(mktemp -d)

@@ -23,6 +23,12 @@ async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420):
     return out.get_storage_path()
 
 
+def fdate(f):
+    """התאריך (YYYYMMDD) מתוך שם קובץ מחירים, או "" אם אין"""
+    m = re.search(r"-(20\d{6})-?\d{4}", os.path.basename(f))
+    return m.group(1) if m else ""
+
+
 def newest(path, word):
     if not os.path.isdir(path):
         return None
@@ -72,6 +78,20 @@ async def one(chain, report):
             pf = newest(path, "pricefull")
             if not pf:
                 rr["note"] = "לא נמצא קובץ מחירים לסניף"; continue
+            # בלי סניף מוגדר האתר מחזיר "קובץ כלשהו", ולפעמים זה קובץ ישן של סניף לא פעיל (קרה: קובץ בן חודש).
+            # אז מורידים עוד כמה ולוקחים את החדש ביותר לפי התאריך שבשם הקובץ.
+            if sid is None and fdate(pf) < time.strftime("%Y%m%d", time.gmtime(time.time() - 2 * 86400)):
+                try:
+                    await grab_(FT.PRICE_FULL_FILE, rk, limit=40, timeout=600)
+                except Exception as e:
+                    rr["newer_error"] = f"{type(e).__name__}"[:80]
+                allf = [os.path.join(path, f) for f in os.listdir(path) if "pricefull" in f.lower() and f.lower().endswith(".xml")]
+                best_f = max(allf, key=fdate)
+                for f in allf:
+                    if f != best_f:
+                        os.remove(f)
+                rr["replaced_old_file"] = os.path.basename(pf)
+                pf = best_f
             real = store_of(pf)
             await grab_(FT.PROMO_FULL_FILE, rk, store_id=real or sid)
             if rk == CFG["regions"][0]["key"]:
