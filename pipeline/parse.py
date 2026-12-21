@@ -102,7 +102,7 @@ def parse_prices(path):
             "weighted": k.get("bisweighted", "0").strip() in ("1", "true"),
             "qty": k.get("quantity", ""),
             "unit": k.get("unitqty", "") or k.get("unitofmeasure", ""),
-            "maker": k.get("manufacturername", ""),
+            "maker": k.get("manufacturename", "") or k.get("manufacturername", ""),
             "internal": k.get("itemtype", "1").strip() == "0" or len(code) < 8,
         }
     return out
