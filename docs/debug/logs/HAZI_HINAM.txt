@@ -1,7 +1,5 @@
-Logger       2026-12-20 03:00:36,548 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=None,store_id=None,when_date=None
-Logger       2026-12-20 03:00:39,988 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PROMO_FULL_FILE'],limit=None,store_id=202,when_date=None
-Logger       2026-12-20 03:00:45,365 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=209,when_date=None
-Logger       2026-12-20 03:00:47,074 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=201,when_date=None
-Logger       2026-12-20 03:00:49,184 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=206,when_date=None
-Logger       2026-12-20 03:00:51,386 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PROMO_FULL_FILE'],limit=None,store_id=206,when_date=None
-Logger       2026-12-20 03:00:56,009 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PROMO_FULL_FILE'],limit=None,store_id=203,when_date=None
+Logger       2026-12-21 03:01:05,445 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=209,when_date=None
+Logger       2026-12-21 03:01:05,514 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=209,when_date=None
+Logger       2026-12-21 03:01:13,309 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=210,when_date=None
+Logger       2026-12-21 03:01:13,314 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=210,when_date=None
+Logger       2026-12-21 03:01:14,521 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=203,when_date=None

@@ -24,7 +24,7 @@
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-01-14T16:17:19.000</PriceUpdateTime>
+            <PriceUpdateTime>2026-12-20T12:04:36.000</PriceUpdateTime>
             <ItemCode>7290003078516</ItemCode>
             <LastSaleDateTime>2026-12-18T08:09:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
@@ -37,8 +37,8 @@
             <UnitOfMeasure>100גרם</UnitOfMeasure>
             <bIsWeighted>0</bIsWeighted>
             <QtyInPackage></QtyInPackage>
-            <ItemPrice>17.10</ItemPrice>
-            <UnitOfMeasurePrice>6.84</UnitOfMeasurePrice>
+            <ItemPrice>17.90</ItemPrice>
+            <UnitOfMeasurePrice>7.16</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
@@ -64,7 +64,7 @@
         <Item>
             <PriceUpdateTime>2024-06-05T09:54:13.000</PriceUpdateTime>
             <ItemCode>7290003485574</ItemCode>
-            <LastSaleDateTime>2026-12-18T15:20:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-20T17:38:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
             <ItemName>שעועית ארגנטינאית 500 גרם</ItemName>
             <ManufactureName></ManufactureName>
@@ -77,25 +77,6 @@
             <QtyInPackage></QtyInPackage>
             <ItemPrice>8.90</ItemPrice>
             <UnitOfMeasurePrice>1.78</UnitOfMeasurePrice>
-            <AllowDiscount>1</AllowDiscount>
-            <ItemStatus>1</ItemStatus>
-        </Item>
-        <Item>
-            <PriceUpdateTime>2024-01-08T09:46:58.000</PriceUpdateTime>
-            <ItemCode>7290003485345</ItemCode>
-            <LastSaleDateTime>2026-12-18T14:52:00.000</LastSaleDateTime>
-            <ItemType>1</ItemType>
-            <ItemName>גריסים 500 גרם</ItemName>
-            <ManufactureName></ManufactureName>
-            <ManufactureCountry></ManufactureCountry>
-            <ManufactureItemDescription>גריסים 500 גרם</ManufactureItemDescription>
-            <UnitQty>גרם</UnitQty>
-            <Quantity>500</Quantity>
-            <UnitOfMeasure>100גרם</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
-            <QtyInPackage></QtyInPackage>
-            <ItemPrice>4.90</ItemPrice>
-            <UnitOfMeasurePrice>0.98</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
@@ -115,6 +96,25 @@
             <QtyInPackage></QtyInPackage>
             <ItemPrice>29.90</ItemPrice>
             <UnitOfMeasurePrice>29.90</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2024-01-08T09:46:58.000</PriceUpdateTime>
+            <ItemCode>7290003485345</ItemCode>
+            <LastSaleDateTime>2026-12-20T19:24:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>גריסים 500 גרם</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>גריסים 500 גרם</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>500</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>4.90</ItemPrice>
+            <UnitOfMeasurePrice>0.98</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
@@ -178,7 +178,7 @@
         <Item>
             <PriceUpdateTime>2025-01-02T09:43:28.000</PriceUpdateTime>
             <ItemCode>7290000692227</ItemCode>
-            <LastSaleDateTime>2026-12-18T13:07:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-20T14:53:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
             <ItemName>סבון לכלים פלמוליב 1 ליטר-קלאסי</ItemName>
             <ManufactureName>קולגייט פלמוליב</ManufactureName>
@@ -216,7 +216,7 @@
         <Item>
             <PriceUpdateTime>2025-06-15T03:22:21.000</PriceUpdateTime>
             <ItemCode>7290000554969</ItemCode>
-            <LastSaleDateTime>2026-12-18T12:35:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-20T17:45:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
             <ItemName>גבינת שמנת 30% בטעם טבעי ק&quot;ג.</ItemName>
             <ManufactureName></ManufactureName>
@@ -252,39 +252,43 @@
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-01-09T12:19:38.000</PriceUpdateTime>
-            <ItemCode>4045787068375</ItemCode>
-            <LastSaleDateTime>2026-12-10T14:18:00.000</LastSaleDateTime>
+            <PriceUpdateTime>2024-01-09T00:02:49.000</PriceUpdateTime>
+            <ItemCode>7290008834834</ItemCode>
+            <LastSaleDateTime>2026-12-20T20:30:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
-            <ItemName>צבע לשיער פרוטאין קולור 6 בלונד כהה 60 מ&quot;ל</ItemName>
-            <ManufactureName>הנקל - שוורצקופ</ManufactureName>
-            <ManufactureCountry>DE</ManufactureCountry>
-            <ManufactureItemDescription>צבע לשיער פרוטאין קולור 6 בלונד כהה 60 מ&quot;ל</ManufactureItemDescription>
-            <UnitQty>מיליליטר</UnitQty>
-            <Quantity>60</Quantity>
-            <UnitOfMeasure>100מיליליטר</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
+            <ItemName>טחון עוף</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>טחון עוף</ManufactureItemDescription>
+            <UnitQty>קילוגרם</UnitQty>
+            <Quantity></Quantity>
+            <UnitOfMeasure>1קילוגרם</UnitOfMeasure>
+            <bIsWeighted>1</bIsWeighted>
             <QtyInPackage></QtyInPackage>
-            <ItemPrice>20.10</ItemPrice>
-            <UnitOfMeasurePrice>33.50</UnitOfMeasurePrice>
+            <ItemPrice>39.90</ItemPrice>
+            <UnitOfMeasurePrice>39.90</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-01-13T02:52:30.000</PriceUpdateTime>
-            <ItemCode>7290002128267</ItemCode>
-            <LastSaleDateTime>2026-12-14T12:51:00.000</LastSaleDateTime>
+            <PriceUpdateTime>2025-05-15T09:55:10.000</PriceUpdateTime>
+            <ItemCode>7290002881094</ItemCode>
+            <LastSaleDateTime>2026-12-18T14:28:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
-            <ItemName>נרות שבת מ&quot;ס 20</ItemName>
+            <ItemName>מעדן פרי - שלושה פירות</ItemName>
             <ManufactureName></ManufactureName>
             <ManufactureCountry></ManufactureCountry>
-            <ManufactureItemDescription>נרות שבת מ&quot;ס 20</ManufactureItemDescription>
-            <UnitQty>יחידות</UnitQty>
-            <Quantity>20</Quantity>
-            <UnitOfMeasure>1יחידות</UnitOfMeasure>
+            <ManufactureItemDescription>מעדן פרי - שלושה פירות</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>280</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
             <bIsWeighted>0</bIsWeighted>
             <QtyInPackage></QtyInPackage>
-            <ItemPrice>3.60</ItemPrice>
-            <UnitOfMeasurePrice>0.18</UnitOfMeasurePrice>
+            <ItemPrice>14.50</ItemPrice>
+            <UnitOfMeasurePrice>5.18</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
-            
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2024-01-09T00:02:42.000</PriceUpdateTime>
+            <Ite

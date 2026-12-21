@@ -1,0 +1,405 @@
+== https://laibcatalog.co.il/webapi/api/getbranches?edi=7290696200003
+200
+[{"number":1,"name":"גן-יבנה"},{"number":2,"name":"גדרה"},{"number":3,"name":"שדרות"},{"number":5,"name":"אורנית"},{"number":8,"name":"אשדוד"},{"number":9,"name":"הארבעה ת\"א"},{"number":10,"name":"לוד"},{"number":14,"name":"בית שמש"},{"number":16,"name":"פלורנטין"},{"number":21,"name":"רמלה הולצברג"},{"number":22,"name":"חדרה בפארק"},{"number":23,"name":"ראשון פרס נובל"},{"number":24,"name":"חדרה בקניון"},{"number":25,"name":"עכו"},{"number":26,"name":"ראש העין"},{"number":27,"name":"שער העליה"},{"number":28,"name":"גני תקווה"},{"number":29,"name":"רמת גן"},{"number":30,"name":"אלקנה"},{"number":31,"name":"סיטי רוטשילד"},{"number":34,"name":"מוצקין"},{"number":35,"name":"סיטי אחד העם"},{"number":37,"name":"קניון אשדוד"},{"number":38,"name":"מבשרת ציון"},{"number":39,"name":"חולון קוגל"},{"number":41,"name":"ברנע"},{"number":45,"name":"רעננה אחוזה 158"},{"number":46,"name":"דימונה"},{"number":47,"name":"אופקים"},{"number":48,"name":"טירת הכרמל"},{"number":49,"name":"עפולה רכבת"},{"number":50,"name":"תל מונד"},{"number":51,"name":"מודיעין"},{"number":52,"name":"אשקלון"},{"number":53,"name":"רמת ישי"},{"number":54,"name":"קרית מלאכי"},{"number":55,"name":"קרית גת"},{"number":56,"name":"יבנה"},{"number":57,"name":"סיטי מרגוזה"},{"number":58,"name":"כפר יונה"},{"number":59,"name":"עפולה"},{"number":60,"name":"חולון התנאים"},{"number":65,"name":"דיזנגוף"},{"number":67,"name":"סיטי יהודה הלוי"},{"number":68,"name":"באר שבע"},{"number":69,"name":"רעננה פארק"},{"number":70,"name":"צור יצחק"},{"number":71,"name":"ראשון מזרח"},{"number":73,"name":"בית שאן"},{"number":74,"name":"שבעת הכוכבים"},{"number":75,"name":"סיטי ויצמן"},{"number":76,"name":"בת ים"},{"number":77,"name":"לוד נתב\"ג"},{"number":79,"name":"כפר סבא הירוקה"},{"number":80,"name":"סיטי אלנבי"},{"number":81,"name":"פארק אפק ר\"ע"},{"number":82,"name":"נס ציונה"},{"number":83,"name":"רחובות"},{"number":84,"name":"עמק חפר"},{"number":86,"name":"טבעון"},{"number":87,"name":"צמח"},{"number":88,"name":"איילון"},{"number":89,"name":"מלחה"},{"number":91,"name":"שוהם"},{"number":92,"name":"נתיבות"},{"number":93,"name":"חריש"},{"number":94,"name":"שמוטקין"},{"number":95,"name":"אשקלון מרכז"},{"number":96,"name":"קרית אתא"},{"number":97,"name":"אינטרנט"}]
+
+== https://laibcatalog.co.il/webapi/api/getbranches?edi=7290058103393
+200
+[]
+
+== https://laibcatalog.co.il/webapi/api/getbranches?edi=7290661400001
+200
+[{"number":1,"name":"1 ב\"ש-בית אשל"},{"number":18,"name":"18 נוף הגליל"},{"number":20,"name":"20 להבים"},{"number":40,"name":"40 אופקים"},{"number":41,"name":"41 אופקים אזור תעשיה"},{"number":44,"name":"44 ערד"},{"number":51,"name":"51 חיפה - נשר"},{"number":58,"name":"58 סניף אורגים- ב\"ש"},{"number":59,"name":"59 יקנעם"},{"number":60,"name":"60 דימונה"},{"number":61,"name":"61 דימונה ממשית"},{"number":75,"name":"75 טבריה הדר"},{"number":76,"name":"76 צפת"},{"number":77,"name":"77 קרית גת"},{"number":78,"name":"78 כפר עציון"},{"number":96,"name":"96 אינטרנט אילת"},{"number":98,"name":"98 אילת"},{"number":11,"name":"11  עין יהב"},{"number":15,"name":"15  שכונה ט ב\"ש"},{"number":16,"name":"16 יעלים ב\"ש"},{"number":26,"name":"26  רמות- ב\"ש"},{"number":30,"name":"30 נווה זאב- ב\"ש"},{"number":35,"name":"35 שלומי"},{"number":36,"name":"36 עפולה ביה\"ח העמק"},{"number":45,"name":"45 מיתרים"},{"number":52,"name":"52 מודיעין"},{"number":54,"name":"54 רחובות - הנשיא"},{"number":55,"name":"55  יד בנימין"},{"number":65,"name":"65 קרית אתא"},{"number":66,"name":"66 צופים"},{"number":71,"name":"71 קריית מלאכי"},{"number":80,"name":"80 המשחררים-ב\"ש"},{"number":81,"name":"81 מבצע עובדה- ב\"ש"},{"number":83,"name":"83 גבעת שמואל"},{"number":91,"name":"91 זבוטינסקי- ת\"א"},{"number":220,"name":"220 גבעת אורנים ירושלים"},{"number":250,"name":"250 עפולה מחסני השוק"},{"number":274,"name":"274 ברקת אילת מחסני השוק"},{"number":72,"name":"72 הפלמח (ג) אשדוד"},{"number":82,"name":"82 קריה חרדית מהדרין ב\"ש"},{"number":218,"name":"218 נווה יעקב ירושלים"},{"number":97,"name":"97 אינטרנט"},{"number":242,"name":"242 אפרת"},{"number":202,"name":"202 בית הכרם ירושלים"},{"number":203,"name":"203 הפלמ\"ח ירושלים"},{"number":205,"name":"205 קרית מנחם ירושלים"},{"number":211,"name":"211 פסגת זאב ירושלים"},{"number":212,"name":"212 תלפיות מזרח ירושלים"},{"number":217,"name":"217 גבעת שפירא ירושלים"},{"number":222,"name":"222 וולפסון ירושלים"},{"number":223,"name":"223 פסגת זאב מזרח ירושלים"},{"number":230,"name":"230 קייזר מודיעין בשבילך"},{"number":238,"name":"238 קריית ים שרת"},{"number":239,"name":"239 קצרין"},{"number":241,"name":"241 אורה -ירושלים"},{"number":244,"name":"244 יבנה"},{"number":245,"name":"245 גדרה"},{"number":246,"name":"246 חפץ חיים נתניה"},{"number":247,"name":"247 לב יסמין נתניה"},{"number":260,"name":"260 אשדוד דב גור"},{"number":261,"name":"261 ראשל\"צ"},{"number":262,"name":"262 ויצמן נתניה"},{"number":263,"name":"263 בנימין נתניה"},{"number":264,"name":"264 פולג נתניה"},{"number":265,"name":"265 רחובות - גורודצקי"},{"number":267,"name":"267 צור הדסה-ירושלים"},{"number":268,"name":"268 נהריה מחסני השוק"},{"number":277,"name":"277 הראשונים ראשל\"צ"},{"number":289,"name":"289 ניצה  נתניה"},{"number":290,"name":"290 כפר סבא"}]
+
+== https://laibcatalog.co.il/
+200
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8" /><meta name="description" content="חברת ניביט תקשורת ומחשבים (1989) בע&quot;מ, הינה מיצרניות התוכנה המובילות בישראל לפיתוח פתרונות מחשוב לעסקים. מוצרי החברה נועדו להקל על ניהול העסק, ולחסוך בעלויות של כוח אדם. מערכת ה ERP של ניביט מספקת פתרונות לוגיסטיים ופיננסיים, הן לשוק המסחר הקמעונאי והן לשוק ההפצה והסיטונאות, לעסקים קטנים וגדולים. ניביט מעמידה לרשותך 24 שנים של ניסיון מוכח בפתרונות תוכנה לשוק הקמעונאות, עם ידע רחב של הבנת השוק וצורכי הלקוח." /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="author" content="Nibit Communication &amp; Computers (1989) LTD.  |   ניביט תקשורת ומחשבים (1989) בעמ" /><meta name="copyright" content="© 2015 Nibit Communication &amp; Computers (1989) LTD.  |   ניביט תקשורת ומחשבים (1989) בעמ" />
+
+    <!-- CSS -->
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" /><link rel="stylesheet" media="print, handheld" href="/Styles/printStyle.css" /><link rel="stylesheet" href="/Styles/jquery.jgrowl.css" /><link rel="stylesheet" href="/Styles/layoutForMatrix.css" /><link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.min.css" />
+
+    <!-- JS -->
+    <script src="/Scripts/SiteScripts.js"></script>
+    <script src="/Scripts/jquery-2.0.3.min.js"></script>
+    <script src="/Scripts/jquery-ui-1.8.24.js"></script>
+    <script src="/Scripts/jquery.mousewheel.js"></script>
+    <script src="/Scripts/globalize.js"></script>
+    <script src="/Scripts/ThirdParty.js"></script>
+    <script src="/Scripts/jquery.jgrowl.js"></script>
+    <script>
+
+        // Line that tells jQuery to bind to "j" and not $
+        var j = jQuery.noConflict();
+        function MailSendWait() {
+            document.getElementById('PleaseWaitMail').style.display = 'block';
+        }
+
+        j.fn.hasScrollBar = function () {
+            if (this[0].clientHeight < this[0].scrollHeight) {
+                return true
+            } else {
+                return false
+            }
+        }
+        function adjustCartWidth() {
+            if (j("#shoppingCart_list").hasScrollBar()) {
+                j("#shoppingCart_list").width(375);
+                j(".cartItem").width(325);
+            } else {
+                j("#shoppingCart_list").width(350);
+                j(".cartItem").width(325);
+            }
+        }
+        function showListSearch() {
+            j(".list_container").toggleClass("open");
+            j(".list_container").slideToggle("fast");
+        }
+       
+        j(document).ready(function () {
+            //Init Tab (if exists)
+            initTab();
+            if (j("#imagegallery").length > 0)
+                setRotation(j('#imagegallery'), 500);
+        });
+
+        function showExistingCart() {
+            showPopUp(j("#existingCart"));
+        }
+
+    </script>
+    
+        <script>
+
+            j(document).click(function (event) {
+                //if the searchlistbox is open
+                if (j(".list_container").hasClass("open")) {
+                    //check if the click was not made inside the list or it's wrapers
+                    if (!(j(event.target).is(".list_container") || j(event.target).is(".list") || j(event.target).is("#TextArea")
+                     || j(event.target).is("#btnSearchList") 
+                     || j(event.target).is("#ok"))) {
+                        j(".list_container").toggleClass("open");
+                        j(".list_container").slideToggle("fast");
+                    }
+                }
+               //if the searchResult is open
+               if (j(".searchAutoCompleteResults").hasClass("open")) {
+                   //check if the click was not made inside the productSearhcResult or its wrappers
+                   if (!(j(event.target).is(".searchAutoCompleteResults") || j(event.target).is("#txtSearchProduct") ||
+                       j(event.target).is("#searchIcon"))) {
+                       j(".searchAutoCompleteResults").removeClass("open");
+                       j(".searchAutoCompleteResults").hide();
+                   }
+               }
+           });
+
+
+            function onAutoCompleteFinish() {
+                //j('.searchSpinner').each(function (i, obj) {
+                //    setSpinner(obj.id, obj.getAttribute('data-min'), obj.getAttribute('data-max'), obj.getAttribute('data-step'), obj.getAttribute('data-decimal'))
+                //});
+                j(".searchAutoCompleteResults").addClass("open");
+                j(".searchAutoCompleteResults").show();
+                Sys.WebForms.PageRequestManager.getInstance().remove_endRequest(onAutoCompleteFinish);
+            }
+
+            function refreshPanel() {
+                var length=j("#txtSearchProduct").val().length;
+                if (length < 3) return;
+                Sys.WebForms.PageRequestManager.getInstance().add_endRequest(onAutoCompleteFinish);
+                __doPostBack('ctl00$searchResultUpdatePanel', '');
+            }
+
+
+            var lblAddBtn = 'הוסף';
+            var lblUpdateBtn = 'עדכן';
+
+            //Close popup when esc is pressed, if popup is visible and has a close button
+            j(document).keydown(function (key) {
+                if (key.keyCode == 27) {      // ESC
+                    j(".popup").each( function() {
+                        if (j(this).is(":visible") && j(this).children(".btnClose").length > 0)
+                            hidePopUp( j(this) );
+                    });
+              
+
+== https://prices.carrefour.co.il/
+200
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrefour - אתר שקיפות מחירים</title>
+    <!-- <link rel="stylesheet" href="css/old-index.css"> -->
+    <style>body > :not(.picker),
+body > :not(.picker) * {
+    transition: all .15s;
+}
+
+* {
+    direction: rtl;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+*:focus {
+    outline: none;
+}
+
+body {
+    width: 100%;
+    margin: 0px;
+}
+
+.hidden {
+    display: none;
+}
+
+.container {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0px 120px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2, h3, h4, h5 {
+    font-weight: normal;
+}
+
+.centerTxt {
+    text-align: center;
+}
+
+.companyLogo {
+    display: inherit;
+    text-align: center;
+    margin: 0 auto;
+    height: auto;
+    width: 200px;
+    max-width: 90%;
+}
+
+.parentDirDiv {
+    display: inline-block;
+    font-size: large;
+    margin: 10px 0px;
+    text-decoration: underline;
+}
+
+.parentDirDiv:hover {
+    cursor: pointer;
+    opacity: .65;
+}
+
+.fileDiv {
+    transform-origin: top center;
+    position: relative;
+    display: grid;
+    padding: 10px 15px;
+    border: none;
+    font-size: large;
+    grid-template-columns: 1fr 1fr .75fr .2fr;
+}
+
+.fileDiv:nth-of-type(odd) {
+    background-color: #efefef;
+}
+
+.fileDiv:first-of-type {
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.fileDiv:first-of-type .filterLink {
+    color: royalblue;
+    text-decoration: underline;
+}
+
+.fileDiv:first-of-type span[filter="m"] {
+    cursor: pointer;
+}
+
+.fileDiv:not(:first-of-type) {
+    animation: slide .3s ease 1;
+}
+
+.fileDiv:not(:first-of-type):hover {
+    opacity: .7;
+}
+
+.fileDiv:not(:first-of-type) .fileSize {
+    text-align: right;
+    direction: ltr;
+}
+
+.fileDiv .downloadBtn {
+    text-decoration: none;
+    color: inherit;
+}
+
+.fileDiv .fa-folder {
+    color: orange;
+}
+
+.input {
+    margin: 10px 0px;
+    padding: 10px 20px;
+    font-size: large;
+    color: #333;
+    background: #efefef;
+    border: none;
+    border-radius: 8px;
+    max-width: 30%;
+    box-sizing: border-box;
+}
+
+.paginationDiv {
+    display: none;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.paginationBtn {
+    box-sizing: border-box;
+    height: 30px;
+    width: 30px;
+    text-align: center;
+    background-color: #eee;
+    /*color: #16a06e;*/
+    
+    border: none;
+    border-radius: 5px;
+    font-size: small;
+}
+
+.paginationNav {
+    background-color: #077ccc;
+    color: #fff;
+}
+
+.paginationPages {
+    display: inline-block;
+}
+
+.paginationBtn_disabled {
+    background-color: #f6f6f6;
+    color: #ededed;
+    pointer-events: none;
+}
+
+.paginationBtn_selected {
+    background-color: #077ccc;
+    color: #fff;
+}
+
+.paginationBtn:hover {
+    cursor: pointer;
+    opacity: .6;
+}
+
+.paginationTxt {
+    font-weight: bold;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    text-align: center;
+    width: 100%;
+    padding: 10px 0px;
+    /*background-color: #02b48b;*/
+     background-color: #ececec; 
+    color: #333;
+    border-top: 1px solid #ccc;
+    font-size: small;
+}
+
+.footer p {
+    font-weight: bold;
+    margin: 0px;
+}
+
+.footer a {
+    /*color: #98ffd4;*/
+    color: #16a06e;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+@keyframes slide {
+    0% {transform: scaleY(0); transform-origin: top center;}
+    100% {transform: scaleY(1); transform-origin: top center;}
+}
+
+@media only screen and (max-width: 1500px) {
+    .container {
+        padding: 40px 10px;
+    }
+    
+    .fileDiv, .input {
+        font-size: medium;
+    }
+}
+
+@media only screen and (max-width: 1000px) {
+    .fileDiv {
+        font-size: small;
+        grid-template-columns: 1fr .75fr .2fr;
+    }
+    
+    h1 {
+        font-size: large;
+    }
+    
+    .input {
+        font-size: small;
+    }
+    
+    .fileDiv .fileSize, .first_row_fileSize {
+        display: none;
+    }
+}
+
+/* Picker Style START */
+.picker-close {
+    right: auto;
+    left: 0;
+}
+/* Picker Style END */</style>
+    <link rel="shortcut icon" href="https://brand.carrefour.co.il/_next/static/media/carrefour-footer.9c60174d.svg" type="image/png">
+    <link rel="icon" type="image/png" href="https://brand.carrefour.co.il/_next/static/media/carrefour-footer.9c60174d.svg">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="./picker.min.js"></script>
+    <link href="./picker.min.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+
+<div class="container">
+    <img class="companyLogo" src="https://brand.carrefour.co.il/_next/static/media/carrefour-footer.9c60174d.svg" alt="Carrefour Logo">
+    <!-- <h1 class="title">
+    אתר שקיפות מחירים
+    </h1> -->
+
+    <div class="filters">
+        <!-- <input type="text" class="input" placeholder="חיפוש קובץ" id="free_search_filter" oninput="filterFiles(true);"> -->
+
+        <select class="input selectFilter" id="category_filter" onchange="filterFiles(true);">
+            <option value="">קטגוריה</option>
+            <option value="Price">Price</option>
+            <option value="PriceFull">PriceFull</option>
+            <option value="Promo">Promo</option>
+            <option value="PromoFull">PromoFull</option>
+            <option value="Stores">Stores</option>
+        </select>
+
+        
+    <select class="input selectFilter" id="branch_filter" onchange="filterFiles(true);">
+        <option value="">סניף</option>
+    <option value="002">002 - קרפור מרקט  אשקלון חאן</option><option value="004">004 - קרפור היפר   אשקלון צפוני</option><option value="009">009 - קרפור היפר   רעננה</option><option value="010">010 - קרפור היפר   כפר סבא</option><option value="012">012 - פתח תקוה בר כוכבא</option><option value="019">019 - קרפור מרקט  תל מונד</option>
