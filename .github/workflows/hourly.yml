@@ -8,13 +8,14 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: prices
-  cancel-in-progress: false
+  actions: write
 jobs:
   hourly:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    concurrency:
+      group: prices
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,3 +47,31 @@ jobs:
           path: docs
       - uses: actions/deploy-pages@v4
         if: steps.save.outputs.changed == '1'
+
+  # השעון של GitHub מאחר לפעמים בשעות. לכן כל ריצה מזמינה בעצמה את הבאה, בדקה 43 של השעה הבאה,
+  # ובבוקר ובצהריים מזמינה גם את העדכון היומי המלא אם הוא עוד לא התחיל. השעון הרגיל נשאר כגיבוי.
+  next:
+    needs: hourly
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - name: הזמנת הריצה הבאה
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R="$GITHUB_REPOSITORY"
+          older=$(gh run list -R "$R" --workflow hourly.yml -L 30 --json databaseId,status \
+            -q "[.[] | select(.status != \"completed\" and .databaseId < $GITHUB_RUN_ID)] | length" || echo 0)
+          if [ "$older" != "0" ]; then echo "ריצה ותיקה יותר כבר ממתינה, היא תזמין את הבאה"; exit 0; fi
+          M=$(date +%-M); S=$(( ((43 - M + 60) % 60) * 60 )); [ "$S" -lt 600 ] && S=$((S + 3600))
+          echo "ממתין $((S / 60)) דקות"; sleep "$S"
+          HM=$(TZ=Asia/Jerusalem date +%H%M)
+          since() { gh run list -R "$R" --workflow update.yml -L 30 --json createdAt \
+            -q "[.[] | select(.createdAt >= \"$(date -u -d "TZ=\"Asia/Jerusalem\" $1" +%FT%TZ)\")] | length" || echo 1; }
+          if [ "$HM" -ge 0700 ] && [ "$HM" -lt 1140 ] && [ "$(since 06:30)" = "0" ]; then
+            gh workflow run update.yml -R "$R" --ref main || true
+          elif [ "$HM" -ge 1140 ] && [ "$HM" -lt 1800 ] && [ "$(since 11:00)" = "0" ]; then
+            gh workflow run update.yml -R "$R" --ref main || true
+          fi
+          gh workflow run hourly.yml -R "$R" --ref main
