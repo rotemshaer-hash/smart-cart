@@ -184,7 +184,7 @@ def main():
                 except Exception as e:
                     errs += 1
                     print("pics error:", e, flush=True)
-            time.sleep(max(0, 20 - (time.time() - t1)))  # לכל היותר 30 בקשות ב-20 שניות = 90 לדקה
+            time.sleep(max(0, 65 - (time.time() - t1)))  # כל מוצר יכול לעלות עד 3 בקשות (3 מאגרים), ולכן 30 מוצרים בדקה = עד 90 בקשות
     json.dump(cache, open(CACHE_P, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     out = {c: u for c, u in cache.items() if u and c in pop and not c.startswith("_")}
     json.dump(out, open(OUT_P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

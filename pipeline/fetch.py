@@ -1,5 +1,5 @@
 """מוריד מכל רשת: קובץ סניפים, ולכל אזור — מחירים מלאים ומבצעים מלאים של סניף אחד באזור."""
-import asyncio, glob, re, json, os, sys, shutil, traceback, time
+import asyncio, datetime, glob, re, json, os, sys, shutil, traceback, time
 sys.path.insert(0, os.path.dirname(__file__))
 from il_supermarket_scarper.scrapper_runner import _scrape_one
 from il_supermarket_scarper.utils import FileTypesFilters as FT
@@ -11,15 +11,20 @@ from il_supermarket_scarper.utils import DumpFolderNames
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS = os.path.join(ROOT, "dumps")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
+try:
+    from zoneinfo import ZoneInfo
+    IL_TODAY = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date()
+except Exception:
+    IL_TODAY = datetime.date.today()
 EXTRA = int(os.environ.get("BRANCHES", 4))  # כמה סניפים לכל רשת בכל אזור
 ONLY = [a for a in sys.argv[1:] if not a.startswith("--")] if "--one" not in sys.argv else []
 
 
-async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420):
+async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420, when_date=None):
     out = create_file_output_for_scraper(key, {"output_mode": "disk", "base_storage_path": os.path.join(DUMPS, sub)})
     db = create_status_database_for_scraper(key, {"database_type": "json", "base_path": os.path.join(DUMPS, "status", sub)})
     await asyncio.wait_for(_scrape_one(key, limit=limit, single_pass=True, files_types=[ftype.name],
-                                       store_id=store_id, file_output=out, status_database=db), timeout)
+                                       store_id=store_id, when_date=when_date, file_output=out, status_database=db), timeout)
     return out.get_storage_path()
 
 
@@ -92,6 +97,25 @@ async def one(chain, report):
                         os.remove(f)
                 rr["replaced_old_file"] = os.path.basename(pf)
                 pf = best_f
+            # הקובץ שהתקבל אינו של היום (קרה ברמי לוי ובאושר עד): מבקשים במפורש קובץ של היום, ואם אין, של אתמול.
+            # אם גם זה לא קיים, נשארים עם מה שיש. התאריך מוצג באתר.
+            for day in (IL_TODAY, IL_TODAY - datetime.timedelta(days=1)):
+                want = day.strftime("%Y%m%d")
+                if fdate(pf) >= want:
+                    break
+                try:
+                    await grab_(FT.PRICE_FULL_FILE, rk, store_id=sid, limit=None, timeout=400, when_date=datetime.datetime(day.year, day.month, day.day))
+                except Exception as e:
+                    rr["today_error"] = f"{type(e).__name__}"[:80]  # מה שהספיק לרדת עדיין שמיש
+                got = [os.path.join(path, f) for f in os.listdir(path) if "pricefull" in f.lower() and f.lower().endswith(".xml") and fdate(f) == want]
+                if got:
+                    got.sort(key=lambda f: (store_of(f) != store_of(pf), os.path.basename(f)))  # קודם אותו סניף
+                    rr["replaced_old_file"] = os.path.basename(pf)
+                    for f in os.listdir(path):
+                        if "pricefull" in f.lower() and os.path.join(path, f) != got[0]:
+                            os.remove(os.path.join(path, f))
+                    pf = got[0]
+                    break
             real = store_of(pf)
             await grab_(FT.PROMO_FULL_FILE, rk, store_id=real or sid)
             if rk == CFG["regions"][0]["key"]:
