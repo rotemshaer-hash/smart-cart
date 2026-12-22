@@ -193,16 +193,23 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .chips.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:var(--s2);border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);text-align:center;min-height:9rem}
 .tile b{font-size:var(--fs-md);line-height:1.2;margin-top:var(--s1)}
-.tile small,.acc small{color:#5b6b63;font-size:var(--fs-sm)}
+.tile small{color:#5b6b63;font-size:var(--fs-sm)}
 .tile em{font-style:normal;font-weight:700;font-size:var(--fs-sm);color:var(--brand-ink);margin-top:auto}
 .t1back{grid-column:1/-1;justify-self:start;min-height:var(--tap);padding:0 var(--s4);border-radius:var(--r-full);border:1px solid var(--line);background:var(--card);font-weight:700}
-.acc{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:3.75rem;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);text-align:start}
-.acc.in{margin-inline-start:var(--s5);min-height:3.25rem;border-radius:var(--r-md);background:transparent}.acc.in b{font-size:var(--fs-md)}
 #slog{font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.15}
 .popt small{display:block;font-size:var(--fs-md);font-weight:400;color:#5b6b63;margin-top:var(--s1)}
-.acc b{display:block;font-size:var(--fs-lg)}
-.acc i{font-style:normal;font-size:1.6rem;line-height:1;color:var(--brand-ink)}
-.acc[aria-expanded=true]{background:var(--brand-soft);border-color:var(--brand-ink)}
+.tg{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
+.tg h3{padding:var(--s3) var(--s3) 0;font-size:var(--fs-lg);font-weight:800;line-height:1.2}
+.tg .chip{flex:1;border:0;border-radius:0;background:none;box-shadow:none}
+.mb{display:flex;justify-content:center;align-items:center;gap:var(--s1);margin:0 var(--s2) var(--s2);min-height:var(--tap);padding:0 var(--s2);border-radius:var(--r-full);background:#ffb800;color:#1d1600;font-weight:800;font-size:var(--fs-md)}
+.mb i,.tgh i{font-style:normal}
+.tgo{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:var(--s2);padding:var(--s2);border-radius:var(--r-lg);background:var(--brand-soft);border:2px solid var(--brand-ink);min-width:0}
+.tgo.l1{background:var(--card)}
+.tgo .bpl{grid-column:1/-1;min-width:0;margin-inline:0;padding-inline:0}
+.tgh{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:start;padding:var(--s2);min-height:var(--tap);background:none;scroll-margin-top:var(--s3)}
+.tgh b{font-size:var(--fs-xl);font-weight:800}.tgh small{grid-row:2;color:#5b6b63;font-size:var(--fs-sm)}
+.tgh i{grid-row:1/3;grid-column:2;padding:var(--s2) var(--s3);border-radius:var(--r-full);background:var(--brand-ink);color:#fff;font-weight:700;font-size:var(--fs-sm)}
+.chips{grid-auto-flow:row dense}
 .depts .d100 b{display:grid;place-items:center;height:4.25rem;background:#0c3529;color:#fff;font-size:1.6rem;font-weight:800}
 .chips{scroll-margin-top:var(--s3)}
 .popt{grid-column:1/-1;font-size:var(--fs-xl);font-weight:800;margin:var(--s4) 0 0}
@@ -505,7 +512,9 @@ const emo=p=>{for(const[r,e]of EMO)if(r.test(p[1]))return e;return ICON[p[2]]||'
 const picKey=p=>{if(!String(p[0]).startsWith('g:'))return{bc:'',t:'',k:''};
  const t=p[1].replace(/\s*במשקל\s*/g,' ').trim();return{bc:'',t,k:'w:'+t}};
 // מוצר ארוז: צילום יפה של תת-המחלקה (לא האריזה המדויקת), ואם אין, של המחלקה
-const subPic=p=>{const id=SUBPH[p[2]+','+(p[6]||0)]||DPH[p[2]];return id?`<span class="pic sub"><img src="${UPH(id,120)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
+const PARTPH=[[/כנפ/,'1527477396000-e27163b481c2'],[/שוק(י|יים|ים|ית)?(\s|$)/,'1624364543842-b0472614eb68'],[/ירכ|פרגי/,'1759493321741-883fbf9f433c'],[/עוף שלם|^עוף (טרי|קפוא|שלם)/,'1672787153652-b3b9d92f3e8c'],[/חזה|שניצל|פילה/,'1604503468506-a8da13d82791']];
+const partPic=p=>p[2]===1&&/עוף|כנפ|שוק|ירכ|פרגי/.test(p[1])?(PARTPH.find(x=>x[0].test(p[1]))||[])[1]:'';
+const subPic=p=>{const id=partPic(p)||SUBPH[p[2]+','+(p[6]||0)]||DPH[p[2]];return id?`<span class="pic sub"><img src="${UPH(id,120)}" alt="" loading="lazy" onerror="this.remove()"></span>`:''};
 // תמונה מקורית של האריזה (Open Food Facts, לפי ברקוד), ואם אין: צילום של תת-המחלקה
 let OFFP={};fetch('pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{OFFP=d||{};if(DATA&&Object.keys(OFFP).length)render()}).catch(()=>{});
 // תמונה אמיתית של המוצר מהמאגרים הפתוחים: מזון, טיפוח (b:), מוצרי בית (p:)
@@ -533,7 +542,7 @@ function watchPics(){document.querySelectorAll('.pic[data-pic]').forEach(el=>pic
 // צילומי מחלקות מ-Unsplash (רישיון חופשי). מוצג לפי מחלקה, לא לפי מוצר
 // צילומים לכל תת-מחלקה מ-Unsplash (רישיון חופשי), נבחרו ונבדקו אחד-אחד
 const SUBPH={"0,0":"1627989147125-a004d05946d3","0,1":"1740585307890-e369cba555b3","0,2":"1607767582993-8431e01b0952","0,3":"1624915448103-d3e77681d39a","1,0":"1708782342351-74f02e9a16c4","1,1":"1604503468506-a8da13d82791","1,2":"1595356161904-6708c97be89c","1,4":"1598179862468-a96f7287bcd5","2,0":"1642517245785-c89127ba8bcd","2,1":"1633442496335-af4d20202da3","2,2":"1747633083434-9ad50963593c","3,0":"1517448931760-9bf4414148c5","3,1":"1777301401075-739121f0315f","3,2":"1772814663203-b41aad41f999","3,3":"1633104060731-32143505bacc","3,4":"1589985270826-4b7bb135bc9d","3,5":"1506976785307-8732e854ad03","4,0":"1598373182133-52452f7691ef","4,1":"1710444448930-85ce405eb20f","4,2":"1706467563677-d7980d75b58a","4,3":"1700448293876-07dca826c161","4,4":"1682263167429-0dbcf2c1e127","4,5":"1625876981820-be17a6807189","5,0":"1644432757699-bb5a01e8fb0e","5,1":"1612879988258-0d819c297621","5,2":"1472476443507-c7a5948772fc","5,3":"1587049352851-8d4e89133924","5,4":"1673960854897-749f9d9ebafc","6,0":"1612966893103-790e549a2ab1","6,1":"1723475158232-819e29803f4d","6,2":"1599579085809-4edbc35cee01","6,3":"1588467850695-a898367ce465","6,4":"1474979266404-7eaacbcd87c5","6,5":"1506368249639-73a05d6f6488","7,0":"1528751014936-863e6e7a319c","7,1":"1623660053975-cf75a8be0908","7,2":"1725022857876-f3ac4e3aa17f","7,3":"1622711321771-4a00d2bc0350","7,4":"1543158181-1274e5362710","7,5":"1633360821154-1935fb5671e6","8,0":"1497515114629-f71d768fd07c","8,1":"1544787219-7f47ccb76574","8,2":"1637572815755-c4b80092dce1","9,0":"1616118132534-381148898bb4","9,1":"1629654613528-5d0a2e4166de","9,2":"1613478223719-2ab802602423","9,3":"1618183479302-1e0aa382c36b","19,0":"1643081263338-dc25ecae1278","19,1":"1511229577011-6b24bfc30871","19,2":"1544782321-8fab42cfd62e","19,3":"1544782321-8fab42cfd62e","19,4":"1544782321-8fab42cfd62e","19,5":"1544782321-8fab42cfd62e","19,6":"1544782321-8fab42cfd62e","10,0":"1790861286904-a5158b131c62","10,1":"1702742322469-36315505728f","10,2":"1543198432-a20fa3055570","10,3":"1629385701021-fcd568a743e8","11,0":"1626806819282-2c1dc01a5e0c","11,1":"1530834812229-7c2189840e5f","11,2":"1528740561666-dc2479dc08ab","11,3":"1583496597467-d968d2fa33a8","11,4":"1727021024931-90c226e8448d","12,0":"1646109324106-2427a6341f55","12,1":"1618840313409-66c0d92d6f26","12,2":"1589365252845-092198ba5334","12,4":"1739214100970-4ab20d984ab0","12,5":"1644052024906-5c9ad358e341","13,0":"1695998575483-b215c8b2f619","13,1":"1633265484557-e298493cb162","13,2":"1623707430616-d9f956bcac2b","13,3":"1738892248232-a5fd26a98ec4","14,0":"1714068691210-073dc52c6c1d","14,1":"1616668983570-a971956d8928","14,2":"1520366498724-709889c0c685","15,0":"1588964895597-cfccd6e2dbf9","16,0":"1700486338138-5cc21dae205a","16,1":"1788601988339-3741cdab6fe9","16,2":"1777891257688-cdf5c386bbb2","17,0":"1790821074372-1e1edbe0e563","17,1":"1615485737457-f07082c77813","17,2":"1784043436684-1bfbfb72a8e7","17,3":"1710857397974-f0617001c39e","18,0":"1768839722882-d7300ee822bd","18,1":"1595440431225-1c25fd023f71","18,2":"1621318551436-68573392fd5c","18,3":"1650501386688-41f6d0251875"};
-const SUBCRED={"scottiewarman":"Scott Warman","johnwolf3":"John Hernandez","billy_huy":"Billy Huynh","ninaluong":"Nina Luong","klaus20":"Claudio Grande","adityareds":"Aditya Rathod","ronit_sha":"Ronit Shaked","rimshaj123":"Rimsha Noor","shootdelicious":"Eiliv Aceron","john_cameron":"John Cameron","yunus2018":"Yunus Yildiz","enginakyurt":"engin akyurt","towfiqu999999":"Towfiqu barbhuiya","supradoc":"Supradoc","kimleary":"Kim Leary","gennady107":"Gennady Zakharin","smuggrin":"Neil Marshall","itsmaemedia":"Shayna Douglas","sxtcxtc":"Sorin Gheorghita","erol":"Erol Ahmed","color0911":"Charles Chen","studiostephaniesarlos":"Stephanie Sarlos","minaelmakchi":"Mina Elmakchi","hanyiseul":"yiseul han","miatruong":"Mia Truong","shaktirajpurohit":"Shakti Rajpurohit","karyna_panchenko":"Karyna Panchenko","bymolin":"Antonio Molín","klein3":"Dennis Klein","artrachen":"Art Rachen","honeypoppet":"Sandie Clarke","rabbit_in_blue":"Karolina Kołodziejczak","littlegemstudio":"Emma Miller","bettysubrizi_":"Betty Subrizi","laurenagray":"LAUREN GRAY","robertina":"Roberta Sorge","calumlewis":"Calum Lewis","emilianovittoriosi":"Emiliano Vittoriosi","tetiana_bykovets":"Tetiana Bykovets","yas_abedini":"Yasaman Abedini","tamasp":"Tamas Pap","maksimshutov":"Maksim Shutov","asthetik":"Mike Kenneally","rumanamin":"Rumman Amin","foodistika":"Elena Leya","charlesdeluvio":"charlesdeluvio","qasimmalick":"Qasim Malick","mateusz_feliksik":"Mateusz Feliksik","giisilveira":"Giovanna Gomes","nicolequeiroz":"Nicole Queiroz","scoutori":"Vitalii Abakumov","savchuks":"Serghey Savchuk","alexandwich":"Alex Hu","courtneymcook":"Courtney Cook","planetcare":"PlanetCare","freshvintage":"Tracey Hocking","daiga_ellaby":"Daiga Ellaby","clairemueller":"Claire Mueller","360floralflaves":"360floralflaves","leannacushman":"Leanna Cushman","sincerelymedia":"Sincerely Media","groblechnersara":"Sara Groblechner","ava_kum":"Pavel Avakumov","miskasage":"Miska Sage","ekodecko":"Šárka Hyková","jaye_haych":"Jaye Haych","anhtuannl":"Tuan Nguyen","moob":"Ayla Verschueren","felicewoelke":"Felice Wölke","zayyerrn":"Ahmed Zayan","mrsmaria":"Maria Lin Kim","girl_behindthelens":"Amy Vann","zoshuacolah":"Zoshua Colah","husien_bisky1":"Husien Bisky","lolimass":"loli mass","mockupgraphics":"Mockup Graphics","find_something_pretty_everyday":"Hasmik Ghazaryan Olson","sasun1990":"Sasun Bughdaryan","cookerking":"Cooker King","filmbetrachterin":"Jas Min","david_thielen":"David Thielen"};
+const SUBCRED={"atharva_tulsi":"Atharva Tulsi","hayleyryczek":"Hayley Ryczek","satmarmeatsbp":"Satmar Meats","scottiewarman":"Scott Warman","johnwolf3":"John Hernandez","billy_huy":"Billy Huynh","ninaluong":"Nina Luong","klaus20":"Claudio Grande","adityareds":"Aditya Rathod","ronit_sha":"Ronit Shaked","rimshaj123":"Rimsha Noor","shootdelicious":"Eiliv Aceron","john_cameron":"John Cameron","yunus2018":"Yunus Yildiz","enginakyurt":"engin akyurt","towfiqu999999":"Towfiqu barbhuiya","supradoc":"Supradoc","kimleary":"Kim Leary","gennady107":"Gennady Zakharin","smuggrin":"Neil Marshall","itsmaemedia":"Shayna Douglas","sxtcxtc":"Sorin Gheorghita","erol":"Erol Ahmed","color0911":"Charles Chen","studiostephaniesarlos":"Stephanie Sarlos","minaelmakchi":"Mina Elmakchi","hanyiseul":"yiseul han","miatruong":"Mia Truong","shaktirajpurohit":"Shakti Rajpurohit","karyna_panchenko":"Karyna Panchenko","bymolin":"Antonio Molín","klein3":"Dennis Klein","artrachen":"Art Rachen","honeypoppet":"Sandie Clarke","rabbit_in_blue":"Karolina Kołodziejczak","littlegemstudio":"Emma Miller","bettysubrizi_":"Betty Subrizi","laurenagray":"LAUREN GRAY","robertina":"Roberta Sorge","calumlewis":"Calum Lewis","emilianovittoriosi":"Emiliano Vittoriosi","tetiana_bykovets":"Tetiana Bykovets","yas_abedini":"Yasaman Abedini","tamasp":"Tamas Pap","maksimshutov":"Maksim Shutov","asthetik":"Mike Kenneally","rumanamin":"Rumman Amin","foodistika":"Elena Leya","charlesdeluvio":"charlesdeluvio","qasimmalick":"Qasim Malick","mateusz_feliksik":"Mateusz Feliksik","giisilveira":"Giovanna Gomes","nicolequeiroz":"Nicole Queiroz","scoutori":"Vitalii Abakumov","savchuks":"Serghey Savchuk","alexandwich":"Alex Hu","courtneymcook":"Courtney Cook","planetcare":"PlanetCare","freshvintage":"Tracey Hocking","daiga_ellaby":"Daiga Ellaby","clairemueller":"Claire Mueller","360floralflaves":"360floralflaves","leannacushman":"Leanna Cushman","sincerelymedia":"Sincerely Media","groblechnersara":"Sara Groblechner","ava_kum":"Pavel Avakumov","miskasage":"Miska Sage","ekodecko":"Šárka Hyková","jaye_haych":"Jaye Haych","anhtuannl":"Tuan Nguyen","moob":"Ayla Verschueren","felicewoelke":"Felice Wölke","zayyerrn":"Ahmed Zayan","mrsmaria":"Maria Lin Kim","girl_behindthelens":"Amy Vann","zoshuacolah":"Zoshua Colah","husien_bisky1":"Husien Bisky","lolimass":"loli mass","mockupgraphics":"Mockup Graphics","find_something_pretty_everyday":"Hasmik Ghazaryan Olson","sasun1990":"Sasun Bughdaryan","cookerking":"Cooker King","filmbetrachterin":"Jas Min","david_thielen":"David Thielen"};
 const DPH=["1597362925123-77861d3fbac7", "1690983325551-b922137727be", "1611214774777-3d997a9d0e35", "1683314573422-649a3c6ad784", "1534620808146-d33bb39128b2", "1551437424-8d2ccf214a19", "1589227365423-d87e646beaac", "1623660053975-cf75a8be0908", "1610632380989-680fe40816c6", "1681369738257-88cbf9fc2843", "1629385744299-74b9cf013f52", "1649005011845-ef225c89da86", "1645567455251-334ed4702f9b", "1623707430616-d9f956bcac2b", "1591946559594-8c6d3b7391eb", "1588964895597-cfccd6e2dbf9", "1695606392727-d8b959879721", "1543158181-1274e5362710", "1518291344630-4857135fb581", "1516594915697-87eb3b1c14ea"],DCOL=["#16a34a", "#dc2626", "#0284c7", "#eab308", "#d97706", "#ea580c", "#f59e0b", "#7c3aed", "#92400e", "#0891b2", "#38bdf8", "#2563eb", "#db2777", "#f472b6", "#a16207", "#64748b", "#b91c1c", "#a16207", "#475569", "#9f1239"];
 setTimeout(()=>{const el=document.getElementById('subcred');if(el)el.innerHTML=Object.entries(SUBCRED).map(([u,n])=>`<a href="https://unsplash.com/@${esc(u)}?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">${esc(n)}</a>, `).join('')});
 const UPH=(id,w,h)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h||w}&q=70`;
@@ -547,6 +556,7 @@ function add(id){const p=P(id);if(!p)return;let it=items.find(x=>x.id===id);
 function setQty(id,d){const it=items.find(x=>x.id===id);if(!it)return;
  it.qty=+(it.qty+d*step(P(id))).toFixed(1);if(it.qty<=0)items=items.filter(x=>x!==it);save();render()}
 
+const upk=p=>p[3]?minPrice(p):up(p);
 const up=p=>{const z=p[7];const m=minPrice(p);return z&&m?m/z[0]:0};
 const PLU={'גליל':'גלילים','ביצה':'ביצים','חיתול':'חיתולים','יחידה':"יח'",'שקית':'שקיות','מגבון':'מגבונים'};
 // הגודל האמיתי של האריזה: 750 מ"ל, 1.5 ליטר, 500 גרם, 32 גלילים
@@ -722,7 +732,7 @@ function t100All(){if(T1C&&T1C.d===DATA)return T1C.l;const l=[];T100.forEach(([s
  l.push({n,sec,ps,gs,rep,lo:rep[3]?nis(minPrice(rep))+' לק"ג':main?'מ-'+uText(main.ps[0],Math.min(...gs.filter(g=>g.kind===main.kind&&g.lo).map(g=>g.lo)),main.kind):'מ-'+nis(Math.min(...ps.map(minPrice)))})}));
  T1C={d:DATA,l};return l}
 function t100Home(){let sec='';return t100All().map((x,i)=>(x.sec!==sec?`<h2 class="popt">${esc(sec=x.sec)}</h2>`:'')+`<button class="tile" data-t1="${i}">${pic(x.rep[3]?x.rep:repOf(x.ps))}<b>${esc(x.n)}</b><small>${x.ps.length} אפשרויות</small><em>${x.lo}</em></button>`).join('')}
-function t100View(x,chip){return`<button class="t1back" data-t1="-1">→ כל 100 המוצרים</button><h2 class="popt">${esc(x.n)}<small>${x.ps.length} אפשרויות. לחץ על סוג לפתיחה, מהזול ליקר.</small></h2>`+accHtml(x.gs,chip)}
+function t100View(x,chip){return`<button class="t1back" data-t1="-1">→ כל 100 המוצרים</button><h2 class="popt">${esc(x.n)}<small>${x.ps.length} אופציות. בכל סוג מופיע הכי זול, ולחיצה על "עוד" פותחת את כולן.</small></h2>`+accHtml(x.gs,chip)}
 // ===== סוגים לכל המוצרים: מחלקה > תת-מחלקה > סוג > כל האופציות =====
 // הסוג הוא המילה שחוזרת הכי הרבה בתת-המחלקה (לא חברה ולא טעם). סוג גדול מתחלק לפי התיאור הנפוץ (לבן, מלא, תות...)
 const rawW=n=>n.replace(/["'׳״]/g,'').split(/[^א-תa-zA-Z]+/).filter(w=>w.length>1);
@@ -760,7 +770,10 @@ function groupsType(r){if(r.length<6)return null;const L=labels(r),m={},all={};f
   if(left.length)kids.push(mk(g.k+'>~',g.w?g.t+' · עוד סוגים':'כל השאר',left));if(kids.length>1){const o=kids.map(x=>x.k);g.kids=finishGroups(kids).sort((a,b)=>o.indexOf(a.k)-o.indexOf(b.k))}}
  const order=gs.map(g=>g.k);return finishGroups(gs).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k))}
 const repOf=ps=>ps.reduce((a,p)=>{const x=OFFP[a[0]]?1:0,y=OFFP[p[0]]?1:0;return y>x||(y===x&&cover(p)>cover(a))?p:a});
-const accHtml=(gs,chip,cls='')=>gs.map(g=>{const op=OPENG.has(g.k);return`<button class="acc${cls}" data-g="${esc(g.k)}" aria-expanded="${op}"><span><b>${esc(g.t)}</b><small>${g.ps.length===1?'אפשרות אחת':g.ps.length+' אפשרויות'}${g.kids?' · '+g.kids.length+' סוגים':''}${g.lo?' · מ-'+uText(g.ps[0],g.lo,g.kind):' · מ-'+nis(Math.min(...g.ps.map(minPrice)))}</small></span><i>${op?'−':'+'}</i></button>${!op?'':g.kids?accHtml(g.kids,chip,' in'):brandPills(g.ps,g.k)+byBrand(g.ps,g.k).map(chip).join('')}`}).join('');
+const moreTxt=n=>n===1?'עוד אופציה אחת':'עוד '+n.toLocaleString('he-IL')+' אופציות';
+const accHtml=(gs,chip,lvl=0)=>gs.map(g=>{const n=g.ps.length-1,t=esc(g.t||g.k);
+ if(!n||!OPENG.has(g.k))return`<div class="tg"><h3>${t}</h3>${chip(g.ps[0])}${n?`<button class="mb" data-g="${esc(g.k)}" aria-expanded="false">${moreTxt(n)}<i>▾</i></button>`:''}</div>`;
+ return`<section class="tgo l${lvl}"><button class="tgh" data-g="${esc(g.k)}" aria-expanded="true"><b>${t}</b><small>${n+1} אופציות, מהזול ליקר</small><i>סגור ▴</i></button>${g.kids?accHtml(g.kids,chip,1):brandPills(g.ps,g.k)+byBrand(g.ps,g.k).map(chip).join('')}</section>`}).join('');
 // מסך מחלקה: אריח לכל תת-מחלקה
 function subTiles(){const m={};DATA.p.forEach(p=>{if(p[2]===dept&&minPrice(p))(m[p[6]]=m[p[6]]||[]).push(p)});
  return(DATA.subs[dept]||[]).map((n,i)=>{const ps=m[i];if(!ps)return'';const rep=repOf(ps);return`<button class="tile" data-sub="${i}">${pic(rep)}<b>${esc(n)}</b><small>${ps.length.toLocaleString('he-IL')} אפשרויות</small></button>`}).join('')}
@@ -791,12 +804,12 @@ function groupsOf(r,q){const qs=q.split(/\s+/).map(clean).filter(Boolean);if(r.l
  if(gs.length<2&&!(qs.length>1&&gs.length===1))return null;
  return finishGroups(gs)}
 // תמיד מהזול ליקר: לפי המחיר ליחידה (לק"ג / לליטר / לגליל) כשאפשר להשוות, ואחר כך לפי מחיר האריזה
-function cheapSort(ps){const ukey=p=>up(p)||1e9,kinds={};ps.forEach(p=>{if(p[7]&&!p[3])kinds[p[7][1]]=(kinds[p[7][1]]||0)+1});
- const kind=Object.keys(kinds).sort((a,b)=>kinds[b]-kinds[a])[0]||'';const same=p=>p[7]&&p[7][1]===kind&&!p[3]?0:1;
+function cheapSort(ps){const ukey=p=>upk(p)||1e9,kinds={};ps.forEach(p=>{const k=p[3]?'kg':p[7]&&p[7][1];if(k)kinds[k]=(kinds[k]||0)+1});
+ const kind=Object.keys(kinds).sort((a,b)=>kinds[b]-kinds[a])[0]||'';const same=p=>(p[3]?'kg':p[7]&&p[7][1])===kind?0:1;
  ps.sort((a,b)=>same(a)-same(b)||(same(a)?minPrice(a)-minPrice(b):ukey(a)-ukey(b)||minPrice(a)-minPrice(b)));return kind}
 function finishGroups(gs){
  for(const g of gs){g.kind=cheapSort(g.ps);
-  const u=g.ps.filter(p=>p[7]&&p[7][1]===g.kind&&!p[3]).map(up).filter(Boolean);g.lo=u.length?Math.min(...u):0}
+  const u=g.ps.filter(p=>(p[3]?'kg':p[7]&&p[7][1])===g.kind).map(upk).filter(Boolean);g.lo=u.length?Math.min(...u):0}
  return gs.sort((a,b)=>(a.ord-b.ord)||((a.lo||1e9)-(b.lo||1e9))||minPrice(a.ps[0])-minPrice(b.ps[0]))}
 // בתוך תת-מחלקה (למשל "שמנים"): קבוצה לכל סוג לפי המילה הראשונה, וקבוצה גדולה מתחלקת לפי המילה השנייה (שמן זית, שמן קנולה)
 function groupsSub(r){if(r.length<12)return null;const m={},MIN=Math.max(3,Math.round(r.length/120)),MAXG=14;
@@ -819,7 +832,7 @@ function render(){
  $('subs').innerHTML=!qv&&dept>=0?[[-1,'הכל'],...DATA.subs[dept].map((n,i)=>[i,n])].filter(([i])=>i<0||DATA.p.some(p=>p[2]===dept&&p[6]===i)).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${esc(n)}</button>`).join(''):'';
  $('sortrow').innerHTML=r.length&&(qv||dept>=0)?`<span>${r.length.toLocaleString('he-IL')} מוצרים · מיון:</span><button data-sort="pop" aria-pressed="${sortBy==='pop'}">${qv||sub>=0?'לפי סוגים, מהזול':'לפי תתי מחלקות'}</button><button data-sort="cheap" aria-pressed="${sortBy==='cheap'}">הכי זול לאריזה</button><button data-sort="unit" aria-pressed="${sortBy==='unit'}">הכי זול ליחידה</button>`:'';
  const chip=p=>{const it=items.find(x=>x.id===p[0]);const m=minPrice(p);
-  const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])}${house(p)?' <i class="hb">מותג הרשת</i>':''} <small>${m?'מ-'+(p[3]&&NUT(p)?nis(m/10)+' ל-100 גרם':nis(m)+(p[3]?' לק"ג':szTxt(p)?' <em class="sz">ל-'+szTxt(p)+'</em>':'')):''}</small><span class="cn">${upTxt(p)?'('+upTxt(p)+') · ':''}${n>1?'ב-'+n+' רשתות':'רק ב'+esc(CH[p[4].findIndex((v,i)=>v&&CH[i].ok)].n)}</span>${dealHtml(p)}`;
+  const n=cover(p);const body=`${pic(p)}${it?'✓ ':'+ '}${esc(p[1])}${house(p)?' <i class="hb">מותג הרשת</i>':''} <small>${m?'מ-'+(p[3]&&NUT(p)?nis(m/10)+' ל-100 גרם':nis(m)+(p[3]?' <em class="sz">לק"ג</em>':szTxt(p)?' <em class="sz">ל-'+szTxt(p)+'</em>':'')):''}</small><span class="cn">${upTxt(p)?'('+upTxt(p)+') · ':''}${n>1?'ב-'+n+' רשתות':'רק ב'+esc(CH[p[4].findIndex((v,i)=>v&&CH[i].ok)].n)}</span>${dealHtml(p)}`;
   return it?`<div class="chip in" style="--c:${DCOL[p[2]]||'#047857'}"><div class="cbody">${body}</div><div class="cstep"><button data-m="${esc(p[0])}" aria-label="הפחת">−</button><b>${it.qty}${p[3]?' ק"ג':''}</b><button data-p="${esc(p[0])}" aria-label="הוסף">+</button></div></div>`
    :`<button class="chip" style="--c:${DCOL[p[2]]||'#047857'}" data-a="${esc(p[0])}">${body}</button>`};
  if(!qv&&dept<0){const L=t100All(),x=TP!=null&&L[TP];$('chips').innerHTML=x?t100View(x,chip):t100Home();$('chips').classList.toggle('tiles',!x);$('sortrow').innerHTML=''}else $('chips').classList.remove('tiles');
@@ -827,8 +840,7 @@ function render(){
  if(tl){$('chips').innerHTML=subTiles();$('chips').classList.add('tiles')}
  if(AG){if(OPENG.at!==dept+'.'+sub){OPENG=new Set();OPENG.at=dept+'.'+sub}$('chips').innerHTML=accHtml(AG,chip)}
  const G=sortBy==='pop'&&qv?groupsOf(r,qv):null;
- if((qv||dept>=0)&&!tl&&!AG)$('chips').innerHTML=(G?G.map(g=>{const op=OPENG.has(g.k),ps=byBrand(g.ps,g.k),lst=op?ps:ps.slice(0,10);
-   return`<h2 class="popt gh">${esc(g.k)}<small>${g.ps.length} מוצרים${g.lo&&szTxt(g.ps[0])?` · הכי משתלם: ${nis(minPrice(g.ps[0]))} ל-${szTxt(g.ps[0])} (${uText(g.ps[0],g.lo,g.kind)})`:g.lo?' · מ-'+uText(g.ps[0],g.lo,g.kind):''}</small></h2>${brandPills(g.ps,g.k)}${lst.map(chip).join('')}${ps.length>10?`<button class="more gm" data-g="${esc(g.k)}">${op?'פחות':'הצג את כל '+ps.length}</button>`:''}`}).join('')
+ if((qv||dept>=0)&&!tl&&!AG)$('chips').innerHTML=(G?accHtml(G,chip)
   :(qv||dept>=0?brandPills(r,'*'):'')+byBrand(r,'*').slice(0,shown).map(chip).join(''))
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
   +'';
@@ -1150,7 +1162,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.pk){const x=curB().items.find(y=>y.id===PICK);const q=P(d.pk);if(x&&q){const was=P(x.id);if(was&&!!was[3]!==!!q[3])x.qty=1;outSel.delete(x.id);x.id=q[0];x.name=q[1];x.fix=1;outSel.add(q[0])}PICK=null;drawOut()}
  else if(d.oa){const b=curB();if(!b.items.some(x=>x.id===d.oa)){const q=P(d.oa);b.items.unshift({id:q[0],name:q[1],qty:1});outSel.add(q[0])}outSearch();drawOut()}
  else if(d.sort){sortBy=d.sort;shown=40;render()}
- else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);rer()}
+ else if(d.g){const cl=OPENG.has(d.g);cl?OPENG.delete(d.g):OPENG.add(d.g);rer();const x=[...document.querySelectorAll('[data-g]')].find(x=>x.dataset.g===d.g&&x.offsetParent);if(x&&(cl||x.className==='tgh'))x.scrollIntoView({block:cl?'center':'start'})}
  else if(d.a){const o=REPL&&items.find(x=>x.id===REPL);REPL=null;if(o&&o.id!==d.a)items=items.filter(x=>x!==o);add(d.a)}
  else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
  else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);save();render();if(it)toast(it)}
