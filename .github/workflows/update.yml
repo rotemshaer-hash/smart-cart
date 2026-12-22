@@ -57,7 +57,8 @@ jobs:
             cp il-cache/il.tgz il-cache/stamp.txt /tmp/
           fi
           python pipeline/merge_israel.py /tmp/il.tgz /tmp/stamp.txt
-          mkdir -p docs/debug && curl -fsS --max-time 30 -o docs/debug/box-status.txt "$IL_URL/status.txt" || true
+          mkdir -p docs/debug
+          { date -u; echo "חבילה: $(cat /tmp/stamp.txt) נענה: ${ok:-0}"; curl -sS --max-time 30 "$IL_URL/" ; curl -fsS --max-time 30 "$IL_URL/status.txt"; } > docs/debug/box-status.txt 2>&1 || true
         env:
           IL_URL: http://129.159.136.29:8080
       - uses: actions/cache@v4

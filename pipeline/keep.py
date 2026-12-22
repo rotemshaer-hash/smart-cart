@@ -1,7 +1,7 @@
 """רשת שלא ירדה היום לא נעלמת מהאתר: משתמשים בקבצים האחרונים שלה שכן ירדו (עד 4 ימים אחורה).
 התאריך האמיתי של הקובץ נשאר בשם שלו, ולכן האתר מציג ביושר ממתי המחירים.
 רץ אחרי ההורדה והשילוב מהשרת בישראל, לפני בניית הנתונים. התיקייה keep/ נשמרת בין ריצות (actions/cache)."""
-import datetime, json, os, shutil
+import datetime, json, os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMPS, KEEP = os.path.join(ROOT, "dumps"), os.path.join(ROOT, "keep")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
@@ -33,6 +33,12 @@ def copy(src_root, dst_root, rel):
         shutil.copy2(s, d)
 
 
+def file_day(r):
+    """התאריך האמיתי של קובץ המחירים (לא היום שבו שמרנו אותו), כדי שחבילה ישנה מהשרת לא תיחשב חדשה"""
+    ds = [m.group(1) for x in r["regions"].values() for m in [re.search(r"-(20\d{6})-?\d{4}", x.get("price_file") or "")] if m]
+    return datetime.datetime.strptime(max(ds), "%Y%m%d").date().isoformat() if ds else TODAY.isoformat()
+
+
 saved, restored, lost = [], [], []
 for c in CFG["chains"]:
     key = c["key"]
@@ -42,7 +48,7 @@ for c in CFG["chains"]:
         shutil.rmtree(k, ignore_errors=True)
         for rel in paths(c):
             copy(DUMPS, os.path.join(k, "dumps"), rel)
-        json.dump({"date": TODAY.isoformat(), "report": rep[key]}, open(os.path.join(k, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump({"date": file_day(rep[key]), "report": rep[key]}, open(os.path.join(k, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False)
         saved.append(key)
         continue
     try:

@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "43 5-20 * * *"   # 07:43 עד 22:43 שעון ישראל (חורף), אחרי שהשרת בישראל הכין את העדכונים שלו
   workflow_dispatch: {}
-  push:
-    branches: [main]
-    paths: [".github/workflows/hourly.yml"]
 permissions:
   contents: write
   pages: write
@@ -57,7 +54,7 @@ jobs:
     needs: hourly
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 130
     steps:
       - name: הזמנת הריצה הבאה
         env:
@@ -77,4 +74,11 @@ jobs:
           elif [ "$HM" -ge 1140 ] && [ "$HM" -lt 1800 ] && [ "$(since 11:00)" = "0" ]; then
             gh workflow run update.yml -R "$R" --ref main || true
           fi
+          # ריצה חדשה בתור מבטלת את מי שכבר מחכה בו. לכן אם עדכון גדול מחכה, נותנים לו להתחיל קודם.
+          for i in $(seq 1 45); do
+            w=$(gh run list -R "$R" --workflow update.yml -L 10 --json status \
+              -q '[.[] | select(.status != "completed" and .status != "in_progress")] | length' || echo 0)
+            [ "$w" = "0" ] && break
+            echo "עדכון גדול מחכה בתור"; sleep 60
+          done
           gh workflow run hourly.yml -R "$R" --ref main
