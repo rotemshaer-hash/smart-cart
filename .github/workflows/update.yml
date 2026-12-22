@@ -75,6 +75,8 @@ jobs:
         continue-on-error: true
       - name: בניית קובץ הנתונים לאפליקציה
         run: cd pipeline && python build.py
+      - name: בדיקה שאף רשת לא נעלמה (אחרת האתר נשאר כמו שהוא)
+        run: python pipeline/check.py
       - name: תמונות מקוריות של מוצרים
         run: cd pipeline && python offpics.py
         timeout-minutes: 55
