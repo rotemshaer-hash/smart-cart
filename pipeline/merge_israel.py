@@ -1,6 +1,6 @@
 """משלב את מה שהשרת בישראל הוריד לתוך dumps/ ולדוח.
-רשתות "גיבוי" (backup) נלקחות מהשרת בישראל רק אם ב-GitHub הן לא הצליחו היום."""
-import json, os, sys, tarfile, datetime
+לכל רשת לוקחים את המקור עם קובץ המחירים החדש יותר. חבילה ישנה מהשרת לא דורסת רשת שירדה כאן."""
+import json, os, re, sys, tarfile, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 tgz, stamp = sys.argv[1], sys.argv[2]
@@ -11,7 +11,20 @@ CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="ut
 rp = os.path.join(ROOT, "docs", "fetch-report.json")
 rep = json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else {}
 ok_here = lambda k: any(r.get("ok") for r in rep.get(k, {}).get("regions", {}).values())
-keep = {c["key"] for c in CFG["chains"] if c.get("backup") and ok_here(c["key"])}
+
+
+def ftime(r):
+    """הזמן של קובץ המחירים החדש ביותר בדוח של רשת, לפי שם הקובץ"""
+    ts = [m.group(1) + m.group(2) for x in (r or {}).get("regions", {}).values()
+          for m in [re.search(r"-(20\d{6})-?(\d{4})", x.get("price_file") or "")] if m]
+    return max(ts, default="")
+
+
+with tarfile.open(tgz) as t:
+    il = json.load(t.extractfile(next(m for m in t.getmembers() if m.name.endswith("dumps/israel-report.json"))))
+known = {c["key"] for c in CFG["chains"]}
+il = {k: v for k, v in il.items() if k in known}  # רשתות שהורדנו מהרשימה לא חוזרות מחבילה ישנה
+keep = {k for k in known if ok_here(k) and ftime(rep.get(k)) >= ftime(il.get(k))}
 try:
     from il_supermarket_scarper.utils import DumpFolderNames
     folders = {DumpFolderNames[c.get("scraper", c["key"])].value: c["key"] for c in CFG["chains"]}
@@ -31,7 +44,6 @@ def mine(name):
 with tarfile.open(tgz) as t:
     members = [m for m in t.getmembers() if not mine(m.name)]
     t.extractall(ROOT, members=members, filter="data")
-il = json.load(open(os.path.join(ROOT, "dumps", "israel-report.json"), encoding="utf-8"))
 used = {}
 for k, v in il.items():
     if k in keep:

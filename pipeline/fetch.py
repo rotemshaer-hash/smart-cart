@@ -107,6 +107,7 @@ async def one(chain, report):
                     await grab_(FT.PRICE_FULL_FILE, rk, store_id=sid, limit=None, timeout=400, when_date=datetime.datetime(day.year, day.month, day.day))
                 except Exception as e:
                     rr["today_error"] = f"{type(e).__name__}"[:80]  # מה שהספיק לרדת עדיין שמיש
+                rr.setdefault("asked", {})[want] = sorted(f for f in os.listdir(path) if "pricefull" in f.lower())[:12]
                 got = [os.path.join(path, f) for f in os.listdir(path) if "pricefull" in f.lower() and f.lower().endswith(".xml") and fdate(f) == want]
                 if got:
                     got.sort(key=lambda f: (store_of(f) != store_of(pf), os.path.basename(f)))  # קודם אותו סניף

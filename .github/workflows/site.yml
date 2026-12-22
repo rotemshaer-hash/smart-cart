@@ -3,7 +3,7 @@ name: פרסום מהיר של האתר
 on:
   push:
     branches: [main]
-    paths: ["docs/index.html", "docs/manifest.json", "docs/*.png"]
+    paths: ["docs/index.html", "docs/manifest.json", "docs/data-*.json", "docs/*.png"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -22,3 +22,10 @@ jobs:
         with:
           path: docs
       - uses: actions/deploy-pages@v4
+        id: pub
+        continue-on-error: true
+      # קרה ב-22/12: GitHub לא מצא את החבילה שהועלתה שנייה קודם. מחכים ומנסים שוב.
+      - if: steps.pub.outcome == 'failure'
+        run: sleep 45
+      - if: steps.pub.outcome == 'failure'
+        uses: actions/deploy-pages@v4
