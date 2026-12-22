@@ -6,8 +6,8 @@ for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
     d = json.loads(raw)
     n = 0
     for p in d["p"]:
-        if not p[0].startswith("g:"):
-            c = list((classify_fresh if p[0].startswith("w:") else classify)(p[1]))
+        if not p[0].startswith("g:") and p[2] not in (1, 2):  # בשר ודגים נקבעים בבנייה, לפי מה שנמכר במשקל
+            c = list((classify_fresh if p[3] or p[0].startswith("w:") else classify)(p[1]))
             if [p[2], p[6]] != c:
                 p[2], p[6] = c
                 n += 1
