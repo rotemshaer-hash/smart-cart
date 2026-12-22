@@ -198,6 +198,7 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .t1back{grid-column:1/-1;justify-self:start;min-height:var(--tap);padding:0 var(--s4);border-radius:var(--r-full);border:1px solid var(--line);background:var(--card);font-weight:700}
 .acc{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);min-height:3.75rem;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card);text-align:start}
 .acc.in{margin-inline-start:var(--s5);min-height:3.25rem;border-radius:var(--r-md);background:transparent}.acc.in b{font-size:var(--fs-md)}
+#slog{font-size:clamp(1.7rem,8.2vw,2.5rem);line-height:1.15}
 .popt small{display:block;font-size:var(--fs-md);font-weight:400;color:#5b6b63;margin-top:var(--s1)}
 .acc b{display:block;font-size:var(--fs-lg)}
 .acc i{font-style:normal;font-size:1.6rem;line-height:1;color:var(--brand-ink)}
@@ -393,8 +394,8 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 <div id="v-list">
 <header class="hero"><div class="in">
 <span class="kicker">🛒 סל קניות חכם</span>
-<h1>מה קונים היום?</h1>
-<p>בוחרים מוצרים, ואני מוצא את הסניף הכי משתלם ליד הבית.</p>
+<h1 id="slog">בונים סל פעם אחת.<br>הוא מוביל אותך תמיד.</h1>
+<p id="slogp">משקיעים פעם אחת ושומרים. מהקנייה הבאה: לחיצה אחת, ואני מוצא איפה הכי זול היום.</p>
 <button class="homechip" id="homeBtn" data-home>📍 הגדר את הבית שלך</button>
 <div class="regs" id="regs" role="toolbar" aria-label="אזור"></div>
 <button class="demo" id="stamp" aria-expanded="false" aria-controls="fresh">טוען מחירים מהרשתות…</button>
@@ -846,7 +847,9 @@ function render(){
  $('go').disabled=!n;$('go').textContent=n?`מצא לי את הסל הכי זול · ${n} מוצרים`:'מצא לי את הסל הכי זול'}
 
 function renderB(){
- $('baskets').innerHTML=`<h2 class="bkh">⭐ הסלים שלי${baskets.length?`<small>${baskets.length}</small>`:''}</h2>`+(baskets.length?'':`<div class="bk bk0"><span>עוד אין לך סל שמור.<br>בוחרים מוצרים, נכנסים ל<b>"לסל שלי"</b> למטה, ולוחצים <b>"שמור"</b>. בפעם הבאה טוענים את כל הסל בלחיצה.</span></div>`)+baskets.map((b,i)=>`<div class="bk"><b>${esc(b.name)}<small>${b.items.length} מוצרים</small></b><button class="l1" data-bl="${i}">טען הכל</button><button class="l2" data-bo="${i}">מה נגמר?</button><button class="l2" data-bc="${i}">איפה זול השבוע?</button><button class="l3" data-bd="${i}" aria-label="מחק סל">${$('baskets').dataset.del==i?'מחק?':'✕'}</button></div>`).join('');
+ // מי שכבר שמר סל לא צריך הסבר: הסל שלו מוכן
+ if(baskets.length){$('slog').innerHTML='הסל שלך מוכן.<br>איפה הכי זול היום?';$('slogp').textContent='בחר סל שמור למטה, ואני מוצא את הסניף הכי משתלם ליד הבית.'}
+ $('baskets').innerHTML=`<h2 class="bkh">⭐ הסלים שלי${baskets.length?`<small>${baskets.length}</small>`:''}</h2>`+(baskets.length?'':`<div class="bk bk0"><span><b>כמה דקות היום, לחיצה אחת בכל קנייה.</b><br>בוחרים מוצרים, נכנסים ל<b>"לסל שלי"</b> למטה ולוחצים <b>"שמור"</b>. הסל מחכה לך כאן, עם המחירים של אותו יום.</span></div>`)+baskets.map((b,i)=>`<div class="bk"><b>${esc(b.name)}<small>${b.items.length} מוצרים</small></b><button class="l1" data-bl="${i}">טען הכל</button><button class="l2" data-bo="${i}">מה נגמר?</button><button class="l2" data-bc="${i}">איפה זול השבוע?</button><button class="l3" data-bd="${i}" aria-label="מחק סל">${$('baskets').dataset.del==i?'מחק?':'✕'}</button></div>`).join('');
  $('saveBtn').disabled=!items.length;$('savec').classList.toggle('hide',!items.length)}
 let undoIt=null,tTm;
 function toast(it){undoIt=it;$('toastT').textContent='הוסר: '+it.name;$('toast').classList.remove('hide');clearTimeout(tTm);tTm=setTimeout(()=>$('toast').classList.add('hide'),4000)}
