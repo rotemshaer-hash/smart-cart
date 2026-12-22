@@ -3,9 +3,9 @@
   "total": 1779,
   "expired": 0,
   "future": 0,
-  "code_missing": 383,
-  "no_unit": 6644,
-  "used": 3758,
+  "code_missing": 304,
+  "no_unit": 6721,
+  "used": 3760,
   "sample": [
    {
     "codes": [
@@ -739,9 +739,9 @@
   "total": 1186,
   "expired": 0,
   "future": 0,
-  "code_missing": 3122,
-  "no_unit": 3080,
-  "used": 3012,
+  "code_missing": 1773,
+  "no_unit": 4008,
+  "used": 3433,
   "sample": [
    {
     "codes": [
@@ -876,9 +876,9 @@
   "total": 1473,
   "expired": 0,
   "future": 0,
-  "code_missing": 39,
-  "no_unit": 118,
-  "used": 4189,
+  "code_missing": 33,
+  "no_unit": 119,
+  "used": 4194,
   "sample": [
    {
     "codes": [
@@ -1011,9 +1011,9 @@
   "total": 690,
   "expired": 0,
   "future": 0,
-  "code_missing": 1003,
-  "no_unit": 12,
-  "used": 1734,
+  "code_missing": 802,
+  "no_unit": 13,
+  "used": 1934,
   "sample": [
    {
     "codes": [
@@ -1157,17 +1157,17 @@
     "reg": 59.9
    },
    {
-    "minqty": 1,
-    "price": 49.9,
+    "minqty": 3,
+    "price": 10.0,
     "per": 0.0,
-    "rate": 0.0,
+    "rate": 57.81,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-06",
+    "start": "2026-12-02",
     "end": "2027-01-02",
-    "desc": "פילה נסיכת הנילוס פרוס שפת ה 49.9 מוג 4",
-    "reg": 49.9
+    "desc": "חטיף פרוטאין בוטנים ושוקולד מריר 3 ב 10",
+    "reg": 14.9
    }
   ]
  },
@@ -1175,9 +1175,9 @@
   "total": 1004,
   "expired": 40,
   "future": 0,
-  "code_missing": 4867,
-  "no_unit": 51,
-  "used": 3632,
+  "code_missing": 2572,
+  "no_unit": 63,
+  "used": 5915,
   "sample": [
    {
     "codes": [
