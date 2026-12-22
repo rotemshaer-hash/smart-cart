@@ -1,5 +1,5 @@
-Tue Dec 22 08:47:56 UTC 2026
-חבילה: 2026-12-22T03:59:58Z נענה: 1
+Tue Dec 22 11:31:30 UTC 2026
+חבילה: 2026-12-22T09:22:01Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -20,24 +20,45 @@ Tue Dec 22 08:47:56 UTC 2026
 <hr>
 </body>
 </html>
-Tue Dec 22 08:40:02 AM UTC 2026
- 08:40:02 up 6 days,  2:27,  0 users,  load average: 0.41, 0.61, 0.49
+Tue Dec 22 11:30:01 AM UTC 2026
+ 11:30:01 up 6 days,  5:17,  0 users,  load average: 0.00, 0.08, 0.60
                total        used        free      shared  buff/cache   available
-Mem:             498         345          11           0         161         153
-Swap:           2545         385        2160
+Mem:             498         197           6           0         313         300
+Swap:           2545         337        2208
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 RAMI_LEVY killed after timeout
+published to /opt/smart-cart-www
+remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
+fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
+remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
+fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
+status push failed
 
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-032-20261222-080018.xml: size 630500642
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-032-20261222-090008.xml: size 631227076
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-032-20261222-130014.xml: size 631630138
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-033-20261222-080013.xml: size 632327312
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-033-20261222-070003.xml: size 632744446
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-033-20261222-090003.xml: size 633443380
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-032-20261222-120009.xml: size 645974645
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-032-20261222-100018.xml: size 658502351
+Logger       2026-12-22 11:23:47,334 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-034-20261222-070010.xml: size 658905534
+Logger       2026-12-22 11:23:47,335 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-033-20261222-130013.xml: size 659322668
+Logger       2026-12-22 11:23:47,335 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-034-20261222-080020.xml: size 660022094
+Logger       2026-12-22 11:23:47,335 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-034-20261222-090010.xml: size 660721520
+Logger       2026-12-22 11:23:47,337 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy: Num of Files= 176,Size= 660721520 MB
+RAMI_LEVY 1 error TimeoutError 
+box: published upd.tgz {'RAMI_LEVY': [1], 'YOHANANOF': [20, 31, 32, 37, 40, 53], 'OSHER_AD': [1], 'HAZI_HINAM': [202, 203, 206]}
 
-total 31492
-drwxr-xr-x. 2 root root      117 Dec 22 07:20 .
+total 61716
+drwxr-xr-x. 2 root root      117 Dec 22 11:24 .
 drwxr-xr-x. 5 root root       56 Dec 18 00:27 ..
--rw-r--r--. 1 root root 27891297 Dec 22 03:59 il.tgz
--rw-r--r--. 1 root root     7674 Dec 22 03:59 israel-report.json
--rw-r--r--. 1 root root       21 Dec 22 03:59 stamp.txt
--rw-r--r--. 1 root root      558 Dec 22 08:40 status.txt
--rw-r--r--. 1 root root       21 Dec 22 06:22 upd-stamp.txt
--rw-r--r--. 1 root root  4330282 Dec 22 06:22 upd.tgz
+-rw-r--r--. 1 root root 27907132 Dec 22 09:22 il.tgz
+-rw-r--r--. 1 root root     8208 Dec 22 09:22 israel-report.json
+-rw-r--r--. 1 root root       21 Dec 22 09:22 stamp.txt
+-rw-r--r--. 1 root root     3621 Dec 22 11:30 status.txt
+-rw-r--r--. 1 root root       21 Dec 22 11:24 upd-stamp.txt
+-rw-r--r--. 1 root root 35262138 Dec 22 11:24 upd.tgz
