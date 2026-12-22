@@ -1,5 +1,5 @@
 """בונה את docs/data.json מהקבצים שהורדו: מוצרים משותפים לכמה רשתות, מחירים ומבצעים."""
-import json, os, re, glob, datetime, shutil
+import base64, json, os, re, glob, datetime, shutil
 from collections import Counter
 from parse import parse_prices, parse_promos, store_of, ftime
 import geo
@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
 TODAY = datetime.date.today().isoformat()
 
-from categories import DEPTS, classify
+from categories import DEPTS, classify, classify_fresh
 
 GENERIC = [  # שם, מחלקה, תת, ביטוי חובה, ביטוי אסור
     # פיצוחים במשקל
@@ -94,7 +94,7 @@ GENERIC = [  # שם, מחלקה, תת, ביטוי חובה, ביטוי אסור
     ('פרגיות', 1, 0, r"^פרגי", r"מתובל|ממולא|שיפוד"),
     ('עוף שלם', 1, 0, r"^עוף שלם|^עוף טרי שלם", r"מתובל|ממולא"),
     ('כבד עוף', 1, 0, r"^כבד עוף", r"קצוץ|ממרח"),
-    ('בשר בקר טחון', 1, 2, r"טחון", r"עוף|הודו|כבש|קפוא|מתובל"),
+    ('בשר בקר טחון', 1, 2, r"טחון", r"עוף|הודו|כבש|טלה|עגל|קפוא|מתובל|צמחי|על בסיס|חילבה|זנג|ג'?ינג|כמון|אגוז|לוז|שקד|קוקוס|פלפל|פרג|מוסקט|קפה|ציפור|דג|סלמון|נילוס|בקלה|מרלוז|הל |קינמון|כוסברה|שום|סומק|פיסטוק|קצח|שומשום"),
     ('אנטריקוט', 1, 2, r"^אנטריקוט", r"מתובל|פרוס"),
     ('אסאדו', 1, 2, r"^אסאדו|^צלעות", r"מתובל"),
     ('סלמון טרי', 2, 0, r"^(פילה )?סלמון", r"מעושן|לקס|שימור|קפוא"),
@@ -236,6 +236,85 @@ def unit_price(reg, pm):
     return None
 
 
+FROZEN = r"קפוא|קפו?$|קפו? "
+# מילים שלא משנות את המוצר עצמו (אריזה, שיווק, רשת, ארץ), לצורך זיהוי אותו מוצר במשקל ברשתות שונות
+_NOISE = set("""ארוז ארוזה ארוזים ארוזות תפזורת בתפזורת במשקל משקל שקיל לפי מחיר ברשת רשת עצמי בשירות טרי טריה טריים טריות מבצע דיל א מס מספר
+קג ק״ג קילו לקג ל של מובחר מובחרת איכותי ישראלי ישראל שופרסל יוחננוף נטו חיסכון ספיר ברקת כשר חלק מהדרין בדצ בד״צ בדץ מחפוד מוכשר
+עטרה וואקום בוואקום reg ארהב איטליה יוון ספרד סין הולנד דרא רגיל רגילה יבוא מגש במגש במגשית""".split())
+
+
+def canon(name):
+    """מפתח אחיד לשם של מוצר במשקל: 'אגס אדום ארה"ב*' ו'אגסים אדומים ארוז' -> אותו מפתח"""
+    n = re.sub(r"\*?מבצע\*?|[\"'׳״`*]", "", str(name).lower())
+    ws = [w for w in re.split(r"[^\wא-ת%]+", n) if w and w not in _NOISE and not re.fullmatch(r"\d+", w)]
+    m = re.search(r"(?:בשר|מס|צלי|כתף|שריר|הזרוע)\s*(\d{1,2})(?!\d)", n)   # מספר הנתח: בשר 6 ובשר 8 הם נתחים שונים
+    if m:
+        ws.append(m.group(1))
+    st = {re.sub(r"(יות|ות|ים|ית|יה|ה|י)$", "", w) if len(w) > 3 else w for w in ws}
+    return " ".join(sorted(x for x in st if x))
+
+
+def tidy(name):
+    n = re.sub(r"\*?מבצע\*?", "", name)
+    return " ".join(re.sub(r"[*]", " ", n).split()).strip(" .,-")
+
+
+_PARSED, NAMES = {}, {}
+
+
+def read_prices(f):
+    """קריאת מחירון, פעם אחת לכל קובץ"""
+    if f not in _PARSED:
+        _PARSED[f] = parse_prices(f)
+    return _PARSED[f]
+
+
+def learn_names():
+    """שם, יצרן וגודל לכל ברקוד, מכל המחירונים שירדו (בקבצים של כל הסניפים יש רק קוד ומחיר)"""
+    for f in glob.glob(os.path.join(ROOT, "dumps", "**", "*.xml"), recursive=True):
+        if "pricefull" not in os.path.basename(f).lower() or os.sep + "_all" + os.sep in f:
+            continue
+        try:
+            for code, v in read_prices(f).items():
+                if not v["internal"]:
+                    NAMES.setdefault(code, v)
+        except Exception:
+            continue
+
+
+def fill_chain(key, rk, pr, brs):
+    """מוצר שאין בסניף הראשי אבל נמכר בסניפים אחרים של הרשת באזור: נכנס עם המחיר החציוני שם.
+    האפליקציה יודעת לכל סניף מה חסר בו, כך שמי שהגדיר בית רואה רק את מה שיש בסניף שלו."""
+    got, folder = {}, os.path.join(ROOT, "dumps", "_br", key)
+    here = any(k == key for k, _ in REG_OF)   # לרמי לוי ולאושר עד אין רשימת סניפים: משתמשים בכל הסניפים שלהן
+    seen, nb = set(), 0
+    for f in glob.glob(os.path.join(folder, "*.json")):
+        try:
+            sid = int(os.path.basename(f)[:-5])
+            if here and REG_OF.get((key, sid)) != rk:
+                continue
+            cp = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        seen.add(sid); nb += 1
+        for code, v in cp.items():
+            if code not in pr and v[0] > 0:
+                got.setdefault(code, []).append(v[0])
+    for b in brs:
+        if b["id"] not in seen:
+            nb += 1
+            for code, v in b["_p"].items():
+                if code not in pr:
+                    got.setdefault(code, []).append(v["price"])
+    need = max(1, nb // 15) if here else max(2, nb // 5)   # לא מוצר שיש רק בסניף בודד מתוך עשרות
+    out = {}
+    for code, ps in got.items():
+        v = NAMES.get(code)
+        if v and len(ps) >= need:
+            out[code] = {**v, "price": sorted(ps)[len(ps) // 2], "fill": len(ps)}
+    return out
+
+
 def latest(folder, word):
     fs = [f for f in glob.glob(os.path.join(folder, "*.xml")) if word in os.path.basename(f).lower()]
     return max(fs, key=lambda f: (ftime(f), os.path.getmtime(f))) if fs else None
@@ -268,7 +347,7 @@ def build_region(reg, report):
         pr = {}
         if pf:
             try:
-                pr = parse_prices(pf)
+                pr = dict(read_prices(pf))
                 info.update(ok=bool(pr), items=len(pr), file=os.path.basename(pf), storeId=store_of(pf))
             except Exception as e:
                 info["error"] = str(e)[:200]
@@ -295,11 +374,15 @@ def build_region(reg, report):
             bp = pr if f == pf else None
             if bp is None:
                 try:
-                    bp = parse_prices(f)
+                    bp = read_prices(f)
                 except Exception:
                     continue
             brs.append({"id": sid, "n": x.get("name", ""), "c": loc[0], "a": x.get("address", ""),
                         "lat": loc[1], "lon": loc[2], "_p": bp})
+        if pr:
+            main_n = len(pr)
+            pr.update(fill_chain(c["key"], rk, pr, brs))
+            print(rk, c["key"], "main branch:", main_n, "+ other branches:", len(pr) - main_n, flush=True)
         branches.append(brs)
         chains.append(info); prices.append(pr); promos.append(pm)
 
@@ -308,9 +391,13 @@ def build_region(reg, report):
     cnt = Counter(code for pr in prices for code, v in pr.items() if not v["internal"])
     products = {}
     for code, k in cnt.items():
+        if k == 1:  # נמכר ברשת אחת ורק בסניף או שניים אחרים: רעש, לא אפשרות אמיתית
+            v = next(pr[code] for pr in prices if code in pr)
+            if v.get("fill", 9) < 3:
+                continue
         names = Counter(pr[code]["name"] for pr in prices if code in pr)
         name = names.most_common(1)[0][0]
-        d, sub = classify(name)
+        d, sub = (classify_fresh if any(pr[code]["weighted"] for pr in prices if code in pr) else classify)(name)
         products[code] = {"name": name, "d": d, "s": sub, "w": 0,
                           "chain_code": [code if code in pr else None for pr in prices]}
 
@@ -320,7 +407,10 @@ def build_region(reg, report):
         for pr in prices:
             cands.append([(code, v) for code, v in pr.items()
                           if re.search(inc, v["name"]) and not re.search(exc, v["name"])
+                          and not (d in (1, 2) and re.search(FROZEN, v["name"])) and "אורגנ" not in v["name"]
                           and (v["weighted"] or v["internal"])])
+            here = [x for x in cands[-1] if "fill" not in x[1]]   # קודם מה שיש בסניף הראשי, ורק אם אין שם: סניפים אחרים
+            cands[-1] = here or cands[-1]
         allp = sorted(v["price"] for m in cands for _, v in m)
         if not allp:
             continue
@@ -331,6 +421,42 @@ def build_region(reg, report):
             cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 1:
             products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M)}
+
+    # כל שאר הפריטים במשקל ובקוד פנימי (נתחי בשר, דגים, זני פירות, גבינות, לחם מהמאפייה): אותו שם ברשתות שונות = מוצר אחד
+    taken = {canon(g[0]) for g in GENERIC}
+    same = {}
+    for i, pr in enumerate(prices):
+        for code, v in pr.items():
+            if not (v["weighted"] or v["internal"]) or v["price"] < 1 or "פקדון" in v["name"] or "פיקדון" in v["name"]:
+                continue
+            key = canon(v["name"])
+            if len(key) > 2 and key not in taken and (" " in key or not any(re.search(g[3], v["name"]) and not re.search(g[4], v["name"]) for g in GENERIC)):
+                same.setdefault((key, 1 if v["weighted"] else 0), {}).setdefault(i, []).append((code, v))
+    n_new = 0
+    for (key, w), by in same.items():
+        for i in by:
+            by[i] = [y for y in by[i] if "fill" not in y[1]] or by[i]
+        ps_ = sorted(v["price"] for x in by.values() for _, v in x)
+        M = ps_[len(ps_) // 2]
+        cc = [None] * N
+        for i, x in by.items():
+            x = [y for y in x if 0.4 * M <= y[1]["price"] <= 2.2 * M]
+            if x:
+                cc[i] = min(x, key=lambda y: y[1]["price"])[0]
+        codes = [c for c in cc if c]
+        if len(codes) < 2 and not any(prices[i][c]["internal"] for i, c in enumerate(cc) if c):
+            continue   # ברקוד רגיל ברשת אחת: כבר נמצא ברשימה
+        name = tidy(Counter(v["name"] for x in by.values() for _, v in x).most_common(1)[0][0])
+        d, sub = classify_fresh(name)
+        if d == 15 or not codes:
+            continue
+        if len(codes) > 1:
+            for i, c in enumerate(cc):   # לא להציג את אותו פריט פעמיים
+                if c and prices[i][c]["weighted"] and c in products and cnt[c] == 1:
+                    del products[c]
+        products["w:" + key + ("" if w else ":u")] = {"name": name, "d": d, "s": sub, "w": w, "chain_code": cc}
+        n_new += 1
+    print(rk, "by-weight products added:", n_new, flush=True)
 
     # מבצעים: לכל רשת ולכל קוד — המבצע הכללי הטוב ביותר והמבצע למועדון הטוב ביותר
     best = []
@@ -424,7 +550,7 @@ def build_region(reg, report):
         mk = Counter(maker_of(prices[i][c].get("maker")) for i, c in enumerate(v["chain_code"]) if c and c in prices[i])
         mk.pop("", None)
         bi = -1
-        if mk and not pid.startswith("g:"):
+        if mk and not pid.startswith(("g:", "w:")):
             nm = mk.most_common(1)[0][0]
             if nm not in brand_ix:
                 brand_ix[nm] = len(brands); brands.append(nm)
@@ -435,8 +561,8 @@ def build_region(reg, report):
     for i in range(N):
         out_b = []
         for bi, b in enumerate(branches[i]):
-            d = {}
-            if bi > 0:
+            d, z = {}, []
+            if True:
                 for ri, row in enumerate(out_p):
                     pv = products[row[0]]
                     code = pv["chain_code"][i]
@@ -449,13 +575,15 @@ def build_region(reg, report):
                              and (x["weighted"] or x["internal"]) and 0.4 * M <= x["price"] <= 2.2 * M]
                         v = min(m, key=lambda x: x["price"]) if m else None
                     bpv = v["price"] if v else 0
-                    if abs(bpv - row[4][i]) > 0.001:
+                    if not bpv:
+                        z.append(ri)
+                    elif abs(bpv - row[4][i]) > 0.001:
                         d[ri] = bpv
-            out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d})
+            out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d, "z": bits(z, len(out_p))})
         chains[i]["br"] = out_b
         chains[i]["all"] = write_branch_files(rk, i, CFG["chains"][i]["key"], out_p, products)
 
-    data = {"updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
+    data = {"updated": STAMP,
             "today": TODAY, "region": reg["name"], "chains": chains, "depts": [d[0] for d in DEPTS], "subs": [d[1] for d in DEPTS], "b": brands, "p": out_p}
     if rk == CFG["regions"][0]["key"]:
         json.dump({c["n"]: dg for c, dg in zip(chains, diag)}, open(os.path.join(ROOT, "docs", "debug-promos.json"), "w", encoding="utf-8"),
@@ -547,6 +675,17 @@ def region_centers():
     return out
 
 
+STAMP = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")   # אותו חותם בנתונים ובקבצי הסניפים
+
+
+def bits(rows, n):
+    """שורות שאין בסניף, כמפת סיביות (כמה KB במקום מאות)"""
+    b = bytearray(n // 8 + 1)
+    for r in rows:
+        b[r >> 3] |= 1 << (r & 7)
+    return base64.b64encode(bytes(b)).decode()
+
+
 def write_branch_files(rk, i, key, out_p, products):
     """docs/br/KEY/<סניף>.json לכל סניף באזור: {"d": {שורה: מחיר}} רק כשהמחיר שונה מהסניף הראשי (0 = אין בסניף)."""
     folder = os.path.join(ROOT, "dumps", "_br", key)
@@ -576,17 +715,19 @@ def write_branch_files(rk, i, key, out_p, products):
         except Exception:
             continue
         named = [(v[3], v[0]) for v in cp.values() if v[3]]
-        d = {}
+        d, z = {}, []
         for ri, code, mp, g in rows:
             v = cp.get(code)
             bpv = v[0] if v else 0
             if not v and g:
                 m = [pr for nm, pr in named if g[0].search(nm) and not g[1].search(nm) and 0.4 * g[2] <= pr <= 2.2 * g[2]]
                 bpv = min(m) if m else 0
-            if abs(bpv - mp) > 0.001:
+            if not bpv:
+                z.append(ri)
+            elif abs(bpv - mp) > 0.001:
                 d[ri] = bpv
         os.makedirs(dst, exist_ok=True)
-        json.dump({"r": rk, "d": d}, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        json.dump({"r": rk, "t": STAMP, "d": d, "z": bits(z, len(out_p))}, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), separators=(",", ":"))
         HAS_BR[(key, sid)] = rk
         n += 1
     return n
@@ -626,6 +767,7 @@ STORES_OUT = []
 def main():
     shutil.rmtree(os.path.join(ROOT, "docs", "br"), ignore_errors=True)
     load_stores()
+    learn_names()
     report_p = os.path.join(ROOT, "docs", "fetch-report.json")
     report = json.load(open(report_p, encoding="utf-8")) if os.path.exists(report_p) else {}
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
