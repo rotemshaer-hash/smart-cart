@@ -291,6 +291,7 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .warn{background:var(--warn-soft);color:var(--warn);border-radius:var(--r-md);padding:var(--s3) var(--s4);margin-top:var(--s2);font-size:var(--fs-md)}
 .win .save{display:flex;gap:var(--s2);align-items:flex-start;background:rgb(255 255 255/.1);color:#fff}
 .win .save::before{content:"↓";flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:#5fe3a1;color:var(--deep);font-weight:800;line-height:1}
+.fnd{margin:4px 0;padding:8px 14px;min-height:40px;border-radius:999px;border:0;background:#fff;color:#0c3529;font:inherit;font-weight:700}
 .win .warn{background:rgb(255 255 255/.07);color:rgb(255 255 255/.88);border:1px solid rgb(255 255 255/.14)}
 .clubs{margin-top:var(--s4)}.clubs b{font-weight:700}.clubs small{display:block;color:rgb(255 255 255/.7);font-size:var(--fs-sm);margin:2px 0 var(--s2)}
 .clubs div{display:flex;flex-wrap:wrap;gap:var(--s2)}
@@ -704,7 +705,7 @@ function smartCands(x){const ref=P(x.id);if(!ref)return[];if(x.fix)return[ref];l
  if(!c.includes(ref))c.push(ref);return c}
 function smartRows(list,fixed){const idx=CH.map((c,i)=>i).filter(i=>CH[i].ok);const cs=list.map(x=>[x,fixed?[P(x.id)].filter(Boolean):smartCands(x)]);
  return idx.map(i=>{let tot=0,miss=0;const picks=[];for(const[x,c]of cs){let best=null;for(const p of c){const l=line(i,p,x.qty);const u=l&&l.cost/(p[7]&&!p[3]?p[7][0]:1);if(l&&(!best||u<best.u))best={p,l,u}}
-   if(best){tot+=best.l.cost;picks.push([x,best.p])}else{miss++;const r=P(x.id);tot+=(r?minPrice(r):0)*x.qty*1.15}}return{i,tot,miss,picks}}).sort((a,b)=>a.tot-b.tot)}
+   if(best){tot+=best.l.cost;picks.push([x,best.p])}else{const z=P(x.id)&&subst(i,P(x.id),x,null);if(z){tot+=z.l.cost;continue}miss++;const r=P(x.id);tot+=(r?minPrice(r):0)*x.qty*1.15}}return{i,tot,miss,picks}}).sort((a,b)=>a.tot-b.tot)}
 function smartBasket(list){if(!list.length)return null;const before=smartRows(list,true)[0],rows=smartRows(list,false),w=rows[0];if(!w)return null;let sw=0;
  for(const[x,p]of w.picks){if(x.id!==p[0])sw++;x.id=p[0];x.name=p[1]}
  return{chain:CH[w.i].n,tot:w.tot,miss:w.miss,sw,before:before?before.tot:0,bchain:before?CH[before.i].n:'',rows:rows.slice(0,4).map(r=>({n:CH[r.i].n,tot:r.tot,miss:r.miss}))}}
@@ -806,22 +807,58 @@ function alike(p,q){if(p===q||p[2]!==q[2]||p[6]!==q[6]||!near2(p,q))return 0;con
  const n=A.filter(w=>B.includes(w)).length;return n&&n/Math.max(A.length,B.length)>=.6?n/Math.max(A.length,B.length):0}
 function likes(p){if(SUBC[p[0]])return SUBC[p[0]];if(!SUBIX){SUBIX={};for(const q of DATA.p){const k=q[2]+'|'+q[6]+'|'+(tw(q).w[0]||'');(SUBIX[k]=SUBIX[k]||[]).push(q)}}
  return SUBC[p[0]]=(SUBIX[p[2]+'|'+p[6]+'|'+(tw(p).w[0]||'')]||[]).map(q=>[alike(p,q),q]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0])}
-// תחליף ברשת i: הכי דומה, ובין הדומים הזול ביותר ליחידה. המחיר הוא של המוצר עצמו, לפי הכמות
+// --- חיפוש רחב: כשאין מוצר כמעט זהה, מוצאים את אותו סוג מוצר (שמפו, טונה, קמח...) גם בחברה או באריזה אחרת ---
+// תכונות שאסור להחליף: מה שהלקוח ביקש חייב להישאר (ONE), וסוג החי / תינוק / חיות / טבעוני חייבים להיות זהים (BOTH)
+const ONE=[/ללא גלוטן|ללג|gfree|gluten/i,/ללא לקטוז|נטול לקטוז|דל לקטוז/,/זירו|דיאט|zero|ללא סוכר|לל"ס|ללת"ס/i,/נטול קפאין|נטול קופאין/,/אורגנ/,/מהדרין|בד"?צ/,/ללא אגוזים|ללא בוטנים/,/כשר לפסח/];
+const BOTH=[/תינוק|מטרנה|סימילאק|נוטרילון/,/חתול|כלב|פריסקיז|לה קט/,/טבעוני|צמחוני|מהצומח|סויה|שקדים|שיבולת/,/עוף|פרגי/,/הודו/,/בקר|עגל|אנטריקוט/,/כבש|טלה/,/כבד|לבבות|עצמות|גרון/,/שניצל|נאגטס/,/המבורגר|קבב/,/נקניק/,/אבקת|נמס/,/אלכוהול|יין |בירה/,/צבע/,/לכלים|למדיח/,/לרצפ|לחלונ|לאסל/,/לגבר/,/טחונ?ה?ן?(\s|$)/];
+const SOFT=/^(טעם|בטעם|קלאסי|לבנ?|אדומ?|ירוק|שחור|כחול|ורוד|גדול|קטנ?|מיני|ענק|חדש|פרימיום|אקסטרה|טבעי|מעולה|אמיתי|ביתי|קפוא|רגיל|דק|עבה|זוג|שלישי|רביעי|שישי|אריז|בקבוק|קופס|פחי|צנצנת|שקית|כמות|יומי|עדינ|מתוק|חריפ?|מלוח|ארוכ|קצר|מבחר|מיקס|בניחוח|סט|יחיד|פרי|מן|ביו|ללא|נטורל|ארוז|תוצרת|מבצע|לשיער|שיער|גוף|יבש|פגום|לחות|על|את|או|גוון|לייט|פלוס|מקס|קל)$/;
+// טעמים: סוג המוצר הוא לא הטעם, חוץ מאשר כשהוא המילה הראשונה
+const FLAV=/^(שוקו|שוקולד|וניל|קוקוס|אבטיח|תות|לימון|תפוח|מנגו|דבש|שום|שמיר|זית|בננ|קרמל|קפה|אגוז|בוטנ|ענב|תפוז|אפרסק|פטל|יסמין|לבנדר|וניל|נענע|מנט|שקד|תמר|גזר|בצל|עגבני|חלב)$/;
+// מילים כלליות: "ממרח", "תבלין"... לא מספיק ששתיהן ממרח, צריך עוד מילה משותפת
+const WIDE=/^(ממרח|תבלין|תיבול|פילה|רוטב|חטיף|קרם|תערובת|סלט|גבינ|גב|מיץ|משקה|תרסיס|ספריי|מגש|ערכ|מגן|תחליב|סירופ|אבק|בשר|נתח|דג|פרוס|קמח|מעדן|מרק|עוג|גלי?ד|נוזל|מסיר|מסכ|משח|קוקטייל|שימור|סוכרי|סוכריות|סטייק|חומר|נייר|כדור|כדורי|מארז|צבע|ויטמין|פרח|עלי|עלים|שמן|קינוח|יין|ליקר|לחם|קפה|תה|חליט|סט)$/;
+let BW=null;const brandW=()=>BW||(BW=new Set((DATA.b||[]).flatMap(b=>words(String(b||'')).slice(0,1))));
+let REPL=null; // המוצר שבוחרים לו תחליף: הבחירה הבאה נכנסת במקומו
+let HT={},POOL=null,LOOSE={};
+const hard=p=>HT[p[0]]||(HT[p[0]]=[ONE.map(r=>r.test(p[1])),BOTH.map(r=>r.test(p[1]))]);
+function pool(){if(POOL)return POOL;POOL={s:{},d:{}};for(const q of DATA.p)for(const w of new Set(tw(q).w)){const a=q[2]+'|'+q[6]+'|'+w,b=q[2]+'|'+w;(POOL.s[a]=POOL.s[a]||[]).push(q);(POOL.d[b]=POOL.d[b]||[]).push(q)}return POOL}
+// מילת הסוג: המילה שמופיעה הכי הרבה במחלקה, ולא שם חברה או תיאור
+function typeWord(p){const P0=pool(),c=core(p).filter(w=>!SOFT.test(w));let best='',n=0;c.forEach((w,i)=>{const k=(P0.s[p[2]+'|'+p[6]+'|'+w]||[]).length*(i===0?(brandW().has(w)?1:5):FLAV.test(w)?.05:1);if(k>n){n=k;best=w}});return best}
+const amount=p=>p[7]||(p[3]?[1,'kg']:null);
+const perUnit=p=>{const a=amount(p),m=minPrice(p);return a&&m?m/a[0]:0};
+function loose(p){if(LOOSE[p[0]])return LOOSE[p[0]];if(p[2]===15)return LOOSE[p[0]]=[];const w0=typeWord(p),out=[];if(!w0)return LOOSE[p[0]]=out;const P0=pool(),h=hard(p),A=core(p),pa=amount(p),pu=perUnit(p),pm=minPrice(p),pc=tw(p);
+ const inSub=P0.s[p[2]+'|'+p[6]+'|'+w0]||[],set=new Set(inSub);
+ for(const q of P0.d[p[2]+'|'+w0]||[]){if(q===p)continue;const g=hard(q);if(h[0].some((v,k)=>v&&!g[0][k])||h[1].some((v,k)=>v!==g[1][k]))continue;
+  const qa=amount(q);let mult=1,ratio;if(pa&&qa){if(pa[1]!==qa[1])continue;ratio=perUnit(q)/pu;mult=pa[0]/qa[0];if(mult>6||mult<.2)continue}else{if(!!p[3]!==!!q[3])continue;ratio=minPrice(q)/pm}
+  if(!(ratio>.3&&ratio<3))continue;const B=tw(q).w;if(B.indexOf(w0)>2)continue;if(!set.has(q)&&B[0]!==w0)continue;const hit=A.filter(w=>B.includes(w)),n=hit.length/A.length;if(WIDE.test(w0)&&A.some(w=>w!==w0&&!SOFT.test(w))&&!hit.some(w=>w!==w0&&!SOFT.test(w)))continue;
+  let sc=n+(set.has(q)?.5:0)+(tw(q).w[0]===pc.w[0]?.3:0)-Math.abs(Math.log(mult))*.2-Math.abs(Math.log(ratio))*.15-(tw(q).t===pc.t?0:.2)-(pc.c&&tw(q).c&&Math.abs(pc.c-tw(q).c)>2?.25:0);
+  out.push([sc,q,mult])}
+ return LOOSE[p[0]]=out.sort((a,b)=>b[0]-a[0])}
+// תחליף ברשת i: קודם כמעט זהה (הזול ליחידה), ואם אין: אותו סוג מוצר, עם כמות שמתאימה למה שביקשת
 function subst(i,p,it,b){let best=null;for(const[sc,q]of likes(p)){if(best&&sc<best.sc-.15)break;const reg=priceAt(i,q,b);if(!reg)continue;const l=line(i,q,it.qty,reg);if(!l)continue;
-  const u=l.cost/(q[7]&&!q[3]?q[7][0]:1);if(!best||u<best.u)best={sc,q,l,u}}return best}
+  const u=l.cost/(q[7]&&!q[3]?q[7][0]:1);if(!best||u<best.u)best={sc,q,l,u,n:it.qty}}
+ if(best)return best;
+ for(const[sc,q,mult]of loose(p)){if(best&&sc<best.sc-.1)break;const reg=priceAt(i,q,b);if(!reg)continue;const n=q[3]?Math.round(it.qty*mult*10)/10||.1:Math.max(1,Math.round(it.qty*mult));const l=line(i,q,n,reg),own=minPrice(p)*it.qty;if(!l||l.cost>own*2.6||l.cost<own*.3)continue;
+  if(!best||l.cost<best.l.cost)best={sc,q,l,n,t:2}}
+ return best}
+// מוצר שנשמר בסל והמק"ט שלו כבר לא במחירון: מוצאים את אותו מוצר לפי השם
+function byName(n){const W=words(n);if(!W.length)return null;const P0=pool(),c=new Set();for(let d=0;d<20;d++)for(const w of W.slice(0,2))for(const q of P0.d[d+'|'+w]||[])c.add(q);let best=null,bs=0;const f={0:'',1:n};const h=[ONE.map(r=>r.test(n)),BOTH.map(r=>r.test(n))];
+ for(const q of c){const g=hard(q);if(h[0].some((v,k)=>v&&!g[0][k])||h[1].some((v,k)=>v!==g[1][k]))continue;const B=tw(q).w,k=W.filter(w=>B.includes(w)).length;const sc=k/Math.max(W.length,B.length)+q[4].filter(Boolean).length*.02;if(k/W.length>=.5&&sc>bs){bs=sc;best=q}}return best}
 function compare(){
+ for(const it of items){if(it.oid&&P(it.oid)){it.id=it.oid;delete it.oid}else if(!P(it.id)){const q=byName(it.name);if(q&&!items.some(x=>x.id===q[0])){it.oid=it.oid||it.id;it.id=q[0]}}}
  const known=items.filter(it=>P(it.id)),idx=CH.map((c,i)=>i).filter(i=>CH[i].ok);
  const med=p=>{const a=idx.map(i=>p[4][i]).filter(Boolean).sort((a,b)=>a-b);return a[a.length>>1]||0};
  const rows=idx.map(i=>{const c=CH[i];const brs=c.br||[];
   let b=brs[0]||null,dist=null;
   if(HOME&&brs.length){b=brs.reduce((m,x)=>km(HOME.lat,HOME.lon,x.lat,x.lon)<km(HOME.lat,HOME.lon,m.lat,m.lon)?x:m);dist=km(HOME.lat,HOME.lon,b.lat,b.lon)}
   const near=nearestStore(c.k);if(near&&(dist==null||near.d<dist))dist=near.d;
-  let tot=0,full=0,est=0,miss=[],promos=[],lines={},subs=[];
+  let tot=0,full=0,est=0,miss=[],promos=[],lines={},subs=[],far=[],mw=[];
   known.forEach(it=>{const p=P(it.id),l=line(i,p,it.qty,priceAt(i,p,HOME?b:null));
-   if(!l){const x=subst(i,p,it,HOME?b:null);if(x){subs.push({n:it.name,q:x.q,l:x.l});lines[it.id]={...x.l,sub:x.q[1]};tot+=x.l.cost;full+=x.l.full;if(x.l.pm)promos.push({n:x.q[1],l:x.l});return}miss.push(it.name);est+=med(p)*it.qty;return}
+   if(!l){const x=subst(i,p,it,HOME?b:null);if(x){subs.push({n:it.name,q:x.q,l:x.l,k:x.n});lines[it.id]={...x.l,sub:x.q[1],qty:x.n,kg:x.q[3]};tot+=x.l.cost;full+=x.l.full;if(x.l.pm)promos.push({n:x.q[1],l:x.l});return}
+    const o=HOME&&b?line(i,p,it.qty,p[4][i]):null;if(o){lines[it.id]=o;tot+=o.cost;full+=o.full;far.push(it.name);if(o.pm)promos.push({n:it.name,l:o});return}
+    miss.push(it.name);const cw=core(p).filter(w=>/[א-ת]/.test(w)&&!SOFT.test(w)),tp=typeWord(p);mw.push([/[א-ת]/.test(tp)?tp:cw[0]||p[1],it.id]);est+=med(p)*it.qty;return}
    lines[it.id]=l;tot+=l.cost;full+=l.full;if(l.pm)promos.push({n:it.name,l})});
   const go=near||(b?{n:b.n,c:b.c,a:b.a,id:b.id}:null);
-  return{i,c,b,near,go,dist,tot,full,est,subs,miss,promos,lines,rank:tot+est}}).sort((a,b)=>a.rank-b.rank);
+  return{i,c,b,near,go,dist,tot,full,est,subs,far,mw,miss,promos,lines,rank:tot+est}}).sort((a,b)=>a.rank-b.rank);
  // ההמלצה: הזול ביותר, אלא אם יש סניף קרוב יותר שיקר רק במעט (פחות מהסף)
  let pick=rows[0];
  if(HOME&&pick&&pick.dist!=null){for(const r of rows.slice().sort((a,b)=>(a.dist??1e9)-(b.dist??1e9))){
@@ -861,8 +898,9 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  <div class="tot">${w.miss.length?'~':''}${nis(w.rank)}</div>${priceNote}
  ${w!==cheap?`<div class="save">הכי זול זה ${esc(cheap.c.n)} (${nis(cheap.rank)}), אבל זה רק ${nis(w.rank-cheap.rank)} פחות ו-${kmTxt(cheap.dist-w.dist)} יותר רחוק. לא שווה את הנסיעה.</div>`
    :`<div class="save">חוסך ${nis(sv)} לעומת ${esc(worst.c.n)}${promoSave>0.05?`, מתוכם ${nis(promoSave)} ממבצעים`:''}</div>`}
- ${w.subs.length?`<div class="warn"><b>🔁 ${w.subs.length===1?'מוצר אחד אין':w.subs.length+' מוצרים אין'} ב${esc(w.c.n)}, אז בחרתי את הדומה ביותר שיש שם:</b>${w.subs.map(x=>`<br>${esc(x.n)} ← <b>${esc(x.q[1])}</b> ${nis(x.l.cost)}`).join('')}</div>`:''}
- ${w.miss.length?`<div class="warn"><b>${w.miss.length===1?'מוצר אחד מהסל לא נמצא':w.miss.length+' מוצרים מהסל לא נמצאים'} היום במחירון של ${esc(w.c.n)}:</b> ${w.miss.map(esc).join(', ')}.<br>כנראה אין אותם בסניף, או שהרשת לא פרסמה להם מחיר היום. כדי שההשוואה תהיה הוגנת, הוספנו להם מחיר ממוצע מהרשתות האחרות (כ-${nis(w.est)}), ולכן יש ~ לפני הסכום.</div>`:''}
+ ${w.subs.length?`<div class="warn"><b>🔁 ${w.subs.length===1?'מוצר אחד אין':w.subs.length+' מוצרים אין'} ב${esc(w.c.n)}, אז בחרתי את הדומה ביותר שיש שם:</b>${w.subs.map(x=>`<br>${esc(x.n)} ← <b>${esc(x.q[1])}${x.k!==1?` × ${x.k}${x.q[3]?' ק"ג':''}`:''}</b> ${nis(x.l.cost)}`).join('')}</div>`:''}
+ ${w.far.length?`<div class="warn"><b>בסניפים אחרים של ${esc(w.c.n)}:</b> ${w.far.map(esc).join(', ')}. כדאי לבדוק לפני שיוצאים.</div>`:''}
+ ${w.miss.length?`<div class="warn"><b>${w.miss.length===1?'מוצר אחד שכדאי שתבחר לו תחליף':w.miss.length+' מוצרים שכדאי שתבחר להם תחליף'} ב${esc(w.c.n)}:</b>${w.miss.map((n,k)=>`<br>${esc(n)} <button class="fnd" data-find="${esc(w.mw[k][0])}" data-fid="${esc(w.mw[k][1])}">בחר תחליף</button>`).join('')}<br>בינתיים חישבתי אותם לפי המחיר ברשתות האחרות (כ-${nis(w.est)}), ולכן יש ~ לפני הסכום.</div>`:''}
  ${unknown.length?`<div class="warn">לא נמצאו במחירון היום ולא נכללו: ${unknown.map(x=>esc(x.name)).join(', ')}</div>`:''}
  <div class="clubs"><b>מועדונים שאני חבר בהם</b> <small>מבצעי מועדון נספרים רק ברשתות שסימנת</small><div>${CH.filter(c=>c.ok).map(c=>`<button data-club="${esc(c.k||c.n)}" aria-pressed="${CLUBS.has(c.k||c.n)}">${CLUBS.has(c.k||c.n)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div></div>
  ${HOME?`<label class="thr">שווה לי לנסוע רחוק יותר רק אם אני חוסך לפחות <span>₪<input id="thr" type="number" inputmode="numeric" min="0" step="5" value="${thr}"></span></label>`:''}
@@ -871,7 +909,7 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  <section class="ask"><h2>יוצאים לקנות ב${esc(w.c.n)}?</h2>
  <div class="btns">${w.go?`<a class="yes" href="${waze(w)}" target="_blank" rel="noopener">🧭 נווט בוויז</a>`:''}<button data-o="1">📝 רשימת קניות</button></div></section>
  ${(()=>{if(!split)return'';const A=rows.find(r=>r.i===split.a),B=rows.find(r=>r.i===split.b);const ex=HOME&&A&&B&&A.dist!=null&&B.dist!=null?Math.min(A.dist,B.dist)*2:0;const cost=ex*0.8;const need=HOME?thr+cost:10;return splitGain>need?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}${HOME?`. גם אחרי דלק לנסיעה הנוספת (כ-${nis(cost)}) זה משתלם לך`:'. שווה אם שתיהן קרובות אליך'}.</div></section>`:''})()}${false&&splitGain>10?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}. שווה אם שתיהן קרובות אליך.</div></section>`:''}
- <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${r.go?esc(r.go.n):''}${r.dist!=null?' · '+kmTxt(r.dist):''}${r.subs.length?` · ${r.subs.length===1?'תחליף אחד':r.subs.length+' תחליפים'}`:''}${r.miss.length?` · ${r.miss.length===1?'חסר מוצר אחד':'חסרים '+r.miss.length}`:''}${ftime(r.c)?` · ${r.c.upd?'עודכן':'מחירון'} ${ftime(r.c).t}`:''}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
+ <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${[r.go?esc(r.go.n):'',r.dist!=null?kmTxt(r.dist):'',r.subs.length?(r.subs.length===1?'תחליף אחד':r.subs.length+' תחליפים'):'',r.miss.length?(r.miss.length===1?'מוצר אחד לבחירה':r.miss.length+' לבחירה'):'',ftime(r.c)?`${r.c.upd?'עודכן':'מחירון'} ${ftime(r.c).t}`:''].filter(Boolean).join(' · ')}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
  ${off.length?`<p class="note">לא הצלחתי למשוך היום מחירים מ: ${off.map(esc).join(', ')}.</p>`:''}</section>
  <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>{const[t,lb]=kindTag(l.pm);return`<div class="promo"><span class="tag ${t}">${lb}</span><div>${esc(n)} · ${esc(l.note)}<small class="pd">${esc(l.pm[5])}${l.pm[3]?' · עד '+dmy(l.pm[3]):''}</small></div><b>−${nis(l.full-l.cost)}</b></div>`}).join('')}</div>`:'<div class="note">אין מבצעים על המוצרים שלך ברשת הזאת היום.</div>'}</section>`;
  view('res');countUp(document.querySelector('.win .tot'))}
@@ -880,7 +918,7 @@ function countUp(el){if(!el||matchMedia('(prefers-reduced-motion:reduce)').match
 // רשימת קניות לסניף: מסודרת לפי מחלקות, עם סימון תוך כדי קנייה
 let got=new Set();
 function showOrd(){const w=last.pick;got=new Set();
- const lines=last.known.map(it=>{const p=P(it.id);const l=w.lines[it.id];return{id:it.id,n:l&&l.sub?l.sub:it.name,q:it.qty,w:p[3],d:p[2],v:l?l.cost:null}}).sort((a,b)=>a.d-b.d);
+ const lines=last.known.map(it=>{const p=P(it.id);const l=w.lines[it.id];return{id:it.id,n:l&&l.sub?l.sub:it.name,q:l&&l.sub?l.qty:it.qty,w:l&&l.sub?l.kg:p[3],d:p[2],v:l?l.cost:null}}).sort((a,b)=>a.d-b.d);
  const txt=`רשימת קניות ל${w.c.n}${w.go?' '+brName(w):''}:\n`+lines.map(x=>`• ${x.n} × ${x.q}${x.w?' ק"ג':''}`).join('\n')+last.unknown.map(x=>`\n• ${x.name} × ${x.qty}`).join('')+`\nסה"כ משוער: ${nis(w.rank)}`;
  $('otitle').textContent=`רשימת קניות · ${w.c.n}`;
  const g={};lines.forEach(x=>(g[x.d]=g[x.d]||[]).push(x));
@@ -918,14 +956,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.oa){const b=curB();if(!b.items.some(x=>x.id===d.oa)){const q=P(d.oa);b.items.unshift({id:q[0],name:q[1],qty:1});outSel.add(q[0])}outSearch();drawOut()}
  else if(d.sort){sortBy=d.sort;shown=40;render()}
  else if(d.g){OPENG.has(d.g)?OPENG.delete(d.g):OPENG.add(d.g);rer()}
- else if(d.a)add(d.a);
+ else if(d.a){const o=REPL&&items.find(x=>x.id===REPL);REPL=null;if(o&&o.id!==d.a)items=items.filter(x=>x!==o);add(d.a)}
  else if(d.p)setQty(d.p,1);else if(d.m)setQty(d.m,-1);
  else if(d.x){const it=items.find(x=>x.id===d.x);items=items.filter(x=>x!==it);save();render();if(it)toast(it)}
- else if('cart' in d){view('cart');render()}
+ else if('cart' in d){REPL=null;view('cart');render()}
  else if('home' in d)homeView()
  else if(d.club){CLUBS.has(d.club)?CLUBS.delete(d.club):CLUBS.add(d.club);try{localStorage.setItem('sc2-clubs',JSON.stringify([...CLUBS]))}catch(err){}TYPEIX=null;if($('v-res').classList.contains('hide'))render();else showRes()}
  else if(d.bc){items=baskets[+d.bc].items.map(x=>({...x,t:Date.now()}));save();render();showRes()}
  else if(d.got){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'✓':''}
+ else if(d.find){REPL=d.fid;dept=0;sub=-1;$('q').value=d.find;shown=40;BRF={};view('list');render()}
  else if('back' in d){view('list');render()}
  else if('res' in d)view('res');
  else if(d.o)showOrd()
@@ -977,7 +1016,7 @@ function regs(){$('regs').innerHTML=REG.regions.map(r=>`<button data-r="${esc(r.
 function ftime(c,f){const m=/-(\d{4})(\d{2})(\d{2})-?(\d{2})(\d{2})/.exec((f||c.upd||c.file)||'');if(!m)return null;const t=new Date(),td=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');
  return{d:m[3]+'/'+m[2],t:m[4]+':'+m[5],today:m[1]+m[2]+m[3]===td}}
 function load(){regs();DATA=null;BY={};$('stamp').classList.remove('live');$('stamp').textContent='טוען מחירים…';
- fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;TYPEIX=null;TW={};SUBIX=null;SUBC={};const rg=region;if(!HIST[rg])fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{if(h&&!HIST[rg]){HIST[rg]=h;if(DATA)render()}});for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
+ fetch(`data-${region}.json`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;CH=d.chains;TYPEIX=null;TW={};SUBIX=null;SUBC={};HT={};POOL=null;LOOSE={};BW=null;const rg=region;if(!HIST[rg])fetch(`hist-${rg}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(h=>{if(h&&!HIST[rg]){HIST[rg]=h;if(DATA)render()}});for(const k in ALT)delete ALT[k];d.p.forEach((p,i)=>{BY[p[0]]=p;IDX[p[0]]=i});
  applyUpd(d,()=>{if(DATA===d){for(const k in ALT)delete ALT[k];TYPEIX=null;stampTxt(d);render()}});stampTxt(d);render()}).catch(()=>{$('stamp').textContent='לא הצלחתי לטעון את המחירים. נסה לרענן.'})}
 // עדכונים מהשעה האחרונה (קובץ קטן upd-<אזור>.json): רק אם הם על המחירון המלא שבאתר
 function applyUpd(d,done){fetch(`upd-${region}.json`,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(u=>{if(!u||!u.c||DATA!==d)return;let n=0;
