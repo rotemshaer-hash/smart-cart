@@ -73,6 +73,13 @@ jobs:
             gh workflow run update.yml -R "$R" --ref main || true
           elif [ "$HM" -ge 1140 ] && [ "$HM" -lt 1800 ] && [ "$(since 11:00)" = "0" ]; then
             gh workflow run update.yml -R "$R" --ref main || true
+          elif [ "$HM" -ge 1400 ] && [ "$HM" -lt 2000 ] && [ "$(since 13:30)" = "0" ]; then
+            # 8 מ-8: אם במרכז יש רשת בלי מחירון של היום, ניסיון נוסף אחד אחר הצהריים
+            D=$(TZ=Asia/Jerusalem date +%Y%m%d)
+            old=$(curl -fsS --max-time 60 "https://raw.githubusercontent.com/$R/main/docs/data-center.json" \
+              | jq -r --arg d "$D" '[.chains[] | select(((.file // "") | contains("-" + $d)) | not) | .k] | join(" ")' || echo "")
+            echo "רשתות בלי מחירון של היום: ${old:-אין}"
+            [ -n "$old" ] && gh workflow run update.yml -R "$R" --ref main || true
           fi
           # ריצה חדשה בתור מבטלת את מי שכבר מחכה בו. לכן אם עדכון גדול מחכה, נותנים לו להתחיל קודם.
           for i in $(seq 1 45); do

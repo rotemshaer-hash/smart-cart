@@ -1,5 +1,6 @@
 """קריאת קבצי XML של חוק שקיפות המחירים. כל רשת כותבת קצת אחרת (אותיות גדולות/קטנות,
 Item/Product), לכן כל שמות התגיות מנורמלים לאותיות קטנות."""
+import os
 import re
 import xml.etree.ElementTree as ET
 
@@ -31,6 +32,12 @@ def _num(s, d=0.0):
         return float(str(s).replace(",", "").strip())
     except Exception:
         return d
+
+
+def ftime(path):
+    """הזמן שבשם הקובץ: '...-20261222-080016.xml' / '...-202612220800.xml' -> '202612220800'. אם אין: ''"""
+    m = re.search(r"-(20\d{6})-?(\d{4})", os.path.basename(path or ""))
+    return m.group(1) + m.group(2) if m else ""
 
 
 def store_of(path):

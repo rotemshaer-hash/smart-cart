@@ -5,7 +5,7 @@ from il_supermarket_scarper.scrapper_runner import _scrape_one
 from il_supermarket_scarper.utils import FileTypesFilters as FT
 from il_supermarket_scarper.utils.databases import (
     create_file_output_for_scraper, create_status_database_for_scraper)
-from parse import parse_stores, pick_store, pick_stores, store_of, parse_prices
+from parse import parse_stores, pick_store, pick_stores, store_of, parse_prices, ftime
 from il_supermarket_scarper.utils import DumpFolderNames
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,7 +20,35 @@ EXTRA = int(os.environ.get("BRANCHES", 4))  # כמה סניפים לכל רשת 
 ONLY = [a for a in sys.argv[1:] if not a.startswith("--")] if "--one" not in sys.argv else []
 
 
+def keeps_old_files(key):
+    """רמי לוי, יוחננוף ואושר עד יושבות בשרת (Cerberus) ששומר קבצים של כמה ימים, והראשון ברשימה הוא לרוב הישן"""
+    from il_supermarket_scarper.engines.cerberus import Cerberus
+    from il_supermarket_scarper.scrappers_factory import ScraperFactory
+    return issubclass(ScraperFactory.get(key), Cerberus)
+
+
+def full_files(path, ftype):
+    word = "pricefull" if ftype == FT.PRICE_FULL_FILE else "promofull"
+    return {f for f in (os.listdir(path) if os.path.isdir(path) else []) if word in f.lower() and f.lower().endswith(".xml")}
+
+
 async def grab(key, ftype, sub, store_id=None, limit=1, timeout=420, when_date=None):
+    """קובץ מלא מהשרת ששומר כמה ימים: קודם מבקשים את של היום, ואם אין הולכים יום אחורה בכל פעם."""
+    if when_date is None and ftype in (FT.PRICE_FULL_FILE, FT.PROMO_FULL_FILE) and keeps_old_files(key):
+        t = time.time()
+        for back in range(4):
+            day = IL_TODAY - datetime.timedelta(days=back)
+            want, left = day.strftime("%Y%m%d"), timeout - (time.time() - t)
+            if left < 20:
+                break
+            path = await grab_once(key, ftype, sub, store_id, limit, left, datetime.datetime(day.year, day.month, day.day))
+            if any(fdate(f) == want and (not store_id or store_of(f) == int(store_id)) for f in full_files(path, ftype)):
+                return path
+        timeout = max(60, timeout - (time.time() - t))
+    return await grab_once(key, ftype, sub, store_id, limit, timeout, when_date)
+
+
+async def grab_once(key, ftype, sub, store_id, limit, timeout, when_date):
     out = create_file_output_for_scraper(key, {"output_mode": "disk", "base_storage_path": os.path.join(DUMPS, sub)})
     db = create_status_database_for_scraper(key, {"database_type": "json", "base_path": os.path.join(DUMPS, "status", sub)})
     await asyncio.wait_for(_scrape_one(key, limit=limit, single_pass=True, files_types=[ftype.name],
@@ -38,7 +66,7 @@ def newest(path, word):
     if not os.path.isdir(path):
         return None
     fs = [f for f in os.listdir(path) if word in f.lower() and f.lower().endswith(".xml")]
-    fs.sort(key=lambda f: os.path.getmtime(os.path.join(path, f)))
+    fs.sort(key=lambda f: (ftime(f), os.path.getmtime(os.path.join(path, f))))  # לפי הזמן שבשם הקובץ, לא לפי סדר ההורדה
     return os.path.join(path, fs[-1]) if fs else None
 
 
@@ -167,7 +195,7 @@ def compact_all(key):
     src = all_dir(key)
     dst = os.path.join(DUMPS, "_br", key)
     os.makedirs(dst, exist_ok=True)
-    fs = sorted(glob.glob(os.path.join(src, "*.xml")), key=os.path.getmtime)  # החדש אחרון וגובר
+    fs = sorted(glob.glob(os.path.join(src, "*.xml")), key=lambda f: (ftime(f), os.path.getmtime(f)))  # החדש אחרון וגובר
     n = 0
     for f in fs:
         sid = store_of(f)

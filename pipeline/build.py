@@ -1,7 +1,7 @@
 """בונה את docs/data.json מהקבצים שהורדו: מוצרים משותפים לכמה רשתות, מחירים ומבצעים."""
 import json, os, re, glob, datetime, shutil
 from collections import Counter
-from parse import parse_prices, parse_promos, store_of
+from parse import parse_prices, parse_promos, store_of, ftime
 import geo
 from il_supermarket_scarper.utils import DumpFolderNames
 
@@ -238,7 +238,7 @@ def unit_price(reg, pm):
 
 def latest(folder, word):
     fs = [f for f in glob.glob(os.path.join(folder, "*.xml")) if word in os.path.basename(f).lower()]
-    return max(fs, key=os.path.getmtime) if fs else None
+    return max(fs, key=lambda f: (ftime(f), os.path.getmtime(f))) if fs else None
 
 
 def build_region(reg, report):
@@ -257,10 +257,10 @@ def build_region(reg, report):
             main_id = int(main_id)
         except Exception:
             main_id = None
-        pfs = sorted(glob.glob(os.path.join(folder, "*")), key=os.path.getmtime)
+        pfs = sorted(glob.glob(os.path.join(folder, "*")), key=lambda f: (ftime(f), os.path.getmtime(f)), reverse=True)  # החדש ראשון
         pfs = [f for f in pfs if "pricefull" in os.path.basename(f).lower() and f.lower().endswith(".xml")]
         pf = next((f for f in pfs if main_id is not None and str(store_of(f)).lstrip("0") == str(main_id)), None) or latest(folder, "pricefull")
-        others = [f for f in pfs if f != pf and store_of(f) != store_of(pf)]
+        others = list({store_of(f): f for f in reversed(pfs) if store_of(f) != store_of(pf)}.values())  # קובץ אחד לסניף, החדש ביותר
         info = {"n": c["name"], "u": c["url"], "ok": False, "k": c["key"]}
         if st:
             info["store"] = st.get("name", "")
