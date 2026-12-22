@@ -595,7 +595,9 @@ function dealVerdict(p){const d=bestDeal(p);if(!d)return null;const ch=CH[d.i].n
 const dealHtml=p=>{const v=dealVerdict(p),c=clubDeal(p);return(v?`<span class="deal ${v.c}">${esc(v.t)}</span>`:'')+(c?`<span class="deal club">💳 לחברי מועדון ${esc(CH[c.i].n)}: ${c.q>1?c.q+' ב-'+nis(c.q*c.u):nis(c.u)}</span>`:'')};
 let OPENG=new Set(),BRF={},SMARTC=null;
 // חברה (יצרן) של מוצר, ומותג הרשת בנפרד
-const bn=p=>house(p)?'מותג הרשת':(DATA.b&&p[8]>=0&&DATA.b[p[8]])||'';
+const DAIRY=[[/תנובה/,'תנובה'],[/יו?טבתה/,'יטבתה'],[/(^|\s)טרה(\s|$)/,'טרה'],[/רמת ה?גולן|מהגולן/,'רמת הגולן']];
+const dairy=p=>p[2]===3?(DAIRY.find(x=>x[0].test(p[1]+' '+((DATA.b||[])[p[8]]||'')))||[])[1]:'';
+const bn=p=>{if(house(p))return'מותג הרשת';const b=dairy(p)||(DATA.b&&p[8]>=0&&DATA.b[p[8]])||'';return/^(זנלכל|מוצרים בפיקוח)$/.test(b)?'':b};
 function brandPills(ps,key){const c={};ps.forEach(p=>{const b=bn(p);if(b)c[b]=(c[b]||0)+1});
  const l=Object.entries(c);if(l.length<2)return'';const cur=BRF[key];
  return`<div class="bpl" role="group" aria-label="לפי חברה"><button data-bf="${esc(key)}" data-bn="" aria-pressed="${!cur}">כל החברות</button>${l.slice(0,15).map(([b,n])=>`<button data-bf="${esc(key)}" data-bn="${esc(b)}" aria-pressed="${cur===b}">${esc(b)}<small>${n}</small></button>`).join('')}</div>`}
@@ -605,12 +607,12 @@ const byBrand=(ps,key)=>BRF[key]?ps.filter(p=>bn(p)===BRF[key]):ps;
 const FATS=[['1%','(^|[^\\d.])1 ?%'],['3%','(^|[^\\d.])3 ?%'],['5%','(^|[^\\d.])5 ?%'],['9%','(^|[^\\d.])9 ?%']];
 const T100=[
 ['חלב, גבינות וביצים',[
-['חלב 3%','3.0','^חלב|חלב (טרי|מועשר|מפוסטר|עמיד)','ומי פנים|תכשיר|סויה|שקד|שיבולת|קוקוס|אורז|1 ?%|2 ?%|אבקת|מרוכז|שוקו|עיזים|כבשים|בטעם|מוקה|חלבון|0 ?%|1\\.5|ילדים|פרה|וניל|תות|בננה|גוף|קפה',[['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['עמיד','עמיד'],['אורגני','אורגנ'],['מועשר','מועשר|פלוס|ויטמין'],['קרטון ובקבוק 2 ליטר','2 ?(ל|ליטר)'],['חלב רגיל','.']]],
+['חלב 3%','3.0','^חלב|חלב (טרי|מועשר|מפוסטר|עמיד)','ומי פנים|תכשיר|סויה|שקד|שיבולת|קוקוס|אורז|1 ?%|2 ?%|אבקת|מרוכז|שוקו|עיזים|כבשים|בטעם|מוקה|חלבון|0 ?%|1\\.5|ילדים|פרה|וניל|תות|בננה|גוף|קפה',[['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['עמיד','עמיד'],['אורגני','אורגנ'],['מועשר','מועשר|פלוס|ויטמין'],['מלא, 3.5% ומעלה','של פעם|טבעי|3\\.[5-9]|4 ?%'],['חלב 3% רגיל','.']]],
 ["קוטג' 5%",'3.1',"קוטג",'לביב|בייגל',[['5%','5 ?%'],['3% ודל שומן','[0-3] ?%'],['9%','9 ?%'],['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['בטעמים','זית|בצל|שום|ירק|פלפל']]],
 ['ביצים','3.5','ביצ','סנדב|שוקולד|קינדר|הפתעה|תבנית|מפריד|אטריות|צבע|איטריות|ביצי דג|דגים',[['חופש ואורגני','חופש|אורגנ|משק|אומגה|טבע'],['L · 12','(L|לארג|גדול).*12|12.*(L|לארג|גדול)'],['M · 12','(M|מדיום|בינונ).*12|12.*(M|מדיום|בינונ)'],['XL','XL|ענק'],['תבנית 30 ו-18','30|18'],['חלמון וחלבון','חלמון|חלבון']]],
 ['גבינה לבנה 5%','3.1',"^(תנובה |טרה |שטראוס )?(גבינה|גב\\.?|ג\\.) ?לבנה|^לבנה",'צפתית|בולגרית|לבנה עיזים|לבנה ש|קוטג|מוצרלה|קרם|טוסט|כף|כפות|טורטי|ג.אבל|מכונ|עיזים במשקל',[['5%','5 ?%'],['3% ודל שומן','(^|\\D)[0-3] ?%'],['9%','9 ?%'],['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['בטעמים','זית|בצל|שום|זעתר|פלפל']]],
 ['גבינה צהובה','3.2,16.1','צהובה|עמק|גוש חלב|גאודה|אמנטל|צ.דר|נעם|מגורד','צפתית|בולגרית|מוצרלה|פרמז|מלוח|רוטב',[['28%','28 ?%'],['9% ודל שומן','(9|15|5) ?%|דל שומן|לייט'],['מגורדת','מגור'],['גאודה, אמנטל וצ׳דר','גאודה|אמנטל|צ.דר'],['במשקל','במשקל|מעדני'],['עיזים וכבשים','עיזים|כבשים|צאן'],['פרוסה','פרוס|200|400|500']]],
-['חלב 1%','3.0','^חלב.*(^|[^\\d.])1 ?%','סויה|שקד|שיבולת|שוקו|בטעם',[['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['עמיד','עמיד'],['2 ליטר','2 ?(ל|ליטר)'],['חלב 1% רגיל','.']]],
+['חלב 1%','3.0','^חלב.*(^|[^\\d.])1 ?%','סויה|שקד|שיבולת|שוקו|בטעם',[['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['עמיד','עמיד'],['מועשר','מועשר'],['חלב 1% רגיל','.']]],
 ['שמנת חמוצה','3.4,3.1',"^(טרה |תנובה |יטבתה )?שמנת.*(חמוצה|אורגינל|15 ?%)|חמוצה","בישול|מתוקה|הקצפה|סוכרי",[['15%','15 ?%'],['27%','27 ?%'],['9% ודל שומן','9 ?%|דל שומן|לייט'],['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק']]],
 ['שמנת מתוקה','3.4,3.6','שמנת.*(מתוקה|להקצפה|לבישול|38|32|42|10 ?%)|קצפת','חמוצה|סוכרי',[['38% ו-42%','38|42'],['32%','32'],['לבישול 10%-15%','בישול|10 ?%|15 ?%'],['צמחית ופרווה','צמח|פרווה|ריץ|קוקוס|סויה'],['קצפת מוכנה','קצפת|תרסיס|ספריי']]],
 ['חמאה','3.4',"^(מיני )?חמאה|חמאה (תנובה|טרה)|^חמאת (?!גוף|בוטנ|שקד|קקאו|קשיו)",'בוטנ|שקד|קקאו|בטעם|עוגי|קשיו|גוף|קוקיס|גיות',[['100 גרם','(^|\\D)100(\\D|$)'],['200 גרם','(^|\\D)200(\\D|$)'],['250 גרם ומעלה','250|400|500'],['מלוחה','מלח|מלוח'],['ללא לקטוז','לקטוז|לל.?ת(\\s|$)|ללק'],['מיובאת','לורפק|קריגולד|אירי|צרפת|דני|פרזידנט']]],
@@ -727,12 +729,31 @@ function t100All(){if(T1C&&T1C.d===DATA)return T1C.l;const l=[];T100.forEach(([s
  const ps=DATA.p.filter(p=>(ds.includes(''+p[2])||ds.includes(p[2]+'.'+p[6]))&&minPrice(p)&&I.test(p[1])&&!(X&&X.test(p[1])));
  if(!ps.length)return;const m={};ps.forEach(p=>{const k=(S.find(x=>x[1].test(p[1]))||['עוד סוגים'])[0];(m[k]=m[k]||[]).push(p)});
  const gs=[...S.map(x=>x[0]),'עוד סוגים'].filter((k,i,a)=>m[k]&&a.indexOf(k)===i).map(k=>({k:n+'|'+k,t:k,ord:0,ps:m[k]}));
- const order=gs.map(g=>g.k);finishGroups(gs).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
+ const order=gs.filter(g=>/רגיל/.test(g.t)).concat(gs.filter(g=>!/רגיל/.test(g.t))).map(g=>g.k);finishGroups(gs).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
  const rep=ps.reduce((a,p)=>cover(p)>cover(a)?p:a),main=gs.filter(g=>g.lo).sort((a,b)=>b.ps.length-a.ps.length)[0];
  l.push({n,sec,ps,gs,rep,lo:rep[3]?nis(minPrice(rep))+' לק"ג':main?'מ-'+uText(main.ps[0],Math.min(...gs.filter(g=>g.kind===main.kind&&g.lo).map(g=>g.lo)),main.kind):'מ-'+nis(Math.min(...ps.map(minPrice)))})}));
  T1C={d:DATA,l};return l}
 function t100Home(){let sec='';return t100All().map((x,i)=>(x.sec!==sec?`<h2 class="popt">${esc(sec=x.sec)}</h2>`:'')+`<button class="tile" data-t1="${i}">${pic(x.rep[3]?x.rep:repOf(x.ps))}<b>${esc(x.n)}</b><small>${x.ps.length} אפשרויות</small><em>${x.lo}</em></button>`).join('')}
 function t100View(x,chip){return`<button class="t1back" data-t1="-1">→ כל 100 המוצרים</button><h2 class="popt">${esc(x.n)}<small>${x.ps.length} אופציות. בכל סוג מופיע הכי זול, ולחיצה על "עוד" פותחת את כולן.</small></h2>`+accHtml(x.gs,chip)}
+// חלב: הסוגים כמו שקונים אותם, הרגיל תמיד ראשון. [שם, מה כן, מה לא]. הסדר בבדיקה: מהמיוחד לרגיל
+const MILKX=/סויה|שקד|שיבולת|קוקוס|אורז|מרוכז|שוקו|בטעם|טעם|מוקה|חלבון|וניל|תות|בננ|קפה|קקאו|אם |פנים|גוף|תכשיר|בקבוק חלב|גוש|ריבת|לשינ|משקה|להקצפה|סחלב|מטבעות|שייק/;
+const MILK=[['חלב ללא לקטוז',/לקטוז|לל.?ת(\s|$)|ללק/],['חלב עיזים וכבשים',/עיזים|כבשים/],['חלב עמיד',/עמיד/],['חלב מועשר',/מועשר|ויטמין|פלוס/],['חלב מלא, 3.5% ומעלה',/של פעם|מלא|3\.[5-9]|4 ?%|טבעי/],['חלב 1% רגיל',/(^|[^\d.])(1 ?%|%1)|1\.5 ?%/],['חלב 2%',/(^|[^\d.])2 ?%/],['חלב 3% רגיל',/./]];
+const MILKO=['חלב 3% רגיל','חלב 1% רגיל','חלב 2%','חלב מועשר','חלב ללא לקטוז','חלב מלא, 3.5% ומעלה','חלב עמיד','חלב עיזים וכבשים','משקאות חלב בטעמים','חלב מרוכז'];
+const milkOf=p=>p[2]!==3||p[6]!==0?'':/^חלב מרוכז/.test(p[1])?'חלב מרוכז':/משקה.*חלב(\s|$)|חלב.*בטעם|מילקשייק|^חלב קפה/.test(p[1])&&!/חלבון|סויה|שקד|שיבולת|אבק/.test(p[1])?'משקאות חלב בטעמים':/^(\S+ )?חלב(\s|$|\d)/.test(p[1])&&!MILKX.test(p[1])?MILK.find(x=>x[1].test(p[1]))[0]:'';
+function milkGroups(r,pre){const m={};r.forEach(p=>{const k=milkOf(p);if(k)(m[k]=m[k]||[]).push(p)});const gs=MILKO.filter(k=>m[k]).map(k=>({k:pre+k,t:k,ord:0,ps:m[k]}));const o=gs.map(g=>g.k);return finishGroups(gs).sort((a,b)=>o.indexOf(a.k)-o.indexOf(b.k))}
+// בחיפוש: קודם מוצרי היסוד (מתוך 100 המבוקשים) שמתחילים במילה שחיפשו, מחולקים לסוגים, ורק אחר כך כל השאר
+const PLAIN=/^(רגיל|רגילה|רגילים|רגילות|פשוט|פשוטה|סתם)$/;
+const qclean=q=>{const w=q.split(/\s+/),x=w.filter(a=>!PLAIN.test(a));return(x.length?x:w).join(' ')};
+function searchGroups(r,q){if(r.length<12)return null;const w0=stemW(clean(q.split(/\s+/)[0]));let lead=[];const used=new Set(),take=g=>{g.ps.forEach(p=>used.add(p[0]));return g};
+ if(w0==='חלב')lead=milkGroups(r,'q|').map(take);
+ else{const has=new Set(r.map(p=>p[0]));for(const x of t100All()){if(stemW(clean(x.n.split(/\s+/)[0]))!==w0)continue;
+  const cut=g=>({...g,ps:g.ps.filter(p=>has.has(p[0])&&!used.has(p[0]))}),gs=x.gs.map(cut).filter(g=>g.ps.length),n=gs.reduce((a,g)=>a+g.ps.length,0);if(n<2)continue;
+  if(clean(x.n)===clean(q)&&gs.length>1)lead.push(...gs.map(g=>take({...g,k:'q|'+g.k})));
+  else{const g={k:'q|'+x.n,t:x.n==='לחם מחיטה מלאה'?'לחם מלא, כוסמין ועוד':x.n,ord:0,ps:gs.flatMap(g=>g.ps)};finishGroups([g]);if(g.ps.length>12&&gs.length>1)g.kids=gs.map(y=>({...y,k:'q|'+y.k}));lead.push(take(g))}}}
+ lead=lead.filter(g=>/רגיל/.test(g.t)).concat(lead.filter(g=>!/רגיל/.test(g.t)));
+ if(!lead.length)return groupsOf(r,q);const rest=r.filter(p=>!used.has(p[0]));if(!rest.length)return lead;
+ const G2=groupsOf(rest,q);if(G2)G2.forEach(g=>{if(lead.some(x=>x.t===g.k))g.t=g.k+' · עוד סוגים'});
+ return lead.concat(G2||finishGroups([{k:'עוד מוצרים עם "'+q+'"',ord:3,ps:rest}]))}
 // ===== סוגים לכל המוצרים: מחלקה > תת-מחלקה > סוג > כל האופציות =====
 // הסוג הוא המילה שחוזרת הכי הרבה בתת-המחלקה (לא חברה ולא טעם). סוג גדול מתחלק לפי התיאור הנפוץ (לבן, מלא, תות...)
 const rawW=n=>n.replace(/["'׳״]/g,'').split(/[^א-תa-zA-Z]+/).filter(w=>w.length>1);
@@ -752,7 +773,8 @@ const HS=new Set(HEAD.map(stemW));
 // סוגים כלליים: רק כשאין בשם סוג מדויק יותר
 const HL=new Set(['קרם','יין','חטיף','תבלין','שמנת','מיץ','רוטב','תה','חליטה','קפה','בירה','גלידה','גלידת','סבון','מים','טונה','אורז','שמן','עוף','הודו','בקר','דג','מארז','לחות','משקה','סוכר','מלח','זיתים','זית','ירקות','פירות','סלט','מברשת','ספריי','בושם','משחת','קצף'].map(stemW));
 const WEAK=/^(לבנ|שחור|אדומ|אדומה|ירוק|כחול|ורוד|סגול|חומ|צהוב|כתומ|זהב|כספ|שקופ|צבעוני?|מרוכז|מבושמ|סמיכ|יבש|רך|רכ|חמ|קר|מלא|קל|ניו|LU|XPO|TNX|BIO|ביו|חלק|מעובד|מחפוד|פרוס|קצוצ|שלמ|עוד|במילוי|ממולא|מצופ|מתוק|חמוצ|חריפ|פס|רבע|חצי|אירוח|לאירוח|בצורת?|טבעי|אורגני?|דיאט|פרפקט|מעיינ|ביונד|אקטיב|ומרכך|בייבי|ילד|לילד|שמיניי|עקבי|פינוק|לעיצוב|חומר|מקצועי|יומיומי|עדינ|סכומ|קיט|אביזרי?|מוצרי?|מיקס|תערוב|לי|יוח)$/i;
-function groupsType(r){if(r.length<6)return null;const L=labels(r),m={},all={};for(const p of r)for(const w of toks(p))all[w]=(all[w]||0)+1;
+function groupsType(r){if(r.length&&r[0][2]===3&&r[0][6]===0){const a=milkGroups(r,'3.0|m|');if(a.length){const b=r.filter(p=>!milkOf(p)),c=groupsAuto(b);return a.concat(c||(b.length?finishGroups([{k:'3.0|~',t:'עוד מוצרים',ord:0,ps:b}]):[]))}}return groupsAuto(r)}
+function groupsAuto(r){if(r.length<6)return null;const L=labels(r),m={},all={};for(const p of r)for(const w of toks(p))all[w]=(all[w]||0)+1;
  const need=r.length>150?5:r.length>60?3:2,B=brandW(),bad=w=>B.has(w)||B.has(finW(w))||WEAK.test(w)||SOFT.test(w)||SOFT.test(finW(w))||/^[a-z]+$/i.test(w),flav=w=>r[0][2]!==0&&(FLAV.test(w)||FLAV.test(finW(w)));
  const type=p=>{const t=toks(p),hd=t.find(w=>HS.has(w)&&all[w]>=need);if(hd)return hd;const ok=t.filter(w=>all[w]>=need&&!bad(w));
   const f=ok.find(w=>t.indexOf(w)<2&&!flav(w)&&!HL.has(w))||(HL.has(t[0])&&all[t[0]]>=need?t[0]:'');if(f)return f;let b='',n=0;ok.forEach(w=>{if(!flav(w)&&all[w]>n){n=all[w];b=w}});return b||t.find(w=>HL.has(w)&&all[w]>=need)||''};
@@ -777,8 +799,11 @@ const accHtml=(gs,chip,lvl=0)=>gs.map(g=>{const n=g.ps.length-1,t=esc(g.t||g.k);
 // מסך מחלקה: אריח לכל תת-מחלקה
 function subTiles(){const m={};DATA.p.forEach(p=>{if(p[2]===dept&&minPrice(p))(m[p[6]]=m[p[6]]||[]).push(p)});
  return(DATA.subs[dept]||[]).map((n,i)=>{const ps=m[i];if(!ps)return'';const rep=repOf(ps);return`<button class="tile" data-sub="${i}">${pic(rep)}<b>${esc(n)}</b><small>${ps.length.toLocaleString('he-IL')} אפשרויות</small></button>`}).join('')}
-function results(){const q=$('q').value.trim();let r;
- if(q){const ws=q.split(/\s+/);r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w)))}
+// חיפוש סלחני: בלי גרש וגרשיים (קוטג׳), וביחיד או ברבים (ביצה, ביצים)
+const noq=s=>s.replace(/["'׳״`’]/g,'');
+const forms=w=>{w=noq(w);const o=[w];if(/^[א-ת]{4,}$/.test(w)){const b=/ה$/.test(w)?w.slice(0,-1):/[א-ת](ים|ות)$/.test(w)?'':finW(w);if(b)o.push(b+'ים',b+'ות')}return o};
+function results(){const q=qclean($('q').value.trim());let r;
+ if(q){const ws=q.split(/\s+/).map(forms).filter(f=>f[0]);r=DATA.p.filter(p=>{const n=noq(p[1]);return ws.every(f=>f.some(w=>n.includes(w)))})}
  else if(dept<0){// דף הבית: המוצרים הנפוצים ביותר מכל המחלקות
   const seen={};return DATA.p.filter(p=>minPrice(p)&&cover(p)>=Math.min(3,CH.filter(c=>c.ok).length)&&(seen[p[2]]=(seen[p[2]]||0)+1)<=3).slice(0,24)}
  else r=DATA.p.filter(p=>p[2]===dept&&(sub<0||p[6]===sub));
@@ -791,7 +816,7 @@ function results(){const q=$('q').value.trim();let r;
 // חיפוש של שתי מילים ("נייר טואלט"): רשימה אחת של כל המותגים לפי מחיר ליחידה (לגליל).
 // מוצרים שרק מכילים את המילה (טונה בשמן) ומוצרים מעולם אחר (שמן לתינוק כשמחפשים אוכל) יורדים לסוף.
 function qpos(p,qs){const ws=p[1].split(/[\s+,.()\/-]+/).map(clean).filter(Boolean);
- for(let i=0;i+qs.length<=ws.length;i++)if(qs.every((q,j)=>ws[i+j]===q||(j===qs.length-1&&ws[i+j].startsWith(q)&&ws[i+j].length<=q.length+2)))return i;return-1}
+ for(let i=0;i+qs.length<=ws.length;i++)if(qs.every((q,j)=>ws[i+j]===q||(j===qs.length-1&&ws[i+j].startsWith(q)&&ws[i+j].length<=q.length+2&&q!=='חלב')))return i;return-1}
 function groupsOf(r,q){const qs=q.split(/\s+/).map(clean).filter(Boolean);if(r.length<12||!qs.length||qs.length>2)return null;
  const food=r.filter(p=>!NONFOOD.has(p[2])).length>=r.length/2;const m={},add=(k,p,o)=>(m[k]=m[k]||{k,ps:[],...o}).ps.push(p);
  for(const p of r){const i=qpos(p,qs),nf=food&&NONFOOD.has(p[2]);
@@ -839,7 +864,7 @@ function render(){
  const tl=!qv&&dept>=0&&sub<0&&sortBy==='pop',AG=!qv&&dept>=0&&sub>=0&&sortBy==='pop'?groupsType(r):null;
  if(tl){$('chips').innerHTML=subTiles();$('chips').classList.add('tiles')}
  if(AG){if(OPENG.at!==dept+'.'+sub){OPENG=new Set();OPENG.at=dept+'.'+sub}$('chips').innerHTML=accHtml(AG,chip)}
- const G=sortBy==='pop'&&qv?groupsOf(r,qv):null;
+ const G=sortBy==='pop'&&qv?searchGroups(r,qclean(qv)):null;
  if((qv||dept>=0)&&!tl&&!AG)$('chips').innerHTML=(G?accHtml(G,chip)
   :(qv||dept>=0?brandPills(r,'*'):'')+byBrand(r,'*').slice(0,shown).map(chip).join(''))
   +(($('q').value||dept>=0)&&!r.length?'<div class="note">לא מצאתי מוצר כזה במחירונים של היום. נסה מילה אחרת.</div>':'')
