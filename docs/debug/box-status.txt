@@ -1,4 +1,4 @@
-Tue Dec 22 20:06:18 UTC 2026
+Tue Dec 22 21:47:27 UTC 2026
 חבילה: 2026-12-22T09:22:01Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
@@ -20,11 +20,11 @@ Tue Dec 22 20:06:18 UTC 2026
 <hr>
 </body>
 </html>
-Tue Dec 22 08:00:01 PM UTC 2026
- 20:00:01 up 6 days, 13:47,  0 users,  load average: 0.00, 0.07, 1.37
+Tue Dec 22 09:40:01 PM UTC 2026
+ 21:40:01 up 6 days, 15:27,  0 users,  load average: 0.02, 0.01, 0.81
                total        used        free      shared  buff/cache   available
-Mem:             498         185         120           1         213         312
-Swap:           2545         332        2213
+Mem:             498         189         108           0         219         308
+Swap:           2545         325        2220
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
@@ -37,28 +37,28 @@ remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-722-20261222-210012.xml: size 2759883560
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-080013.xml: size 2760222040
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-140020.xml: size 2760332396
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-130014.xml: size 2760442752
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-100004.xml: size 2764674961
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-090004.xml: size 2768906279
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-110015.xml: size 2773138488
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-120005.xml: size 2777374223
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-150012.xml: size 2777488055
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-160003.xml: size 2777604490
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-170015.xml: size 2777720925
-Logger       2026-12-22 19:23:49,311 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-723-20261222-190017.xml: size 2777831281
-Logger       2026-12-22 19:23:49,313 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy: Num of Files= 1011,Size= 2777831281 MB
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-090014.xml: size 2686407669
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-110009.xml: size 2693410737
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-100015.xml: size 2700410304
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-190010.xml: size 2700605238
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-200001.xml: size 2700800172
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-130013.xml: size 2700898208
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-080006.xml: size 2701252091
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-210011.xml: size 2701447025
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-070014.xml: size 2701545061
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-140019.xml: size 2701652716
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-110007.xml: size 2705792589
+Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-100016.xml: size 2709932462
+Logger       2026-12-22 20:23:45,931 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy: Num of Files= 925,Size= 2709932462 MB
 RAMI_LEVY 1 error TimeoutError 
 box: published upd.tgz {'RAMI_LEVY': [1], 'YOHANANOF': [20, 31, 32, 37, 40, 53], 'OSHER_AD': [1], 'HAZI_HINAM': [202, 203, 206]}
 
-total 171408
-drwxr-xr-x. 2 root root       117 Dec 22 19:27 .
+total 167504
+drwxr-xr-x. 2 root root       117 Dec 22 20:26 .
 drwxr-xr-x. 5 root root        56 Dec 18 00:27 ..
 -rw-r--r--. 1 root root  27907132 Dec 22 09:22 il.tgz
 -rw-r--r--. 1 root root      8208 Dec 22 09:22 israel-report.json
 -rw-r--r--. 1 root root        21 Dec 22 09:22 stamp.txt
--rw-r--r--. 1 root root      3635 Dec 22 20:00 status.txt
--rw-r--r--. 1 root root        21 Dec 22 19:27 upd-stamp.txt
--rw-r--r--. 1 root root 147586676 Dec 22 19:27 upd.tgz
+-rw-r--r--. 1 root root      3634 Dec 22 21:40 status.txt
+-rw-r--r--. 1 root root        21 Dec 22 20:26 upd-stamp.txt
+-rw-r--r--. 1 root root 143588977 Dec 22 20:26 upd.tgz
