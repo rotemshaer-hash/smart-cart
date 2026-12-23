@@ -340,13 +340,18 @@ def elsewhere(key):
         out = {}
         for code, vs in got.items():
             vs.sort(key=lambda v: v["price"])
-            out[code] = {**vs[len(vs) // 2], "fill": 1}
+            out[code] = {**vs[len(vs) // 2], "fill": 1, "far": 1}
         ELSE[key] = out
     return ELSE[key]
 
 
-THIN = 0.5   # פחות מחצי ממה שהרשת מוכרת בארץ: המחירון באזור דל (סופר ספיר רחובות: 800 מוצרים, בלי חלב וביצים)
-PLAIN = re.compile(r"^[א-ת]+$")   # "מלפפון", "לימון": אותו ירק, רק שהרשת רשמה אותו עם ברקוד
+def closest(xs):
+    """קודם מה שיש בסניף הראשי, אם אין: בסניפים אחרים באזור, ורק אם אין: בסניפים בשאר הארץ"""
+    return [x for x in xs if "fill" not in x[1]] or [x for x in xs if "far" not in x[1]] or xs
+
+
+THIN = 0.4   # פחות מ-40% ממה שהרשת מוכרת בארץ: המחירון באזור דל (סופר ספיר רחובות: 800 מוצרים, בלי חלב וביצים)
+PLAIN = re.compile(r"^(עגבני(ה|ות|יות)|מלפפו(ן|נים)|בצל|גזר|לימו(ן|נים)|בטט(ה|ות)|בננ(ה|ות)|קישוא(ים)?|חציל(ים)?|תפו(ז|זים))$")   # "מלפפון", "לימון": אותו ירק, רק שהרשת רשמה אותו עם ברקוד
 
 
 def latest(folder, word):
@@ -447,14 +452,10 @@ def build_region(reg, report):
             return (re.search(inc, v["name"]) and not re.search(exc, v["name"])
                     and not (d in (1, 2) and re.search(FROZEN, v["name"])) and "אורגנ" not in v["name"]
                     and (v["weighted"] or v["internal"] or (d == 0 and PLAIN.match(v["name"].strip()))))
-        for i, pr in enumerate(prices):
-            cands.append([(code, v) for code, v in pr.items() if fits(code, v)])
-            if not cands[-1] and pr:   # אין בטטה במחירון של האזור, אבל הרשת מוכרת אותה בסניפים אחרים בארץ
-                cands[-1] = [(code, v) for code, v in elsewhere(CFG["chains"][i]["key"]).items() if fits(code, v)]
-                for code, v in cands[-1]:
-                    pr.setdefault(code, v)
-            here = [x for x in cands[-1] if "fill" not in x[1]]   # קודם מה שיש בסניף הראשי, ורק אם אין שם: סניפים אחרים
-            cands[-1] = here or cands[-1]
+        for pr in prices:
+            m = [(code, v) for code, v in pr.items() if fits(code, v)]
+            cands.append([x for x in m if x[1]["weighted"] or x[1]["internal"]] or m)
+            cands[-1] = closest(cands[-1])
         allp = sorted(v["price"] for m in cands for _, v in m)
         if not allp:
             continue
@@ -462,6 +463,11 @@ def build_region(reg, report):
         cc = []
         for m in cands:
             m = [x for x in m if 0.4 * M <= x[1]["price"] <= 2.2 * M]
+            i = len(cc)
+            if not m and prices[i] and d in (0, 1):   # אין בטטה במחירון של האזור, אבל הרשת מוכרת אותה בסניפים אחרים בארץ
+                m = [(code, v) for code, v in elsewhere(CFG["chains"][i]["key"]).items()
+                     if fits(code, v) and (v["weighted"] or v["internal"]) and code not in prices[i] and 0.4 * M <= v["price"] <= 2.2 * M]
+                prices[i].update(m)
             cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 1:
             products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M)}
@@ -483,7 +489,7 @@ def build_region(reg, report):
     n_new = 0
     for (key, w), by in same.items():
         for i in by:
-            by[i] = [y for y in by[i] if "fill" not in y[1]] or by[i]
+            by[i] = closest(by[i])
         ps_ = sorted(v["price"] for x in by.values() for _, v in x)
         M = ps_[len(ps_) // 2]
         cc = [None] * N
