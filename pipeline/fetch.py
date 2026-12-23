@@ -92,7 +92,8 @@ async def one(chain, report):
         r["stores_error"] = f"{type(e).__name__}: {e}"[:300]
     picks = {reg["key"]: pick_store(stores, reg, CFG.get("avoid_stores", ""), chain.get("prefer", "")) for reg in CFG["regions"]}
     # אם לא זיהינו אף סניף לפי עיר (למשל העיר כתובה כקוד) — סניף כלשהו לכל האזורים
-    fallback = not any(picks.values())
+    # regional: רשת שקיימת רק בחלק מהארץ. בלי רשימת סניפים לא מנחשים, אחרת היא תופיע גם בערים שאין לה בהן סניף
+    fallback = not any(picks.values()) and not chain.get("regional")
     r["fallback_any_store"] = fallback
     done = {}  # store_id -> region folder שכבר הורד
     for reg in CFG["regions"]:
