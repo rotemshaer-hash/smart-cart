@@ -1,4 +1,4 @@
-"""8 הרשתות תמיד באתר. רשת שלא ירדה היום באזור מסוים (או שירד לה קובץ ריק, קטוע או ישן יותר)
+"""9 הרשתות תמיד באתר. רשת שלא ירדה היום באזור מסוים (או שירד לה קובץ ריק, קטוע או ישן יותר)
 מקבלת שם את הקבצים התקינים האחרונים שלה, עד MAX_DAYS ימים אחורה. הבדיקה היא על הקבצים עצמם ולא על הדוח.
 התאריך האמיתי של הקובץ נשאר בשם שלו, ולכן האתר מציג ביושר ממתי המחירים.
 רץ אחרי ההורדה והשילוב מהשרת בישראל, לפני בניית הנתונים. התיקייה keep/ נשמרת בין ריצות (actions/cache)."""
@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 from parse import parse_prices, ftime
 DUMPS, KEEP = os.path.join(ROOT, "dumps"), os.path.join(ROOT, "keep")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
-MAX_DAYS = 10
+MAX_DAYS = 30   # עדיף מחיר מלפני כמה ימים (עם התאריך שלו) מרשת שנעלמת
 MIN_PART = 0.4   # קובץ עם פחות מ-40% מהמוצרים של הפעם הקודמת נחשב קטוע
 TODAY = datetime.date.today()
 rp = os.path.join(ROOT, "docs", "fetch-report.json")
