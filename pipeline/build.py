@@ -271,7 +271,8 @@ def read_prices(f):
 
 def learn_names():
     """שם, יצרן וגודל לכל ברקוד, מכל המחירונים שירדו (בקבצים של כל הסניפים יש רק קוד ומחיר)"""
-    for f in glob.glob(os.path.join(ROOT, "dumps", "**", "*.xml"), recursive=True):
+    # sorted: אותו סדר בכל ריצה. בלי זה השם של מוצר במשקל (ולכן המזהה שלו בסל השמור) התחלף באקראי מיום ליום
+    for f in sorted(glob.glob(os.path.join(ROOT, "dumps", "**", "*.xml"), recursive=True)):
         if "pricefull" not in os.path.basename(f).lower() or os.sep + "_all" + os.sep in f:
             continue
         try:
@@ -327,7 +328,7 @@ def elsewhere(key):
         for r in CFG["regions"]:
             d = os.path.join(ROOT, "dumps", r["key"] if sk == key else f"{r['key']}/{key}", DumpFolderNames[sk].value)
             newest = {}
-            for f in sorted(glob.glob(os.path.join(d, "*.xml")), key=ftime):
+            for f in sorted(glob.glob(os.path.join(d, "*.xml")), key=lambda f: (ftime(f), f)):
                 if "pricefull" in os.path.basename(f).lower():
                     newest[store_of(f)] = f
             for f in newest.values():
@@ -456,7 +457,7 @@ def build_region(reg, report):
             m = [(code, v) for code, v in pr.items() if fits(code, v)]
             cands.append([x for x in m if x[1]["weighted"] or x[1]["internal"]] or m)
             cands[-1] = closest(cands[-1])
-        allp = sorted(v["price"] for m in cands for _, v in m)
+        allp = sorted(v["price"] for m in cands for _, v in m if "far" not in v) or sorted(v["price"] for m in cands for _, v in m)
         if not allp:
             continue
         M = allp[len(allp) // 2]
@@ -490,7 +491,7 @@ def build_region(reg, report):
     for (key, w), by in same.items():
         for i in by:
             by[i] = closest(by[i])
-        ps_ = sorted(v["price"] for x in by.values() for _, v in x)
+        ps_ = sorted(v["price"] for x in by.values() for _, v in x if "far" not in v) or sorted(v["price"] for x in by.values() for _, v in x)
         M = ps_[len(ps_) // 2]
         cc = [None] * N
         for i, x in by.items():
