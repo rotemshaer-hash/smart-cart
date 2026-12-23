@@ -1,0 +1,28 @@
+name: מעבדה
+on:
+  push:
+    branches: [lab]
+permissions:
+  contents: write
+concurrency:
+  group: lab
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q il-supermarket-scraper
+      - uses: actions/cache/restore@v4
+        with:
+          path: keep
+          key: keep-none
+          restore-keys: keep-
+      - run: bash lab/try.sh
+      - run: |
+          git config user.name "price-bot"; git config user.email "price-bot@users.noreply.github.com"
+          mv lab/out /tmp/o; git reset -q --hard; git clean -fdxq; git checkout -q --orphan lab-out; git rm -rqf . ; mkdir -p lab; mv /tmp/o lab/out; git add -f lab/out; git commit -qm lab; git push -qf origin lab-out

@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 from parse import ftime
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
 MAX_DAYS = 10
-known = {c["key"]: c["name"] for c in CFG["chains"]}
+known = {c["key"]: c["name"] for c in CFG["chains"] if not c.get("optional")}  # optional: לא עוצרת את 8 הקבועות
 limit = (datetime.date.today() - datetime.timedelta(days=MAX_DAYS)).strftime("%Y%m%d")
 bad = []
 for r in CFG["regions"]:
