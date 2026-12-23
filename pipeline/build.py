@@ -271,7 +271,8 @@ def read_prices(f):
 
 def learn_names():
     """שם, יצרן וגודל לכל ברקוד, מכל המחירונים שירדו (בקבצים של כל הסניפים יש רק קוד ומחיר)"""
-    for f in glob.glob(os.path.join(ROOT, "dumps", "**", "*.xml"), recursive=True):
+    # sorted: אותו סדר בכל ריצה. בלי זה השם של מוצר במשקל (ולכן המזהה שלו בסל השמור) התחלף באקראי מיום ליום
+    for f in sorted(glob.glob(os.path.join(ROOT, "dumps", "**", "*.xml"), recursive=True)):
         if "pricefull" not in os.path.basename(f).lower() or os.sep + "_all" + os.sep in f:
             continue
         try:
@@ -313,6 +314,45 @@ def fill_chain(key, rk, pr, brs):
         if v and len(ps) >= need:
             out[code] = {**v, "price": sorted(ps)[len(ps) // 2], "fill": len(ps)}
     return out
+
+
+ELSE = {}
+
+
+def elsewhere(key):
+    """המחירון של הרשת מכל הסניפים שירדו בכל הארץ: קוד -> פריט במחיר החציוני. לאזור שבו המחירון של הרשת דל."""
+    if key not in ELSE:
+        got = {}
+        c = next(x for x in CFG["chains"] if x["key"] == key)
+        sk = c.get("scraper", key)
+        for r in CFG["regions"]:
+            d = os.path.join(ROOT, "dumps", r["key"] if sk == key else f"{r['key']}/{key}", DumpFolderNames[sk].value)
+            newest = {}
+            for f in sorted(glob.glob(os.path.join(d, "*.xml")), key=lambda f: (ftime(f), f)):
+                if "pricefull" in os.path.basename(f).lower():
+                    newest[store_of(f)] = f
+            for f in newest.values():
+                try:
+                    for code, v in read_prices(f).items():
+                        if v["price"] > 0:
+                            got.setdefault(code, []).append(v)
+                except Exception:
+                    continue
+        out = {}
+        for code, vs in got.items():
+            vs.sort(key=lambda v: v["price"])
+            out[code] = {**vs[len(vs) // 2], "fill": 1, "far": 1}
+        ELSE[key] = out
+    return ELSE[key]
+
+
+def closest(xs):
+    """קודם מה שיש בסניף הראשי, אם אין: בסניפים אחרים באזור, ורק אם אין: בסניפים בשאר הארץ"""
+    return [x for x in xs if "fill" not in x[1]] or [x for x in xs if "far" not in x[1]] or xs
+
+
+THIN = 0.4   # פחות מ-40% ממה שהרשת מוכרת בארץ: המחירון באזור דל (סופר ספיר רחובות: 800 מוצרים, בלי חלב וביצים)
+PLAIN = re.compile(r"^(עגבני(ה|ות|יות)|מלפפו(ן|נים)|בצל|גזר|לימו(ן|נים)|בטט(ה|ות)|בננ(ה|ות)|קישוא(ים)?|חציל(ים)?|תפו(ז|זים))$")   # "מלפפון", "לימון": אותו ירק, רק שהרשת רשמה אותו עם ברקוד
 
 
 def latest(folder, word):
@@ -382,7 +422,11 @@ def build_region(reg, report):
         if pr:
             main_n = len(pr)
             pr.update(fill_chain(c["key"], rk, pr, brs))
-            print(rk, c["key"], "main branch:", main_n, "+ other branches:", len(pr) - main_n, flush=True)
+            n_reg = len(pr)
+            if n_reg < THIN * len(elsewhere(c["key"])):
+                for code, v in elsewhere(c["key"]).items():
+                    pr.setdefault(code, v)
+            print(rk, c["key"], "main branch:", main_n, "+ other branches:", n_reg - main_n, "+ other regions:", len(pr) - n_reg, flush=True)
         branches.append(brs)
         chains.append(info); prices.append(pr); promos.append(pm)
 
@@ -404,23 +448,34 @@ def build_region(reg, report):
     # מוצרים כלליים במשקל (ירקות, עוף): בוחרים בכל רשת את הפריט המתאים
     for gname, d, sub, inc, exc in GENERIC:
         cands = []
+
+        def fits(code, v):
+            return (re.search(inc, v["name"]) and not re.search(exc, v["name"])
+                    and not (d in (1, 2) and re.search(FROZEN, v["name"])) and "אורגנ" not in v["name"]
+                    and (v["weighted"] or v["internal"] or (d == 0 and PLAIN.match(v["name"].strip()))))
         for pr in prices:
-            cands.append([(code, v) for code, v in pr.items()
-                          if re.search(inc, v["name"]) and not re.search(exc, v["name"])
-                          and not (d in (1, 2) and re.search(FROZEN, v["name"])) and "אורגנ" not in v["name"]
-                          and (v["weighted"] or v["internal"])])
-            here = [x for x in cands[-1] if "fill" not in x[1]]   # קודם מה שיש בסניף הראשי, ורק אם אין שם: סניפים אחרים
-            cands[-1] = here or cands[-1]
-        allp = sorted(v["price"] for m in cands for _, v in m)
+            m = [(code, v) for code, v in pr.items() if fits(code, v)]
+            cands.append([x for x in m if x[1]["weighted"] or x[1]["internal"]] or m)
+            cands[-1] = closest(cands[-1])
+        allp = sorted(v["price"] for m in cands for _, v in m if "far" not in v) or sorted(v["price"] for m in cands for _, v in m)
         if not allp:
             continue
         M = allp[len(allp) // 2]
         cc = []
         for m in cands:
             m = [x for x in m if 0.4 * M <= x[1]["price"] <= 2.2 * M]
+            i = len(cc)
+            if not m and prices[i] and d in (0, 1):   # אין בטטה במחירון של האזור, אבל הרשת מוכרת אותה בסניפים אחרים בארץ
+                m = [(code, v) for code, v in elsewhere(CFG["chains"][i]["key"]).items()
+                     if fits(code, v) and (v["weighted"] or v["internal"]) and code not in prices[i] and 0.4 * M <= v["price"] <= 2.2 * M]
+                prices[i].update(m)
             cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 1:
             products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M)}
+            if d == 0:   # "מלפפון" עם ברקוד הוא אותם מלפפונים: לא להציג פעמיים, אם לכל רשת שמוכרת אותו כבר יש מחיר בשורה הכללית
+                for code in {code for m in cands for code, v in m if not v["internal"] and PLAIN.match(v["name"].strip())}:
+                    if code in products and all(cc[i] for i, pr in enumerate(prices) if code in pr):
+                        del products[code]
 
     # כל שאר הפריטים במשקל ובקוד פנימי (נתחי בשר, דגים, זני פירות, גבינות, לחם מהמאפייה): אותו שם ברשתות שונות = מוצר אחד
     taken = {canon(g[0]) for g in GENERIC}
@@ -435,8 +490,8 @@ def build_region(reg, report):
     n_new = 0
     for (key, w), by in same.items():
         for i in by:
-            by[i] = [y for y in by[i] if "fill" not in y[1]] or by[i]
-        ps_ = sorted(v["price"] for x in by.values() for _, v in x)
+            by[i] = closest(by[i])
+        ps_ = sorted(v["price"] for x in by.values() for _, v in x if "far" not in v) or sorted(v["price"] for x in by.values() for _, v in x)
         M = ps_[len(ps_) // 2]
         cc = [None] * N
         for i, x in by.items():

@@ -1078,7 +1078,7 @@ const WIDE=/^(ממרח|תבלין|תיבול|פילה|רוטב|חטיף|קרם|�
 let BW=null;const brandW=()=>BW||(BW=new Set((DATA.b||[]).flatMap(b=>words(String(b||'')).slice(0,1))));
 let REPL=null; // המוצר שבוחרים לו תחליף: הבחירה הבאה נכנסת במקומו
 let HT={},POOL=null,LOOSE={};
-const hard=p=>HT[p[0]]||(HT[p[0]]=[ONE.map(r=>r.test(p[1])),BOTH.map(r=>r.test(p[1]))]);
+const hard=p=>{if(HT[p[0]])return HT[p[0]];const n=p[2]===4?p[1].replace(/שניצל|המבורגר|נקניקי\S*/g,' '):p[1];return HT[p[0]]=[ONE.map(r=>r.test(n)),BOTH.map(r=>r.test(n))]}; // לחמניית המבורגר היא לא בשר
 function pool(){if(POOL)return POOL;POOL={s:{},d:{}};for(const q of DATA.p)for(const w of new Set(tw(q).w)){const a=q[2]+'|'+q[6]+'|'+w,b=q[2]+'|'+w;(POOL.s[a]=POOL.s[a]||[]).push(q);(POOL.d[b]=POOL.d[b]||[]).push(q)}return POOL}
 // מילת הסוג: המילה שמופיעה הכי הרבה במחלקה, ולא שם חברה או תיאור
 function typeWord(p){const P0=pool(),c=core(p).filter(w=>!SOFT.test(w));let best='',n=0;c.forEach((w,i)=>{const k=(P0.s[p[2]+'|'+p[6]+'|'+w]||[]).length*(i===0?(brandW().has(w)?1:5):FLAV.test(w)?.05:1);if(k>n){n=k;best=w}});return best}
@@ -1111,11 +1111,11 @@ function subst(i,p,it,b){let best=null;for(const[sc,q]of likes(p)){if(best&&sc<b
   if(!best||l.cost<best.l.cost)best={sc,q,l,n,t:3}}
  if(best)return best;
  // אותו מוצר יסוד (מ-100 המבוקשים) שנמכר שם אחרת: בקילו במקום באריזה, או להפך
- const c4=basic4(p);for(const L of c4){for(const q of L){const reg=priceAt(i,q,b);if(!reg)continue;const n=q[3]?it.qty:Math.max(1,Math.round(it.qty)),l=line(i,q,n,reg),own=minPrice(p)*it.qty;if(!l||l.cost>own*5||l.cost<own*.15)continue;if(!best||l.cost<best.l.cost)best={sc:0,q,l,n,t:4}}if(best)return best}
+ const c4=basic4(p);for(const L of c4){for(const q of L){const reg=priceAt(i,q,b);if(!reg)continue;const pa=amount(p),qa=amount(q),mu=pa&&qa&&pa[1]===qa[1]?pa[0]/qa[0]:1,n=q[3]?Math.round(it.qty*mu*10)/10||.1:Math.max(1,Math.round(it.qty*mu)),l=line(i,q,n,reg),own=minPrice(p)*it.qty;if(!l||l.cost>own*5||l.cost<own*.15)continue;if(!best||l.cost<best.l.cost)best={sc:0,q,l,n,t:4}}if(best)return best}
  return best}
 let B4={D:null};
 function basic4(p){if(B4.D!==DATA){B4={D:DATA,m:{}};for(const x of t100All())for(const g of x.gs)for(const q of g.ps)if(!B4.m[q[0]])B4.m[q[0]]=[g.ps,x.ps]}
- const m=B4.m[p[0]];if(!m)return[];const h=hard(p),ok=q=>{if(q===p||q[2]!==p[2])return false;const g=hard(q);return!h[0].some((v,k)=>v&&!g[0][k])&&!h[1].some((v,k)=>v!==g[1][k])};return m.map(L=>L.filter(ok))}
+ const m=B4.m[p[0]];if(!m)return[];const h=hard(p),near=d=>d===16?3:d,ok=(q,org)=>{if(q===p||near(q[2])!==near(p[2]))return false;const g=hard(q);return!h[0].some((v,k)=>v&&!g[0][k]&&!(org&&k===4))&&!h[1].some((v,k)=>v!==g[1][k])};return[...m.map(L=>L.filter(q=>ok(q))),...(p[2]===0&&h[0][4]?m.map(L=>L.filter(q=>ok(q,1))):[])]} // ירק אורגני שאין ברשת: אותו ירק רגיל, והאפליקציה כותבת "תיקח את זה במקום"
 // מוצר שנשמר בסל והמק"ט שלו כבר לא במחירון: מוצאים את אותו מוצר לפי השם
 function byName(n){const W=words(n);if(!W.length)return null;const P0=pool(),c=new Set();for(let d=0;d<20;d++)for(const w of W.slice(0,2))for(const q of P0.d[d+'|'+w]||[])c.add(q);let best=null,bs=0;const f={0:'',1:n};const h=[ONE.map(r=>r.test(n)),BOTH.map(r=>r.test(n))];
  for(const q of c){const g=hard(q);if(h[0].some((v,k)=>v&&!g[0][k])||h[1].some((v,k)=>v!==g[1][k]))continue;const B=tw(q).w,k=W.filter(w=>B.includes(w)).length;const sc=k/Math.max(W.length,B.length)+q[4].filter(Boolean).length*.02;if(k/W.length>=.5&&sc>bs){bs=sc;best=q}}return best}
@@ -1164,7 +1164,7 @@ function dayTip(){const el=$('dayTip');if(!el)return;const rg=region;
    :`<div class="tip">📅 לפי ${h.d.length} הימים האחרונים, אין הבדל של ממש בין ימי השבוע לסל הזה. אפשר לקנות מתי שנוח.</div>`})}
 function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').classList.contains('hide'))showRes()});last=compare();const{rows,pick,split,known,unknown}=last;if(!rows.length)return;const w=pick,cheap=rows[0],worst=rows[rows.length-1];
  const max=Math.max(...rows.map(r=>r.rank));const sv=worst.rank-w.rank,promoSave=w.full-w.tot;
- const splitGain=split?w.tot-split.s:0;const off=CH.filter(c=>!c.ok).map(c=>c.n);
+ const splitGain=split?w.tot-split.s:0;
  $('rsub').textContent=`השוואה של ${known.length} מוצרים ב-${rows.length} רשתות · מחירים מ-${DATA.today.split('-').reverse().join('/')}`;
  const priceNote=w.b&&w.near&&w.near.id!==w.b.id?`<div class="lbl">המחירים לפי סניף ${esc(w.b.n)} (${esc(w.b.c)}). ברוב הרשתות המחיר זהה בכל הסניפים.</div>`:'';
  $('res').innerHTML=`${HOME?'':`<section class="homebox"><b>📍 איפה אתה גר?</b><p>הגדר את העיר שלך, ואראה לך את הסניפים הקרובים אליך, כמה רחוק כל אחד, ואם שווה לנסוע.</p><button class="pbtn" data-home>הגדר בית</button></section>`}
@@ -1177,7 +1177,7 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  ${w.subs.length?`<div class="warn"><b>🔁 ב${esc(w.c.n)} תיקח ${w.subs.length===1?'את זה':'את אלה'} במקום:</b>${w.subs.map(x=>`<br>${esc(x.n)} ← <b>${esc(x.q[1])}${x.k!==1?` × ${x.k}${x.q[3]?' ק"ג':''}`:''}</b> ${nis(x.l.cost)}`).join('')}</div>`:''}
  ${w.far.length?`<div class="warn"><b>בסניפים אחרים של ${esc(w.c.n)}:</b> ${w.far.map(esc).join(', ')}. כדאי לבדוק לפני שיוצאים.</div>`:''}
  ${w.miss.length?`<div class="warn"><b>👆 בחר את הסוג שמתאים לך ב${esc(w.c.n)}:</b>${w.miss.map((n,k)=>`<br>${esc(n)} <button class="fnd" data-find="${esc(w.mw[k][0])}" data-fid="${esc(w.mw[k][1])}">הצג אפשרויות</button>`).join('')}<br>בינתיים המחיר שלהם משוער, לפי הרשתות האחרות (כ-${nis(w.est)}), ולכן יש ~ לפני הסכום.</div>`:''}
- ${unknown.length?`<div class="warn">עוד בלי מחיר היום, ולכן לא בסכום: ${unknown.map(x=>esc(x.name)).join(', ')}</div>`:''}
+ ${unknown.length?`<div class="warn">ממתינים למחיר, עוד לא בסכום: ${unknown.map(x=>esc(x.name)).join(', ')}</div>`:''}
  <div class="clubs"><b>מועדונים שאני חבר בהם</b> <small>מבצעי מועדון נספרים רק ברשתות שסימנת</small><div>${CH.filter(c=>c.ok).map(c=>`<button data-club="${esc(c.k||c.n)}" aria-pressed="${CLUBS.has(c.k||c.n)}">${CLUBS.has(c.k||c.n)?'✓ ':''}${esc(c.n)}</button>`).join('')}</div></div>
  ${HOME?`<label class="thr">שווה לי לנסוע רחוק יותר רק אם אני חוסך לפחות <span>₪<input id="thr" type="number" inputmode="numeric" min="0" step="5" value="${thr}"></span></label>`:''}
  </section>
@@ -1185,9 +1185,8 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  <section class="ask"><h2>יוצאים לקנות ב${esc(w.c.n)}?</h2>
  <div class="btns">${w.go?`<a class="yes" href="${waze(w)}" target="_blank" rel="noopener">🧭 נווט בוויז</a>`:''}<button data-o="1">📝 רשימת קניות</button></div></section>
  ${(()=>{if(!split)return'';const A=rows.find(r=>r.i===split.a),B=rows.find(r=>r.i===split.b);const ex=HOME&&A&&B&&A.dist!=null&&B.dist!=null?Math.min(A.dist,B.dist)*2:0;const cost=ex*0.8;const need=HOME?thr+cost:10;return splitGain>need?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}${HOME?`. גם אחרי דלק לנסיעה הנוספת (כ-${nis(cost)}) זה משתלם לך`:'. שווה אם שתיהן קרובות אליך'}.</div></section>`:''})()}${false&&splitGain>10?`<section class="sec"><h2>אפשר לחסוך עוד ${nis(splitGain)}</h2><div class="save">אם מפצלים בין ${esc(CH[split.a].n)} ל${esc(CH[split.b].n)}, הסל יוצא ${nis(split.s)}. שווה אם שתיהן קרובות אליך.</div></section>`:''}
- <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${[r.go?esc(r.go.n):'',r.dist!=null?kmTxt(r.dist):'',r.subs.length?(r.subs.length===1?'תחליף אחד':r.subs.length+' תחליפים'):'',r.miss.length?(r.miss.length===1?'מוצר אחד לבחירה':r.miss.length+' לבחירה'):'',ftime(r.c)?`${r.c.upd?'עודכן':'מחירון'} ${ftime(r.c).t}`:''].filter(Boolean).join(' · ')}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div>
- ${off.length?`<p class="note">לא הצלחתי למשוך היום מחירים מ: ${off.map(esc).join(', ')}.</p>`:''}</section>
- <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>{const[t,lb]=kindTag(l.pm);return`<div class="promo"><span class="tag ${t}">${lb}</span><div>${esc(n)} · ${esc(l.note)}<small class="pd">${esc(l.pm[5])}${l.pm[3]?' · עד '+dmy(l.pm[3]):''}</small></div><b>−${nis(l.full-l.cost)}</b></div>`}).join('')}</div>`:'<div class="note">אין מבצעים על המוצרים שלך ברשת הזאת היום.</div>'}</section>`;
+ <section class="sec"><h2>כל הרשתות${HOME?' · הסניף הקרוב אליך':''}</h2><div class="bars">${rows.map(r=>`<div class="br${r===w?' best':''}"><div class="n">${esc(r.c.n)}<small>${[r.go?esc(r.go.n):'',r.dist!=null?kmTxt(r.dist):'',r.subs.length?(r.subs.length===1?'תחליף אחד':r.subs.length+' תחליפים'):'',r.miss.length?(r.miss.length===1?'מוצר אחד לבחירה':r.miss.length+' לבחירה'):'',ftime(r.c)?`${r.c.upd?'עודכן':'מחירון'} ${ftime(r.c).t}`:''].filter(Boolean).join(' · ')}</small></div><div class="t"><i style="width:${(r.rank/max*100).toFixed(1)}%"></i></div><div class="v">${r.miss.length?'~':''}${nis(r.rank)}</div></div>`).join('')}</div></section>
+ <section class="sec"><h2>המבצעים שנכנסו לסל ב${esc(w.c.n)}</h2>${w.promos.length?`<div>${w.promos.map(({n,l})=>{const[t,lb]=kindTag(l.pm);return`<div class="promo"><span class="tag ${t}">${lb}</span><div>${esc(n)} · ${esc(l.note)}<small class="pd">${esc(l.pm[5])}${l.pm[3]?' · עד '+dmy(l.pm[3]):''}</small></div><b>−${nis(l.full-l.cost)}</b></div>`}).join('')}</div>`:'<div class="note">המחירים בסל הזה הם המחירים הרגילים של הרשת.</div>'}</section>`;
  view('res');countUp(document.querySelector('.win .tot'))}
 function countUp(el){if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const m=el.textContent.match(/([\d.]+)/);if(!m)return;const end=+m[1],pre=el.textContent.slice(0,m.index),post=el.textContent.slice(m.index+m[1].length),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=pre+(end*e).toFixed(2)+post;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
@@ -1300,9 +1299,9 @@ function applyUpd(d,done){fetch(`upd-${region}.json`,{cache:'no-cache'}).then(r=
  d.chains.forEach((c,i)=>{const e=u.c[c.k];if(!e||!c.ok||e.base!==c.file)return;c.upd=e.upd;c.chg=e.chg;for(const[code,v]of Object.entries(e.p||{})){const p=BY[code];if(p){p[4][i]=v;n++}}});
  if(n||u.c)done()})}
 function stampTxt(d){
- const ok=CH.filter(c=>c.ok).length,no=CH.length-ok;
- $('stamp').textContent=ok?`${d.region}: ${ok} רשתות עם מחירון של היום${no?` · ${no} עוד לא נכנסו`:''} · פרטים ›`:`${d.region}: עוד אין מחירים לאזור הזה`;
- $('fresh').innerHTML=`<p>המחירים נלקחים מהמחירונים הרשמיים שהרשתות חייבות לפרסם לפי חוק שקיפות המחירים: מחירון מלא כל בוקר, ועדכון תוך שעה מכל שינוי. אנחנו בודקים עדכונים כל שעה. רשת שלא הצלחנו להוריד את המחירון שלה היום לא נכנסת להשוואה, כדי שלא נשווה מחירים ישנים.</p>`+CH.slice().sort((a,b)=>b.ok-a.ok).map(c=>{const f=ftime(c);return`<div class="fr ${c.ok?'y':'n'}"><b>${c.ok?'✅':'⛔'} ${esc(c.n)}</b><span>${c.ok&&f?(c.upd?`עודכן ${f.today?'היום':f.d} ב-${f.t}${c.chg?` · ${c.chg} מחירים השתנו היום`:''}`:`מחירון ${f.today?'מהיום':'מ-'+f.d} בשעה ${f.t}`):'לא הצלחנו להוריד היום · לא בהשוואה'}</span></div>`}).join('')+`<p class="fn">המחיר שקובע הוא המחיר על המדף ובקופה. אם יש הבדל, מגיע לך המחיר הנמוך מביניהם.</p>`;
+ const on=CH.filter(c=>c.ok),ok=on.length,fr=on.filter(c=>(ftime(c)||{}).today).length;
+ $('stamp').textContent=ok?`${d.region}: ${ok} רשתות · ${fr===ok?'כולן עם מחירון של היום':fr?`${fr} מהיום, ${ok-fr} מהמחירון האחרון`:'לפי המחירון האחרון'} · פרטים ›`:`${d.region}: המחירים בדרך`;
+ $('fresh').innerHTML=`<p>המחירים נלקחים מהמחירונים הרשמיים שהרשתות חייבות לפרסם לפי חוק שקיפות המחירים: מחירון מלא כל בוקר, ועדכון תוך שעה מכל שינוי. אנחנו בודקים עדכונים כל שעה. רשת שעוד לא פרסמה מחירון היום מופיעה עם המחירון האחרון שלה, והתאריך כתוב לידה.</p>`+on.map(c=>{const f=ftime(c);return`<div class="fr y"><b>${f&&f.today?'✅':'🕒'} ${esc(c.n)}</b><span>${f?(c.upd?`עודכן ${f.today?'היום':f.d} ב-${f.t}${c.chg?` · ${c.chg} מחירים השתנו היום`:''}`:`מחירון ${f.today?'מהיום':'מ-'+f.d} בשעה ${f.t}`):'המחירון האחרון'}</span></div>`}).join('')+`<p class="fn">המחיר שקובע הוא המחיר על המדף ובקופה. אם יש הבדל, מגיע לך המחיר הנמוך מביניהם.</p>`;
  $('stamp').classList.toggle('live',ok>0)}
 // אפליקציה שנשארה פתוחה: כשחוזרים אליה אחרי חצי שעה, טוענים מחירים טריים
 let LOADED=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-LOADED>30*60e3&&!$('v-list').classList.contains('hide')){LOADED=Date.now();load()}});
