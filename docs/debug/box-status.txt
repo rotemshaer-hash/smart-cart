@@ -1,5 +1,5 @@
-Tue Dec 22 23:17:20 UTC 2026
-חבילה: 2026-12-22T09:22:01Z נענה: 1
+Wed Dec 23 06:59:07 UTC 2026
+חבילה: 2026-12-23T03:01:57Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -20,16 +20,15 @@ Tue Dec 22 23:17:20 UTC 2026
 <hr>
 </body>
 </html>
-Tue Dec 22 11:10:01 PM UTC 2026
- 23:10:01 up 6 days, 16:57,  0 users,  load average: 0.00, 0.00, 0.00
+Wed Dec 23 06:50:01 AM UTC 2026
+ 06:50:01 up 7 days, 37 min,  0 users,  load average: 0.00, 0.00, 0.07
                total        used        free      shared  buff/cache   available
-Mem:             498         183         110           0         223         314
-Swap:           2545         336        2209
+Mem:             498         207          24           1         295         291
+Swap:           2545         333        2212
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
-RAMI_LEVY killed after timeout
 published to /opt/smart-cart-www
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
@@ -37,28 +36,28 @@ remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-090014.xml: size 2686407669
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-110009.xml: size 2693410737
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-100015.xml: size 2700410304
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-190010.xml: size 2700605238
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-200001.xml: size 2700800172
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-130013.xml: size 2700898208
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-080006.xml: size 2701252091
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-713-20261222-210011.xml: size 2701447025
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-714-20261222-070014.xml: size 2701545061
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-140019.xml: size 2701652716
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-110007.xml: size 2705792589
-Logger       2026-12-22 20:23:45,928 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy/Price7290058140886-001-716-20261222-100016.xml: size 2709932462
-Logger       2026-12-22 20:23:45,931 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/RAMI_LEVY/1/RamiLevy: Num of Files= 925,Size= 2709932462 MB
-RAMI_LEVY 1 error TimeoutError 
-box: published upd.tgz {'RAMI_LEVY': [1], 'YOHANANOF': [20, 31, 32, 37, 40, 53], 'OSHER_AD': [1], 'HAZI_HINAM': [202, 203, 206]}
+Logger       2026-12-23 06:20:08,401 DEBUG    [MainThread] logger.py:debug File size is 7946 bytes.
+Logger       2026-12-23 06:20:08,402 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261223-015804.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-015804.gz.xml sha256=461cb5779d1987e36e4fe33524b4cb63da7d670fe6a662bcf2026cf83234bb1b
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info Found the following files in /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-035806.gz.xml: size 96695
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-062209.gz.xml: size 172879
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-051908.gz.xml: size 288779
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-072210.gz.xml: size 294870
+Logger       2026-12-23 06:20:08,402 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-025805.gz.xml: size 381896
+Logger       2026-12-23 06:20:08,403 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261223-015804.gz.xml: size 500926
+Logger       2026-12-23 06:20:08,403 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 6,Size= 500926 MB
+Logger       2026-12-23 06:20:08,403 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 6, Counted toward limit: 6
+Logger       2026-12-23 06:20:08,403 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
+Logger       2026-12-23 06:20:08,403 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
+HAZI_HINAM 206 ok
+box: published upd.tgz {'HAZI_HINAM': [202, 203, 206]}
 
-total 167504
-drwxr-xr-x. 2 root root       117 Dec 22 20:26 .
-drwxr-xr-x. 5 root root        56 Dec 18 00:27 ..
--rw-r--r--. 1 root root  27907132 Dec 22 09:22 il.tgz
--rw-r--r--. 1 root root      8208 Dec 22 09:22 israel-report.json
--rw-r--r--. 1 root root        21 Dec 22 09:22 stamp.txt
--rw-r--r--. 1 root root      3634 Dec 22 23:10 status.txt
--rw-r--r--. 1 root root        21 Dec 22 20:26 upd-stamp.txt
--rw-r--r--. 1 root root 143588977 Dec 22 20:26 upd.tgz
+total 6484
+drwxr-xr-x. 2 root root     117 Dec 23 06:20 .
+drwxr-xr-x. 5 root root      56 Dec 18 00:27 ..
+-rw-r--r--. 1 root root 6530680 Dec 23 03:01 il.tgz
+-rw-r--r--. 1 root root    2500 Dec 23 03:01 israel-report.json
+-rw-r--r--. 1 root root      21 Dec 23 03:01 stamp.txt
+-rw-r--r--. 1 root root    3410 Dec 23 06:50 status.txt
+-rw-r--r--. 1 root root      21 Dec 23 06:20 upd-stamp.txt
+-rw-r--r--. 1 root root   88185 Dec 23 06:20 upd.tgz
