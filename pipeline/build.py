@@ -236,15 +236,18 @@ def unit_price(reg, pm):
     return None
 
 
-_LIM = re.compile(r"(?:מוגבל\s*ל\s*-?\s*|\sמו'?\s*)(\d+)")
+_LIM = re.compile(r"(?:מוגבל\s*ל?\s*-?\s*|מוג'?\s*-?|\sמו'?|\sעד\s*(?=\d+\s*יח))\s*(\d+)(?![\d.])")
 
 
 def limit_of(p):
-    """[כמה יחידות מותר לקנות במחיר המבצע], או [] אם אין הגבלה: מימושים כפול הכמות בכל מימוש ("4 ב-10", 2 מימושים = 8)"""
-    if p.get("redeem"):
-        return [p["redeem"] * p["minqty"]]
+    """[כמה יחידות מותר לקנות במחיר המבצע], או [] אם אין הגבלה: מימושים כפול הכמות בכל מימוש ("4 ב-10", 2 מימושים = 8).
+    באושר עד מוצר במשקל "מוגבל 3 ק"ג" כתוב בשדה כ-30, ולכן במבצע על יחידה אחת המספר שבתיאור קובע אם הוא קטן יותר."""
+    q = p["minqty"]
     m = _LIM.search(p.get("desc", ""))
-    return [int(m.group(1))] if m and p["minqty"] <= int(m.group(1)) < 100 else []
+    said = int(m.group(1)) if m and 0 < int(m.group(1)) < 100 else 0
+    if p.get("redeem"):
+        return [min(p["redeem"], said) if said and q == 1 else p["redeem"] * q]
+    return [said] if said >= q else []
 
 
 FROZEN = r"קפוא|קפו?$|קפו? "
