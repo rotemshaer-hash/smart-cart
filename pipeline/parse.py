@@ -140,17 +140,55 @@ def parse_promos(path):
                 or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל", "מעל ", "תו זהב", "מועדון", "חברי", "DM", "יוחננוף פלוס", "כרטיס")))
         start = f.get("promotionstartdate") or f.get("promotionstartdatetime") or ""
         end = f.get("promotionenddate") or f.get("promotionenddatetime") or ""
-        out.append({
+        base = {
             "codes": codes,
             "minqty": max(1, int(_num(f.get("minqty"), 1) or 1)),
             "price": _num(f.get("discountedprice")),
             "per": _num(f.get("discountedpricepermipuy")),
             "rate": _num(f.get("discountrate")),
+            "redeem": 0,
             "dtype": f.get("discounttype", ""),
             "club": any(c and c.split()[0] not in ("0",) for c in clubs),
             "cond": cond,
             "start": start[:10],
             "end": end[:10],
             "desc": desc[:60],
-        })
+        }
+        redeem = _num(f.get("redemptionlimit"))
+        for v in _by_item(el) or [{}]:
+            # כמה פעמים מותר לממש את המבצע בקנייה אחת. 0 = בלי הגבלה
+            out.append({**base, "redeem": int(redeem) if 0 < redeem < 100 else 0, **v})
     return out
+
+
+def _by_item(el):
+    """כשלמוצרים באותו מבצע יש מחיר או כמות שונים, או שיש קבוצת "קנה" וקבוצת "קבל":
+    מפרקים למבצע נפרד לכל מחיר. אם הכל אחיד מחזיר None, והמבצע נקרא כרגיל."""
+    rows = []
+    for it, k in _rows(el, "itemcode"):
+        code = k["itemcode"].lstrip("0")
+        if code and ("minqty" in k or "discountedprice" in k):
+            rows.append((code, max(1, int(_num(k.get("minqty"), 1) or 1)), _num(k.get("discountedprice")),
+                         _num(k.get("discountrate")), k.get("rewardtype", "")))
+    if any(x[2] > 0 for x in rows):  # מוצר בלי שום הנחה, ליד מוצרים עם הנחה: רק תנאי למבצע
+        rows = [x for x in rows if x[2] > 0 or x[3] > 0 or x[4] not in ("0", "")]
+    kinds = {}
+    for code, q, price, rate, _ in rows:
+        kinds.setdefault((q, price), []).append((code, rate))
+    if not rows or (len(kinds) == 1 and len({x[0] for x in rows}) == len(set(_codes(el)))
+                    and next(iter(kinds)) == _first(el)):
+        return None
+    return [{"codes": [c for c, _ in v], "minqty": q, "price": price, "rate": v[0][1]} for (q, price), v in kinds.items()]
+
+
+def _codes(el):
+    return [c for c in ((x.text or "").strip().lstrip("0") for x in el.iter() if x.tag.lower() == "itemcode") if c]
+
+
+def _first(el):
+    f = {}
+    for x in el.iter():
+        t = (x.text or "").strip()
+        if t:
+            f.setdefault(x.tag.lower(), t)
+    return max(1, int(_num(f.get("minqty"), 1) or 1)), _num(f.get("discountedprice"))

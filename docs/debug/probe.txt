@@ -292,4 +292,4 @@ h2, h3, h4, h5 {
         
     <select class="input selectFilter" id="branch_filter" onchange="filterFiles(true);">
         <option value="">סניף</option>
-    <option value="002">002 - קרפור מרקט  אשקלון חאן</option><option value="004">004 - קרפור היפר   אשקלון צפוני</option><option value="009">009 - קרפור היפר   רעננה</option><option value="010">010 - קרפור היפר   כפר סבא</option><option value="012">012 - פתח תקוה בר כוכבא</option><option value="019">019 - קרפור מרקט  תל מונד</option>
+    <option value="412">412 - קרפור מעלה אילת (1252)</option><option value="413">413 - קרפור סיטי  בילינסון פ"ת (1279)</option><option value="414">414 - קרפור סיטי  מאוז אביב (1295)</option><option value="415">415 - קרפור סיטי  רמת אביב ג (1309)</option><option value="416">416 - בעיר שדרות B (1340)</option><option value="417">417 - קרפור סיטי  �

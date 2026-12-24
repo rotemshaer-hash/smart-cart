@@ -81,7 +81,7 @@
       </Groups>
     </Promotion>
     <Promotion>
-      <PromotionUpdateTime>2026-12-01T07:30:00.000</PromotionUpdateTime>
+      <PromotionUpdateTime>2026-12-23T16:20:00.000</PromotionUpdateTime>
       <AllowMultipleDiscounts>1</AllowMultipleDiscounts>
       <PromotionID>2553848</PromotionID>
       <PromotionDescription>קופון חד ערכי - טסט</PromotionDescription>
@@ -1003,17 +1003,6 @@
               <DiscountRate>5</DiscountRate>
               <DiscountedPrice>14.16</DiscountedPrice>
               <DiscountedPricePerMida>14.155</DiscountedPricePerMida>
-              <bIsWeighted>1</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
-              <ItemCode>7290000994888</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>2</RewardType>
-              <MinQty>0.01</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>5</DiscountRate>
-              <DiscountedPrice>8.46</DiscountedPrice>
-              <DiscountedPricePerMida>8.455</DiscountedPricePerMida>
               <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
@@ -4427,17 +4416,6 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
-              <ItemCode>7296073285267</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>2</RewardType>
-              <MinQty>1.00</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>5</DiscountRate>
-              <DiscountedPrice>17.01</DiscountedPrice>
-              <DiscountedPricePerMida>17.01</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
               <ItemCode>7296073285298</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>2</RewardType>
@@ -5805,4 +5783,26 @@
               <ItemCode>7296073531265</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>2</RewardType>
-              <MinQty>1.0
+              <MinQty>1.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate>5</DiscountRate>
+              <DiscountedPrice>8.46</DiscountedPrice>
+              <DiscountedPricePerMida>8.46</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
+              <ItemCode>7296073531272</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>2</RewardType>
+              <MinQty>1.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate>5</DiscountRate>
+              <DiscountedPrice>17.01</DiscountedPrice>
+              <DiscountedPricePerMida>17.01</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
+              <ItemCode>7296073531289</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>2</RewardType>
+              <MinQty>1.00

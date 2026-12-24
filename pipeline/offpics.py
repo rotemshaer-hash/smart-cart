@@ -80,10 +80,10 @@ def bulk(cache, pop, names):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
                 prods = json.load(r).get("products") or []
         except Exception as e:
-            print("pics bulk error:", page, e, flush=True)
-            time.sleep(30)
-            page += 1
-            continue
+            # המאגר עמוס או חוסם: לא מדלגים על העמוד ולא לוחצים עליו, ממשיכים ממנו בריצה הבאה
+            open(meta_p, "w").write(f"{last} {page}")
+            print("pics bulk: stopped at page", page, e, flush=True)
+            return
         if not prods:
             break
         for prod in prods:
@@ -146,6 +146,49 @@ def export(cache, pop, names):
     print(f"pics export: {hit} new pictures in total", flush=True)
 
 
+UNITS = set("גרם גר מל ליטר לי ק קג קילו יח יחי יחידות יחידה מארז מארזים בקבוק שקית אריזה חבילה קופסה קופסא פחית פח זוג "
+            "רביעיה רביעייה רביעיית רביעיות שישיה שישייה שישיית שישיות פיקדון חדש ענק גדול קטן כשר כשל בדצ בדץ מהדרין פסח מבצע gr ml kg".split())
+
+
+def whole(name):
+    """גודל שנחתך בסוף השם ("2 ליט", "שישיי", "150 מ") הוא עדיין רק גודל: מורידים אותו"""
+    m = re.search(r"\s(\d[\d.*xX]*\s*)?([א-ת]{1,6})$", name.strip())
+    if m and any(u != m[2] and u.startswith(m[2]) for u in (UNITS if m[1] else ("שישייה", "שישיית", "רביעייה", "רביעיית", "ליטר"))
+                 ) and (m[1] or len(m[2]) >= 3):
+        return name.strip()[:m.start()] + " 1"
+    return name
+
+
+def core(name):
+    """השם בלי הגודל והאריזה. אחוזים (שומן, אלכוהול) נשארים, כי הם מוצר אחר."""
+    name = whole(name)
+    n = re.sub(r"(?<=[א-ת])[\"'`״׳](?=[א-ת])", "", name.lower())
+    n = re.sub(r"(\d+(?:\.\d+)?)\s*%", lambda m: " pct" + m[1].replace(".", "_") + " ", n)
+    n = re.sub(r"(?<![\d_a-z])\d+(?:[.,/*x]\d+)*", " ", n)
+    return tuple(sorted({w for w in re.findall(r"[a-z]+[\d_]*|[א-ת]+", n) if len(w) > 1 and w not in UNITS}))
+
+
+def cut(name):
+    """שם שנחתך באמצע (הרשתות חותכות ב-20 תווים): אי אפשר לדעת איזה טעם זה"""
+    n = name.strip()
+    if whole(name) != name:
+        return False
+    return 18 <= len(n) <= 21 and not re.search(r"""(\d|גרם|גר'?|מ"?ל|ליטר|יח'?|ק"ג|%)$""", n)
+
+
+def siblings(cache, names, depts):
+    """מוצר בלי תמונה מקבל את התמונה של אותו מוצר בגודל אחר: אותו יצרן (תחילת הברקוד), אותה מחלקה ואותו שם בלי הגודל.
+    מסומן ב-~ כדי שהאפליקציה תכתוב שזה גודל אחר."""
+    def key(c):
+        k = core(names[c])
+        return (depts[c], c[:7], k) if len(c) == 13 and len(k) >= 2 and depts[c] != 18 and not cut(names[c]) else None
+    ix = {}
+    for c in sorted(names):
+        if cache.get(c) and key(c):
+            ix.setdefault(key(c), cache[c])
+    return {c: "~" + ix[key(c)] for c in names if not cache.get(c) and key(c) in ix}
+
+
 def main():
     pop, names, depts = {}, {}, {}
     for f in glob.glob(os.path.join(ROOT, "docs", "data-*.json")):
@@ -173,7 +216,8 @@ def main():
         return code, find(code, names[code], depts[code])
     with ThreadPoolExecutor(3) as ex:
         for i in range(0, len(todo), 30):
-            if time.time() - t0 > LIMIT or errs > 40:
+            if time.time() - t0 > LIMIT or errs > 3:  # המאגר מבקש להאט: עוצרים, והעדכון היומי מסתיים מהר יותר
+               
                 break
             t1 = time.time()
             for f in [ex.submit(job, c) for c in todo[i:i + 30]]:
@@ -187,6 +231,9 @@ def main():
             time.sleep(max(0, 65 - (time.time() - t1)))  # כל מוצר יכול לעלות עד 3 בקשות (3 מאגרים), ולכן 30 מוצרים בדקה = עד 90 בקשות
     json.dump(cache, open(CACHE_P, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     out = {c: u for c, u in cache.items() if u and c in pop and not c.startswith("_")}
+    sib = siblings(cache, names, depts)
+    out.update(sib)
+    print(f"pics: {len(sib)} from the same product in another size", flush=True)
     json.dump(out, open(OUT_P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"pics: asked {n}, with picture {len(out)} of {len(cache)} checked", flush=True)
 

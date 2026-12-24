@@ -236,6 +236,17 @@ def unit_price(reg, pm):
     return None
 
 
+_LIM = re.compile(r"(?:מוגבל\s*ל\s*-?\s*|\sמו'?\s*)(\d+)")
+
+
+def limit_of(p):
+    """[כמה יחידות מותר לקנות במחיר המבצע], או [] אם אין הגבלה: מימושים כפול הכמות בכל מימוש ("4 ב-10", 2 מימושים = 8)"""
+    if p.get("redeem"):
+        return [p["redeem"] * p["minqty"]]
+    m = _LIM.search(p.get("desc", ""))
+    return [int(m.group(1))] if m and p["minqty"] <= int(m.group(1)) < 100 else []
+
+
 FROZEN = r"קפוא|קפו?$|קפו? "
 # מילים שלא משנות את המוצר עצמו (אריזה, שיווק, רשת, ארץ), לצורך זיהוי אותו מוצר במשקל ברשתות שונות
 _NOISE = set("""ארוז ארוזה ארוזים ארוזות תפזורת בתפזורת במשקל משקל שקיל לפי מחיר ברשת רשת עצמי בשירות טרי טריה טריים טריות מבצע דיל א מס מספר
@@ -547,7 +558,7 @@ def build_region(reg, report):
                 club = 1 if (p["club"] or p["cond"]) else 0
                 cur = b.get((code, club))
                 if not cur or u < cur[1]:
-                    b[(code, club)] = [p["minqty"], u, club, p["end"], kind, p["desc"]]
+                    b[(code, club)] = [p["minqty"], u, club, p["end"], kind, p["desc"]] + limit_of(p)
         best.append(b)
 
     for pid, v in products.items():
