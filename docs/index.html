@@ -1029,8 +1029,9 @@ const IDX={};
 function noHere(b,j){if(!b.z)return false;if(typeof b.z==='string'){const s=atob(b.z),u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k);b.z=u}return!!(b.z[j>>3]>>(j&7)&1)}
 function priceAt(i,p,b){const base=p[4][i];if(!b||!b.d)return base;const j=IDX[p[0]];if(noHere(b,j))return 0;const v=b.d[j];return v===undefined?base:v}
 function line(i,p,qty,reg){reg=reg===undefined?p[4][i]:reg;if(!reg)return null;let cost=qty*reg,note=null,pm=null;
- for(const x of p[5][i]||[]){const[q,u,isClub,end,kind,desc]=x;if(isClub&&!CLUBS.has(CH[i].k||CH[i].n))continue;if(qty<q)continue;if(u>=reg)continue;
-  const c=Math.floor(qty/q)*q*u+(qty%q)*reg;if(c<cost-0.005){cost=c;pm=x;note=q>1?`${q} ב-${nis(q*u)}`:`${nis(u)} במקום ${nis(reg)}`}}
+ for(const x of p[5][i]||[]){const[q,u,isClub,end,kind,desc,lim]=x;if(isClub&&!CLUBS.has(CH[i].k||CH[i].n))continue;const w=p[3]&&q===1;if(qty<q&&!w)continue;if(u>=reg)continue;
+  // הרשת הגבילה כמה אפשר לקנות במחיר המבצע: מה שמעבר לזה במחיר הרגיל. במשקל (w) המבצע חל גם על חצי קילו
+  const n=lim?Math.min(qty,lim):qty,at=w?n:Math.floor(n/q)*q,c=at*u+(qty-at)*reg;if(c<cost-0.005){cost=c;pm=x;note=(q>1?`${q} ב-${nis(q*u)}`:`${nis(u)} במקום ${nis(reg)}`)+(lim&&qty>lim?` · מוגבל ל-${lim}, השאר במחיר רגיל`:'')}}
  return{reg,cost,full:qty*reg,pm,note}}
 // מרחק בק"מ
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
