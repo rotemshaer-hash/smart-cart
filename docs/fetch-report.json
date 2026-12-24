@@ -61,7 +61,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 34
+  "seconds": 27
  },
  "NETO_HISACHON": {
   "name": "נטו חיסכון",
@@ -219,7 +219,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 123
+  "seconds": 90
  },
  "SHUFERSAL": {
   "name": "שופרסל",
@@ -413,7 +413,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 69,
+  "seconds": 47,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -453,7 +453,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 28,
+  "seconds": 47,
   "all_branches": 97
  },
  "YOHANANOF": {
@@ -623,7 +623,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 286,
+  "seconds": 491,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -663,7 +663,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 23,
+  "seconds": 42,
   "all_branches": 24
  },
  "BAREKET": {
@@ -752,7 +752,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 56,
+  "seconds": 42,
   "all_branches": 14
  },
  "SUPER_YUDA": {
@@ -833,7 +833,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 105,
+  "seconds": 140,
   "all_branches": 25
  },
  "HAZI_HINAM": {
