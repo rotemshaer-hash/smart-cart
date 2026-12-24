@@ -238,6 +238,7 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .pic.sub img{object-fit:cover}
 .pic.ld{background:linear-gradient(90deg,var(--soft),var(--card),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.pic.off.sib::after{content:'להמחשה';position:absolute;inset:auto 0 0 0;background:rgba(15,23,42,.72);color:#fff;font-size:.625rem;line-height:1.5;text-align:center;font-weight:600}
 .pic.off{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}.pic.off img{padding:3px}
 .chip .pic{order:-1;margin-bottom:var(--s1)}
 /* תמונה אמיתית של המוצר: גדולה ונקייה על לבן, כי קונים לפי העין */
@@ -519,8 +520,9 @@ const subPic=p=>{const id=partPic(p)||SUBPH[p[2]+','+(p[6]||0)]||DPH[p[2]];retur
 let OFFP={};fetch('pics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(d=>{OFFP=d||{};if(DATA&&Object.keys(OFFP).length)render()}).catch(()=>{});
 // תמונה אמיתית של המוצר מהמאגרים הפתוחים: מזון, טיפוח (b:), מוצרי בית (p:)
 const OFFH={'b:':'openbeautyfacts','p:':'openproductsfacts'};
-const offUrl=u=>{const m=OFFH[u.slice(0,2)];return`https://images.${m||'openfoodfacts'}.org/images/products/${m?u.slice(2):u}`.replace('.200.jpg','.400.jpg')};
-const offPic=p=>{const u=OFFP[p[0]];return u?`<span class="pic off"><img src="${esc(offUrl(u))}" alt="${esc(p[1])}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`:''};
+// ~ בתחילת הנתיב: תמונה של אותו מוצר בגודל אחר, ולכן עם הכיתוב "להמחשה"
+const offUrl=u=>{u=u.replace(/^~/,'');const m=OFFH[u.slice(0,2)];return`https://images.${m||'openfoodfacts'}.org/images/products/${m?u.slice(2):u}`.replace('.200.jpg','.400.jpg')};
+const offPic=p=>{const u=OFFP[p[0]];return u?`<span class="pic off${u[0]==='~'?' sib':''}"><img src="${esc(offUrl(u))}" alt="${esc(p[1])}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></span>`:''};
 const pic=p=>{const{bc,t,k}=picKey(p);if(!k)return offPic(p)||subPic(p);const u=PICS[k];
  return `<span class="pic${u?'':' ld'}"${u===undefined?` data-pic="${esc(k)}" data-bc="${bc}" data-t="${esc(t)}"`:''}>${u?`<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`};
 let picQ=0;const picIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;picIO.unobserve(e.target);loadPic(e.target)}),{rootMargin:'200px'}):null;
@@ -792,7 +794,7 @@ function groupsAuto(r){if(r.length<6)return null;const L=labels(r),m={},all={};f
   if(!kids.length)continue;kids.sort((a,b)=>b.ps.length-a.ps.length);if(kids.length>20){kids.slice(20).forEach(q=>left.push(...q.ps));kids=kids.slice(0,20)}
   if(left.length)kids.push(mk(g.k+'>~',g.w?g.t+' · עוד סוגים':'כל השאר',left));if(kids.length>1){const o=kids.map(x=>x.k);g.kids=finishGroups(kids).sort((a,b)=>o.indexOf(a.k)-o.indexOf(b.k))}}
  const order=gs.map(g=>g.k);return finishGroups(gs).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k))}
-const repOf=ps=>ps.reduce((a,p)=>{const x=OFFP[a[0]]?1:0,y=OFFP[p[0]]?1:0;return y>x||(y===x&&cover(p)>cover(a))?p:a});
+const repOf=ps=>ps.reduce((a,p)=>{const of=q=>{const u=OFFP[q[0]];return!u?0:u[0]==='~'?1:2},x=of(a),y=of(p);return y>x||(y===x&&cover(p)>cover(a))?p:a});
 const moreTxt=n=>n===1?'עוד אופציה אחת':'עוד '+n.toLocaleString('he-IL')+' אופציות';
 const accHtml=(gs,chip,lvl=0)=>gs.map(g=>{const n=g.ps.length-1,t=esc(g.t||g.k);
  if(!n||!OPENG.has(g.k))return`<div class="tg"><h3>${t}</h3>${chip(g.ps[0])}${n?`<button class="mb" data-g="${esc(g.k)}" aria-expanded="false">${moreTxt(n)}<i>▾</i></button>`:''}</div>`;
