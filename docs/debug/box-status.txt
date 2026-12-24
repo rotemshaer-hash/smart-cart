@@ -1,4 +1,4 @@
-Thu Dec 24 09:40:26 UTC 2026
+Thu Dec 24 11:35:18 UTC 2026
 חבילה: 2026-12-24T07:16:56Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
@@ -20,11 +20,11 @@ Thu Dec 24 09:40:26 UTC 2026
 <hr>
 </body>
 </html>
-Thu Dec 24 09:40:01 AM UTC 2026
- 09:40:01 up 8 days,  3:27,  0 users,  load average: 0.00, 0.00, 0.00
+Thu Dec 24 11:30:01 AM UTC 2026
+ 11:30:01 up 8 days,  5:17,  0 users,  load average: 0.00, 0.02, 0.07
                total        used        free      shared  buff/cache   available
-Mem:             498         196          23           1         299         301
-Swap:           2545         339        2206
+Mem:             498         196          76           0         256         302
+Swap:           2545         347        2198
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
@@ -36,28 +36,28 @@ remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 
-Logger       2026-12-24 09:20:11,901 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261224-024506.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-024506.gz.xml sha256=6353e7958129c5a546162bab40ff5778cdf18290e831a3f597f3b8c043cb9a8f
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info Found the following files in /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-081813.gz.xml: size 27792
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-071312.gz.xml: size 28923
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-034508.gz.xml: size 40414
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-091814.gz.xml: size 93298
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-101816.gz.xml: size 203852
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-014105.gz.xml: size 218163
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-024506.gz.xml: size 230397
-Logger       2026-12-24 09:20:11,902 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 7,Size= 230397 MB
-Logger       2026-12-24 09:20:11,903 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 7, Counted toward limit: 7
-Logger       2026-12-24 09:20:11,903 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
-Logger       2026-12-24 09:20:11,903 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-014105.gz.xml: size 14311
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-071312.gz.xml: size 15442
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-034508.gz.xml: size 26933
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-081813.gz.xml: size 54725
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-024506.gz.xml: size 66959
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-125720.gz.xml: size 88610
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-101816.gz.xml: size 199164
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-114218.gz.xml: size 240300
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261224-091814.gz.xml: size 293184
+Logger       2026-12-24 11:20:08,943 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 9,Size= 293184 MB
+Logger       2026-12-24 11:20:08,944 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 9, Counted toward limit: 9
+Logger       2026-12-24 11:20:08,944 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
+Logger       2026-12-24 11:20:08,944 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
 HAZI_HINAM 206 ok
 box: published upd.tgz {'HAZI_HINAM': [202, 203, 206]}
 
-total 6460
-drwxr-xr-x. 2 root root     117 Dec 24 09:20 .
+total 6468
+drwxr-xr-x. 2 root root     117 Dec 24 11:20 .
 drwxr-xr-x. 5 root root      56 Dec 18 00:27 ..
 -rw-r--r--. 1 root root 6544733 Dec 24 07:16 il.tgz
 -rw-r--r--. 1 root root    2755 Dec 24 07:16 israel-report.json
 -rw-r--r--. 1 root root      21 Dec 24 07:16 stamp.txt
--rw-r--r--. 1 root root    3501 Dec 24 09:40 status.txt
--rw-r--r--. 1 root root      21 Dec 24 09:20 upd-stamp.txt
--rw-r--r--. 1 root root   50253 Dec 24 09:20 upd.tgz
+-rw-r--r--. 1 root root    3373 Dec 24 11:30 status.txt
+-rw-r--r--. 1 root root      21 Dec 24 11:20 upd-stamp.txt
+-rw-r--r--. 1 root root   61295 Dec 24 11:20 upd.tgz
