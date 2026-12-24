@@ -1343,17 +1343,6 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
-              <ItemCode>7290000000373</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>12</RewardType>
-              <MinQty/>
-              <MaxQty/>
-              <DiscountRate/>
-              <DiscountedPrice/>
-              <DiscountedPricePerMida/>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
               <ItemCode>7290000002222</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>12</RewardType>
@@ -6899,6 +6888,17 @@
             </PromotionItem>
             <PromotionItem>
               <ItemCode>7290115182217</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>12</RewardType>
+              <MinQty/>
+              <MaxQty/>
+              <DiscountRate/>
+              <DiscountedPrice/>
+              <DiscountedPricePerMida/>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
+              <ItemCode>7290115182224</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>12</RewardType>
       
