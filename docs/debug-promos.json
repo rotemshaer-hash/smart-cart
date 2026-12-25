@@ -3,8 +3,8 @@
   "total": 2822,
   "expired": 0,
   "future": 0,
-  "code_missing": 305,
-  "no_unit": 6713,
+  "code_missing": 294,
+  "no_unit": 6724,
   "used": 3759,
   "sample": [
    {
@@ -190,8 +190,8 @@
   "total": 1284,
   "expired": 0,
   "future": 0,
-  "code_missing": 1774,
-  "no_unit": 4116,
+  "code_missing": 1780,
+  "no_unit": 4110,
   "used": 3401,
   "sample": [
    {
@@ -477,61 +477,62 @@
   ]
  },
  "אושר עד": {
-  "total": 729,
+  "total": 690,
   "expired": 0,
   "future": 0,
-  "code_missing": 858,
-  "no_unit": 23,
-  "used": 1975,
+  "code_missing": 784,
+  "no_unit": 12,
+  "used": 1884,
   "sample": [
    {
     "codes": [
-     "7290019693710"
-    ],
-    "minqty": 2,
-    "price": 30.0,
-    "per": 0.0,
-    "rate": 11.24,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-08-09",
-    "end": "2026-12-31",
-    "desc": "מארז סברס א אדמה 2 ב 30-"
-   },
-   {
-    "codes": [
-     "7290005973024",
-     "835811008347"
+     "7290012724817",
+     "7290012724824",
+     "7290012724831"
     ],
     "minqty": 3,
     "price": 10.0,
     "per": 0.0,
-    "rate": 31.97,
+    "rate": 14.53,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2024-03-06",
+    "start": "2021-07-01",
     "end": "2026-12-31",
-    "desc": "גפרורים ארוכים 3 ב 10-"
+    "desc": "מגוון ירק מרינה 3 ב 10-"
    },
    {
     "codes": [
-     "7290000536743"
+     "7290017918730"
     ],
     "minqty": 2,
-    "price": 28.0,
+    "price": 18.0,
     "per": 0.0,
-    "rate": 21.79,
+    "rate": 9.09,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-02",
-    "end": "2027-01-02",
-    "desc": "קריספי סטיקס זוגלובק 2 ב 28"
+    "start": "2023-07-09",
+    "end": "2026-12-31",
+    "desc": "סלק וואקום 2 ב 18-"
+   },
+   {
+    "codes": [
+     "7290011725051"
+    ],
+    "minqty": 3,
+    "price": 14.0,
+    "per": 0.0,
+    "rate": 32.37,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2023-08-30",
+    "end": "2026-12-31",
+    "desc": "חסה ב. דוד 3 ב 14-"
    }
   ],
   "rejected_sample": [
@@ -550,74 +551,74 @@
     "reg": 0.6
    },
    {
-    "minqty": 2,
-    "price": 70.0,
+    "minqty": 1,
+    "price": 9.9,
     "per": 0.0,
-    "rate": 4.63,
-    "redeem": 0,
+    "rate": 0.0,
+    "redeem": 30,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-07",
-    "end": "2027-01-02",
-    "desc": "שישיית בירה קורונה 2 ב 70",
-    "reg": 34.9
+    "start": "2026-12-10",
+    "end": "2027-01-09",
+    "desc": "מלפפון 9.9 מוגבל ל 3",
+    "reg": 9.9
    },
    {
-    "minqty": 2,
-    "price": 200.0,
+    "minqty": 5,
+    "price": 10.0,
     "per": 0.0,
-    "rate": 0.2,
+    "rate": 77.53,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-10-07",
-    "end": "2027-01-02",
-    "desc": "מגוון יינות פרימיום 2 ב 200-",
-    "reg": 99.9
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
    },
    {
-    "minqty": 2,
-    "price": 200.0,
+    "minqty": 5,
+    "price": 10.0,
     "per": 0.0,
-    "rate": 0.2,
+    "rate": 77.53,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-10-07",
-    "end": "2027-01-02",
-    "desc": "מגוון יינות פרימיום 2 ב 200-",
-    "reg": 99.9
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
+   },
+   {
+    "minqty": 5,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 77.53,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
    },
    {
     "minqty": 1,
-    "price": 14.9,
+    "price": 23.13,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 40,
+    "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
     "start": "2026-12-22",
-    "end": "2027-01-02",
-    "desc": "פילה אמנון עם עור קפוא 14.9 מוג 4",
-    "reg": 14.9
-   },
-   {
-    "minqty": 4,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 6.25,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-06",
-    "end": "2027-01-01",
-    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
-    "reg": 2.9
+    "end": "2026-12-28",
+    "desc": "כבד עוף טרי עוף הכפר 2 ב 25",
+    "reg": 12.5
    }
   ]
  },
@@ -625,9 +626,9 @@
   "total": 1186,
   "expired": 0,
   "future": 0,
-  "code_missing": 2510,
+  "code_missing": 2517,
   "no_unit": 55,
-  "used": 6188,
+  "used": 6181,
   "sample": [
    {
     "codes": [
@@ -1225,8 +1226,8 @@
   "total": 245,
   "expired": 0,
   "future": 0,
-  "code_missing": 909,
-  "no_unit": 224,
+  "code_missing": 908,
+  "no_unit": 225,
   "used": 1232,
   "sample": [
    {

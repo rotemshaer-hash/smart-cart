@@ -1,226 +1,4 @@
 {
- "SUPER_SAPIR": {
-  "name": "סופר ספיר",
-  "regions": {
-   "center": {
-    "ok": true,
-    "store": {
-     "id": 190,
-     "name": "סופר ספיר חולון",
-     "city": "6600",
-     "address": "סוקולוב 48"
-    },
-    "price_file": "PriceFull7290058156016-001-190-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-001-190-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 67,
-      "name": "סופר ספיר ראשל\"צ ת.",
-      "city": "8300",
-      "address": "ז'בוטינסקי 18"
-     }
-    ]
-   },
-   "sharon": {
-    "ok": false,
-    "note": "אין סניף באזור"
-   },
-   "shfela": {
-    "ok": true,
-    "store": {
-     "id": 88,
-     "name": "סופר ספיר רחובות",
-     "city": "8400",
-     "address": "דרך האצל 3"
-    },
-    "price_file": "PriceFull7290058156016-002-088-20261223-053430.xml",
-    "promo_file": "PromoFull7290058156016-002-088-20261223-053430.xml",
-    "extra": [],
-    "stale": "20261223"
-   },
-   "jerusalem": {
-    "ok": false,
-    "note": "אין סניף באזור"
-   },
-   "north": {
-    "ok": false,
-    "note": "אין סניף באזור"
-   },
-   "south": {
-    "ok": true,
-    "store": {
-     "id": 262,
-     "name": "סופר ספיר אופקים",
-     "city": "0",
-     "address": "unknown"
-    },
-    "price_file": "PriceFull7290058156016-000-262-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-000-262-20261225-063942.xml",
-    "extra": []
-   }
-  },
-  "stores_found": 11,
-  "fallback_any_store": false,
-  "seconds": 21
- },
- "NETO_HISACHON": {
-  "name": "נטו חיסכון",
-  "regions": {
-   "center": {
-    "ok": true,
-    "store": {
-     "id": 84,
-     "name": "נטו ח. בת ים* ת.",
-     "city": "6200",
-     "address": "ישראל וישנגרד 12"
-    },
-    "price_file": "PriceFull7290058156016-003-084-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-003-084-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 133,
-      "name": "וולט נטו בת ים",
-      "city": "6200",
-      "address": "ישראל וישנגרד 12"
-     },
-     {
-      "id": 83,
-      "name": "נטו ח. מרכז רימון אלעד* ת.",
-      "city": "1309",
-      "address": "שמעון בן שטח 8"
-     },
-     {
-      "id": 261,
-      "name": "זכיין - סופר זול מהדרין אלעד נטו ת.",
-      "city": "1309",
-      "address": "שמעיה 19"
-     }
-    ]
-   },
-   "sharon": {
-    "ok": true,
-    "store": {
-     "id": 194,
-     "name": "נטו ח. נתניה הפלדה* ת.",
-     "city": "7400",
-     "address": "הפלדה 13"
-    },
-    "price_file": "PriceFull7290058156016-003-194-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-003-194-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 192,
-      "name": "נטו ח. חדרה דוד אלעזר* ת.",
-      "city": "6500",
-      "address": "דוד אלעזר 27"
-     }
-    ]
-   },
-   "shfela": {
-    "ok": true,
-    "store": {
-     "id": 51,
-     "name": "קרית ספר נטו מודיעין עלית* ת.",
-     "city": "3797",
-     "address": "רש\"י פינת רמב\"ן 0"
-    },
-    "price_file": "PriceFull7290058156016-003-051-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-003-051-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 82,
-      "name": "נטו ח. מודיעין עלית שד' יחזקאל* ת.",
-      "city": "3797",
-      "address": "יחזקאל 2"
-     }
-    ]
-   },
-   "jerusalem": {
-    "ok": true,
-    "store": {
-     "id": 54,
-     "name": "נטו ח. רמות* ת.",
-     "city": "3000",
-     "address": "כיסופים 801"
-    },
-    "price_file": "PriceFull7290058156016-010-054-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-010-054-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 275,
-      "name": "נטו ח. בית שמש זכיין ת.",
-      "city": "2610",
-      "address": "גרוסמן ישראל 66"
-     },
-     {
-      "id": 40,
-      "name": "נטו ח. ביתר עלית* ת.",
-      "city": "3780",
-      "address": "שלום שבזי 16"
-     }
-    ]
-   },
-   "north": {
-    "ok": true,
-    "store": {
-     "id": 193,
-     "name": "נטו ח. קרית אתא* ת.",
-     "city": "6800",
-     "address": "העצמאות 42"
-    },
-    "price_file": "PriceFull7290058156016-003-193-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-003-193-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 53,
-      "name": "נטו ח. עפולה * ת.",
-      "city": "7700",
-      "address": "ברזילאי יוסף 3"
-     },
-     {
-      "id": 22,
-      "name": "נטו קרית שמונה * ת.",
-      "city": "2800",
-      "address": "א.התעשיה הדרומי היהלום 8"
-     }
-    ]
-   },
-   "south": {
-    "ok": true,
-    "store": {
-     "id": 85,
-     "name": "נטו ח. באר שבע* ת.",
-     "city": "9000",
-     "address": "ברוך קטינקא 2"
-    },
-    "price_file": "PriceFull7290058156016-003-085-20261225-063942.xml",
-    "promo_file": "PromoFull7290058156016-003-085-20261225-063942.xml",
-    "extra": [
-     {
-      "id": 132,
-      "name": "וולט נטו באר שבע",
-      "city": "9000",
-      "address": "ברוך קטינקא 2"
-     },
-     {
-      "id": 197,
-      "name": "נטו ח. אשדוד* ס.מ",
-      "city": "70",
-      "address": "האורגים 13"
-     },
-     {
-      "id": 191,
-      "name": "נטו ח. קרית גת* ת.",
-      "city": "0",
-      "address": "אסתר המלכה 19"
-     }
-    ]
-   }
-  },
-  "stores_found": 25,
-  "fallback_any_store": false,
-  "seconds": 71
- },
  "SHUFERSAL": {
   "name": "שופרסל",
   "regions": {
@@ -267,10 +45,10 @@
     "promo_file": "PromoFull7290027600007-001-374-20261225-030000.xml",
     "extra": [
      {
-      "id": 677,
-      "name": "BE הרצליה",
+      "id": 738,
+      "name": "אקפסרס הרצליה",
       "city": "6400",
-      "address": "בן גוריון 19"
+      "address": "35 בר כוכבא"
      },
      {
       "id": 151,
@@ -304,10 +82,10 @@
       "address": "הרצל 183"
      },
      {
-      "id": 256,
-      "name": "BE נס ציונה",
+      "id": 106,
+      "name": "יוניברס נס ציונה - הפטיש",
       "city": "7200",
-      "address": "הפטיש"
+      "address": "הפטיש 8,א.ת."
      },
      {
       "id": 203,
@@ -413,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 33,
+  "seconds": 46,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -453,7 +231,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 15,
+  "seconds": 23,
   "all_branches": 96
  },
  "YOHANANOF": {
@@ -623,7 +401,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 174,
+  "seconds": 205,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -632,8 +410,8 @@
    "center": {
     "ok": true,
     "store": null,
-    "price_file": "PriceFull7290103152017-001-011-20261225-071004.xml",
-    "promo_file": "PromoFull7290103152017-001-011-20261225-071044.xml"
+    "price_file": "PriceFull7290103152017-001-001-20261225-080001.xml",
+    "promo_file": "PromoFull7290103152017-001-001-20261225-080113.xml"
    },
    "sharon": {
     "ok": true,
@@ -663,8 +441,73 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 12,
-  "all_branches": 2
+  "seconds": 20,
+  "all_branches": 24
+ },
+ "SUPER_SAPIR": {
+  "name": "סופר ספיר",
+  "regions": {
+   "center": {
+    "ok": true,
+    "store": {
+     "id": 190,
+     "name": "סופר ספיר חולון",
+     "city": "6600",
+     "address": "סוקולוב 48"
+    },
+    "price_file": "PriceFull7290058156016-001-190-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-001-190-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 67,
+      "name": "סופר ספיר ראשל\"צ ת.",
+      "city": "8300",
+      "address": "ז'בוטינסקי 18"
+     }
+    ]
+   },
+   "sharon": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "shfela": {
+    "ok": true,
+    "store": {
+     "id": 88,
+     "name": "סופר ספיר רחובות",
+     "city": "8400",
+     "address": "דרך האצל 3"
+    },
+    "price_file": "PriceFull7290058156016-002-088-20261223-053430.xml",
+    "promo_file": "PromoFull7290058156016-002-088-20261223-053430.xml",
+    "extra": [],
+    "stale": "20261223"
+   },
+   "jerusalem": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "north": {
+    "ok": false,
+    "note": "אין סניף באזור"
+   },
+   "south": {
+    "ok": true,
+    "store": {
+     "id": 262,
+     "name": "סופר ספיר אופקים",
+     "city": "0",
+     "address": "unknown"
+    },
+    "price_file": "PriceFull7290058156016-000-262-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-000-262-20261225-063942.xml",
+    "extra": []
+   }
+  },
+  "stores_found": 11,
+  "fallback_any_store": false,
+  "seconds": 26,
+  "all_branches": 93
  },
  "BAREKET": {
   "name": "סופר ברקת",
@@ -752,8 +595,169 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 34,
+  "seconds": 41,
   "all_branches": 14
+ },
+ "NETO_HISACHON": {
+  "name": "נטו חיסכון",
+  "regions": {
+   "center": {
+    "ok": true,
+    "store": {
+     "id": 84,
+     "name": "נטו ח. בת ים* ת.",
+     "city": "6200",
+     "address": "ישראל וישנגרד 12"
+    },
+    "price_file": "PriceFull7290058156016-003-084-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-003-084-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 133,
+      "name": "וולט נטו בת ים",
+      "city": "6200",
+      "address": "ישראל וישנגרד 12"
+     },
+     {
+      "id": 83,
+      "name": "נטו ח. מרכז רימון אלעד* ת.",
+      "city": "1309",
+      "address": "שמעון בן שטח 8"
+     },
+     {
+      "id": 261,
+      "name": "זכיין - סופר זול מהדרין אלעד נטו ת.",
+      "city": "1309",
+      "address": "שמעיה 19"
+     }
+    ],
+    "stale": "20261225"
+   },
+   "sharon": {
+    "ok": true,
+    "store": {
+     "id": 194,
+     "name": "נטו ח. נתניה הפלדה* ת.",
+     "city": "7400",
+     "address": "הפלדה 13"
+    },
+    "price_file": "PriceFull7290058156016-003-194-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-003-194-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 192,
+      "name": "נטו ח. חדרה דוד אלעזר* ת.",
+      "city": "6500",
+      "address": "דוד אלעזר 27"
+     }
+    ]
+   },
+   "shfela": {
+    "ok": true,
+    "store": {
+     "id": 51,
+     "name": "קרית ספר נטו מודיעין עלית* ת.",
+     "city": "3797",
+     "address": "רש\"י פינת רמב\"ן 0"
+    },
+    "price_file": "PriceFull7290058156016-003-051-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-003-051-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 82,
+      "name": "נטו ח. מודיעין עלית שד' יחזקאל* ת.",
+      "city": "3797",
+      "address": "יחזקאל 2"
+     }
+    ]
+   },
+   "jerusalem": {
+    "ok": true,
+    "store": {
+     "id": 54,
+     "name": "נטו ח. רמות* ת.",
+     "city": "3000",
+     "address": "כיסופים 801"
+    },
+    "price_file": "PriceFull7290058156016-010-054-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-010-054-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 275,
+      "name": "נטו ח. בית שמש זכיין ת.",
+      "city": "2610",
+      "address": "גרוסמן ישראל 66"
+     },
+     {
+      "id": 40,
+      "name": "נטו ח. ביתר עלית* ת.",
+      "city": "3780",
+      "address": "שלום שבזי 16"
+     }
+    ]
+   },
+   "north": {
+    "ok": true,
+    "store": {
+     "id": 193,
+     "name": "נטו ח. קרית אתא* ת.",
+     "city": "6800",
+     "address": "העצמאות 42"
+    },
+    "price_file": "PriceFull7290058156016-003-193-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-003-193-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 53,
+      "name": "נטו ח. עפולה * ת.",
+      "city": "7700",
+      "address": "ברזילאי יוסף 3"
+     },
+     {
+      "id": 22,
+      "name": "נטו קרית שמונה * ת.",
+      "city": "2800",
+      "address": "א.התעשיה הדרומי היהלום 8"
+     }
+    ]
+   },
+   "south": {
+    "ok": true,
+    "store": {
+     "id": 85,
+     "name": "נטו ח. באר שבע* ת.",
+     "city": "9000",
+     "address": "ברוך קטינקא 2"
+    },
+    "price_file": "PriceFull7290058156016-003-085-20261225-063942.xml",
+    "promo_file": "PromoFull7290058156016-003-085-20261225-063942.xml",
+    "extra": [
+     {
+      "id": 132,
+      "name": "וולט נטו באר שבע",
+      "city": "9000",
+      "address": "ברוך קטינקא 2"
+     },
+     {
+      "id": 197,
+      "name": "נטו ח. אשדוד* ס.מ",
+      "city": "70",
+      "address": "האורגים 13"
+     },
+     {
+      "id": 191,
+      "name": "נטו ח. קרית גת* ת.",
+      "city": "0",
+      "address": "אסתר המלכה 19"
+     }
+    ],
+    "stale": "20261225"
+   }
+  },
+  "stores_found": 25,
+  "fallback_any_store": false,
+  "seconds": 81,
+  "all_branches": 93
  },
  "SUPER_YUDA": {
   "name": "סופר יודה",
@@ -833,7 +837,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 64,
+  "seconds": 68,
   "all_branches": 26
  },
  "HAZI_HINAM": {
@@ -868,7 +872,8 @@
       "city": "8300",
       "address": "הכשרת הישוב 3 , ראשון לציון , ישראל"
      }
-    ]
+    ],
+    "stale": "20261225"
    },
    "sharon": {
     "ok": true,
@@ -886,7 +891,7 @@
     },
     "replaced_old_file": "PriceFull7290700100008-000-206-20261224-001804.gz.xml",
     "price_file": "PriceFull7290700100008-000-206-20261225-001907.gz.xml",
-    "promo_file": "PromoFull7290700100008-000-206-20261225-001935.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-206-20261224-001832.gz.xml",
     "extra": [
      {
       "id": 210,
@@ -904,6 +909,13 @@
      "city": "8400",
      "address": "דרך הים 1 , רחובות"
     },
+    "asked": {
+     "20261225": [
+      "PriceFull7290700100008-000-203-20261224-003504.gz.xml",
+      "PriceFull7290700100008-000-203-20261225-000202.gz.xml"
+     ]
+    },
+    "replaced_old_file": "PriceFull7290700100008-000-203-20261224-003504.gz.xml",
     "price_file": "PriceFull7290700100008-000-203-20261225-000202.gz.xml",
     "promo_file": "PromoFull7290700100008-000-203-20261224-003520.gz.xml",
     "extra": []
@@ -923,7 +935,7 @@
   },
   "stores_found": 13,
   "fallback_any_store": false,
-  "seconds": 21,
+  "seconds": 28,
   "all_branches": 13,
   "from": "israel-box"
  }
