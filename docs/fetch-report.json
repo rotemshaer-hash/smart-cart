@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 34,
+  "seconds": 45,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -231,8 +231,8 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 18,
-  "all_branches": 96
+  "seconds": 57,
+  "all_branches": 98
  },
  "YOHANANOF": {
   "name": "יוחננוף",
@@ -401,7 +401,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 149,
+  "seconds": 418,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -441,7 +441,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 16,
+  "seconds": 36,
   "all_branches": 24
  },
  "SUPER_SAPIR": {
@@ -506,7 +506,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 21,
+  "seconds": 26,
   "all_branches": 93
  },
  "BAREKET": {
@@ -595,7 +595,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 33,
+  "seconds": 40,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -756,7 +756,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 65,
+  "seconds": 78,
   "all_branches": 93
  },
  "SUPER_YUDA": {
@@ -837,7 +837,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 54,
+  "seconds": 147,
   "all_branches": 26
  },
  "HAZI_HINAM": {
