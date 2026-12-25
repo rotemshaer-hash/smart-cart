@@ -1048,7 +1048,7 @@ function loadNear(){if(!HOME||!STORES||!CH.length)return Promise.resolve(false);
   if(!best)return;const s=best.s,key=region+'/'+c.k+'/'+s[0];c.br=c.br||[];
   if(brTried.has(key)||c.br.some(b=>String(b.id)===String(s[0])))return;brTried.add(key);
   jobs.push(fetch(`br/${c.k}/${s[0]}.json?v=${encodeURIComponent(DATA.updated||'')}`).then(r=>r.ok?r.json():null).then(d=>{if(!d||d.r!==region||!CH.includes(c)||(d.t&&d.t!==DATA.updated))return false;
-   c.br.push({id:s[0],n:s[1],c:s[2],a:s[3],lat:s[4],lon:s[5],d:d.d,z:d.z});return true}).catch(()=>false))});
+   c.br.push({id:s[0],n:s[1],c:s[2],a:s[3],lat:s[4],lon:s[5],d:d.d,z:d.z,p:d.p});return true}).catch(()=>false))});
  return jobs.length?Promise.all(jobs).then(a=>a.some(Boolean)):Promise.resolve(false)}
 // --- מוצר דומה באמת: אותו סוג, אותן תכונות (קפוא, טחון, ללא גלוטן, אורגני, אחוז שומן...) וגודל קרוב ---
 const TRAITS=[/קפוא|קפו?$/,/טחונ?ה?ן?(\s|$)/,/אורגנ/,/ללא גלוטן|ללג/,/זירו|דיאט|zero|ללא סוכר|לל"ס|ללת"ס/i,/מעושנ?ן?|בעישון/,/מתובל|בטעם|פיקנטי|חריף/,/ממולא|במילוי/,/מלא(ה|ים)?(\s|$)/,/לתינוק|תינוקות|ילדים/,/ללא לקטוז|נטול לקטוז|דל לקטוז/,/פרווה|טבעוני|סויה|שקדים|שיבולת/,/הודו/,/עוף/,/בקר|עגל/,/כבש|טלה/,/מגורד|מגורר/,/פרוס/,/כוסמין/,/נטול קפאין|נטול קופאין/,/לבן(\s|$)|לבנה/,/אדומ?ם?ה?(\s|$)/,/ירוקה?(\s|$)/,/שניצל|נאגטס|המבורגר|קבב|נקניקי/,/כבד|לב(\s|$)|לבבות|עצמות|גרון/,/בצנצנת|בכוס|אבקת|נמס/,/עישון|מלח(\s|$)/,/צמחוני|מהצומח/,/חתוכ|חתוך/,/רחב/,/(^|\s)צר(\s|$)/,/לגבר/,/לאישה|לאשה/,/לכלב|לחתול/];
@@ -1169,7 +1169,7 @@ function showRes(){setTimeout(dayTip,0);loadNear().then(ch=>{if(ch&&!$('v-res').
  const max=Math.max(...rows.map(r=>r.rank));const sv=worst.rank-w.rank,promoSave=w.full-w.tot;
  const splitGain=split?w.tot-split.s:0;
  $('rsub').textContent=`השוואה של ${known.length} מוצרים ב-${rows.length} רשתות · מחירים מ-${DATA.today.split('-').reverse().join('/')}`;
- const priceNote=w.b&&w.near&&w.near.id!==w.b.id?`<div class="lbl">המחירים לפי סניף ${esc(w.b.n)} (${esc(w.b.c)}). ברוב הרשתות המחיר זהה בכל הסניפים.</div>`:'';
+ const priceNote=w.b&&w.near&&w.near.id!==w.b.id?`<div class="lbl">המחירים לפי סניף ${esc(w.b.n)} (${esc(w.b.c)}). ברוב הרשתות המחיר זהה בכל הסניפים.</div>`:HOME&&w.b&&w.b.p?`<div class="lbl">הרשת פרסמה מחירון חלקי לסניף ${esc(w.b.n)}, ולכן חלק מהמחירים הם לפי סניפים אחרים שלה.</div>`:'';
  $('res').innerHTML=`${HOME?'':`<section class="homebox"><b>📍 איפה אתה גר?</b><p>הגדר את העיר שלך, ואראה לך את הסניפים הקרובים אליך, כמה רחוק כל אחד, ואם שווה לנסוע.</p><button class="pbtn" data-home>הגדר בית</button></section>`}
  <section class="win">
  <div class="lbl">${HOME?'הכי משתלם לך':'הסל הכי זול יצא לך ב'}</div><div class="chain">${esc(w.c.n)}</div>

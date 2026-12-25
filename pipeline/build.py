@@ -648,7 +648,8 @@ def build_region(reg, report):
                         z.append(ri)
                     elif abs(bpv - row[4][i]) > 0.001:
                         d[ri] = bpv
-            out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d, "z": bits(z, len(out_p))})
+            d, z, few = partial(sum(1 for row in out_p if row[4][i]), d, z)
+            out_b.append({k: v for k, v in b.items() if k != "_p"} | {"d": d, "z": bits(z, len(out_p))} | few)
         chains[i]["br"] = out_b
         chains[i]["all"] = write_branch_files(rk, i, CFG["chains"][i]["key"], out_p, products)
 
@@ -755,6 +756,15 @@ def bits(rows, n):
     return base64.b64encode(bytes(b)).decode()
 
 
+PART = 1000   # סופר שלם מוכר אלפי מוצרים. פחות מזה: הרשת פרסמה לסניף קובץ חלקי או ריק
+
+
+def partial(rows_n, d, z):
+    """קובץ חלקי של סניף (קרה בסופר ספיר רחובות: מוצר אחד בקובץ): מה שלא כתוב בו לא "חסר בסניף", אלא לא ידוע.
+    משאירים רק את המחירים שכן כתובים, ומסמנים p כדי שהאפליקציה תכתוב שהשאר לפי סניפים אחרים של הרשת."""
+    return (d, [], {"p": 1}) if rows_n - len(z) < PART else (d, z, {})
+
+
 def write_branch_files(rk, i, key, out_p, products):
     """docs/br/KEY/<סניף>.json לכל סניף באזור: {"d": {שורה: מחיר}} רק כשהמחיר שונה מהסניף הראשי (0 = אין בסניף)."""
     folder = os.path.join(ROOT, "dumps", "_br", key)
@@ -796,7 +806,8 @@ def write_branch_files(rk, i, key, out_p, products):
             elif abs(bpv - mp) > 0.001:
                 d[ri] = bpv
         os.makedirs(dst, exist_ok=True)
-        json.dump({"r": rk, "t": STAMP, "d": d, "z": bits(z, len(out_p))}, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), separators=(",", ":"))
+        d, z, few = partial(len(rows), d, z)
+        json.dump({"r": rk, "t": STAMP, "d": d, "z": bits(z, len(out_p)), **few}, open(os.path.join(dst, f"{sid}.json"), "w", encoding="utf-8"), separators=(",", ":"))
         HAS_BR[(key, sid)] = rk
         n += 1
     return n

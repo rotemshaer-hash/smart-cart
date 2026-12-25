@@ -27,6 +27,13 @@ def keeps_old_files(key):
     return issubclass(ScraperFactory.get(key), Cerberus)
 
 
+def lists_by_date(key):
+    """ספיר, נטו וברקת (Bina): בלי תאריך השרת מחזיר גם קבצים מלפני חודשים, וההורדה שלהם נתקעת עד סוף הזמן"""
+    from il_supermarket_scarper.engines.bina import Bina
+    from il_supermarket_scarper.scrappers_factory import ScraperFactory
+    return issubclass(ScraperFactory.get(key), Bina)
+
+
 def full_files(path, ftype):
     word = "pricefull" if ftype == FT.PRICE_FULL_FILE else "promofull"
     return {f for f in (os.listdir(path) if os.path.isdir(path) else []) if word in f.lower() and f.lower().endswith(".xml")}
@@ -232,7 +239,13 @@ def run_one(key):
         if left > 60:
             try:
                 sk = chain.get("scraper", key)
-                asyncio.run(grab(sk, FT.PRICE_FULL_FILE, "_all" if sk == key else f"_all/{key}", limit=None, timeout=left))
+                # התאריך של הקובץ הראשי: אם הרשת כבר פרסמה היום לוקחים את של היום, אחרת את של אתמול
+                day = None
+                if lists_by_date(sk):
+                    ds = [fdate(x.get("price_file") or "") for x in r["regions"].values()]
+                    d = max(max(ds, default=""), (IL_TODAY - datetime.timedelta(days=1)).strftime("%Y%m%d"))
+                    day = datetime.datetime.strptime(d, "%Y%m%d")
+                asyncio.run(grab(sk, FT.PRICE_FULL_FILE, "_all" if sk == key else f"_all/{key}", limit=None, timeout=left, when_date=day))
             except Exception as e:
                 r["all_error"] = f"{type(e).__name__}: {e}"[:200]
             r["all_branches"] = compact_all(key)
