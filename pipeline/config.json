@@ -245,5 +245,5 @@
   }
  ],
  "default_region": "center",
- "avoid_stores": "סיטונ|המפיץ|אונליין|online|משלוח|אקספרס|express|מחסן"
+ "avoid_stores": "סיטונ|המפיץ|אונליין|online|משלוח|אקספרס|express|מחסן|^\\s*BE\\b|מדיקל|וולט|ירקות"
 }
