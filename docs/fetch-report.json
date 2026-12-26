@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 34,
+  "seconds": 33,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -231,7 +231,7 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 15,
+  "seconds": 16,
   "all_branches": 97
  },
  "YOHANANOF": {
@@ -401,7 +401,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 181,
+  "seconds": 175,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -410,8 +410,8 @@
    "center": {
     "ok": true,
     "store": null,
-    "price_file": "PriceFull7290103152017-001-011-20261226-071005.xml",
-    "promo_file": "PromoFull7290103152017-001-011-20261226-071044.xml"
+    "price_file": "PriceFull7290103152017-001-001-20261226-080015.xml",
+    "promo_file": "PromoFull7290103152017-001-001-20261226-080115.xml"
    },
    "sharon": {
     "ok": true,
@@ -441,8 +441,8 @@
   },
   "stores_found": 0,
   "fallback_any_store": true,
-  "seconds": 14,
-  "all_branches": 2
+  "seconds": 12,
+  "all_branches": 24
  },
  "SUPER_SAPIR": {
   "name": "סופר ספיר",
@@ -595,7 +595,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 32,
+  "seconds": 33,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -742,7 +742,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 65,
+  "seconds": 67,
   "all_branches": 93
  },
  "SUPER_YUDA": {
@@ -823,7 +823,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 69,
+  "seconds": 52,
   "all_branches": 25
  },
  "HAZI_HINAM": {
@@ -837,6 +837,13 @@
      "city": "6600",
      "address": "כישור 22, חולון, ישראל"
     },
+    "asked": {
+     "20261226": [
+      "PriceFull7290700100008-000-202-20261225-000108.gz.xml",
+      "PriceFull7290700100008-000-202-20261226-001107.gz.xml"
+     ]
+    },
+    "replaced_old_file": "PriceFull7290700100008-000-202-20261225-000108.gz.xml",
     "price_file": "PriceFull7290700100008-000-202-20261226-001107.gz.xml",
     "promo_file": "PromoFull7290700100008-000-202-20261226-001113.gz.xml",
     "extra": [
@@ -868,15 +875,8 @@
      "city": "9700",
      "address": "הרקון 2 הוד השרון"
     },
-    "asked": {
-     "20261226": [
-      "PriceFull7290700100008-000-206-20261225-001907.gz.xml",
-      "PriceFull7290700100008-000-206-20261226-001007.gz.xml"
-     ]
-    },
-    "replaced_old_file": "PriceFull7290700100008-000-206-20261225-001907.gz.xml",
     "price_file": "PriceFull7290700100008-000-206-20261226-001007.gz.xml",
-    "promo_file": "PromoFull7290700100008-000-206-20261225-001935.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-206-20261226-001037.gz.xml",
     "extra": []
    },
    "shfela": {
@@ -906,7 +906,7 @@
   },
   "stores_found": 13,
   "fallback_any_store": false,
-  "seconds": 23,
+  "seconds": 20,
   "all_branches": 13,
   "from": "israel-box"
  }
