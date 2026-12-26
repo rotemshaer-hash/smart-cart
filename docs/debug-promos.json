@@ -1,11 +1,11 @@
 {
  "שופרסל": {
-  "total": 2822,
+  "total": 2585,
   "expired": 0,
   "future": 0,
-  "code_missing": 294,
-  "no_unit": 6724,
-  "used": 3759,
+  "code_missing": 232,
+  "no_unit": 6001,
+  "used": 3724,
   "sample": [
    {
     "codes": [
@@ -187,12 +187,12 @@
   ]
  },
  "רמי לוי": {
-  "total": 1284,
+  "total": 1287,
   "expired": 0,
   "future": 0,
-  "code_missing": 1769,
+  "code_missing": 1771,
   "no_unit": 4116,
-  "used": 3406,
+  "used": 3407,
   "sample": [
    {
     "codes": [
@@ -333,29 +333,13 @@
   ]
  },
  "יוחננוף": {
-  "total": 2954,
+  "total": 1479,
   "expired": 0,
   "future": 0,
-  "code_missing": 64,
-  "no_unit": 242,
-  "used": 8358,
+  "code_missing": 32,
+  "no_unit": 120,
+  "used": 4170,
   "sample": [
-   {
-    "codes": [
-     "400433"
-    ],
-    "minqty": 2,
-    "price": 61.75,
-    "per": 0.0,
-    "rate": 19.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2018-12-12",
-    "end": "2027-01-30",
-    "desc": "שישליק הודו 2קג ב65- רשתי"
-   },
    {
     "codes": [
      "400433"
@@ -387,6 +371,22 @@
     "start": "2021-07-01",
     "end": "2027-01-30",
     "desc": "צוואר כבש מעובד מופשר 59.90 רשתי"
+   },
+   {
+    "codes": [
+     "7290011644000"
+    ],
+    "minqty": 3,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 18.0,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2022-01-02",
+    "end": "2026-12-31",
+    "desc": "מקלות תירס"
    }
   ],
   "rejected_sample": [
@@ -427,34 +427,6 @@
     "dtype": "0",
     "club": false,
     "cond": true,
-    "start": "2024-07-08",
-    "end": "2029-04-30",
-    "desc": "קופון מתנה דלי יוגורט חלב הארץ 750 גרם",
-    "reg": 18.9
-   },
-   {
-    "minqty": 1,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "start": "2024-07-08",
-    "end": "2029-04-30",
-    "desc": "קופון מתנה דלי יוגורט חלב הארץ 750 גרם",
-    "reg": 19.9
-   },
-   {
-    "minqty": 1,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
     "start": "2024-11-14",
     "end": "2029-04-30",
     "desc": "קופון מתנה יוגורט חלב הארץ מתנה",
@@ -473,66 +445,93 @@
     "end": "2029-04-30",
     "desc": "קופון מתנה יוגורט חלב הארץ מתנה",
     "reg": 5.9
+   },
+   {
+    "minqty": 1,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2025-06-09",
+    "end": "2029-04-30",
+    "desc": "קופון מתנה יוגורט חלב הארץ 1 ליטר",
+    "reg": 23.5
+   },
+   {
+    "minqty": 2,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 1,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2026-01-11",
+    "end": "2026-12-30",
+    "desc": "קופון קבנוס",
+    "reg": 11.9
    }
   ]
  },
  "אושר עד": {
-  "total": 690,
+  "total": 728,
   "expired": 0,
   "future": 0,
-  "code_missing": 784,
-  "no_unit": 12,
-  "used": 1884,
+  "code_missing": 857,
+  "no_unit": 23,
+  "used": 1974,
   "sample": [
    {
     "codes": [
-     "7290012724817",
-     "7290012724824",
-     "7290012724831"
+     "7290019693710"
+    ],
+    "minqty": 2,
+    "price": 30.0,
+    "per": 0.0,
+    "rate": 11.24,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-08-09",
+    "end": "2026-12-31",
+    "desc": "מארז סברס א אדמה 2 ב 30-"
+   },
+   {
+    "codes": [
+     "7290005973024",
+     "835811008347"
     ],
     "minqty": 3,
     "price": 10.0,
     "per": 0.0,
-    "rate": 14.53,
+    "rate": 31.97,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2021-07-01",
+    "start": "2024-03-06",
     "end": "2026-12-31",
-    "desc": "מגוון ירק מרינה 3 ב 10-"
+    "desc": "גפרורים ארוכים 3 ב 10-"
    },
    {
     "codes": [
-     "7290017918730"
+     "7290000536743"
     ],
     "minqty": 2,
-    "price": 18.0,
+    "price": 28.0,
     "per": 0.0,
-    "rate": 9.09,
+    "rate": 21.79,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2023-07-09",
-    "end": "2026-12-31",
-    "desc": "סלק וואקום 2 ב 18-"
-   },
-   {
-    "codes": [
-     "7290011725051"
-    ],
-    "minqty": 3,
-    "price": 14.0,
-    "per": 0.0,
-    "rate": 32.37,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2023-08-30",
-    "end": "2026-12-31",
-    "desc": "חסה ב. דוד 3 ב 14-"
+    "start": "2026-11-02",
+    "end": "2027-01-02",
+    "desc": "קריספי סטיקס זוגלובק 2 ב 28"
    }
   ],
   "rejected_sample": [
@@ -551,84 +550,84 @@
     "reg": 0.6
    },
    {
-    "minqty": 1,
-    "price": 9.9,
+    "minqty": 2,
+    "price": 70.0,
     "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-10",
-    "end": "2027-01-09",
-    "desc": "מלפפון 9.9 מוגבל ל 3",
-    "reg": 9.9
-   },
-   {
-    "minqty": 5,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 77.53,
+    "rate": 4.63,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-12-07",
+    "end": "2027-01-02",
+    "desc": "שישיית בירה קורונה 2 ב 70",
+    "reg": 34.9
    },
    {
-    "minqty": 5,
-    "price": 10.0,
+    "minqty": 2,
+    "price": 200.0,
     "per": 0.0,
-    "rate": 77.53,
+    "rate": 0.2,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-10-07",
+    "end": "2027-01-02",
+    "desc": "מגוון יינות פרימיום 2 ב 200-",
+    "reg": 99.9
    },
    {
-    "minqty": 5,
-    "price": 10.0,
+    "minqty": 2,
+    "price": 200.0,
     "per": 0.0,
-    "rate": 77.53,
+    "rate": 0.2,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-10-07",
+    "end": "2027-01-02",
+    "desc": "מגוון יינות פרימיום 2 ב 200-",
+    "reg": 99.9
    },
    {
     "minqty": 1,
-    "price": 23.13,
+    "price": 14.9,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 0,
+    "redeem": 40,
     "dtype": "",
     "club": false,
     "cond": false,
     "start": "2026-12-22",
-    "end": "2026-12-28",
-    "desc": "כבד עוף טרי עוף הכפר 2 ב 25",
-    "reg": 12.5
+    "end": "2027-01-02",
+    "desc": "פילה אמנון עם עור קפוא 14.9 מוג 4",
+    "reg": 14.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
    }
   ]
  },
  "חצי חינם": {
-  "total": 1186,
+  "total": 1158,
   "expired": 0,
   "future": 0,
-  "code_missing": 2517,
-  "no_unit": 55,
-  "used": 6181,
+  "code_missing": 2510,
+  "no_unit": 52,
+  "used": 6163,
   "sample": [
    {
     "codes": [
@@ -786,12 +785,12 @@
   ]
  },
  "סופר ספיר": {
-  "total": 620,
+  "total": 621,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
   "no_unit": 59,
-  "used": 1801,
+  "used": 1823,
   "sample": [
    {
     "codes": [
@@ -931,12 +930,12 @@
   ]
  },
  "סופר ברקת": {
-  "total": 761,
+  "total": 757,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
-  "no_unit": 9,
-  "used": 1893,
+  "no_unit": 8,
+  "used": 1908,
   "sample": [
    {
     "codes": [
@@ -1048,17 +1047,17 @@
    },
    {
     "minqty": 1,
-    "price": 24.9,
+    "price": 11.9,
     "per": 0.0,
     "rate": 0.0,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-25",
-    "end": "2026-12-25",
-    "desc": "ענב שחור-ב24.90 לק\"ג",
-    "reg": 24.9
+    "start": "2026-12-01",
+    "end": "2027-01-01",
+    "desc": "משחת שיניים לילדים ברבי-ב11.90",
+    "reg": 11.9
    },
    {
     "minqty": 1,
@@ -1077,12 +1076,12 @@
   ]
  },
  "נטו חיסכון": {
-  "total": 1167,
+  "total": 1171,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
   "no_unit": 34,
-  "used": 3169,
+  "used": 3183,
   "sample": [
    {
     "codes": [
@@ -1226,9 +1225,9 @@
   "total": 245,
   "expired": 0,
   "future": 0,
-  "code_missing": 908,
-  "no_unit": 225,
-  "used": 1232,
+  "code_missing": 917,
+  "no_unit": 224,
+  "used": 1224,
   "sample": [
    {
     "codes": [

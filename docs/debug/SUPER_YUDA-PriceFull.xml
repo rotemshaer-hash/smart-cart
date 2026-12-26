@@ -5,109 +5,14 @@
   <BikoretNo>8</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2024-12-24T08:09:25.000</PriceUpdateTime>
-      <ItemCode>8711000488218</ItemCode>
-      <LastSaleDateTime>2026-12-08T09:49:39.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-16T08:39:35.000</PriceUpdateTime>
+      <ItemCode>4000576481889</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:39:39.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>לור קפסולות אספרסו ב</ItemName>
+      <ItemName>צמרוני אוזניים לתינו</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>לור קפסולות אספרסו ב</ManufactureItemDescription>
-      <UnitQty>100 יחידה</UnitQty>
-      <Quantity>10.00</Quantity>
-      <UnitOfMeasure>100 יחידה</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>23.90</ItemPrice>
-      <UnitOfMeasurePrice>2.39</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-02-17T13:17:03.000</PriceUpdateTime>
-      <ItemCode>8004030271425</ItemCode>
-      <LastSaleDateTime>2026-10-26T12:04:46.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>טונה ריו מרה שמן זית</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>טונה ריו מרה שמן זית</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>195.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>32.90</ItemPrice>
-      <UnitOfMeasurePrice>16.87</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-03-05T07:16:49.000</PriceUpdateTime>
-      <ItemCode>8004030271432</ItemCode>
-      <LastSaleDateTime>2026-12-22T21:49:18.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>טונה ריו מרה שמן זית</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>טונה ריו מרה שמן זית</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>195.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>31.90</ItemPrice>
-      <UnitOfMeasurePrice>16.36</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-07-08T13:20:13.000</PriceUpdateTime>
-      <ItemCode>8700216237017</ItemCode>
-      <LastSaleDateTime>2026-12-04T14:20:07.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פיירי טבליות למדיח פ</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>פיירי טבליות למדיח פ</ManufactureItemDescription>
-      <UnitQty>100 יחידה</UnitQty>
-      <Quantity>39.00</Quantity>
-      <UnitOfMeasure>100 יחידה</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>49.90</ItemPrice>
-      <UnitOfMeasurePrice>1.28</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-11-24T06:35:58.000</PriceUpdateTime>
-      <ItemCode>7290112006028</ItemCode>
-      <LastSaleDateTime>2026-11-14T19:09:26.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פיניש קפסולות אולטימ</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>פיניש קפסולות אולטימ</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>0.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>69.90</ItemPrice>
-      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-12-30T09:25:49.000</PriceUpdateTime>
-      <ItemCode>7290108500707</ItemCode>
-      <LastSaleDateTime>2026-11-19T18:20:34.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>תירס מתוק תפארת 320ג</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>תירס מתוק תפארת 320ג</ManufactureItemDescription>
+      <ManufactureItemDescription>צמרוני אוזניים לתינו</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
@@ -119,215 +24,309 @@
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-06-26T08:25:12.000</PriceUpdateTime>
-      <ItemCode>7290116536002</ItemCode>
-      <LastSaleDateTime>2026-12-11T13:42:50.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-30T17:49:41.000</PriceUpdateTime>
+      <ItemCode>4001499112942</ItemCode>
+      <LastSaleDateTime>2026-10-30T17:28:14.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>קנור רוטב שום ודבש 3</ItemName>
+      <ItemName>פרוש נוזל לניקוי כלל</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>קנור רוטב שום ודבש 3</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>340.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <ManufactureItemDescription>פרוש נוזל לניקוי כלל</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>500.00</Quantity>
+      <UnitOfMeasure>100 מ"ל</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>18.90</ItemPrice>
-      <UnitOfMeasurePrice>5.56</UnitOfMeasurePrice>
+      <ItemPrice>24.90</ItemPrice>
+      <UnitOfMeasurePrice>0.05</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290036</ItemCode>
-      <LastSaleDateTime>2026-12-24T21:24:01.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>4007519050713</ItemCode>
+      <LastSaleDateTime>2026-12-18T16:27:44.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון כחול בוקס</ItemName>
+      <ItemName>שקיות פח אשפה</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון כחול בוקס</ManufactureItemDescription>
+      <ManufactureItemDescription>שקיות פח אשפה</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>45.00</ItemPrice>
+      <ItemPrice>14.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290005</ItemCode>
-      <LastSaleDateTime>2026-12-13T11:04:37.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>4007519050720</ItemCode>
+      <LastSaleDateTime>2026-12-08T08:58:23.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון אדום</ItemName>
+      <ItemName>פלי 20 שקיות אשפה עם</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון אדום</ManufactureItemDescription>
+      <ManufactureItemDescription>פלי 20 שקיות אשפה עם</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>45.00</ItemPrice>
+      <ItemPrice>14.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290067</ItemCode>
-      <LastSaleDateTime>2026-12-23T15:17:53.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>4007519050744</ItemCode>
+      <LastSaleDateTime>2026-12-11T13:34:32.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון כחול ארוך</ItemName>
+      <ItemName>מארז שקיות אשפה</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון כחול ארוך</ManufactureItemDescription>
+      <ManufactureItemDescription>מארז שקיות אשפה</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>45.00</ItemPrice>
+      <ItemPrice>14.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290098</ItemCode>
-      <LastSaleDateTime>2026-12-14T20:05:45.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-30T17:49:41.000</PriceUpdateTime>
+      <ItemCode>7290012046193</ItemCode>
+      <LastSaleDateTime>2026-10-25T18:35:20.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון אקווה ארוך</ItemName>
+      <ItemName>תשיעיית סקוטש ברייט</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון אקווה ארוך</ManufactureItemDescription>
+      <ManufactureItemDescription>תשיעיית סקוטש ברייט</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>43.00</ItemPrice>
+      <ItemPrice>17.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290364</ItemCode>
-      <LastSaleDateTime>2026-12-24T22:16:51.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-30T17:49:41.000</PriceUpdateTime>
+      <ItemCode>7321011040308</ItemCode>
+      <LastSaleDateTime>2026-11-06T13:59:43.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון קוד</ItemName>
+      <ItemName>מפיות ניירתלת שכבתי</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון קוד</ManufactureItemDescription>
+      <ManufactureItemDescription>מפיות ניירתלת שכבתי</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>43.00</ItemPrice>
+      <ItemPrice>9.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290395</ItemCode>
-      <LastSaleDateTime>2026-12-24T21:08:48.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-16T08:39:42.000</PriceUpdateTime>
+      <ItemCode>7321011040629</ItemCode>
+      <LastSaleDateTime>2026-11-06T13:59:43.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון אקווה</ItemName>
+      <ItemName>מפיות נייר תלת שכבתי</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון אקווה</ManufactureItemDescription>
+      <ManufactureItemDescription>מפיות נייר תלת שכבתי</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>43.00</ItemPrice>
+      <ItemPrice>9.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-09-01T11:00:45.000</PriceUpdateTime>
-      <ItemCode>7290121290487</ItemCode>
-      <LastSaleDateTime>2026-11-22T09:37:37.000</LastSaleDateTime>
+      <PriceUpdateTime>2026-11-13T09:10:08.000</PriceUpdateTime>
+      <ItemCode>8000392006163</ItemCode>
+      <LastSaleDateTime>2026-10-23T16:36:27.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון קומפקט כחול</ItemName>
+      <ItemName>מגב סיליקון מיוחד 45</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון קומפקט כחול</ManufactureItemDescription>
+      <ManufactureItemDescription>מגב סיליקון מיוחד 45</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>35.00</ItemPrice>
+      <ItemPrice>44.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-14T14:16:57.000</PriceUpdateTime>
-      <ItemCode>7290121290517</ItemCode>
-      <LastSaleDateTime>2026-12-08T18:31:32.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-30T17:49:41.000</PriceUpdateTime>
+      <ItemCode>8003653000061</ItemCode>
+      <LastSaleDateTime>2026-12-18T16:26:01.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון קומפקט סילבר</ItemName>
+      <ItemName>מקל למטאטא/מגב</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון קומפקט סילבר</ManufactureItemDescription>
+      <ManufactureItemDescription>מקל למטאטא/מגב</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>38.00</ItemPrice>
+      <ItemPrice>9.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-06T08:49:03.000</PriceUpdateTime>
-      <ItemCode>7290121290548</ItemCode>
-      <LastSaleDateTime>2026-12-24T16:56:05.000</LastSaleDateTime>
+      <PriceUpdateTime>2024-12-16T08:39:44.000</PriceUpdateTime>
+      <ItemCode>8003653002409</ItemCode>
+      <LastSaleDateTime>2026-11-25T22:42:24.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>וינסטון קומפקט ברי</ItemName>
+      <ItemName>סט לניקוי אסלות מעוצ</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>וינסטון קומפקט ברי</ManufactureItemDescription>
+      <ManufactureItemDescription>סט לניקוי אסלות מעוצ</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>40.00</ItemPrice>
+      <ItemPrice>22.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-06T08:49:04.000</PriceUpdateTime>
-      <ItemCode>5208049015251</ItemCode>
-      <LastSaleDateTime>2026-12-23T19:54:31.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>8003653008258</ItemCode>
+      <LastSaleDateTime>2026-10-10T13:17:51.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>קנט ארוך</ItemName>
+      <ItemName>מגב לריצפה עם מקל (</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>קנט ארוך</ManufactureItemDescription>
+      <ManufactureItemDescription>מגב לריצפה עם מקל (</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>49.00</ItemPrice>
+      <ItemPrice>26.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
-      <AllowDiscount>0</AllowDiscount>
+      <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-01-06T08:49:04.000</PriceUpdateTime>
-      <ItemCode>5208049015312</ItemCode>
-      <Last
+      <PriceUpdateTime>2024-12-15T10:35:14.000</PriceUpdateTime>
+      <ItemCode>7290005095801</ItemCode>
+      <LastSaleDateTime>2026-11-01T12:08:31.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>עמבה "תמר" 500 גרם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>עמבה "תמר" 500 גרם</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>17.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-01-06T17:14:45.000</PriceUpdateTime>
+      <ItemCode>7290118425526</ItemCode>
+      <LastSaleDateTime>2026-12-07T17:48:11.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>רוטב סויה קלאסי אסם</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>רוטב סויה קלאסי אסם</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>22.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>8008990002167</ItemCode>
+      <LastSaleDateTime>2026-12-20T17:56:38.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>יעה עם מקל מתכת ארוך</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>יעה עם מקל מתכת ארוך</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>22.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-12-30T17:49:41.000</PriceUpdateTime>
+      <ItemCode>8008990005519</ItemCode>
+      <LastSaleDateTime>2026-11-29T16:18:27.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>זוג ברזליות לניקוי ס</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>זוג ברזליות לניקוי ס</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-02-17T13:17:24.000</PriceUpdateTime>
+      <ItemCode>7290000267043</ItemCode>
+      <LastSaleDateTime>2026-12-18T14:50:39.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שקד פרוס השף 100גר</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>שקד פרוס השף 100גר</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>100.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>15.90</ItemPrice>
+      <UnitOfMeasurePrice>15.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2024-09-27T07:35:31.000</PriceUpdateTime>
+     
