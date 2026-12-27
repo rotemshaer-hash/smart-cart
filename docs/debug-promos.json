@@ -1,11 +1,11 @@
 {
  "שופרסל": {
-  "total": 2585,
+  "total": 2583,
   "expired": 0,
   "future": 0,
   "code_missing": 232,
-  "no_unit": 6001,
-  "used": 3724,
+  "no_unit": 6004,
+  "used": 3705,
   "sample": [
    {
     "codes": [
@@ -187,45 +187,13 @@
   ]
  },
  "רמי לוי": {
-  "total": 1287,
+  "total": 1263,
   "expired": 0,
   "future": 0,
-  "code_missing": 1771,
-  "no_unit": 4116,
-  "used": 3407,
+  "code_missing": 1783,
+  "no_unit": 4108,
+  "used": 3379,
   "sample": [
-   {
-    "codes": [
-     "7290000000300"
-    ],
-    "minqty": 1,
-    "price": 3.9,
-    "per": 0.0,
-    "rate": 20.41,
-    "redeem": 5,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-24",
-    "end": "2026-12-26",
-    "desc": "תפוח אדמה אדום ארוז ב3.9 מוגבל ל5"
-   },
-   {
-    "codes": [
-     "7290000000455"
-    ],
-    "minqty": 1,
-    "price": 4.9,
-    "per": 0.0,
-    "rate": 16.95,
-    "redeem": 3,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-24",
-    "end": "2026-12-26",
-    "desc": "אשכולית ברשת ב4.9 מוגבל ל3"
-   },
    {
     "codes": [
      "7290106521650",
@@ -243,6 +211,41 @@
     "start": "2026-07-05",
     "end": "2027-01-02",
     "desc": "פסק זמן/טעמי מארז עלית 2ב32"
+   },
+   {
+    "codes": [
+     "7290017928081",
+     "7290017928289",
+     "7290017928487"
+    ],
+    "minqty": 4,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 54.55,
+    "redeem": 2,
+    "dtype": "",
+    "club": false,
+    "cond": true,
+    "start": "2026-08-03",
+    "end": "2027-01-02",
+    "desc": "בייגלה 200 גרם רמי לוי 4ב10 מעל 75 מו8"
+   },
+   {
+    "codes": [
+     "8904498502492",
+     "8906076271530"
+    ],
+    "minqty": 2,
+    "price": 22.9,
+    "per": 0.0,
+    "rate": 17.63,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-10-04",
+    "end": "2027-03-31",
+    "desc": "אורז בסמטי 1קג 2ב22.90"
    }
   ],
   "rejected_sample": [
@@ -333,12 +336,12 @@
   ]
  },
  "יוחננוף": {
-  "total": 1479,
+  "total": 1473,
   "expired": 0,
   "future": 0,
   "code_missing": 32,
   "no_unit": 120,
-  "used": 4170,
+  "used": 4164,
   "sample": [
    {
     "codes": [
@@ -477,62 +480,61 @@
   ]
  },
  "אושר עד": {
-  "total": 690,
+  "total": 727,
   "expired": 0,
   "future": 0,
-  "code_missing": 784,
-  "no_unit": 12,
-  "used": 1884,
+  "code_missing": 857,
+  "no_unit": 23,
+  "used": 1973,
   "sample": [
    {
     "codes": [
-     "7290012724817",
-     "7290012724824",
-     "7290012724831"
+     "7290019693710"
+    ],
+    "minqty": 2,
+    "price": 30.0,
+    "per": 0.0,
+    "rate": 11.24,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-08-09",
+    "end": "2026-12-31",
+    "desc": "מארז סברס א אדמה 2 ב 30-"
+   },
+   {
+    "codes": [
+     "7290005973024",
+     "835811008347"
     ],
     "minqty": 3,
     "price": 10.0,
     "per": 0.0,
-    "rate": 14.53,
+    "rate": 31.97,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2021-07-01",
+    "start": "2024-03-06",
     "end": "2026-12-31",
-    "desc": "מגוון ירק מרינה 3 ב 10-"
+    "desc": "גפרורים ארוכים 3 ב 10-"
    },
    {
     "codes": [
-     "7290017918730"
+     "7290000536743"
     ],
     "minqty": 2,
-    "price": 18.0,
+    "price": 28.0,
     "per": 0.0,
-    "rate": 9.09,
+    "rate": 21.79,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2023-07-09",
-    "end": "2026-12-31",
-    "desc": "סלק וואקום 2 ב 18-"
-   },
-   {
-    "codes": [
-     "7290011725051"
-    ],
-    "minqty": 3,
-    "price": 14.0,
-    "per": 0.0,
-    "rate": 32.37,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2023-08-30",
-    "end": "2026-12-31",
-    "desc": "חסה ב. דוד 3 ב 14-"
+    "start": "2026-11-02",
+    "end": "2027-01-02",
+    "desc": "קריספי סטיקס זוגלובק 2 ב 28"
    }
   ],
   "rejected_sample": [
@@ -551,74 +553,74 @@
     "reg": 0.6
    },
    {
-    "minqty": 1,
-    "price": 9.9,
+    "minqty": 2,
+    "price": 70.0,
     "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-10",
-    "end": "2027-01-09",
-    "desc": "מלפפון 9.9 מוגבל ל 3",
-    "reg": 9.9
-   },
-   {
-    "minqty": 5,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 77.53,
+    "rate": 4.63,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-12-07",
+    "end": "2027-01-02",
+    "desc": "שישיית בירה קורונה 2 ב 70",
+    "reg": 34.9
    },
    {
-    "minqty": 5,
-    "price": 10.0,
+    "minqty": 2,
+    "price": 200.0,
     "per": 0.0,
-    "rate": 77.53,
+    "rate": 0.2,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-10-07",
+    "end": "2027-01-02",
+    "desc": "מגוון יינות פרימיום 2 ב 200-",
+    "reg": 99.9
    },
    {
-    "minqty": 5,
-    "price": 10.0,
+    "minqty": 2,
+    "price": 200.0,
     "per": 0.0,
-    "rate": 77.53,
+    "rate": 0.2,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
+    "start": "2026-10-07",
+    "end": "2027-01-02",
+    "desc": "מגוון יינות פרימיום 2 ב 200-",
+    "reg": 99.9
    },
    {
     "minqty": 1,
-    "price": 23.13,
+    "price": 14.9,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 0,
+    "redeem": 40,
     "dtype": "",
     "club": false,
     "cond": false,
     "start": "2026-12-22",
-    "end": "2026-12-28",
-    "desc": "כבד עוף טרי עוף הכפר 2 ב 25",
-    "reg": 12.5
+    "end": "2027-01-02",
+    "desc": "פילה אמנון עם עור קפוא 14.9 מוג 4",
+    "reg": 14.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
    }
   ]
  },
@@ -786,12 +788,12 @@
   ]
  },
  "סופר ספיר": {
-  "total": 621,
+  "total": 628,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
   "no_unit": 59,
-  "used": 1823,
+  "used": 1812,
   "sample": [
    {
     "codes": [
@@ -931,12 +933,12 @@
   ]
  },
  "סופר ברקת": {
-  "total": 757,
+  "total": 752,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
   "no_unit": 8,
-  "used": 1908,
+  "used": 1892,
   "sample": [
    {
     "codes": [
@@ -1077,12 +1079,12 @@
   ]
  },
  "נטו חיסכון": {
-  "total": 1171,
+  "total": 1143,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
   "no_unit": 34,
-  "used": 3183,
+  "used": 3150,
   "sample": [
    {
     "codes": [
@@ -1226,9 +1228,9 @@
   "total": 245,
   "expired": 0,
   "future": 0,
-  "code_missing": 917,
-  "no_unit": 224,
-  "used": 1224,
+  "code_missing": 911,
+  "no_unit": 222,
+  "used": 1232,
   "sample": [
    {
     "codes": [

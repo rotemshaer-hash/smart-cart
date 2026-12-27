@@ -310,25 +310,6 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-25T12:47:00.000</PriceUpdateTime>
-      <ItemCode>999</ItemCode>
-      <LastSaleDateTime>2026-12-06T15:08:00.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>משלוח</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>unknown</ManufactureCountry>
-      <ManufactureItemDescription>משלוח</ManufactureItemDescription>
-      <UnitQty>לא נד</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure />
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage />
-      <ItemPrice>28.00</ItemPrice>
-      <UnitOfMeasurePrice>28</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus>0</ItemStatus>
-    </Item>
-    <Item>
       <PriceUpdateTime>2026-12-26T00:10:00.000</PriceUpdateTime>
       <ItemCode>1014</ItemCode>
       <LastSaleDateTime>2026-12-25T10:46:00.000</LastSaleDateTime>
@@ -354,4 +335,22 @@
       <ItemType>1</ItemType>
       <ItemName>אבוקדו ברשת</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>IL</Manufact
+      <ManufactureCountry>IL</ManufactureCountry>
+      <ManufactureItemDescription>אבוקדו ברשת</ManufactureItemDescription>
+      <UnitQty>קילוגרם</UnitQty>
+      <Quantity>1</Quantity>
+      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.90</ItemPrice>
+      <UnitOfMeasurePrice>5.9</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-12-25T22:13:00.000</PriceUpdateTime>
+      <ItemCode>1017</ItemCode>
+      <LastSaleDateTime>2026-12-25T08:09:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>אבוקדו אס</ItemName>
+      <ManufactureName>לא ידוע</Manufac
