@@ -1,5 +1,5 @@
-Mon Dec 28 05:48:30 UTC 2026
-חבילה: 2026-12-28T03:01:43Z נענה: 1
+Mon Dec 28 09:48:58 UTC 2026
+חבילה: 2026-12-28T07:32:51Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
 <head>
@@ -20,11 +20,11 @@ Mon Dec 28 05:48:30 UTC 2026
 <hr>
 </body>
 </html>
-Mon Dec 28 05:40:01 AM UTC 2026
- 05:40:01 up 11 days, 23:27,  0 users,  load average: 0.00, 0.02, 0.85
+Mon Dec 28 09:40:01 AM UTC 2026
+ 09:40:01 up 12 days,  3:27,  0 users,  load average: 0.00, 0.10, 2.09
                total        used        free      shared  buff/cache   available
-Mem:             498         192          38           0         287         305
-Swap:           2545         333        2212
+Mem:             498         195          63           0         263         303
+Swap:           2545         337        2208
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
@@ -36,28 +36,28 @@ remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 
-Logger       2026-12-28 05:20:08,302 DEBUG    [MainThread] logger.py:debug Processing https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-044414.gz (in-memory)
-Logger       2026-12-28 05:20:08,304 DEBUG    [MainThread] logger.py:debug Processing https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-014411.gz (in-memory)
-Logger       2026-12-28 05:20:08,569 DEBUG    [MainThread] logger.py:debug File size is 546 bytes.
-Logger       2026-12-28 05:20:08,569 DEBUG    [MainThread] logger.py:debug File size is 561 bytes.
-Logger       2026-12-28 05:20:08,571 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-044414.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-044414.gz.xml sha256=976a6c9bf622c638809b8ac00cb999ac02bce42b72d1450e9a1b602bf20d8a11
-Logger       2026-12-28 05:20:08,571 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-014411.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-014411.gz.xml sha256=08e5d14e30e35bebc73c1688910a06d2a58229957f6eaf1e1899dcdded5c828b
-Logger       2026-12-28 05:20:08,571 INFO     [MainThread] logger.py:info Found the following files in /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam
-Logger       2026-12-28 05:20:08,571 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-044414.gz.xml: size 1222
-Logger       2026-12-28 05:20:08,571 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-014411.gz.xml: size 2468
-Logger       2026-12-28 05:20:08,571 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 2,Size= 2468 MB
-Logger       2026-12-28 05:20:08,572 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 2, Counted toward limit: 2
-Logger       2026-12-28 05:20:08,572 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
-Logger       2026-12-28 05:20:08,572 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
+Logger       2026-12-28 09:20:08,831 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-081818.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-081818.gz.xml sha256=c29fa2aac63c1db2031780072011fb3c53d4379ca9fb06d7c586e790c5ef72a7
+Logger       2026-12-28 09:20:08,874 DEBUG    [MainThread] logger.py:debug File size is 561 bytes.
+Logger       2026-12-28 09:20:08,875 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261228-014411.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-014411.gz.xml sha256=08e5d14e30e35bebc73c1688910a06d2a58229957f6eaf1e1899dcdded5c828b
+Logger       2026-12-28 09:20:08,875 INFO     [MainThread] logger.py:info Found the following files in /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam
+Logger       2026-12-28 09:20:08,875 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-091920.gz.xml: size 11744
+Logger       2026-12-28 09:20:08,875 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-044414.gz.xml: size 12966
+Logger       2026-12-28 09:20:08,875 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-101921.gz.xml: size 80486
+Logger       2026-12-28 09:20:08,875 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-081818.gz.xml: size 130071
+Logger       2026-12-28 09:20:08,876 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261228-014411.gz.xml: size 131317
+Logger       2026-12-28 09:20:08,876 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 5,Size= 131317 MB
+Logger       2026-12-28 09:20:08,876 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 5, Counted toward limit: 5
+Logger       2026-12-28 09:20:08,876 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
+Logger       2026-12-28 09:20:08,876 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
 HAZI_HINAM 206 ok
 box: published upd.tgz {'HAZI_HINAM': [202, 203, 206]}
 
-total 6384
-drwxr-xr-x. 2 root root     117 Dec 28 05:20 .
+total 6400
+drwxr-xr-x. 2 root root     117 Dec 28 09:20 .
 drwxr-xr-x. 5 root root      56 Dec 18 00:27 ..
--rw-r--r--. 1 root root 6513251 Dec 28 03:01 il.tgz
--rw-r--r--. 1 root root    2567 Dec 28 03:01 israel-report.json
--rw-r--r--. 1 root root      21 Dec 28 03:01 stamp.txt
--rw-r--r--. 1 root root    3491 Dec 28 05:40 status.txt
--rw-r--r--. 1 root root      21 Dec 28 05:20 upd-stamp.txt
--rw-r--r--. 1 root root    1641 Dec 28 05:20 upd.tgz
+-rw-r--r--. 1 root root 6514763 Dec 28 07:32 il.tgz
+-rw-r--r--. 1 root root    2312 Dec 28 07:32 israel-report.json
+-rw-r--r--. 1 root root      21 Dec 28 07:32 stamp.txt
+-rw-r--r--. 1 root root    3574 Dec 28 09:40 status.txt
+-rw-r--r--. 1 root root      21 Dec 28 09:20 upd-stamp.txt
+-rw-r--r--. 1 root root   18702 Dec 28 09:20 upd.tgz
