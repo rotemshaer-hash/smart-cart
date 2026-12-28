@@ -1,333 +1,335 @@
 ﻿<Root>
   <ChainID>7290103152017</ChainID>
   <SubChainID>001</SubChainID>
-  <StoreID>001</StoreID>
-  <BikoretNo>4</BikoretNo>
+  <StoreID>011</StoreID>
+  <BikoretNo>3</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2020-07-06T16:28:32.000</PriceUpdateTime>
-      <ItemCode>7290001041291</ItemCode>
-      <LastSaleDateTime>2026-12-25T11:14:25.000</LastSaleDateTime>
+      <PriceUpdateTime>2018-10-07T09:09:35.000</PriceUpdateTime>
+      <ItemCode>7290006983794</ItemCode>
+      <LastSaleDateTime>2026-12-27T21:52:27.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>לקקנים בטעם פירות מי</ItemName>
-      <ManufactureName>מיה תעשיות מזון בעמ</ManufactureName>
+      <ItemName>עוגת תפוז אסם 380 גר</ItemName>
+      <ManufactureName>אסם</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>לקקנים בטעם פירות מי</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>600.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>16.90</ItemPrice>
-      <UnitOfMeasurePrice>2.82</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2017-08-30T14:13:15.000</PriceUpdateTime>
-      <ItemCode>7290001041888</ItemCode>
-      <LastSaleDateTime>2026-12-23T18:32:30.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פפריקה מתוקה מיה 250</ItemName>
-      <ManufactureName>מיה תעשיות מזון בעמ</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>פפריקה מתוקה מיה 250</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>250.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>14.90</ItemPrice>
-      <UnitOfMeasurePrice>5.96</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2017-08-30T14:13:16.000</PriceUpdateTime>
-      <ItemCode>7290001041895</ItemCode>
-      <LastSaleDateTime>2026-12-24T21:10:21.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>פלפל שחור מיה 250 גר</ItemName>
-      <ManufactureName>מיה תעשיות מזון בעמ</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>פלפל שחור מיה 250 גר</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>250.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>27.90</ItemPrice>
-      <UnitOfMeasurePrice>11.16</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2020-03-05T08:27:26.000</PriceUpdateTime>
-      <ItemCode>835811001096</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:08:06.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>סוכריות לקישוט מיני</ItemName>
-      <ManufactureName>ממתקי עלה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>סוכריות לקישוט מיני</ManufactureItemDescription>
+      <ManufactureItemDescription>עוגת תפוז אסם 380 גר</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
       <Quantity>400.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>17.90</ItemPrice>
-      <UnitOfMeasurePrice>4.47</UnitOfMeasurePrice>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>2.73</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2024-01-01T08:20:39.000</PriceUpdateTime>
-      <ItemCode>7290002345435</ItemCode>
-      <LastSaleDateTime>2026-12-24T11:00:57.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-06-08T09:28:05.000</PriceUpdateTime>
+      <ItemCode>7290006992161</ItemCode>
+      <LastSaleDateTime>2026-12-27T22:12:26.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>פילה מרלוזה ארגנטינא</ItemName>
-      <ManufactureName>לואוס סולימנו</ManufactureName>
-      <ManufactureCountry>ארגנטינה</ManufactureCountry>
-      <ManufactureItemDescription>פילה מרלוזה ארגנטינא</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>34.90</ItemPrice>
-      <UnitOfMeasurePrice>34.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-09-24T16:20:14.000</PriceUpdateTime>
-      <ItemCode>7290009000115</ItemCode>
-      <LastSaleDateTime>2026-12-25T10:12:40.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>עגבניות שרי</ItemName>
-      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ItemName>דייסת קורנפלור מטרנה</ItemName>
+      <ManufactureName>מטרנה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>עגבניות שרי</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>15.90</ItemPrice>
-      <UnitOfMeasurePrice>15.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2023-04-30T08:43:40.000</PriceUpdateTime>
-      <ItemCode>838948008969</ItemCode>
-      <LastSaleDateTime>2026-12-01T12:15:29.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>קרקר יו מרובע שניידר</ItemName>
-      <ManufactureName>שניידרס</ManufactureName>
-      <ManufactureCountry>צרפת</ManufactureCountry>
-      <ManufactureItemDescription>קרקר יו מרובע שניידר</ManufactureItemDescription>
+      <ManufactureItemDescription>דייסת קורנפלור מטרנה</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>300.00</Quantity>
+      <Quantity>200.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>11.90</ItemPrice>
-      <UnitOfMeasurePrice>3.97</UnitOfMeasurePrice>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>6.95</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-12-28T10:34:13.000</PriceUpdateTime>
-      <ItemCode>7290009001105</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:52:15.000</LastSaleDateTime>
+      <PriceUpdateTime>2018-07-09T12:09:57.000</PriceUpdateTime>
+      <ItemCode>7290111564727</ItemCode>
+      <LastSaleDateTime>2026-12-27T20:53:26.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>בטטה</ItemName>
-      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ItemName>עוגיות שוקו קרם אגוז</ItemName>
+      <ManufactureName>אסם</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>בטטה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>5.90</ItemPrice>
-      <UnitOfMeasurePrice>5.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2021-02-16T14:13:30.000</PriceUpdateTime>
-      <ItemCode>7290008830690</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:11:33.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מובחרים מן הטבע 800</ItemName>
-      <ManufactureName>דין שיווק</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מובחרים מן הטבע 800</ManufactureItemDescription>
+      <ManufactureItemDescription>עוגיות שוקו קרם אגוז</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>800.00</Quantity>
+      <Quantity>200.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>9.90</ItemPrice>
-      <UnitOfMeasurePrice>1.24</UnitOfMeasurePrice>
+      <UnitOfMeasurePrice>4.95</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-07-20T14:36:04.000</PriceUpdateTime>
-      <ItemCode>7290106526822</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:32:20.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-06-08T09:28:05.000</PriceUpdateTime>
+      <ItemCode>7290006992208</ItemCode>
+      <LastSaleDateTime>2026-12-14T19:09:29.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>פריכיות אנרג'י תחתית</ItemName>
-      <ManufactureName>שטראוס</ManufactureName>
+      <ItemName>דייסת דגנים מעורבים</ItemName>
+      <ManufactureName>מטרנה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>פריכיות אנרג'י תחתית</ManufactureItemDescription>
+      <ManufactureItemDescription>דייסת דגנים מעורבים</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>80.00</Quantity>
+      <Quantity>200.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>8.90</ItemPrice>
-      <UnitOfMeasurePrice>11.13</UnitOfMeasurePrice>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>6.95</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-05-26T13:10:02.000</PriceUpdateTime>
-      <ItemCode>7290000111186</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:54:37.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-06-08T09:28:05.000</PriceUpdateTime>
+      <ItemCode>7290006992390</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:32:11.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>מיונז תלמה 500 גרם</ItemName>
-      <ManufactureName>יוניליוור</ManufactureName>
+      <ItemName>דייסת וניל מטרנה 200</ItemName>
+      <ManufactureName>מטרנה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>מיונז תלמה 500 גרם</ManufactureItemDescription>
+      <ManufactureItemDescription>דייסת וניל מטרנה 200</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>500.00</Quantity>
+      <Quantity>200.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>13.90</ItemPrice>
+      <UnitOfMeasurePrice>6.95</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2021-02-14T09:02:36.000</PriceUpdateTime>
+      <ItemCode>7290009000702</ItemCode>
+      <LastSaleDateTime>2026-12-27T20:32:49.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>לפת</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>לפת</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>6.90</ItemPrice>
+      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-09-05T10:06:03.000</PriceUpdateTime>
+      <ItemCode>7290009007015</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:32:11.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוח עץ סמיט</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>תפוח עץ סמיט</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>10.90</ItemPrice>
-      <UnitOfMeasurePrice>2.18</UnitOfMeasurePrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-06-08T07:34:42.000</PriceUpdateTime>
-      <ItemCode>7290000111360</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:06:06.000</LastSaleDateTime>
+      <PriceUpdateTime>2025-11-24T07:35:04.000</PriceUpdateTime>
+      <ItemCode>7290009007022</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:32:11.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>חרדל תלמה 250 גרם</ItemName>
-      <ManufactureName>יוניליוור</ManufactureName>
+      <ItemName>תפוח עץ מוזהב</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>חרדל תלמה 250 גרם</ManufactureItemDescription>
+      <ManufactureItemDescription>תפוח עץ מוזהב</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-09-05T10:06:03.000</PriceUpdateTime>
+      <ItemCode>7290009007039</ItemCode>
+      <LastSaleDateTime>2026-12-27T21:03:43.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוח עץ יונתן</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>תפוח עץ יונתן</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2023-11-08T12:48:59.000</PriceUpdateTime>
+      <ItemCode>7290000070308</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:00:13.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מרק עוף אמיתי אסם 40</ItemName>
+      <ManufactureName>אסם</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מרק עוף אמיתי אסם 40</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>250.00</Quantity>
+      <Quantity>400.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>5.90</ItemPrice>
-      <UnitOfMeasurePrice>2.36</UnitOfMeasurePrice>
+      <ItemPrice>14.90</ItemPrice>
+      <UnitOfMeasurePrice>3.73</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-06-18T08:02:28.000</PriceUpdateTime>
-      <ItemCode>7290000111384</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:59:44.000</LastSaleDateTime>
+      <PriceUpdateTime>2017-07-12T12:01:32.000</PriceUpdateTime>
+      <ItemCode>7290000070322</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:32:37.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>חרדל תלמה 550 גרם</ItemName>
-      <ManufactureName>יוניליוור</ManufactureName>
+      <ItemName>מרק פטריות ר.טבעיים</ItemName>
+      <ManufactureName>אסם</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>חרדל תלמה 550 גרם</ManufactureItemDescription>
+      <ManufactureItemDescription>מרק פטריות ר.טבעיים</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
-      <Quantity>550.00</Quantity>
+      <Quantity>400.00</Quantity>
       <UnitOfMeasure>100 גרם</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>8.90</ItemPrice>
-      <UnitOfMeasurePrice>1.62</UnitOfMeasurePrice>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>4.97</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-02-17T08:07:34.000</PriceUpdateTime>
-      <ItemCode>7290120320383</ItemCode>
-      <LastSaleDateTime>2026-10-16T13:48:28.000</LastSaleDateTime>
+      <PriceUpdateTime>2017-07-12T12:01:32.000</PriceUpdateTime>
+      <ItemCode>7290000070353</ItemCode>
+      <LastSaleDateTime>2026-12-27T22:28:02.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>כוסות יהלום 250 מ"ל</ItemName>
-      <ManufactureName>הנמל</ManufactureName>
-      <ManufactureCountry>תורכיה</ManufactureCountry>
-      <ManufactureItemDescription>כוסות יהלום 250 מ"ל</ManufactureItemDescription>
+      <ItemName>מרק בצל ר.טבעיים אסם</ItemName>
+      <ManufactureName>אסם</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מרק בצל ר.טבעיים אסם</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>400.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>4.97</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-08-28T14:11:58.000</PriceUpdateTime>
+      <ItemCode>7290009007046</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:17:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוח עץ חרמון</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>תפוח עץ חרמון</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2026-09-16T15:21:27.000</PriceUpdateTime>
+      <ItemCode>7290009007053</ItemCode>
+      <LastSaleDateTime>2026-12-27T22:06:11.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>תפוח עץ גאלה</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>תפוח עץ גאלה</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>10.90</ItemPrice>
+      <UnitOfMeasurePrice>10.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2021-02-14T12:58:26.000</PriceUpdateTime>
+      <ItemCode>7290009000719</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:20:31.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>צנון</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>צנון</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>6.90</ItemPrice>
+      <UnitOfMeasurePrice>6.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-03-25T07:56:49.000</PriceUpdateTime>
+      <ItemCode>7290006560414</ItemCode>
+      <LastSaleDateTime>2026-12-25T00:15:14.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מארז 6 נרות נשמה הנר</ItemName>
+      <ManufactureName>לייברייט</ManufactureName>
+      <ManufactureCountry>סין</ManufactureCountry>
+      <ManufactureItemDescription>מארז 6 נרות נשמה הנר</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>0.00</Quantity>
       <UnitOfMeasure>יחידה   </UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>7.90</ItemPrice>
+      <ItemPrice>14.90</ItemPrice>
       <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2024-08-06T14:27:34.000</PriceUpdateTime>
-      <ItemCode>7290109923512</ItemCode>
-      <LastSaleDateTime>2026-12-25T08:23:37.000</LastSaleDateTime>
+      <PriceUpdateTime>2023-05-16T12:34:24.000</PriceUpdateTime>
+      <ItemCode>7290000072241</ItemCode>
+      <LastSaleDateTime>2026-11-18T23:25:48.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>תרסיס דורגול להסרת א</ItemName>
-      <ManufactureName>דורגול</ManufactureName>
-      <ManufactureCountry>שווייץ</ManufactureCountry>
-      <ManufactureItemDescription>תרסיס דורגול להסרת א</ManufactureItemDescription>
+      <ItemName>רוטב פיצה אסם 320 מ"</ItemName>
+      <ManufactureName>אסם</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>רוטב פיצה אסם 320 מ"</ManufactureItemDescription>
       <UnitQty>לא ידוע</UnitQty>
-      <Quantity>600.00</Quantity>
+      <Quantity>320.00</Quantity>
       <UnitOfMeasure>100 מ"ל</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>27.90</ItemPrice>
-      <UnitOfMeasurePrice>0.05</UnitOfMeasurePrice>
+      <ItemPrice>9.90</ItemPrice>
+      <UnitOfMeasurePrice>0.03</UnitOfMeasurePrice>
       <AllowDiscount>1</AllowDiscount>
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2025-06-08T07:34:42.000</PriceUpdateTime>
-      <ItemCode>7290000113180</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:56:13.000</LastSaleDateTime>
+      <PriceUpdateTime>2020-07-07T11:18:35.000</PriceUpdateTime>
+      <ItemCode>7290000072623</ItemCode>
+      <LastSaleDateTime>2026-12-27T23:40:27.000</LastSaleDateTime>
       <ItemType>1</ItemType>
-      <ItemName>כיפלי ציפס 50 גרם</ItemName>
-      <ManufactureName>יוניליוור</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>כיפלי ציפס 50 גרם</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>50.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>5.50</ItemPrice>
-      <UnitOfMeasurePrice>11.00</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2025-06-08T07:34:42.000</PriceUpdateTime>
-      <ItemCode>7290000113203</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:29:10.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>כיפלי ציפס קטשופ 50</ItemName>
-      <ManufactureName>יוניליוור</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>כיפלי ציפס קטשופ 50</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>50.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>5.50</ItemPrice>
-      <UnitOfMeasurePrice>11.00</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2018-10-07T09:18:01.000</PriceUpdateTime>
-      <ItemCode>7290001136287</ItemCode>
-      <La
+      <ItemName>ק

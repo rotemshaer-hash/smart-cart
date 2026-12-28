@@ -2678,17 +2678,6 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
-              <ItemCode>7290009957792</ItemCode>
-              <ItemType>1</ItemType>
-              <RewardType>2</RewardType>
-              <MinQty>1.00</MinQty>
-              <MaxQty></MaxQty>
-              <DiscountRate>5</DiscountRate>
-              <DiscountedPrice>6.84</DiscountedPrice>
-              <DiscountedPricePerMida>6.84</DiscountedPricePerMida>
-              <bIsWeighted>0</bIsWeighted>
-            </PromotionItem>
-            <PromotionItem>
               <ItemCode>7290009958270</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>2</RewardType>
@@ -4889,6 +4878,17 @@
               <bIsWeighted>0</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
+              <ItemCode>7296073382416</ItemCode>
+              <ItemType>1</ItemType>
+              <RewardType>2</RewardType>
+              <MinQty>1.00</MinQty>
+              <MaxQty></MaxQty>
+              <DiscountRate>5</DiscountRate>
+              <DiscountedPrice>14.16</DiscountedPrice>
+              <DiscountedPricePerMida>14.16</DiscountedPricePerMida>
+              <bIsWeighted>0</bIsWeighted>
+            </PromotionItem>
+            <PromotionItem>
               <ItemCode>7296073387008</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>2</RewardType>
@@ -5060,8 +5060,8 @@
               <MinQty>0.01</MinQty>
               <MaxQty></MaxQty>
               <DiscountRate>5</DiscountRate>
-              <DiscountedPrice>10.36</DiscountedPrice>
-              <DiscountedPricePerMida>10.355</DiscountedPricePerMida>
+              <DiscountedPrice>12.26</DiscountedPrice>
+              <DiscountedPricePerMida>12.255</DiscountedPricePerMida>
               <bIsWeighted>1</bIsWeighted>
             </PromotionItem>
             <PromotionItem>
@@ -5805,4 +5805,4 @@
               <ItemCode>7296073552949</ItemCode>
               <ItemType>1</ItemType>
               <RewardType>2</RewardType>
-              <MinQty>1.00</M
+              <MinQty>1.00<

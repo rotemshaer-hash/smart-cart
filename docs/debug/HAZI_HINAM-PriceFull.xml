@@ -7,7 +7,7 @@
         <Item>
             <PriceUpdateTime>2026-12-21T16:05:20.000</PriceUpdateTime>
             <ItemCode>7290001817728</ItemCode>
-            <LastSaleDateTime>2026-12-25T13:26:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-27T17:29:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
             <ItemName>חטיף ציטוס כאפה 55 גרם</ItemName>
             <ManufactureName>שטראוס פריטו ליי בע&quot;מ (פפסיקו)</ManufactureName>
@@ -26,7 +26,7 @@
         <Item>
             <PriceUpdateTime>2025-01-06T02:14:22.000</PriceUpdateTime>
             <ItemCode>8887</ItemCode>
-            <LastSaleDateTime>2026-12-25T10:24:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-27T18:41:00.000</LastSaleDateTime>
             <ItemType>0</ItemType>
             <ItemName>מארז שליש בגט 5 יחידות</ItemName>
             <ManufactureName></ManufactureName>
@@ -100,6 +100,44 @@
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
+            <PriceUpdateTime>2025-01-01T03:23:30.000</PriceUpdateTime>
+            <ItemCode>7290000068251</ItemCode>
+            <LastSaleDateTime>2026-12-24T13:27:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>ג&apos;לי אסם טעם אננס 85 גרם</ItemName>
+            <ManufactureName>אסם נסטלה ישראל בע&quot;מ</ManufactureName>
+            <ManufactureCountry>IL</ManufactureCountry>
+            <ManufactureItemDescription>ג&apos;לי אסם טעם אננס 85 גרם</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>85</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>6.60</ItemPrice>
+            <UnitOfMeasurePrice>7.76</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-13T02:52:29.000</PriceUpdateTime>
+            <ItemCode>7290004255237</ItemCode>
+            <LastSaleDateTime>2026-12-24T20:50:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>נר נשמה 48 שעות רבנים</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>נר נשמה 48 שעות רבנים</ManufactureItemDescription>
+            <UnitQty>יחידות</UnitQty>
+            <Quantity>1</Quantity>
+            <UnitOfMeasure>1יחידות</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>8.00</ItemPrice>
+            <UnitOfMeasurePrice>8.00</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
             <PriceUpdateTime>2026-08-03T12:06:29.000</PriceUpdateTime>
             <ItemCode>7290002041009</ItemCode>
             <LastSaleDateTime>2026-11-02T10:58:00.000</LastSaleDateTime>
@@ -157,9 +195,47 @@
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
+            <PriceUpdateTime>2025-01-08T09:35:27.000</PriceUpdateTime>
+            <ItemCode>7290000346960</ItemCode>
+            <LastSaleDateTime>2026-12-21T16:05:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>תה שחור עם נענע</ItemName>
+            <ManufactureName>בית ויסוצקי</ManufactureName>
+            <ManufactureCountry>IL</ManufactureCountry>
+            <ManufactureItemDescription>תה שחור עם נענע</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>85</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>28.20</ItemPrice>
+            <UnitOfMeasurePrice>33.18</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
+            <PriceUpdateTime>2025-01-13T02:52:30.000</PriceUpdateTime>
+            <ItemCode>7290002128038</ItemCode>
+            <LastSaleDateTime>2026-12-17T11:27:00.000</LastSaleDateTime>
+            <ItemType>1</ItemType>
+            <ItemName>זוג קישוט מסולסל לנרות</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>זוג קישוט מסולסל לנרות</ManufactureItemDescription>
+            <UnitQty>יחידות</UnitQty>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>1יחידות</UnitOfMeasure>
+            <bIsWeighted>0</bIsWeighted>
+            <QtyInPackage></QtyInPackage>
+            <ItemPrice>3.00</ItemPrice>
+            <UnitOfMeasurePrice>1.50</UnitOfMeasurePrice>
+            <AllowDiscount>1</AllowDiscount>
+            <ItemStatus>1</ItemStatus>
+        </Item>
+        <Item>
             <PriceUpdateTime>2024-01-09T00:02:42.000</PriceUpdateTime>
             <ItemCode>7290001664353</ItemCode>
-            <LastSaleDateTime>2026-12-25T07:35:00.000</LastSaleDateTime>
+            <LastSaleDateTime>2026-12-27T14:21:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
             <ItemName>גב עוף</ItemName>
             <ManufactureName></ManufactureName>
@@ -176,115 +252,44 @@
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-01-01T03:23:30.000</PriceUpdateTime>
-            <ItemCode>7290000068251</ItemCode>
-            <LastSaleDateTime>2026-12-24T13:27:00.000</LastSaleDateTime>
+            <PriceUpdateTime>2025-01-01T02:07:26.000</PriceUpdateTime>
+            <ItemCode>7290001594810</ItemCode>
+            <LastSaleDateTime>2026-12-25T12:26:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
-            <ItemName>ג&apos;לי אסם טעם אננס 85 גרם</ItemName>
-            <ManufactureName>אסם נסטלה ישראל בע&quot;מ</ManufactureName>
-            <ManufactureCountry>IL</ManufactureCountry>
-            <ManufactureItemDescription>ג&apos;לי אסם טעם אננס 85 גרם</ManufactureItemDescription>
-            <UnitQty>גרם</UnitQty>
-            <Quantity>85</Quantity>
-            <UnitOfMeasure>100גרם</UnitOfMeasure>
+            <ItemName>שישיית בירה מאלטי 330 מ&quot;ל.</ItemName>
+            <ManufactureName></ManufactureName>
+            <ManufactureCountry></ManufactureCountry>
+            <ManufactureItemDescription>שישיית בירה מאלטי 330 מ&quot;ל.</ManufactureItemDescription>
+            <UnitQty>ליטר</UnitQty>
+            <Quantity>2</Quantity>
+            <UnitOfMeasure>1ליטר</UnitOfMeasure>
             <bIsWeighted>0</bIsWeighted>
             <QtyInPackage></QtyInPackage>
-            <ItemPrice>6.60</ItemPrice>
-            <UnitOfMeasurePrice>7.76</UnitOfMeasurePrice>
+            <ItemPrice>31.70</ItemPrice>
+            <UnitOfMeasurePrice>16.01</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-01-13T02:52:29.000</PriceUpdateTime>
-            <ItemCode>7290004255237</ItemCode>
-            <LastSaleDateTime>2026-12-24T20:50:00.000</LastSaleDateTime>
+            <PriceUpdateTime>2026-07-06T04:36:12.000</PriceUpdateTime>
+            <ItemCode>7290000064758</ItemCode>
+            <LastSaleDateTime>2026-12-27T20:32:00.000</LastSaleDateTime>
             <ItemType>1</ItemType>
-            <ItemName>נר נשמה 48 שעות רבנים</ItemName>
-            <ManufactureName></ManufactureName>
-            <ManufactureCountry></ManufactureCountry>
-            <ManufactureItemDescription>נר נשמה 48 שעות רבנים</ManufactureItemDescription>
-            <UnitQty>יחידות</UnitQty>
-            <Quantity>1</Quantity>
-            <UnitOfMeasure>1יחידות</UnitOfMeasure>
+            <ItemName>קוסקוס אמיתי אסם 350ג&apos;</ItemName>
+            <ManufactureName>מיוצר ע&quot;י קוד יצרן KM, משווק ע&quot;י אסם תעשיות מזון ב</ManufactureName>
+            <ManufactureCountry>CO</ManufactureCountry>
+            <ManufactureItemDescription>קוסקוס אמיתי אסם 350ג&apos;</ManufactureItemDescription>
+            <UnitQty>גרם</UnitQty>
+            <Quantity>350</Quantity>
+            <UnitOfMeasure>100גרם</UnitOfMeasure>
             <bIsWeighted>0</bIsWeighted>
             <QtyInPackage></QtyInPackage>
             <ItemPrice>8.00</ItemPrice>
-            <UnitOfMeasurePrice>8.00</UnitOfMeasurePrice>
+            <UnitOfMeasurePrice>2.29</UnitOfMeasurePrice>
             <AllowDiscount>1</AllowDiscount>
             <ItemStatus>1</ItemStatus>
         </Item>
         <Item>
-            <PriceUpdateTime>2025-06-04T17:26:10.000</PriceUpdateTime>
-            <ItemCode>7290000070322</ItemCode>
-            <LastSaleDateTime>2026-12-25T15:05:00.000</LastSaleDateTime>
-            <ItemType>1</ItemType>
-            <ItemName>אבקת מרק פטריות אסם רכיבים טבעיים 400 גרם</ItemName>
-            <ManufactureName>אסם השקעות בע&quot;מ</ManufactureName>
-            <ManufactureCountry>IL</ManufactureCountry>
-            <ManufactureItemDescription>אבקת מרק פטריות אסם רכיבים טבעיים 400 גרם</ManufactureItemDescription>
-            <UnitQty>גרם</UnitQty>
-            <Quantity>400</Quantity>
-            <UnitOfMeasure>100גרם</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
-            <QtyInPackage></QtyInPackage>
-            <ItemPrice>29.90</ItemPrice>
-            <UnitOfMeasurePrice>7.48</UnitOfMeasurePrice>
-            <AllowDiscount>1</AllowDiscount>
-            <ItemStatus>1</ItemStatus>
-        </Item>
-        <Item>
-            <PriceUpdateTime>2026-08-09T10:46:35.000</PriceUpdateTime>
-            <ItemCode>7290005427848</ItemCode>
-            <LastSaleDateTime>2026-12-24T17:05:00.000</LastSaleDateTime>
-            <ItemType>1</ItemType>
-            <ItemName>מטליות לניקוי כללי בגליל סנו סושי</ItemName>
-            <ManufactureName>אסותא תעשיות אלבד בע&quot;מ</ManufactureName>
-            <ManufactureCountry>IL</ManufactureCountry>
-            <ManufactureItemDescription>מטליות לניקוי כללי בגליל סנו סושי</ManufactureItemDescription>
-            <UnitQty>יחידות</UnitQty>
-            <Quantity>40</Quantity>
-            <UnitOfMeasure>1יחידות</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
-            <QtyInPackage></QtyInPackage>
-            <ItemPrice>20.90</ItemPrice>
-            <UnitOfMeasurePrice>0.52</UnitOfMeasurePrice>
-            <AllowDiscount>1</AllowDiscount>
-            <ItemStatus>1</ItemStatus>
-        </Item>
-        <Item>
-            <PriceUpdateTime>2025-01-01T03:23:29.000</PriceUpdateTime>
-            <ItemCode>7290000287409</ItemCode>
-            <LastSaleDateTime>2026-12-25T11:53:00.000</LastSaleDateTime>
-            <ItemType>1</ItemType>
-            <ItemName>שלישיה סנובון לאסלה מוצק</ItemName>
-            <ManufactureName>סנו מפעלי ברונוס בעמ</ManufactureName>
-            <ManufactureCountry>IL</ManufactureCountry>
-            <ManufactureItemDescription>שלישיה סנובון לאסלה מוצק</ManufactureItemDescription>
-            <UnitQty>גרם</UnitQty>
-            <Quantity>165</Quantity>
-            <UnitOfMeasure>100גרם</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
-            <QtyInPackage></QtyInPackage>
-            <ItemPrice>13.20</ItemPrice>
-            <UnitOfMeasurePrice>8.00</UnitOfMeasurePrice>
-            <AllowDiscount>1</AllowDiscount>
-            <ItemStatus>1</ItemStatus>
-        </Item>
-        <Item>
-            <PriceUpdateTime>2025-01-14T10:30:15.000</PriceUpdateTime>
-            <ItemCode>7290000077017</ItemCode>
-            <LastSaleDateTime>2026-12-25T10:53:00.000</LastSaleDateTime>
-            <ItemType>1</ItemType>
-            <ItemName>עוגיות קרמוגית במילוי שוקולד 200 גרם</ItemName>
-            <ManufactureName>אסם השקעות בע&quot;מ</ManufactureName>
-            <ManufactureCountry>IL</ManufactureCountry>
-            <ManufactureItemDescription>עוגיות קרמוגית במילוי שוקולד 200 גרם</ManufactureItemDescription>
-            <UnitQty>גרם</UnitQty>
-            <Quantity>200</Quantity>
-            <UnitOfMeasure>100גרם</UnitOfMeasure>
-            <bIsWeighted>0</bIsWeighted>
-            <QtyInPackage></QtyInPackage>
-            <ItemPrice>13.90</ItemPrice>
-            <UnitOfMeasurePrice>6.95</UnitOfMeasurePrice>
-            <AllowDiscount>1</AllowDiscount>
-            <ItemStatus>1</ItemStatus>
+            <PriceUpdateTime>2026-12-20T11:44:28.000</PriceUpdateTime>
+            <ItemCode>80273561</ItemCode>
+            <LastSaleDateTime>2026-12-22T18:00:00.000</L
