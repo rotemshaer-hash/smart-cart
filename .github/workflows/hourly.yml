@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: התקנה
-        run: pip install -q il-supermarket-scraper
+        run: pip install -q il-supermarket-scraper==1.0.8
       - name: הורדת קבצי העדכון ועדכון המחירים
         run: python pipeline/hourly.py
         env:
@@ -36,15 +36,21 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add docs/upd-*.json 2>/dev/null || true
           if git commit -qm "עדכון מחירים שעתי $(TZ=Asia/Jerusalem date '+%F %H:%M')"; then
-            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break; sleep 5; done
-            echo "changed=1" >> "$GITHUB_OUTPUT"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && ok=1 && break; sleep 5; done
+            # מפרסמים רק מה שגם נשמר, כדי שהאתר והמאגר לא יהיו שונים
+            if [ -n "$ok" ]; then echo "changed=1" >> "$GITHUB_OUTPUT"; else echo "::error::השמירה נכשלה, ננסה שוב בעוד שעה"; exit 1; fi
           else
             echo "אין שינוי במחירים"
           fi
+      - name: אריזת האתר בלי קבצי הבדיקה הפנימיים
+        if: steps.save.outputs.changed == '1'
+        run: |
+          mkdir -p _site
+          rsync -a --exclude=/debug --exclude=/debug-promos.json --exclude=/fetch-report.json docs/ _site/
       - uses: actions/upload-pages-artifact@v3
         if: steps.save.outputs.changed == '1'
         with:
-          path: docs
+          path: _site
       - uses: actions/deploy-pages@v4
         if: steps.save.outputs.changed == '1'
 

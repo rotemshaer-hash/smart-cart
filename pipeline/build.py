@@ -2,7 +2,7 @@
 import base64, json, os, re, glob, datetime, shutil
 from zoneinfo import ZoneInfo
 from collections import Counter
-from parse import parse_prices, parse_promos, store_of, ftime
+from parse import parse_prices, parse_promos, store_of, ftime, shared_code
 import geo
 from il_supermarket_scarper.utils import DumpFolderNames
 
@@ -755,8 +755,7 @@ def write_branch_files(rk, i, key, out_p, products):
         if code and row[4][i]:
             g = None
             if "re" in pv:
-                inc, exc, M = pv["re"]
-                g = (re.compile(inc), re.compile(exc), M)
+                g = pv["re"]
             rows.append((ri, code, row[4][i], g))
     dst = os.path.join(ROOT, "docs", "br", key)
     n = 0
@@ -771,13 +770,14 @@ def write_branch_files(rk, i, key, out_p, products):
             cp = json.load(open(f, encoding="utf-8"))
         except Exception:
             continue
-        named = [(v[3], v[0]) for v in cp.values() if v[3]]
+        named = [({"name": v[3], "weighted": bool(v[1]), "internal": bool(v[2]), "shared": shared_code(c)}, v[0]) for c, v in cp.items() if v[3]]
         d, z = {}, []
         for ri, code, mp, g in rows:
             v = cp.get(code)
             bpv = v[0] if v else 0
             if not v and g:
-                m = [pr for nm, pr in named if g[0].search(nm) and not g[1].search(nm) and 0.4 * g[2] <= pr <= 2.2 * g[2]]
+                inc, exc, M, gd = g
+                m = [pr for x, pr in named if 0.4 * M <= pr <= 2.2 * M and generic_ok(gd, inc, exc, x) and by_kilo(x)]
                 bpv = min(m) if m else 0
             if not bpv:
                 z.append(ri)

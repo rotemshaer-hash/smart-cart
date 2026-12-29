@@ -97,6 +97,11 @@ def pick_stores(stores, region, avoid="", prefer="", n=4):
 NOT_GOODS = re.compile(r"^(?:דמי )?(?:משלוח|פי?קדון)(?:\s|$)|^דמי (?:משלוח|טיפול|ליקוט)|החזר פי?קדון|^ליקוט ומשלוח")
 
 
+def shared_code(code):
+    """729000000xxxx: ברקוד שכל רשת ממציאה לעצמה (חלה ברשת אחת, משלוח באחרת). אותו מספר לא אומר אותו מוצר"""
+    return len(code) == 13 and code.startswith("729000000")
+
+
 def parse_prices(path):
     """מחזיר {קוד: {...}}"""
     root = _open(path)
@@ -107,8 +112,7 @@ def parse_prices(path):
         name = k.get("itemname") or k.get("manufactureritemdescription") or ""
         if not code or price <= 0 or not name or NOT_GOODS.search(name):
             continue
-        # 729000000xxxx: ברקוד שכל רשת ממציאה לעצמה (חלה ברשת אחת, משלוח באחרת). אותו מספר לא אומר אותו מוצר
-        shared = len(code) == 13 and code.startswith("729000000")
+        shared = shared_code(code)
         out[code] = {
             "name": " ".join(name.split()),
             "price": round(price, 2),

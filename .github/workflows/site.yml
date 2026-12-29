@@ -3,7 +3,7 @@ name: פרסום מהיר של האתר
 on:
   push:
     branches: [main]
-    paths: ["docs/index.html", "docs/manifest.json", "docs/data-*.json", "docs/*.png"]
+    paths: ["docs/index.html", "docs/manifest.json", "docs/data-*.json", "docs/*.png", "docs/*.js", "docs/*.woff2", "docs/pics.json", "docs/kind/**", "docs/cut/**"]
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -18,9 +18,15 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # המצב האחרון, כדי לא להחזיר מחירים ישנים אם בינתיים נכנס עדכון
+      - name: אריזת האתר בלי קבצי הבדיקה הפנימיים
+        run: |
+          mkdir -p _site
+          rsync -a --exclude=/debug --exclude=/debug-promos.json --exclude=/fetch-report.json docs/ _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
       - uses: actions/deploy-pages@v4
         id: pub
         continue-on-error: true
