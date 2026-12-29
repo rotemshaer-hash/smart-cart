@@ -3,6 +3,7 @@
 התאריך האמיתי של הקובץ נשאר בשם שלו, ולכן האתר מציג ביושר ממתי המחירים.
 רץ אחרי ההורדה והשילוב מהשרת בישראל, לפני בניית הנתונים. התיקייה keep/ נשמרת בין ריצות (actions/cache)."""
 import datetime, glob, json, os, shutil, sys
+from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 from parse import parse_prices, ftime
@@ -10,7 +11,7 @@ DUMPS, KEEP = os.path.join(ROOT, "dumps"), os.path.join(ROOT, "keep")
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
 MAX_DAYS = 30   # עדיף מחיר מלפני כמה ימים (עם התאריך שלו) מרשת שנעלמת
 MIN_PART = 0.4   # קובץ עם פחות מ-40% מהמוצרים של הפעם הקודמת נחשב קטוע
-TODAY = datetime.date.today()
+TODAY = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date()
 rp = os.path.join(ROOT, "docs", "fetch-report.json")
 try:
     from il_supermarket_scarper.utils import DumpFolderNames

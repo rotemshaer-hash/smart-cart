@@ -32,6 +32,12 @@ except Exception:
     folders = {}
 
 
+def safe(m):
+    """החבילה מגיעה ב-http רגיל, ולכן לא סומכים עליה: רק קבצי מחירים רגילים בתוך dumps/, ושום דבר לא נכתב מעל הקוד"""
+    n = m.name[2:] if m.name.startswith("./") else m.name
+    return m.isfile() and n.startswith("dumps/") and ".." not in n.split("/") and n.lower().endswith((".xml", ".json")) and m.size < 600_000_000
+
+
 def mine(name):
     """שייך לרשת שכבר הצליחה כאן? (תיקיית הרשת בתוך dumps, או קובץ הסניפים שלה)"""
     parts = name.split("/")
@@ -42,7 +48,7 @@ def mine(name):
 
 
 with tarfile.open(tgz) as t:
-    members = [m for m in t.getmembers() if not mine(m.name)]
+    members = [m for m in t.getmembers() if safe(m) and not mine(m.name)]
     t.extractall(ROOT, members=members, filter="data")
 used = {}
 for k, v in il.items():

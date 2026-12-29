@@ -1,5 +1,6 @@
 """בונה את docs/data.json מהקבצים שהורדו: מוצרים משותפים לכמה רשתות, מחירים ומבצעים."""
 import base64, json, os, re, glob, datetime, shutil
+from zoneinfo import ZoneInfo
 from collections import Counter
 from parse import parse_prices, parse_promos, store_of, ftime
 import geo
@@ -7,9 +8,10 @@ from il_supermarket_scarper.utils import DumpFolderNames
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
-TODAY = datetime.date.today().isoformat()
+TODAY = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date().isoformat()   # התאריך בישראל, לא בשרת
 
 from categories import DEPTS, classify, classify_fresh
+from promo import unit_price, min_spend
 
 GENERIC = [  # שם, מחלקה, תת, ביטוי חובה, ביטוי אסור
     # פיצוחים במשקל
@@ -192,50 +194,6 @@ def _num_(x):
         return 0.0
 
 
-_MULTI = re.compile(r"(\d+(?:\.\d+)?)\s*(?:יח'?|יחידות|קג|ק\"ג|קילו)?\s*ב\s*-?\s*(\d+(?:\.\d+)?)")
-_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
-# מבצע "לחברי מועדון" הוא מבצע מועדון רגיל (מוצג למי שסימן שהוא חבר), ולכן לא נפסל כאן.
-# נפסלים רק תנאים שאינם חברות במועדון: קופון, כרטיס אשראי, חברי ביטוח/ארגון, תו זהב, קנייה מעל סכום.
-_COND = re.compile(r"קופון|אשראי|דיל שלי|SBOX|הטבת|ביטוח|לא לשילוט|תו זהב|יוניברס|לחברי\s+(?!ה?מועדון)|ארנק|אפליקציה|בקנייה מעל|בקניה מעל|בקנייה ב|בקניה ב")
-_AMT = re.compile(r"הנחה\s*(?:של\s*)?(\d+(?:\.\d+)?)\s*(?:ש|₪)")
-
-
-def unit_price(reg, pm):
-    """מחיר ליחידה במבצע, או None. מנסים כמה פירושים ולוקחים את הראשון שהגיוני.
-    כל רשת משתמשת בשדות קצת אחרת, ולכן גם התיאור (״2 ב-40״, ״10%״) נבדק."""
-    q = pm["minqty"]
-    desc = pm.get("desc", "")
-    # מבצעים בתנאי (קופון, כרטיס אשראי, הטבה לחברי ביטוח, תו זהב): לא מחיר שכל אחד משלם בקופה
-    if _COND.search(desc):
-        return None
-    cands = []
-    m = _MULTI.search(desc)
-    if m and float(m.group(1)) >= 50:  # "200ב25" במוצר במשקל: 200 גרם ב-25 ש"ח, כלומר 125 לק"ג
-        cands.append((float(m.group(2)) * 1000 / float(m.group(1)), 1))
-    elif m and float(m.group(1)) >= 2:  # "2 ב-40": כמות ומחיר כולל
-        n, tot = float(m.group(1)), float(m.group(2))
-        cands.append((tot / n, int(n) if n == int(n) else 1))
-    p = _PCT.search(desc)
-    if p and not m and 0 < float(p.group(1)) < 90:  # "10% הנחה": קודם האחוז, לפני שדות המחיר של הרשת
-        cands.append((reg * (1 - float(p.group(1)) / 100), q))
-    if pm["per"] > 0:
-        cands.append((pm["per"], q))
-    if pm["price"] > 0:
-        b = pm["price"] / q
-        cands.append((b if 0.15 * reg <= b < reg else pm["price"], q))
-    m = _PCT.search(desc)
-    if m and 0 < float(m.group(1)) < 90:
-        cands.append((reg * (1 - float(m.group(1)) / 100), q))
-    m = _AMT.search(desc)
-    if m:
-        cands.append((reg - float(m.group(1)), q))
-    for u, qq in cands:
-        if 0.25 * reg <= u < reg * 0.99:
-            pm["minqty"] = max(1, qq)
-            return round(u, 2)
-    return None
-
-
 _LIM = re.compile(r"(?:מוגבל\s*ל?\s*-?\s*|מוג'?\s*-?|\sמו'?|\sעד\s*(?=\d+\s*יח))\s*(\d+)(?![\d.])")
 
 
@@ -250,7 +208,26 @@ def limit_of(p):
     return [said] if said >= q else []
 
 
-FROZEN = r"קפוא|קפו?$|קפו? "
+FROZEN = r"קפוא|קפו?$|קפו? |מופשר"
+_MEAT = re.compile(r"בשר|בקר|עגל|אנטריקוט|סינטה|שייטל|פילה|צלי|אסאדו|עוף|הודו|דג |קפוא|קפו?$")
+_PER_UNIT = re.compile(r"יח|מארז")
+
+
+def by_kilo(v):
+    """הפריט נמכר במשקל, או בקוד פנימי של הרשת (כמו רוב הירקות). ברקוד ששתי רשתות משתמשות בו למוצרים שונים לא נחשב"""
+    return v["weighted"] or (v["internal"] and not v.get("shared"))
+
+
+def generic_ok(d, inc, exc, v):
+    """מתאים לשורה כללית במשקל? בלי מוצר ממחלקה אחרת (בקר מברזיל בשורה של אגוזי ברזיל) ובלי דג במחיר ליחידה בשורה של מחיר לקילו"""
+    n = v["name"]
+    if not re.search(inc, n) or re.search(exc, n) or "אורגנ" in n:
+        return False
+    if d in (1, 2) and (re.search(FROZEN, n) or (not v["weighted"] and _PER_UNIT.search(str(v.get("unit") or "") + " " + n))):
+        return False
+    if d == 17 and _MEAT.search(n):
+        return False
+    return bool(by_kilo(v) or (d == 0 and PLAIN.match(n.strip())))
 # מילים שלא משנות את המוצר עצמו (אריזה, שיווק, רשת, ארץ), לצורך זיהוי אותו מוצר במשקל ברשתות שונות
 _NOISE = set("""ארוז ארוזה ארוזים ארוזות תפזורת בתפזורת במשקל משקל שקיל לפי מחיר ברשת רשת עצמי בשירות טרי טריה טריים טריות מבצע דיל א מס מספר
 קג ק״ג קילו לקג ל של מובחר מובחרת איכותי ישראלי ישראל שופרסל יוחננוף נטו חיסכון ספיר ברקת כשר חלק מהדרין בדצ בד״צ בדץ מחפוד מוכשר
@@ -464,12 +441,10 @@ def build_region(reg, report):
         cands = []
 
         def fits(code, v):
-            return (re.search(inc, v["name"]) and not re.search(exc, v["name"])
-                    and not (d in (1, 2) and re.search(FROZEN, v["name"])) and "אורגנ" not in v["name"]
-                    and (v["weighted"] or v["internal"] or (d == 0 and PLAIN.match(v["name"].strip()))))
+            return generic_ok(d, inc, exc, v)
         for pr in prices:
             m = [(code, v) for code, v in pr.items() if fits(code, v)]
-            cands.append([x for x in m if x[1]["weighted"] or x[1]["internal"]] or m)
+            cands.append([x for x in m if by_kilo(x[1])] or m)
             cands[-1] = closest(cands[-1])
         allp = sorted(v["price"] for m in cands for _, v in m if "far" not in v) or sorted(v["price"] for m in cands for _, v in m)
         if not allp:
@@ -481,11 +456,11 @@ def build_region(reg, report):
             i = len(cc)
             if not m and prices[i] and d in (0, 1):   # אין בטטה במחירון של האזור, אבל הרשת מוכרת אותה בסניפים אחרים בארץ
                 m = [(code, v) for code, v in elsewhere(CFG["chains"][i]["key"]).items()
-                     if fits(code, v) and (v["weighted"] or v["internal"]) and code not in prices[i] and 0.4 * M <= v["price"] <= 2.2 * M]
+                     if fits(code, v) and by_kilo(v) and code not in prices[i] and 0.4 * M <= v["price"] <= 2.2 * M]
                 prices[i].update(m)
             cc.append(min(m, key=lambda x: x[1]["price"])[0] if m else None)
         if sum(1 for x in cc if x) >= 1:
-            products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M)}
+            products["g:" + gname] = {"name": gname, "d": d, "s": sub, "w": 1, "chain_code": cc, "re": (inc, exc, M, d)}
             if d == 0:   # "מלפפון" עם ברקוד הוא אותם מלפפונים: לא להציג פעמיים, אם לכל רשת שמוכרת אותו כבר יש מחיר בשורה הכללית
                 for code in {code for m in cands for code, v in m if not v["internal"] and PLAIN.match(v["name"].strip())}:
                     if code in products and all(cc[i] for i, pr in enumerate(prices) if code in pr):
@@ -551,17 +526,21 @@ def build_region(reg, report):
                 if code not in prices[i]:
                     dg["code_missing"] += 1
                     continue
-                u = unit_price(prices[i][code]["price"], p)
-                if u is None:
+                r = unit_price(prices[i][code]["price"], p, prices[i][code]["weighted"])
+                if r is None:
                     dg["no_unit"] += 1
                     if len(dg["rejected_sample"]) < 6:
                         dg["rejected_sample"].append({**{k: p[k] for k in p if k != "codes"}, "reg": prices[i][code]["price"]})
                     continue
                 dg["used"] += 1
-                club = 1 if (p["club"] or p["cond"]) else 0
+                u, need = r
+                # 0 = לכולם, 1 = לחברי מועדון, 2 = לכולם, אבל רק בקנייה מעל סכום (בסוף השורה, אחרי ההגבלה, כתוב מכמה שקלים)
+                least = min_spend(p["desc"], p.get("minbuy", 0))
+                club = 1 if p["club"] or p["cond"] else 2 if least else 0
+                lim = limit_of({**p, "minqty": need})
                 cur = b.get((code, club))
                 if not cur or u < cur[1]:
-                    b[(code, club)] = [p["minqty"], u, club, p["end"], kind, p["desc"]] + limit_of(p)
+                    b[(code, club)] = [need, u, club, p["end"], kind, p["desc"]] + ([(lim or [0])[0], least] if least else lim)
         best.append(b)
 
     for pid, v in products.items():
@@ -615,7 +594,7 @@ def build_region(reg, report):
         for i in range(N):
             code = v["chain_code"][i]
             row_prices.append(prices[i][code]["price"] if code else 0)
-            row_promos.append([best[i][(code, c)] for c in (0, 1) if code and (code, c) in best[i]])
+            row_promos.append([best[i][(code, c)] for c in (0, 1, 2) if code and (code, c) in best[i]])
         mk = Counter(maker_of(prices[i][c].get("maker")) for i, c in enumerate(v["chain_code"]) if c and c in prices[i])
         mk.pop("", None)
         bi = -1
@@ -639,9 +618,8 @@ def build_region(reg, report):
                         continue
                     v = b["_p"].get(code)
                     if not v and "re" in pv:  # מוצר כללי (ירקות וכו'): הפריט המתאים בסניף הזה
-                        inc, exc, M = pv["re"]
-                        m = [x for x in b["_p"].values() if re.search(inc, x["name"]) and not re.search(exc, x["name"])
-                             and (x["weighted"] or x["internal"]) and 0.4 * M <= x["price"] <= 2.2 * M]
+                        inc, exc, M, gd = pv["re"]
+                        m = [x for x in b["_p"].values() if generic_ok(gd, inc, exc, x) and by_kilo(x) and 0.4 * M <= x["price"] <= 2.2 * M]
                         v = min(m, key=lambda x: x["price"]) if m else None
                     bpv = v["price"] if v else 0
                     if not bpv:

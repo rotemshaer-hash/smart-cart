@@ -93,6 +93,10 @@ def pick_stores(stores, region, avoid="", prefer="", n=4):
     return out
 
 
+# דמי משלוח ופיקדון הם לא מוצר שקונים
+NOT_GOODS = re.compile(r"^(?:דמי )?(?:משלוח|פי?קדון)(?:\s|$)|^דמי (?:משלוח|טיפול|ליקוט)|החזר פי?קדון|^ליקוט ומשלוח")
+
+
 def parse_prices(path):
     """מחזיר {קוד: {...}}"""
     root = _open(path)
@@ -101,8 +105,10 @@ def parse_prices(path):
         code = k["itemcode"].lstrip("0")
         price = _num(k.get("itemprice"))
         name = k.get("itemname") or k.get("manufactureritemdescription") or ""
-        if not code or price <= 0 or not name:
+        if not code or price <= 0 or not name or NOT_GOODS.search(name):
             continue
+        # 729000000xxxx: ברקוד שכל רשת ממציאה לעצמה (חלה ברשת אחת, משלוח באחרת). אותו מספר לא אומר אותו מוצר
+        shared = len(code) == 13 and code.startswith("729000000")
         out[code] = {
             "name": " ".join(name.split()),
             "price": round(price, 2),
@@ -110,7 +116,8 @@ def parse_prices(path):
             "qty": k.get("quantity", ""),
             "unit": k.get("unitqty", "") or k.get("unitofmeasure", ""),
             "maker": k.get("manufacturename", "") or k.get("manufacturername", ""),
-            "internal": k.get("itemtype", "1").strip() == "0" or len(code) < 8,
+            "internal": k.get("itemtype", "1").strip() == "0" or len(code) < 8 or shared,
+            "shared": shared,
         }
     return out
 
@@ -135,9 +142,8 @@ def parse_promos(path):
             continue
         clubs = [(c.text or "").strip() for c in el.iter() if c.tag.lower() == "clubid"]
         desc = " ".join((f.get("promotiondescription") or "").split())
-        cond = (_num(f.get("minpurchaseamnt") or f.get("minpurchaseamount")) > 0
-                or f.get("additionaliscoupon") == "1"
-                or any(w in desc for w in ("קופון", "אשראי", "בקניה מעל", "בקנייה מעל", "מעל ", "תו זהב", "מועדון", "חברי", "DM", "יוחננוף פלוס", "כרטיס")))
+        cond = (f.get("additionaliscoupon") == "1"
+                or any(w in desc for w in ("קופון", "אשראי", "תו זהב", "מועדון", "מועדו", "חברי", "DM", "יוחננוף פלוס", "כרטיס")))
         start = f.get("promotionstartdate") or f.get("promotionstartdatetime") or ""
         end = f.get("promotionenddate") or f.get("promotionenddatetime") or ""
         base = {
@@ -150,6 +156,7 @@ def parse_promos(path):
             "dtype": f.get("discounttype", ""),
             "club": any(c and c.split()[0] not in ("0",) for c in clubs),
             "cond": cond,
+            "minbuy": _num(f.get("minpurchaseamnt") or f.get("minpurchaseamount")),   # תקף רק בקנייה מעל הסכום הזה
             "start": start[:10],
             "end": end[:10],
             "desc": desc[:60],

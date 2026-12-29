@@ -2,6 +2,7 @@
 אם רשת נעלמה (וגם הגיבוי של keep.py לא הציל אותה), היא מקבלת חזרה את המחירים האחרונים שלה מהאתר עצמו,
 עם התאריך האמיתי שלהם, ושאר הרשתות מתעדכנות כרגיל. אם גם זה לא הצליח: לא מפרסמים, והאתר נשאר כמו שהוא."""
 import datetime, json, os, subprocess, sys
+from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_DAYS = 30
 
@@ -48,7 +49,7 @@ def graft(new, old, key, today):
 def main():
     cfg = json.load(open(os.path.join(ROOT, "pipeline", "config.json"), encoding="utf-8"))
     known = {c["key"]: c["name"] for c in cfg["chains"]}
-    today = datetime.date.today()
+    today = datetime.datetime.now(ZoneInfo("Asia/Jerusalem")).date()
     limit = (today - datetime.timedelta(days=MAX_DAYS)).strftime("%Y%m%d")
     bad = []
     for r in cfg["regions"]:
