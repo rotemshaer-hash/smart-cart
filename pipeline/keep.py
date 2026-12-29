@@ -63,6 +63,14 @@ def entries(root):
     return len(os.listdir(root)) if os.path.isdir(root) else 0
 
 
+def stores(root, key):
+    """כמה סניפים ברשימה. רשת שלא ירדה משאירה קובץ ריק, ולכן לא מספיק לבדוק שהקובץ קיים"""
+    try:
+        return len(json.load(open(os.path.join(root, "_stores", key + ".json"), encoding="utf-8")))
+    except Exception:
+        return 0
+
+
 def one(c, rep):
     """מחזיר (הדוח המעודכן של הרשת, אזורים שהוחזרו, אזורים שאבדו)"""
     key = c["key"]
@@ -112,7 +120,7 @@ def one(c, rep):
         regions[rk] = dict(regions.get(rk) or {}, ok=False)
     if not good:
         return dict(now, regions=regions), back, lost
-    for rel, few in ((os.path.join("_stores", key + ".json"), not os.path.exists(os.path.join(DUMPS, "_stores", key + ".json"))),
+    for rel, few in ((os.path.join("_stores", key + ".json"), stores(DUMPS, key) < stores(kd, key) * MIN_PART),
                      (os.path.join("_br", key), entries(os.path.join(DUMPS, "_br", key)) < entries(os.path.join(kd, "_br", key)) * MIN_PART)):
         if few:
             copy(kd, DUMPS, rel)

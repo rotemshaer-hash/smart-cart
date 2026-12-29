@@ -88,3 +88,20 @@ def test_israel_package_cannot_overwrite_code():
     for bad in ("pipeline/build.py", "dumps/../pipeline/a.json", "/etc/a.xml", "dumps/a.sh", "docs/index.html"):
         assert not ok(m(bad)), bad
     assert not ok(m("dumps/a.xml", tarfile.SYMTYPE))
+
+
+def test_failed_chain_gets_its_branch_list_back(tmp_path, monkeypatch):
+    """רשת שלא ירדה משאירה רשימת סניפים ריקה: מחזירים את הרשימה והסניפים מהפעם האחרונה"""
+    import keep
+    monkeypatch.setattr(keep, "DUMPS", str(tmp_path / "dumps")); monkeypatch.setattr(keep, "KEEP", str(tmp_path / "keep"))
+    monkeypatch.setattr(keep, "CFG", {**keep.CFG, "regions": keep.CFG["regions"][:1]}); monkeypatch.setattr(keep, "DumpFolderNames", None)
+    c = {"key": "BAREKET"}; name = f"PriceFull7290000000009-001-001-{STAMP}.xml"
+    price = tmp_path / "dumps" / "center" / "BAREKET" / name; st = tmp_path / "dumps" / "_stores" / "BAREKET.json"
+    write(str(price), "<Root><Items>" + item(MILK, "חלב", 7) + "</Items></Root>")
+    write(str(st), '[{"id": 1}, {"id": 2}]'); write(str(tmp_path / "dumps" / "_br" / "BAREKET" / "2.json"), "{}")
+    keep.one(c, {"BAREKET": {"regions": {"center": {"ok": True}}}})
+    import shutil
+    for _ in range(2):   # גם אם נכשלה פעמיים ברצף
+        shutil.rmtree(tmp_path / "dumps"); write(str(st), "[]")
+        keep.one(c, {"BAREKET": {"regions": {}}})
+        assert price.exists() and len(json.load(open(st))) == 2 and (tmp_path / "dumps" / "_br" / "BAREKET" / "2.json").exists()
