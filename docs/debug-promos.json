@@ -481,47 +481,44 @@
   ]
  },
  "אושר עד": {
-  "total": 724,
+  "total": 707,
   "expired": 0,
   "future": 0,
-  "code_missing": 865,
-  "no_unit": 23,
-  "used": 1989,
+  "code_missing": 805,
+  "no_unit": 11,
+  "used": 1949,
   "sample": [
    {
     "codes": [
-     "748935980010",
-     "748935980034",
-     "748935980058"
+     "7290014092532"
     ],
-    "minqty": 1,
-    "price": 36.0,
+    "minqty": 2,
+    "price": 16.0,
     "per": 0.0,
-    "rate": 17.81,
+    "rate": 10.11,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-09",
-    "end": "2027-01-30",
-    "desc": "פסטה אורז חום מלא גולדבאומס 2454 ב 36"
+    "start": "2026-12-13",
+    "end": "2027-12-31",
+    "desc": "דלעת מרינה 2 ב 16-"
    },
    {
     "codes": [
-     "7290005973024",
-     "835811008347"
+     "7290016096811"
     ],
-    "minqty": 3,
-    "price": 10.0,
+    "minqty": 2,
+    "price": 30.0,
     "per": 0.0,
-    "rate": 31.97,
+    "rate": 24.62,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2024-03-06",
-    "end": "2026-12-31",
-    "desc": "גפרורים ארוכים 3 ב 10-"
+    "start": "2026-12-24",
+    "end": "2027-01-02",
+    "desc": "ממרח טונה 1/4 פילטונה 2 ב 30"
    },
    {
     "codes": [
@@ -556,84 +553,84 @@
     "reg": 0.6
    },
    {
-    "minqty": 2,
-    "price": 70.0,
+    "minqty": 1,
+    "price": 9.9,
     "per": 0.0,
-    "rate": 4.63,
+    "rate": 0.0,
+    "redeem": 30,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-10",
+    "end": "2027-01-09",
+    "desc": "מלפפון 9.9 מוגבל ל 3",
+    "reg": 9.9
+   },
+   {
+    "minqty": 5,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 77.53,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-07",
-    "end": "2027-01-02",
-    "desc": "שישיית בירה קורונה 2 ב 70",
-    "reg": 34.9
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
+   },
+   {
+    "minqty": 5,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 77.53,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
+   },
+   {
+    "minqty": 5,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 77.53,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-11",
+    "end": "2027-04-30",
+    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
+    "reg": 8.9
    },
    {
     "minqty": 1,
-    "price": 14.9,
+    "price": 59.9,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 40,
+    "redeem": 30,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-22",
+    "start": "2026-11-26",
     "end": "2027-01-02",
-    "desc": "פילה אמנון עם עור קפוא 14.9 מוג 4",
-    "reg": 14.9
-   },
-   {
-    "minqty": 4,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 6.25,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-06",
-    "end": "2027-01-01",
-    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
-    "reg": 2.9
-   },
-   {
-    "minqty": 4,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 6.25,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-06",
-    "end": "2027-01-01",
-    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
-    "reg": 2.9
-   },
-   {
-    "minqty": 4,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 6.25,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-06",
-    "end": "2027-01-01",
-    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
-    "reg": 2.9
+    "desc": "מנות פילה סלמון קפוא 59.90 מוג 3",
+    "reg": 59.9
    }
   ]
  },
  "חצי חינם": {
-  "total": 1099,
-  "expired": 0,
+  "total": 1161,
+  "expired": 82,
   "future": 0,
-  "code_missing": 2497,
-  "no_unit": 65,
-  "used": 5975,
+  "code_missing": 2487,
+  "no_unit": 46,
+  "used": 5783,
   "sample": [
    {
     "codes": [
