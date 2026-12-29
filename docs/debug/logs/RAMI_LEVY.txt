@@ -1,2 +1,0 @@
-Logger       2026-12-29 13:35:15,018 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
-Logger       2026-12-29 13:35:15,019 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['STORE_FILE'],limit=1,store_id=None,when_date=None
