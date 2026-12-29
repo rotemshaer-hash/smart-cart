@@ -5,123 +5,9 @@
   <BikoretNo>4</BikoretNo>
   <Items>
     <Item>
-      <PriceUpdateTime>2025-06-03T10:05:28.000</PriceUpdateTime>
-      <ItemCode>7290001209349</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:27:58.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>עוף שלם טרי עטרה הרב</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>עוף שלם טרי עטרה הרב</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>24.90</ItemPrice>
-      <UnitOfMeasurePrice>24.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-01-15T06:19:31.000</PriceUpdateTime>
-      <ItemCode>7290001209356</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:33:37.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>כרעיים עוף טרי עטרה</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>כרעיים עוף טרי עטרה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>34.90</ItemPrice>
-      <UnitOfMeasurePrice>34.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-12-16T07:34:27.000</PriceUpdateTime>
-      <ItemCode>7290001209363</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:22:23.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>שניצל עוף טרי עטרה ה</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>שניצל עוף טרי עטרה ה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>44.90</ItemPrice>
-      <UnitOfMeasurePrice>44.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-01-15T06:19:31.000</PriceUpdateTime>
-      <ItemCode>7290001209370</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:01:27.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>ירכיים עוף טרי עטרה</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>ירכיים עוף טרי עטרה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>34.90</ItemPrice>
-      <UnitOfMeasurePrice>34.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2020-07-06T07:24:12.000</PriceUpdateTime>
-      <ItemCode>7290001209387</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:54:37.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>שוקיים עוף טרי עטרה</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>שוקיים עוף טרי עטרה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>19.90</ItemPrice>
-      <UnitOfMeasurePrice>19.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2023-09-20T08:18:13.000</PriceUpdateTime>
-      <ItemCode>7290001209394</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:25:15.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>כנפיים עוף טרי עטרה</ItemName>
-      <ManufactureName>יסכה</ManufactureName>
-      <ManufactureCountry>ישראל</ManufactureCountry>
-      <ManufactureItemDescription>כנפיים עוף טרי עטרה</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידה   </UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>9.90</ItemPrice>
-      <UnitOfMeasurePrice>9.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
       <PriceUpdateTime>2024-12-02T07:44:47.000</PriceUpdateTime>
       <ItemCode>7290001247068</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:55:42.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T16:34:19.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג תות בננה</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -140,7 +26,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:47.000</PriceUpdateTime>
       <ItemCode>7290001247082</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:17:55.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T21:41:48.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג עגבניות</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -159,7 +45,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:48.000</PriceUpdateTime>
       <ItemCode>7290001247099</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:17:55.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T20:07:58.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג מנגו 1 ל</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -178,7 +64,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:48.000</PriceUpdateTime>
       <ItemCode>7290001247105</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:39:30.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T18:31:52.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג אפרסק 1</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -197,7 +83,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:48.000</PriceUpdateTime>
       <ItemCode>7290001247112</ItemCode>
-      <LastSaleDateTime>2026-12-25T11:03:13.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T13:34:28.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג לימון 1</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -216,7 +102,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:48.000</PriceUpdateTime>
       <ItemCode>7290001247129</ItemCode>
-      <LastSaleDateTime>2026-12-24T21:22:26.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T20:52:05.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג תפוז 1 ל</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -235,7 +121,7 @@
     <Item>
       <PriceUpdateTime>2024-12-02T07:44:48.000</PriceUpdateTime>
       <ItemCode>7290001247143</ItemCode>
-      <LastSaleDateTime>2026-12-25T11:58:25.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T21:27:51.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>נקטר ספרינג תפוח 1 ל</ItemName>
       <ManufactureName>יפאורה תבורי</ManufactureName>
@@ -254,7 +140,7 @@
     <Item>
       <PriceUpdateTime>2021-02-16T14:12:16.000</PriceUpdateTime>
       <ItemCode>7290009001310</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:32:20.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T21:59:55.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>דלורית</ItemName>
       <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
@@ -292,7 +178,7 @@
     <Item>
       <PriceUpdateTime>2025-06-30T07:23:27.000</PriceUpdateTime>
       <ItemCode>7290000133645</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:14:05.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T21:59:55.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>משחת אורביטול הלבנה</ItemName>
       <ManufactureName>טרופיקל דגיל</ManufactureName>
@@ -328,4 +214,118 @@
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2024-03-03T0
+      <PriceUpdateTime>2024-03-03T07:04:30.000</PriceUpdateTime>
+      <ItemCode>7290001343845</ItemCode>
+      <LastSaleDateTime>2026-12-28T15:10:01.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>גרנולה עם פירות יבשי</ItemName>
+      <ManufactureName>ויטליה ניקולה</ManufactureName>
+      <ManufactureCountry>מקדוניה</ManufactureCountry>
+      <ManufactureItemDescription>גרנולה עם פירות יבשי</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>850.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>2.34</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-06-08T07:34:59.000</PriceUpdateTime>
+      <ItemCode>7290110561604</ItemCode>
+      <LastSaleDateTime>2026-12-28T19:49:42.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מארז גמדים תות בננה</ItemName>
+      <ManufactureName>שטראוס</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מארז גמדים תות בננה</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>800.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.20</ItemPrice>
+      <UnitOfMeasurePrice>2.40</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-06-30T07:23:28.000</PriceUpdateTime>
+      <ItemCode>7290108351514</ItemCode>
+      <LastSaleDateTime>2026-12-28T14:30:45.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מרכך מקסימה בלוסום 4</ItemName>
+      <ManufactureName>סנו</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>מרכך מקסימה בלוסום 4</ManufactureItemDescription>
+      <UnitQty>לא ידוע</UnitQty>
+      <Quantity>4.00</Quantity>
+      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>4.97</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2017-10-31T11:01:02.000</PriceUpdateTime>
+      <ItemCode>7290004257910</ItemCode>
+      <LastSaleDateTime>2026-12-28T16:57:28.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>נתחי חזה עוף טרי להק</ItemName>
+      <ManufactureName>יסכה</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>נתחי חזה עוף טרי להק</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>29.90</ItemPrice>
+      <UnitOfMeasurePrice>29.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2025-12-21T15:57:09.000</PriceUpdateTime>
+      <ItemCode>7290000137513</ItemCode>
+      <LastSaleDateTime>2026-12-28T18:49:59.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חטיפי גלידה קרמיסימו</ItemName>
+      <ManufactureName>גלידות שטראוס</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>חטיפי גלידה קרמיסימו</ManufactureItemDescription>
+      <UnitQty>גרם</UnitQty>
+      <Quantity>630.00</Quantity>
+      <UnitOfMeasure>100 גרם</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>49.90</ItemPrice>
+      <UnitOfMeasurePrice>7.92</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2022-03-29T07:55:10.000</PriceUpdateTime>
+      <ItemCode>7290009001419</ItemCode>
+      <LastSaleDateTime>2026-12-28T22:15:50.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>חציל</ItemName>
+      <ManufactureName>אראל תוצרת חקלאית בע</ManufactureName>
+      <ManufactureCountry>ישראל</ManufactureCountry>
+      <ManufactureItemDescription>חציל</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>1</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>4.90</ItemPrice>
+      <UnitOfMeasurePrice>4.90</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2015-01-01T00:00

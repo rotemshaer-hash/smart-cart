@@ -5,6 +5,25 @@
   <BikoretNo>8</BikoretNo>
   <Items>
     <Item>
+      <PriceUpdateTime>2025-05-27T17:19:22.000</PriceUpdateTime>
+      <ItemCode>21200572357</ItemCode>
+      <LastSaleDateTime>2026-12-27T13:05:12.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>שלישיית ספוגי קרצוף</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>לא ידוע</ManufactureCountry>
+      <ManufactureItemDescription>שלישיית ספוגי קרצוף</ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>0.00</Quantity>
+      <UnitOfMeasure>יחידה   </UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>לא ידוע</QtyInPackage>
+      <ItemPrice>19.90</ItemPrice>
+      <UnitOfMeasurePrice>0.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus/>
+    </Item>
+    <Item>
       <PriceUpdateTime>2024-12-16T08:39:35.000</PriceUpdateTime>
       <ItemCode>4000576481889</ItemCode>
       <LastSaleDateTime>2026-12-11T13:39:39.000</LastSaleDateTime>
@@ -309,24 +328,4 @@
       <ItemStatus/>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-02-17T13:17:24.000</PriceUpdateTime>
-      <ItemCode>7290000267043</ItemCode>
-      <LastSaleDateTime>2026-12-18T14:50:39.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>שקד פרוס השף 100גר</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>לא ידוע</ManufactureCountry>
-      <ManufactureItemDescription>שקד פרוס השף 100גר</ManufactureItemDescription>
-      <UnitQty>גרם</UnitQty>
-      <Quantity>100.00</Quantity>
-      <UnitOfMeasure>100 גרם</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>לא ידוע</QtyInPackage>
-      <ItemPrice>15.90</ItemPrice>
-      <UnitOfMeasurePrice>15.90</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus/>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2024-09-27T07:35:31.000</PriceUpdateTime>
-     
+      <PriceUpdateTime>2026-02-17T13:17:24.000</PriceUp

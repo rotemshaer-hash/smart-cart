@@ -26,7 +26,7 @@
     <Item>
       <PriceUpdateTime>2025-12-15T13:41:00</PriceUpdateTime>
       <ItemCode>10900035194</ItemCode>
-      <LastSaleDateTime>2026-11-11T17:02:56</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T19:42:05</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>שקיות זיפר L 20 יחידות</ItemName>
       <ManufactureName>ריינולדס</ManufactureName>
@@ -64,7 +64,7 @@
     <Item>
       <PriceUpdateTime>2026-09-30T10:20:00</PriceUpdateTime>
       <ItemCode>11182700954</ItemCode>
-      <LastSaleDateTime>2026-12-20T11:19:06</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-27T11:10:29</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>שעועית שחורה 439 גרם</ItemName>
       <ManufactureName>האנאובר פודס קורפורשיין</ManufactureName>
@@ -83,7 +83,7 @@
     <Item>
       <PriceUpdateTime>2025-04-25T06:09:00</PriceUpdateTime>
       <ItemCode>11210000032</ItemCode>
-      <LastSaleDateTime>2026-12-24T12:04:15</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-27T10:33:27</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו משפחתי 360מ"ל</ItemName>
       <ManufactureName>ניצן</ManufactureName>
@@ -200,7 +200,7 @@
       <LastSaleDateTime>2026-12-25T13:42:59</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>ת.הכנת ופל/פנקייק907הנרי</ItemName>
-      <ManufactureName>ג.מ. סמוקרס מרקטינג</ManufactureName>
+      <ManufactureName>ג.'מ. סמוקרס מרקטינג</ManufactureName>
       <ManufactureCountry>US</ManufactureCountry>
       <ManufactureItemDescription>ת.הכנת ופל/פנקייק907הנרי</ManufactureItemDescription>
       <UnitQty>גרם</UnitQty>
@@ -235,7 +235,7 @@
     <Item>
       <PriceUpdateTime>2024-12-19T10:52:00</PriceUpdateTime>
       <ItemCode>16000423534</ItemCode>
-      <LastSaleDateTime>2026-12-22T14:52:52</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T20:16:28</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חטיף שיבולת ושוקולד5</ItemName>
       <ManufactureName>ג'נרל מילס סאן אדריאן</ManufactureName>
@@ -292,7 +292,7 @@
     <Item>
       <PriceUpdateTime>2024-12-18T14:16:00</PriceUpdateTime>
       <ItemCode>16000548909</ItemCode>
-      <LastSaleDateTime>2026-12-25T11:04:18</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T13:07:19</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חט.נייטשר וואלי מעורב5יח</ItemName>
       <ManufactureName>גנרל מילס סאן אדריאן</ManufactureName>
@@ -333,4 +333,4 @@
       <LastSaleDateTime>2026-12-23T21:57:10</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>מי קוקוס 330 מ"ל</ItemName>
-      <ManufactureNam
+      <ManufactureNa

@@ -7,7 +7,7 @@
     <Item>
       <PriceUpdateTime>2025-11-02T18:49:00</PriceUpdateTime>
       <ItemCode>101114</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:53:11</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T17:10:13</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>תרומה לבית אלמוג שיל</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -26,7 +26,7 @@
     <Item>
       <PriceUpdateTime>2026-08-03T09:42:00</PriceUpdateTime>
       <ItemCode>1022788</ItemCode>
-      <LastSaleDateTime>2026-12-25T12:58:30</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-27T17:55:40</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>*מבצע* גבינת פקורינו</ItemName>
       <ManufactureName>אלפאסטור</ManufactureName>
@@ -45,7 +45,7 @@
     <Item>
       <PriceUpdateTime>2026-02-20T07:54:00</PriceUpdateTime>
       <ItemCode>1022801</ItemCode>
-      <LastSaleDateTime>2026-12-25T10:09:03</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T12:07:17</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>גבינה צהובה קלאסית 2</ItemName>
       <ManufactureName>גולד פרוסט</ManufactureName>
@@ -64,7 +64,7 @@
     <Item>
       <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
       <ItemCode>1022825</ItemCode>
-      <LastSaleDateTime>2026-12-22T10:58:44</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T20:44:29</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>גבינה קשה ומחית פטרי</ItemName>
       <ManufactureName>אלפסטור</ManufactureName>
@@ -121,7 +121,7 @@
     <Item>
       <PriceUpdateTime>2026-05-07T10:21:00</PriceUpdateTime>
       <ItemCode>1022856</ItemCode>
-      <LastSaleDateTime>2026-12-09T20:32:14</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-27T19:41:11</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>גבינה קשה עם רוטב פי</ItemName>
       <ManufactureName>אלפסטור</ManufactureName>
@@ -178,7 +178,7 @@
     <Item>
       <PriceUpdateTime>2026-08-10T07:08:00</PriceUpdateTime>
       <ItemCode>105307</ItemCode>
-      <LastSaleDateTime>2026-12-25T13:31:51</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T11:30:24</LastSaleDateTime>
       <ItemType>0</ItemType>
       <ItemName>סנדוויץ רוסטיק 4  יח</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -233,6 +233,25 @@
       <ItemStatus />
     </Item>
     <Item>
+      <PriceUpdateTime>2026-09-03T16:55:00</PriceUpdateTime>
+      <ItemCode>11120274707</ItemCode>
+      <LastSaleDateTime>2026-12-27T19:50:18</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>מכונת ניקוי BISSELL </ItemName>
+      <ManufactureName>Unknown</ManufactureName>
+      <ManufactureCountry />
+      <ManufactureItemDescription>מכונת ניקוי BISSELL </ManufactureItemDescription>
+      <UnitQty>יחידות</UnitQty>
+      <Quantity>1.00</Quantity>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage>0</QtyInPackage>
+      <ItemPrice>590.00</ItemPrice>
+      <UnitOfMeasurePrice>590.00</UnitOfMeasurePrice>
+      <AllowDiscount>1</AllowDiscount>
+      <ItemStatus />
+    </Item>
+    <Item>
       <PriceUpdateTime>2026-05-17T14:50:00</PriceUpdateTime>
       <ItemCode>11120279931</ItemCode>
       <LastSaleDateTime>2026-10-11T10:01:08</LastSaleDateTime>
@@ -254,7 +273,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:34:00</PriceUpdateTime>
       <ItemCode>11210000094</ItemCode>
-      <LastSaleDateTime>2026-12-25T09:32:49</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T19:58:48</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו 60 מ"ל   </ItemName>
       <ManufactureName>מקאילהייני קו</ManufactureName>
@@ -292,7 +311,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:44:00</PriceUpdateTime>
       <ItemCode>11210009387</ItemCode>
-      <LastSaleDateTime>2026-12-25T08:39:50</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T19:06:58</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו פלפל ירוק</ItemName>
       <ManufactureName>חב' מקאילהייני</ManufactureName>
@@ -311,7 +330,7 @@
     <Item>
       <PriceUpdateTime>2026-08-09T13:40:00</PriceUpdateTime>
       <ItemCode>11210607040</ItemCode>
-      <LastSaleDateTime>2026-12-18T09:06:09</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T14:10:52</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>רוטב טבסקו מעושן ציפ</ItemName>
       <ManufactureName>חב' מקאילהייני</ManufactureName>
@@ -324,22 +343,4 @@
       <QtyInPackage>0</QtyInPackage>
       <ItemPrice>10.90</ItemPrice>
       <UnitOfMeasurePrice>18.17</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus />
-    </Item>
-    <Item>
-      <PriceUpdateTime>2026-06-08T14:46:00</PriceUpdateTime>
-      <ItemCode>1215221511009</ItemCode>
-      <LastSaleDateTime>2026-10-19T15:20:05</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>מראה עם מסגרת זהב 15</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>AX</ManufactureCountry>
-      <ManufactureItemDescription>מראה עם מסגרת זהב 15</ManufactureItemDescription>
-      <UnitQty>יחידות</UnitQty>
-      <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות</UnitOfMeasure>
-      <bIsWeighted>0</bIsWeighted>
-      <QtyInPackage>0</QtyInPackage>
-      <ItemPrice>129.00</ItemPrice>
-      <UnitOfMeasurePrice>129.
+      <Allow

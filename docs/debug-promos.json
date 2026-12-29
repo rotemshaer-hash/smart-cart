@@ -1,11 +1,11 @@
 {
  "שופרסל": {
-  "total": 2585,
+  "total": 2617,
   "expired": 0,
   "future": 0,
-  "code_missing": 232,
-  "no_unit": 6001,
-  "used": 3724,
+  "code_missing": 225,
+  "no_unit": 6004,
+  "used": 3816,
   "sample": [
    {
     "codes": [
@@ -78,6 +78,7 @@
      "7296073379348",
      "7296073379362",
      "7296073379379",
+     "7296073417439",
      "7296073417446",
      "7296073420323",
      "7296073420330",
@@ -187,109 +188,72 @@
   ]
  },
  "רמי לוי": {
-  "total": 1287,
+  "total": 1334,
   "expired": 0,
   "future": 0,
-  "code_missing": 1771,
-  "no_unit": 4116,
-  "used": 3407,
+  "code_missing": 1223,
+  "no_unit": 4449,
+  "used": 3963,
   "sample": [
    {
     "codes": [
-     "7290000000300"
+     "7290017928081",
+     "7290017928289",
+     "7290017928487"
     ],
-    "minqty": 1,
-    "price": 3.9,
+    "minqty": 4,
+    "price": 10.0,
     "per": 0.0,
-    "rate": 20.41,
-    "redeem": 5,
+    "rate": 54.55,
+    "redeem": 2,
     "dtype": "",
     "club": false,
-    "cond": false,
-    "start": "2026-12-24",
-    "end": "2026-12-26",
-    "desc": "תפוח אדמה אדום ארוז ב3.9 מוגבל ל5"
+    "cond": true,
+    "start": "2026-08-03",
+    "end": "2027-01-02",
+    "desc": "בייגלה 200 גרם רמי לוי 4ב10 מעל 75 מו8"
    },
    {
     "codes": [
-     "7290000000455"
-    ],
-    "minqty": 1,
-    "price": 4.9,
-    "per": 0.0,
-    "rate": 16.95,
-    "redeem": 3,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-24",
-    "end": "2026-12-26",
-    "desc": "אשכולית ברשת ב4.9 מוגבל ל3"
-   },
-   {
-    "codes": [
-     "7290106521650",
-     "7290106651265",
-     "7290119391028"
+     "856591000055",
+     "856591000062",
+     "856591000109",
+     "856591000888",
+     "7290002132011"
     ],
     "minqty": 2,
-    "price": 32.0,
+    "price": 0.0,
     "per": 0.0,
-    "rate": 19.6,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה"
+   },
+   {
+    "codes": [
+     "7290020175557",
+     "8717154572254"
+    ],
+    "minqty": 2,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 44.95,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-07-05",
-    "end": "2027-01-02",
-    "desc": "פסק זמן/טעמי מארז עלית 2ב32"
+    "start": "2026-07-26",
+    "end": "2026-12-31",
+    "desc": "בצלצלי שאלוט מרינה 350 גרם 2ב12"
    }
   ],
   "rejected_sample": [
    {
     "minqty": 2,
-    "price": 1.6,
-    "per": 0.0,
-    "rate": 90.7,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": true,
-    "start": "2025-04-01",
-    "end": "2027-06-30",
-    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
-    "reg": 8.2
-   },
-   {
-    "minqty": 2,
-    "price": 1.6,
-    "per": 0.0,
-    "rate": 90.7,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": true,
-    "start": "2025-04-01",
-    "end": "2027-06-30",
-    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
-    "reg": 8.2
-   },
-   {
-    "minqty": 2,
-    "price": 1.6,
-    "per": 0.0,
-    "rate": 90.7,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": true,
-    "start": "2025-04-01",
-    "end": "2027-06-30",
-    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
-    "reg": 8.2
-   },
-   {
-    "minqty": 1,
     "price": 0.0,
     "per": 0.0,
     "rate": 100.0,
@@ -297,13 +261,13 @@
     "dtype": "0",
     "club": false,
     "cond": true,
-    "start": "2025-12-07",
+    "start": "2026-12-02",
     "end": "2026-12-31",
-    "desc": "קופון סופגניות 15 יח ב 1ש ח",
-    "reg": 13.0
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
+    "reg": 17.5
    },
    {
-    "minqty": 1,
+    "minqty": 2,
     "price": 0.0,
     "per": 0.0,
     "rate": 100.0,
@@ -311,13 +275,13 @@
     "dtype": "0",
     "club": false,
     "cond": true,
-    "start": "2022-05-12",
-    "end": "2029-04-30",
-    "desc": "קופון מתנה דלי 750ג חלב הארץ",
-    "reg": 17.9
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
+    "reg": 17.5
    },
    {
-    "minqty": 1,
+    "minqty": 2,
     "price": 0.0,
     "per": 0.0,
     "rate": 100.0,
@@ -325,20 +289,62 @@
     "dtype": "0",
     "club": false,
     "cond": true,
-    "start": "2022-05-12",
-    "end": "2029-04-30",
-    "desc": "קופון מתנה דלי 750ג חלב הארץ",
-    "reg": 17.9
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
+    "reg": 17.5
+   },
+   {
+    "minqty": 2,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
+    "reg": 17.5
+   },
+   {
+    "minqty": 2,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "start": "2026-12-02",
+    "end": "2026-12-31",
+    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
+    "reg": 17.5
+   },
+   {
+    "minqty": 2,
+    "price": 1.6,
+    "per": 0.0,
+    "rate": 90.7,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": true,
+    "start": "2025-04-01",
+    "end": "2027-06-30",
+    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
+    "reg": 9.6
    }
   ]
  },
  "יוחננוף": {
-  "total": 1479,
+  "total": 1535,
   "expired": 0,
   "future": 0,
   "code_missing": 32,
-  "no_unit": 120,
-  "used": 4170,
+  "no_unit": 122,
+  "used": 4276,
   "sample": [
    {
     "codes": [
@@ -385,7 +391,7 @@
     "club": false,
     "cond": false,
     "start": "2022-01-02",
-    "end": "2026-12-31",
+    "end": "2027-01-02",
     "desc": "מקלות תירס"
    }
   ],
@@ -477,62 +483,60 @@
   ]
  },
  "אושר עד": {
-  "total": 690,
+  "total": 707,
   "expired": 0,
   "future": 0,
-  "code_missing": 784,
-  "no_unit": 12,
-  "used": 1884,
+  "code_missing": 803,
+  "no_unit": 11,
+  "used": 1951,
   "sample": [
    {
     "codes": [
-     "7290012724817",
-     "7290012724824",
-     "7290012724831"
-    ],
-    "minqty": 3,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 14.53,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2021-07-01",
-    "end": "2026-12-31",
-    "desc": "מגוון ירק מרינה 3 ב 10-"
-   },
-   {
-    "codes": [
-     "7290017918730"
+     "7290014092532"
     ],
     "minqty": 2,
-    "price": 18.0,
+    "price": 16.0,
     "per": 0.0,
-    "rate": 9.09,
+    "rate": 10.11,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2023-07-09",
-    "end": "2026-12-31",
-    "desc": "סלק וואקום 2 ב 18-"
+    "start": "2026-12-13",
+    "end": "2027-12-31",
+    "desc": "דלעת מרינה 2 ב 16-"
    },
    {
     "codes": [
-     "7290011725051"
+     "7290016096811"
     ],
-    "minqty": 3,
-    "price": 14.0,
+    "minqty": 2,
+    "price": 30.0,
     "per": 0.0,
-    "rate": 32.37,
+    "rate": 24.62,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2023-08-30",
-    "end": "2026-12-31",
-    "desc": "חסה ב. דוד 3 ב 14-"
+    "start": "2026-12-24",
+    "end": "2027-01-02",
+    "desc": "ממרח טונה 1/4 פילטונה 2 ב 30"
+   },
+   {
+    "codes": [
+     "7290000536743"
+    ],
+    "minqty": 2,
+    "price": 28.0,
+    "per": 0.0,
+    "rate": 21.79,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-11-02",
+    "end": "2027-01-02",
+    "desc": "קריספי סטיקס זוגלובק 2 ב 28"
    }
   ],
   "rejected_sample": [
@@ -608,27 +612,27 @@
    },
    {
     "minqty": 1,
-    "price": 23.13,
+    "price": 59.9,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 0,
+    "redeem": 30,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-22",
-    "end": "2026-12-28",
-    "desc": "כבד עוף טרי עוף הכפר 2 ב 25",
-    "reg": 12.5
+    "start": "2026-11-26",
+    "end": "2027-01-02",
+    "desc": "מנות פילה סלמון קפוא 59.90 מוג 3",
+    "reg": 59.9
    }
   ]
  },
  "חצי חינם": {
-  "total": 1158,
-  "expired": 0,
+  "total": 1161,
+  "expired": 82,
   "future": 0,
-  "code_missing": 2508,
-  "no_unit": 52,
-  "used": 6165,
+  "code_missing": 2487,
+  "no_unit": 46,
+  "used": 5783,
   "sample": [
    {
     "codes": [
@@ -786,12 +790,12 @@
   ]
  },
  "סופר ספיר": {
-  "total": 621,
+  "total": 646,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
-  "no_unit": 59,
-  "used": 1823,
+  "no_unit": 56,
+  "used": 1847,
   "sample": [
    {
     "codes": [
@@ -931,65 +935,91 @@
   ]
  },
  "סופר ברקת": {
-  "total": 757,
+  "total": 777,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
-  "no_unit": 8,
-  "used": 1908,
+  "no_unit": 9,
+  "used": 1905,
   "sample": [
    {
     "codes": [
-     "7622210593047"
+     "231"
     ],
-    "minqty": 3,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 79.04,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-22",
-    "end": "2027-01-31",
-    "desc": "מילקה מו עוגות רכות 140 גרם-3ב10"
-   },
-   {
-    "codes": [
-     "7622210696878",
-     "7622202287879"
-    ],
-    "minqty": 5,
-    "price": 10.0,
+    "minqty": 1,
+    "price": 24.9,
     "per": 0.0,
     "rate": 0.0,
-    "redeem": 0,
+    "redeem": 30,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-22",
-    "end": "2027-01-31",
-    "desc": "מילקה נוסיני/וופליני 31/31.5 גרם-5ב10"
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "desc": "ענב שחור-ב24.90 לק\"ג"
    },
    {
     "codes": [
-     "830087",
-     "830063"
+     "860147"
     ],
-    "minqty": 2,
-    "price": 120.0,
+    "minqty": 1,
+    "price": 110.0,
     "per": 0.0,
-    "rate": -71.67,
+    "rate": -120.44,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-21",
-    "end": "2026-12-27",
-    "desc": "אוסובוקו/אסאדו עגל עם עצם-2ק\"ג ב120"
+    "start": "2026-12-28",
+    "end": "2027-01-03",
+    "desc": "חזה עוף חצוי טרי-3 ק\"ג 110"
+   },
+   {
+    "codes": [
+     "7290112492470"
+    ],
+    "minqty": 1,
+    "price": 7.9,
+    "per": 0.0,
+    "rate": 46.98,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-23",
+    "end": "2027-01-31",
+    "desc": "שמפו+מרכך 2ב1 פינוק 700מ\"ל-ב7.90"
    }
   ],
   "rejected_sample": [
+   {
+    "minqty": 1,
+    "price": 24.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 30,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "desc": "ענב שחור-ב24.90 לק\"ג",
+    "reg": 24.9
+   },
+   {
+    "minqty": 1,
+    "price": 110.0,
+    "per": 0.0,
+    "rate": -120.44,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-28",
+    "end": "2027-01-03",
+    "desc": "חזה עוף חצוי טרי-3 ק\"ג 110",
+    "reg": 49.9
+   },
    {
     "minqty": 3,
     "price": 10.0,
@@ -1034,34 +1064,6 @@
    },
    {
     "minqty": 1,
-    "price": 100.0,
-    "per": 0.0,
-    "rate": -100.4,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-21",
-    "end": "2026-12-27",
-    "desc": "חזה עוף חצוי טרי-3 ק\"ג 100",
-    "reg": 49.9
-   },
-   {
-    "minqty": 1,
-    "price": 11.9,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-01",
-    "end": "2027-01-01",
-    "desc": "משחת שיניים לילדים ברבי-ב11.90",
-    "reg": 11.9
-   },
-   {
-    "minqty": 1,
     "price": 11.9,
     "per": 0.0,
     "rate": 0.0,
@@ -1077,65 +1079,119 @@
   ]
  },
  "נטו חיסכון": {
-  "total": 1171,
+  "total": 1177,
   "expired": 0,
   "future": 0,
   "code_missing": 0,
-  "no_unit": 34,
-  "used": 3183,
+  "no_unit": 35,
+  "used": 3181,
   "sample": [
    {
     "codes": [
-     "7290000554839"
+     "1274"
     ],
     "minqty": 1,
-    "price": 18.9,
+    "price": 3.9,
     "per": 0.0,
-    "rate": 20.92,
+    "rate": 50.63,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-24",
-    "end": "2027-01-31",
-    "desc": "מסקרפונה 40% מחלבות גד++18.90"
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "פומלה לק\"ג ב-3.90"
    },
    {
     "codes": [
-     "7290020431073",
-     "7290020431066"
+     "1632"
+    ],
+    "minqty": 1,
+    "price": 1.0,
+    "per": 0.0,
+    "rate": 47.37,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "כרוב לבן לק\"ג ב-1.00"
+   },
+   {
+    "codes": [
+     "2022"
     ],
     "minqty": 1,
     "price": 7.9,
     "per": 0.0,
-    "rate": 43.17,
+    "rate": 38.76,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-11-29",
+    "start": "2026-12-28",
     "end": "2027-01-02",
-    "desc": "זיתים ירוקים מגולענים/טבעות 550 ג' פרי מ"
-   },
+    "desc": "תפוח עץ פינקריספי לק\"ג ב-7.90"
+   }
+  ],
+  "rejected_sample": [
    {
-    "codes": [
-     "6908109500152",
-     "6908109500145"
-    ],
-    "minqty": 3,
-    "price": 10.0,
+    "minqty": 1,
+    "price": 9.8,
     "per": 0.0,
     "rate": 0.0,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
-    "start": "2026-12-23",
-    "end": "2027-01-31",
-    "desc": "מנת נודלס 65 גר' לירון קרביץ ++3ב10"
-   }
-  ],
-  "rejected_sample": [
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "רימון לק\"ג ב-9.80",
+    "reg": 9.8
+   },
+   {
+    "minqty": 1,
+    "price": 6.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "קולורבי לק\"ג ב-6.90",
+    "reg": 6.9
+   },
+   {
+    "minqty": 1,
+    "price": 4.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "צנון לק\"ג ב-4.90",
+    "reg": 4.9
+   },
+   {
+    "minqty": 1,
+    "price": 1.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "start": "2026-12-27",
+    "end": "2027-01-02",
+    "desc": "כרוב לבן לק\"ג ב-1.90",
+    "reg": 1.9
+   },
    {
     "minqty": 1,
     "price": 10.9,
@@ -1149,62 +1205,6 @@
     "end": "2027-01-02",
     "desc": "טופו הבית במרקם קשה 300 גר' ++10.90",
     "reg": 10.9
-   },
-   {
-    "minqty": 3,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-17",
-    "end": "2027-01-31",
-    "desc": "לקקן תות /ענבים שקית עשירייה 3ב12",
-    "reg": 3.9
-   },
-   {
-    "minqty": 3,
-    "price": 12.0,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-17",
-    "end": "2027-01-31",
-    "desc": "לקקן תות /ענבים שקית עשירייה 3ב12",
-    "reg": 3.9
-   },
-   {
-    "minqty": 2,
-    "price": 16.0,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-13",
-    "end": "2027-01-02",
-    "desc": "לחמית אוסם עד 250 גר' ++2ב16",
-    "reg": 7.9
-   },
-   {
-    "minqty": 2,
-    "price": 16.0,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "start": "2026-12-13",
-    "end": "2027-01-02",
-    "desc": "לחמית אוסם עד 250 גר' ++2ב16",
-    "reg": 7.9
    },
    {
     "minqty": 2,
@@ -1226,9 +1226,9 @@
   "total": 245,
   "expired": 0,
   "future": 0,
-  "code_missing": 917,
-  "no_unit": 224,
-  "used": 1224,
+  "code_missing": 915,
+  "no_unit": 222,
+  "used": 1229,
   "sample": [
    {
     "codes": [
