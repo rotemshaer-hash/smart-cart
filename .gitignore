@@ -3,3 +3,5 @@ __pycache__/
 *.log
 il-cache/
 keep/
+cfl_export/
+.cfl_log/
