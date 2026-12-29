@@ -13,9 +13,9 @@
       <ManufactureName>יפאורה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
       <ManufactureItemDescription>רביעיית פחיות שוופס</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
+      <UnitQty>ליטר</UnitQty>
       <Quantity>1.32</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <UnitOfMeasure>1 ליטר</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>12.50</ItemPrice>
@@ -32,9 +32,9 @@
       <ManufactureName>יפאורה</ManufactureName>
       <ManufactureCountry>ישראל</ManufactureCountry>
       <ManufactureItemDescription>רביעיית פחיות שוופס</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
+      <UnitQty>ליטר</UnitQty>
       <Quantity>1.32</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <UnitOfMeasure>1 ליטר</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>12.50</ItemPrice>
@@ -45,7 +45,7 @@
     <Item>
       <PriceUpdateTime>2025-01-01T10:04:18.000</PriceUpdateTime>
       <ItemCode>7290018566183</ItemCode>
-      <LastSaleDateTime>2026-12-27T11:48:01.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T19:14:09.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>שקד * קלוי 200 גר בש</ItemName>
       <ManufactureName>רמי לוי</ManufactureName>
@@ -102,7 +102,7 @@
     <Item>
       <PriceUpdateTime>2025-01-01T10:04:08.000</PriceUpdateTime>
       <ItemCode>7290018566022</ItemCode>
-      <LastSaleDateTime>2026-12-27T20:26:04.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T17:32:03.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>שקד * טבעי 280 גר בק</ItemName>
       <ManufactureName>רמי לוי</ManufactureName>
@@ -121,7 +121,7 @@
     <Item>
       <PriceUpdateTime>2026-04-07T14:27:17.000</PriceUpdateTime>
       <ItemCode>7290018540329</ItemCode>
-      <LastSaleDateTime>2026-12-27T21:23:19.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T17:15:18.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>פיתה פיתה אנג'ל בלאד</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -140,7 +140,7 @@
     <Item>
       <PriceUpdateTime>2025-11-19T12:02:13.000</PriceUpdateTime>
       <ItemCode>7290112198365</ItemCode>
-      <LastSaleDateTime>2026-12-27T21:55:04.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T21:49:06.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>פריכיות מארז חסכון 3</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -167,7 +167,7 @@
       <ManufactureItemDescription>תרומה עטופים באהבה</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>10.20</ItemPrice>
@@ -197,7 +197,7 @@
     <Item>
       <PriceUpdateTime>2026-11-02T06:16:46.000</PriceUpdateTime>
       <ItemCode>7290019501305</ItemCode>
-      <LastSaleDateTime>2026-12-23T15:35:54.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T18:17:31.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>סרקל קרם רוזמרין ליל</ItemName>
       <ManufactureName>פישר</ManufactureName>
@@ -224,7 +224,7 @@
       <ManufactureItemDescription>כוס חם אוז9 קראפט חו</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>4.90</ItemPrice>
@@ -254,7 +254,7 @@
     <Item>
       <PriceUpdateTime>2026-12-13T11:27:39.000</PriceUpdateTime>
       <ItemCode>884400187178</ItemCode>
-      <LastSaleDateTime>2026-12-27T21:42:06.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T22:32:21.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>אוכמניות 125 גרם</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -279,9 +279,9 @@
       <ManufactureName>לא ידוע</ManufactureName>
       <ManufactureCountry>בולגריה</ManufactureCountry>
       <ManufactureItemDescription>מים מינרליים טבעיים</ManufactureItemDescription>
-      <UnitQty>לא ידוע</UnitQty>
+      <UnitQty>ליטר</UnitQty>
       <Quantity>1.50</Quantity>
-      <UnitOfMeasure>ליטר</UnitOfMeasure>
+      <UnitOfMeasure>1 ליטר</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>2.90</ItemPrice>
@@ -300,7 +300,7 @@
       <ManufactureItemDescription>פריט כללי קנייה מהיר</ManufactureItemDescription>
       <UnitQty>יחידות</UnitQty>
       <Quantity>1.00</Quantity>
-      <UnitOfMeasure>יחידות  </UnitOfMeasure>
+      <UnitOfMeasure>יחידות</UnitOfMeasure>
       <bIsWeighted>0</bIsWeighted>
       <QtyInPackage>לא ידוע</QtyInPackage>
       <ItemPrice>0.01</ItemPrice>
@@ -311,7 +311,7 @@
     <Item>
       <PriceUpdateTime>2026-04-07T14:48:52.000</PriceUpdateTime>
       <ItemCode>7290119671748</ItemCode>
-      <LastSaleDateTime>2026-12-24T21:11:07.000</LastSaleDateTime>
+      <LastSaleDateTime>2026-12-28T20:43:47.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חיטה 1 קג רמי לוי</ItemName>
       <ManufactureName>רמי לוי</ManufactureName>
@@ -330,4 +330,4 @@
     <Item>
       <PriceUpdateTime>2025-03-02T12:36:30.000</PriceUpdateTime>
       <ItemCode>3073781190595</ItemCode>
-  
+      <LastSaleDa
