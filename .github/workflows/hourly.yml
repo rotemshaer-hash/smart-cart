@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: התקנה
-        run: pip install -q il-supermarket-scraper==1.0.8
+        run: pip install -q il-supermarket-scraper==1.1.8
       - name: הורדת קבצי העדכון ועדכון המחירים
         run: python pipeline/hourly.py
         env:
