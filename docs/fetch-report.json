@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 36,
+  "seconds": 59,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -386,7 +386,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 275,
+  "seconds": 311,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -556,7 +556,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 211,
+  "seconds": 236,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -596,7 +596,7 @@
   },
   "stores_error": "ParseError: no element found: line 1, column 0",
   "fallback_any_store": true,
-  "seconds": 31,
+  "seconds": 29,
   "all_branches": 24
  },
  "SUPER_SAPIR": {
@@ -661,7 +661,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 23,
+  "seconds": 36,
   "all_branches": 92
  },
  "BAREKET": {
@@ -675,7 +675,7 @@
      "city": "6600",
      "address": "חיים לנדאו 16"
     },
-    "price_file": "PriceFull7290875100001-002-062-20261230-045905.xml",
+    "price_file": "PriceFull7290875100001-002-062-20261230-155916.xml",
     "promo_file": "PromoFull7290875100001-002-062-20261230-045905.xml",
     "extra": [
      {
@@ -706,7 +706,7 @@
      "city": "2650",
      "address": "סוקלוב 67"
     },
-    "price_file": "PriceFull7290875100001-002-061-20261230-045905.xml",
+    "price_file": "PriceFull7290875100001-002-061-20261230-155916.xml",
     "promo_file": "PromoFull7290875100001-002-061-20261230-045905.xml",
     "extra": []
    },
@@ -718,7 +718,7 @@
      "city": "8400",
      "address": "יעקב 3"
     },
-    "price_file": "PriceFull7290875100001-002-063-20261230-045905.xml",
+    "price_file": "PriceFull7290875100001-002-063-20261230-155916.xml",
     "promo_file": "PromoFull7290875100001-002-063-20261230-045905.xml",
     "extra": [
      {
@@ -750,7 +750,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 37,
+  "seconds": 93,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -897,7 +897,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 75,
+  "seconds": 168,
   "all_branches": 92
  },
  "SUPER_YUDA": {
@@ -978,7 +978,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 99,
+  "seconds": 87,
   "all_branches": 18
  },
  "HAZI_HINAM": {

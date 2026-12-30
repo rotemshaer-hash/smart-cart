@@ -1,0 +1,1 @@
+Logger       2026-12-30 17:24:18,084 WARNING  [MainThread] logger.py:warning ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) (timeout=30, retries_left=3, retrying in 2 seconds)
