@@ -1,22 +1,22 @@
-Logger       2026-12-29 21:00:40,543 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:40,543 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,768 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
-Logger       2026-12-29 21:00:45,770 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,770 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,771 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,771 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,771 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:45,771 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:52,176 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
-Logger       2026-12-29 21:00:52,177 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:52,177 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:58,572 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
-Logger       2026-12-29 21:00:58,573 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:00:58,573 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:01:04,274 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
-Logger       2026-12-29 21:01:04,276 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:01:04,276 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:01:09,828 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
-Logger       2026-12-29 21:01:09,829 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:01:09,829 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-29
-Logger       2026-12-29 21:01:15,998 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:15,908 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:15,908 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,266 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:20,485 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,485 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,485 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,485 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,486 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:20,486 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:25,611 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:25,612 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:25,612 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:30,305 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:30,323 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:30,324 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:35,059 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:35,060 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:35,060 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:39,429 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
+Logger       2026-12-30 05:44:39,430 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:39,430 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
+Logger       2026-12-30 05:44:44,003 ERROR    [MainThread] logger.py:error Error scraping: 530 Not logged in. Username/password incorrect, user disabled, or user logged in too many times
