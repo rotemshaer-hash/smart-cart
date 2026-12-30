@@ -1,1 +1,1 @@
-{"OSHER_AD": {"name": "אושר עד", "stores_error": "ParseError: no element found: line 1, column 0", "fallback_any_store": true, "seconds": 18}}
+{"OSHER_AD": {"name": "אושר עד", "stores_error": "ParseError: no element found: line 1, column 0", "fallback_any_store": true, "seconds": 16}}

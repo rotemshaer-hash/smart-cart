@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 47,
+  "seconds": 33,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -386,7 +386,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 639,
+  "seconds": 235,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -556,7 +556,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 450,
+  "seconds": 168,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -596,7 +596,7 @@
   },
   "stores_error": "ParseError: no element found: line 1, column 0",
   "fallback_any_store": true,
-  "seconds": 18,
+  "seconds": 16,
   "all_branches": 24
  },
  "SUPER_SAPIR": {
@@ -661,7 +661,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 27,
+  "seconds": 22,
   "all_branches": 92
  },
  "BAREKET": {
@@ -750,7 +750,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 41,
+  "seconds": 36,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -897,7 +897,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 81,
+  "seconds": 71,
   "all_branches": 92
  },
  "SUPER_YUDA": {
@@ -911,8 +911,8 @@
      "city": "5000",
      "address": "בוגרשוב 9"
     },
-    "price_file": "PriceFull7290058177776-001-201-20261229-010017.xml",
-    "promo_file": "PromoFull7290058177776-001-201-20261229-010214.xml",
+    "price_file": "PriceFull7290058177776-001-201-20261230-100804.xml",
+    "promo_file": "PromoFull7290058177776-001-201-20261230-100635.xml",
     "extra": [
      {
       "id": 202,
@@ -932,8 +932,7 @@
       "city": "7900",
       "address": "זבוטינסקי 63"
      }
-    ],
-    "stale": "20261229"
+    ]
    },
    "sharon": {
     "ok": true,
@@ -979,8 +978,8 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 43,
-  "all_branches": 17
+  "seconds": 60,
+  "all_branches": 18
  },
  "HAZI_HINAM": {
   "name": "חצי חינם",
