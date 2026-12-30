@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-ai="off">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -157,6 +157,8 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 .pbtn,.pbtn2{min-height:var(--tap);padding:0 var(--s5);border-radius:var(--r-full);font-weight:700}
 .pbtn{background:var(--brand);color:var(--on-brand);flex:1}.pbtn2{background:var(--card);border:1px solid var(--line)}
 .savec input{flex:1 1 10em}.savec .pbtn{flex:0 1 auto}
+/* כל מה שדורש מפתח Claude מוסתר מהמבקרים. להחזרה: למחוק את data-ai="off" מתגית html, ולהחזיר לטקסט הפרטיות את העוזר והמפתח */
+html[data-ai=off] :is(#aiBtn,#aiPanel,.snap,#snapMsg){display:none!important}
 .snap{display:flex;gap:var(--s2);margin-bottom:var(--s3)}
 .snap #snapCam{flex:1;display:flex;align-items:center;gap:var(--s3);text-align:start;padding:var(--s3);border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
 .snap .ti{flex:none;display:grid;place-items:center;width:var(--tap);height:var(--tap);border-radius:var(--r-md);background:var(--ai-soft);color:var(--ai)}
@@ -433,7 +435,7 @@ header.hero .fresh p{margin:0 0 var(--s2);color:rgb(255 255 255/.9)}header.hero 
 <div class="chips" id="chips"></div>
 <button class="more hide" id="more">הצג עוד</button>
 </section>
-<details class="credit"><summary>פרטיות</summary><p>הסל, הסלים השמורים, הכתובת והמפתח נשמרים רק בטלפון שלך. אין פרסומות ואין מעקב. תמונות נטענות מ-Unsplash, מ-Open Food Facts ומוויקיפדיה, ולכן האתרים האלה רואים שמישהו ביקש תמונה. כתובת שאתה מקליד נשלחת לחיפוש ב-OpenStreetMap, ומה שאתה מצלם לעוזר החכם נשלח ל-Anthropic.</p></details>
+<details class="credit"><summary>פרטיות</summary><p>הסל, הסלים השמורים והכתובת נשמרים רק בטלפון שלך. אין פרסומות ואין מעקב. תמונות נטענות מ-Unsplash, מ-Open Food Facts ומוויקיפדיה, ולכן האתרים האלה רואים שמישהו ביקש תמונה. כתובת שאתה מקליד נשלחת לחיפוש ב-OpenStreetMap. כשמדברים במיקרופון, הדפדפן עצמו הופך את הדיבור לטקסט.</p></details>
 <details class="credit cph"><summary>קרדיט לצלמים</summary><p>תמונות של סוגי מוצרים (בשר, גבינות, פסטה, ירקות ועוד) הן להמחשה. <span id="kindcred"></span> צילומים: <span id="subcred"></span><a href="https://unsplash.com/@randyfath?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Randy Fath</a>, <a href="https://unsplash.com/@sergeykotenev?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Sergey Kotenev</a>, <a href="https://unsplash.com/@tapanstock123?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Tapan Kumar Choudhury</a>, <a href="https://unsplash.com/@phototastyfood?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">David Foodphototasty</a>, <a href="https://unsplash.com/@louiogbearnaisen?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Louise Lyshøj</a>, <a href="https://unsplash.com/@victoriakosmo?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Victoria Shes</a>, <a href="https://unsplash.com/@carolinacossh94?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Carolina Cossío</a>, <a href="https://unsplash.com/@tetiana_bykovets?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Tetiana Bykovets</a>, <a href="https://unsplash.com/@antesamarzija?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Ante Samarzija</a>, <a href="https://unsplash.com/@esmiloenak?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Ishaq Robin</a>, <a href="https://unsplash.com/@courtneymcook?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Courtney Cook</a>, <a href="https://unsplash.com/@blenderdesigner?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Sufyan</a>, <a href="https://unsplash.com/@steveungermann?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Steven Ungermann</a>, <a href="https://unsplash.com/@jaye_haych?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Jaye Haych</a>, <a href="https://unsplash.com/@theflouffy?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">FLOUFFY</a>, <a href="https://unsplash.com/@mrsmaria?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Maria Lin Kim</a>, <a href="https://unsplash.com/@unsplashbydan?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Daniel</a>, <a href="https://unsplash.com/@maksimshutov?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Maksim Shutov</a>, <a href="https://unsplash.com/@icons8?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Icons8 Team</a>, <a href="https://unsplash.com/@dobi97?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Alex Faulkner</a> ב-<a href="https://unsplash.com/?utm_source=smart_cart&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p></details>
 </main>
 <div class="bar"><button class="go cartbar" id="cartBtn" disabled><span class="cnt" id="cartN" aria-live="polite">0</span><span>לסל שלי</span><span id="cartT"></span></button></div>
@@ -774,7 +776,16 @@ const milkOf=p=>p[2]!==3||p[6]!==0?'':/^חלב מרוכז/.test(p[1])?'חלב מ
 function milkGroups(r,pre){const m={};r.forEach(p=>{const k=milkOf(p);if(k)(m[k]=m[k]||[]).push(p)});const gs=MILKO.filter(k=>m[k]).map(k=>({k:pre+k,t:k,ord:0,ps:m[k]}));const o=gs.map(g=>g.k);return finishGroups(gs).sort((a,b)=>o.indexOf(a.k)-o.indexOf(b.k))}
 // בחיפוש: קודם מוצרי היסוד (מתוך 100 המבוקשים) שמתחילים במילה שחיפשו, מחולקים לסוגים, ורק אחר כך כל השאר
 const PLAIN=/^(רגיל|רגילה|רגילים|רגילות|פשוט|פשוטה|סתם)$/;
-const qclean=q=>{const w=q.split(/\s+/),x=w.filter(a=>!PLAIN.test(a));return(x.length?x:w).join(' ')};
+// ניסוח חופשי: "תמצא לי גבינת עיזים", "אני צריך חלב", "תוסיף 2 לחם" -> רק המוצר. מורידים רק מתחילת המשפט, ואף פעם לא משאירים ריק
+const OPENER=new RegExp('^(?:'+["(?:היי|הי|שלום|בבקשה|תודה|אז)","(?:אני|אנחנו)\\s+(?:גם\\s+)?(?:צריך|צריכה|צריכים|צריכות|רוצה|רוצים|רוצות|מחפשת?|מחפשים|אשמח ל\\S+)","(?:צריך|צריכה|צריכים|רוצה|רוצים|מחפש|מחפשת|מחפשים)",
+ "(?:אפשר\\s+|תוכלי?\\s+)?(?:תמצאי?|מצאי?|למצוא|תחפשי?|חפשי?|לחפש|תוסי(?:ף|פי)|הוסי(?:ף|פי)|הוסף|להוסיף|תביאי?|להביא|תראי?|הראה|תשימי?|לשים|תכניסי?|להכניס|תקנה|תקני|לקנות|לקבל)","(?:תן|תני|תנו|שים|שימי|בא|חסר|חסרה|חסרים|נגמר|נגמרה|נגמרו)\\s+(?:לי|לנו)","(?:איפה\\s+יש|איפה|כמה\\s+עול(?:ה|ים|ות)|מה\\s+המחיר\\s+של|(?:אם\\s+)?יש\\s+(?:לכם|לך))"].join('|')+')[\\s,:]+(?:(?:לי|לנו)\\s+)?');
+let TOKS=null,TOKD=null;const isTok=w=>{if(!DATA)return false;if(TOKD!==DATA){TOKD=DATA;TOKS=new Set();for(const p of DATA.p)for(const x of p[1].split(/[\s"'(),.*+\/-]+/))TOKS.add(x)}return TOKS.has(w)};
+const ask=q=>{let t=q.trim(),n=0;for(let i=0;i<5;i++){const u=t.replace(OPENER,'').trim();if(u===t||!u)break;t=u;n++}
+ if(!n||/^(?:לי|לנו|את)$/.test(t)||DATA&&DATA.p.some(p=>p[1]===q.trim()))return q.trim();
+ const u=t.replace(/^(?:(?:עוד|קצת|גם|איזה|איזו|איזשהו)\s+)+/,'').replace(/(?:[\s,]+(?:בבקשה|תודה|(?:לסל|לרשימה|לעגלה)(?:\s+שלי)?|היום))+[.!?]*$/,'').replace(/[?!.]+$/,'').replace(/^את\s+(?:ה([א-ת]{2,})(?=\s|$))?/,(m,w)=>!w?'':isTok(w)?w:'ה'+w).trim();return u||t};
+// בחיפוש גם הכמות יורדת ("תוסיף 2 לחם"). ברשימה היא נשמרת
+const askQ=q=>{const t=ask(q);return t===q.trim()?t:t.replace(/^(?:\d+(?:\.\d+)?|אחד|אחת|שני|שתי|שלושה|שלוש|ארבעה|ארבע|חמישה|חמש)\s+(?:ק"ג\s+|קילו\s+|יחידות\s+)?(?=[א-ת])/,'')};
+const qclean=q=>{const w=askQ(q).split(/\s+/),x=w.filter(a=>!PLAIN.test(a));return(x.length?x:w).join(' ')};
 function searchGroups(r,q){if(r.length<12)return null;const w0=stemW(clean(q.split(/\s+/)[0]));let lead=[];const used=new Set(),take=g=>{g.ps.forEach(p=>used.add(p[0]));return g};
  if(w0==='חלב')lead=milkGroups(r,'q|').map(take);
  else{const has=new Set(r.map(p=>p[0]));for(const x of t100All()){if(stemW(clean(x.n.split(/\s+/)[0]))!==w0)continue;
@@ -1011,7 +1022,7 @@ function pickHtml(id){const p=P(id);if(!p)return'';const r=DATA.p.filter(q=>q[2]
  const G=groupsSub(r)||finishGroups([{k:(DATA.subs[p[2]]||[])[p[6]]||'סוגים',ord:0,ps:r}]);const mine=G.find(g=>g.ps.includes(p));if(mine){G.splice(G.indexOf(mine),1);G.unshift(mine)}
  return`<div class="pick"><p class="note">בחר בדיוק מה אתה רוצה. מסודר מהזול ליקר לפי מחיר לק"ג / לליטר / ליחידה.</p>`+G.map(g=>{const key='x:'+g.k,ps=byBrand(g.ps,key),op=OPENG.has(key),lst=op?ps:ps.slice(0,8);
   return`<h4>${esc(g.k)}<small>${g.ps.length}</small></h4>${brandPills(g.ps,key)}${lst.map(q=>`<button class="pk${q[0]===id?' on':''}" data-pk="${esc(q[0])}"><span>${pic(q)}${esc(q[1])}${house(q)?' <i class="hb">מותג הרשת</i>':''}</span><b>${q[3]?nis(minPrice(q))+' לק"ג':nis(minPrice(q))}${szTxt(q)?'<em>ל-'+szTxt(q)+'</em>':''}<small>${upTxt(q)?'('+upTxt(q)+')':''}</small></b></button>`).join('')}${ps.length>8?`<button class="more gm" data-g="${esc(key)}">${op?'פחות':'הצג את כל '+ps.length}</button>`:''}`}).join('')+'</div>'}
-function outSearch(){const q=$('outQ').value.trim(),el=$('outR');if(q.length<2){el.classList.add('hide');return}const ws=q.split(/\s+/);
+function outSearch(){const q=askQ($('outQ').value),el=$('outR');if(q.length<2){el.classList.add('hide');return}const ws=q.split(/\s+/);
  const r=DATA.p.filter(p=>ws.every(w=>p[1].includes(w))&&minPrice(p));cheapSort(r);const b=curB();
  el.innerHTML=r.slice(0,30).map(p=>{const has=b.items.some(x=>x.id===p[0]);return`<button class="pk${has?' on':''}" data-oa="${esc(p[0])}"><span>${has?'✓ ':'+ '}${esc(p[1])}</span><b>${nis(minPrice(p))}${p[3]?' לק"ג':szTxt(p)?'<em>ל-'+szTxt(p)+'</em>':''}<small>${upTxt(p)?'('+upTxt(p)+')':''}</small></b></button>`}).join('')||'<p class="note">לא נמצא</p>';el.classList.remove('hide')}
 function starterView(){PICK=null;$('outQ').value='';$('outR').classList.add('hide');outB=starter();outSel=new Set(outB.items.map(x=>x.id));$('outTitle').textContent='🧺 סל מוכן · '+outB.items.length+' מוצרים';$('outHint').textContent='הכל כבר מסומן. הורד את הסימון ממה שלא צריך, ולחץ למטה. בכל מוצר נבחר הכי זול.';drawOut();view('out')}
@@ -1036,7 +1047,7 @@ function match(q){const ws=q.split(/\s+/).filter(Boolean);if(!ws.length)return n
  const c=DATA.p.filter(p=>!p[0].startsWith('g:')&&hit(p));if(!gs.length&&!c.length)return null;
  const cov=p=>p[4].filter(Boolean).length;c.sort((a,b)=>sc(b)-sc(a)||cov(b)-cov(a)||a[1].length-b[1].length);
  if(gs.length&&(sc(gs[0])>=(c.length?sc(c[0]):0)||sc(gs[0])>=1))return gs[0];return c[0]}
-function parsePaste(t){t=t.replace(/^\s*\[?\d{1,2}[./]\d{1,2}[./]?\d{0,4},?\s*\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:-\s*)?[^:\n]{1,40}:\s*/gm,'');return t.split(/[\n,،;]+|\s+ו(?=[א-ת]{2})/).map(x=>x.replace(/^[\s•\-*·.]+|\s+$/g,'')).filter(Boolean).map(x=>{
+function parsePaste(t){t=t.replace(/^\s*\[?\d{1,2}[./]\d{1,2}[./]?\d{0,4},?\s*\d{1,2}:\d{2}(?::\d{2})?\]?\s*(?:-\s*)?[^:\n]{1,40}:\s*/gm,'');return t.split(/[\n,،;]+|\s+ו(?=[א-ת]{2})/).map(x=>x.replace(/^[\s•\-*·.]+|\s+$/g,'')).filter(Boolean).map(x=>{x=ask(x).replace(/^גם\s+/,'');
  let qty=null,m;const words={'חצי':.5,'אחד':1,'אחת':1,'שניים':2,'שתיים':2,'שני':2,'שתי':2,'שלושה':3,'שלוש':3,'ארבעה':4,'ארבע':4,'חמישה':5,'חמש':5};
  if(m=x.match(/^(\d+(?:\.\d+)?)\s*(?:x|×|יח'?|ק"ג|קילו|קג)?\s+(.+)$/))qty=+m[1],x=m[2];
  else if(m=x.match(/^(.+?)\s*(?:x|×)\s*(\d+(?:\.\d+)?)$/))qty=+m[2],x=m[1];
