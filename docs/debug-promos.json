@@ -198,9 +198,9 @@
   "total": 1336,
   "expired": 0,
   "future": 0,
-  "code_missing": 1299,
-  "no_unit": 4484,
-  "used": 3941,
+  "code_missing": 1292,
+  "no_unit": 4489,
+  "used": 3943,
   "sample": [
    {
     "codes": [
@@ -997,30 +997,13 @@
   ]
  },
  "סופר ברקת": {
-  "total": 777,
-  "expired": 26,
+  "total": 748,
+  "expired": 0,
   "future": 0,
-  "code_missing": 1,
+  "code_missing": 0,
   "no_unit": 8,
-  "used": 1874,
+  "used": 1863,
   "sample": [
-   {
-    "codes": [
-     "231"
-    ],
-    "minqty": 1,
-    "price": 24.9,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-12-29",
-    "end": "2026-12-29",
-    "desc": "ענב שחור-ב24.90 לק\"ג"
-   },
    {
     "codes": [
      "860147"
@@ -1054,6 +1037,23 @@
     "start": "2026-12-23",
     "end": "2027-01-31",
     "desc": "שמפו+מרכך 2ב1 פינוק 700מ\"ל-ב7.90"
+   },
+   {
+    "codes": [
+     "7622210593047"
+    ],
+    "minqty": 3,
+    "price": 10.0,
+    "per": 0.0,
+    "rate": 79.04,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-22",
+    "end": "2027-01-31",
+    "desc": "מילקה מו עוגות רכות 140 גרם-3ב10"
    }
   ],
   "rejected_sample": [
