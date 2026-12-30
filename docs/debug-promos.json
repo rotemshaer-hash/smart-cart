@@ -1,11 +1,11 @@
 {
  "שופרסל": {
-  "total": 2617,
+  "total": 2619,
   "expired": 0,
   "future": 0,
-  "code_missing": 225,
-  "no_unit": 6017,
-  "used": 3803,
+  "code_missing": 226,
+  "no_unit": 6013,
+  "used": 3804,
   "sample": [
    {
     "codes": [
@@ -44,16 +44,14 @@
    {
     "codes": [
      "4770577229062",
-     "7290000916248",
-     "7290000960906",
+     "7290000901374",
      "7290000972800",
      "7290001303054",
      "7290002684114",
      "7290005590108",
      "7290009130102",
-     "7290009136876",
+     "7290009136883",
      "7290009147711",
-     "7290009147759",
      "7290103706890",
      "7296073006428",
      "7296073006435",
@@ -197,12 +195,12 @@
   ]
  },
  "רמי לוי": {
-  "total": 1334,
+  "total": 1336,
   "expired": 0,
   "future": 0,
-  "code_missing": 1224,
-  "no_unit": 4464,
-  "used": 3947,
+  "code_missing": 1300,
+  "no_unit": 4467,
+  "used": 3957,
   "sample": [
    {
     "codes": [
@@ -225,27 +223,6 @@
    },
    {
     "codes": [
-     "856591000055",
-     "856591000062",
-     "856591000109",
-     "856591000888",
-     "7290002132011"
-    ],
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה"
-   },
-   {
-    "codes": [
      "7290020175557",
      "8717154572254"
     ],
@@ -261,84 +238,27 @@
     "start": "2026-07-26",
     "end": "2026-12-31",
     "desc": "בצלצלי שאלוט מרינה 350 גרם 2ב12"
+   },
+   {
+    "codes": [
+     "6902412100733",
+     "7290118669197"
+    ],
+    "minqty": 2,
+    "price": 30.0,
+    "per": 0.0,
+    "rate": 39.76,
+    "redeem": 1,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-28",
+    "end": "2027-01-02",
+    "desc": "שום קלוף 1 ק ג 2ב30 מו2"
    }
   ],
   "rejected_sample": [
-   {
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
-    "reg": 17.5
-   },
-   {
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
-    "reg": 17.5
-   },
-   {
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
-    "reg": 17.5
-   },
-   {
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
-    "reg": 17.5
-   },
-   {
-    "minqty": 2,
-    "price": 0.0,
-    "per": 0.0,
-    "rate": 100.0,
-    "redeem": 0,
-    "dtype": "0",
-    "club": false,
-    "cond": true,
-    "minbuy": 0.0,
-    "start": "2026-12-02",
-    "end": "2026-12-31",
-    "desc": "קופון עוגיות עבאדי 400גר 2יח מתנה",
-    "reg": 17.5
-   },
    {
     "minqty": 2,
     "price": 1.6,
@@ -353,16 +273,91 @@
     "end": "2027-06-30",
     "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
     "reg": 9.6
+   },
+   {
+    "minqty": 2,
+    "price": 1.6,
+    "per": 0.0,
+    "rate": 90.7,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": true,
+    "minbuy": 0.0,
+    "start": "2025-04-01",
+    "end": "2027-06-30",
+    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
+    "reg": 8.2
+   },
+   {
+    "minqty": 2,
+    "price": 1.6,
+    "per": 0.0,
+    "rate": 90.7,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": true,
+    "minbuy": 0.0,
+    "start": "2025-04-01",
+    "end": "2027-06-30",
+    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
+    "reg": 8.2
+   },
+   {
+    "minqty": 2,
+    "price": 1.6,
+    "per": 0.0,
+    "rate": 90.7,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": true,
+    "minbuy": 0.0,
+    "start": "2025-04-01",
+    "end": "2027-06-30",
+    "desc": "קופון קולה/זירו 1.5ל 2יח ב1שח-הטבת ביטוח",
+    "reg": 8.2
+   },
+   {
+    "minqty": 1,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "minbuy": 0.0,
+    "start": "2026-12-15",
+    "end": "2027-02-13",
+    "desc": "קופון פיצה מאמאמיה 1יח מתנה",
+    "reg": 25.9
+   },
+   {
+    "minqty": 1,
+    "price": 0.0,
+    "per": 0.0,
+    "rate": 100.0,
+    "redeem": 0,
+    "dtype": "0",
+    "club": false,
+    "cond": true,
+    "minbuy": 0.0,
+    "start": "2026-12-15",
+    "end": "2027-02-13",
+    "desc": "קופון פיצה מאמאמיה 1יח מתנה",
+    "reg": 25.9
    }
   ]
  },
  "יוחננוף": {
-  "total": 1535,
+  "total": 1500,
   "expired": 0,
   "future": 0,
-  "code_missing": 32,
-  "no_unit": 49,
-  "used": 4349,
+  "code_missing": 19,
+  "no_unit": 47,
+  "used": 4312,
   "sample": [
    {
     "codes": [
@@ -510,46 +505,49 @@
   ]
  },
  "אושר עד": {
-  "total": 707,
+  "total": 728,
   "expired": 0,
   "future": 0,
-  "code_missing": 803,
-  "no_unit": 10,
-  "used": 1952,
+  "code_missing": 855,
+  "no_unit": 23,
+  "used": 2003,
   "sample": [
    {
     "codes": [
-     "7290014092532"
+     "748935980010",
+     "748935980034",
+     "748935980058"
     ],
     "minqty": 2,
-    "price": 16.0,
+    "price": 36.0,
     "per": 0.0,
-    "rate": 10.11,
+    "rate": 17.81,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
     "minbuy": 0.0,
-    "start": "2026-12-13",
-    "end": "2027-12-31",
-    "desc": "דלעת מרינה 2 ב 16-"
+    "start": "2026-11-09",
+    "end": "2027-01-30",
+    "desc": "פסטה אורז חום מלא גולדבאומס 2454 ב 36"
    },
    {
     "codes": [
-     "7290016096811"
+     "7290005973024",
+     "835811008347"
     ],
-    "minqty": 2,
-    "price": 30.0,
+    "minqty": 3,
+    "price": 10.0,
     "per": 0.0,
-    "rate": 24.62,
+    "rate": 31.97,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
     "minbuy": 0.0,
-    "start": "2026-12-24",
-    "end": "2027-01-02",
-    "desc": "ממרח טונה 1/4 פילטונה 2 ב 30"
+    "start": "2024-03-06",
+    "end": "2026-12-31",
+    "desc": "גפרורים ארוכים 3 ב 10-"
    },
    {
     "codes": [
@@ -571,104 +569,104 @@
   ],
   "rejected_sample": [
    {
-    "minqty": 1,
-    "price": 0.6,
+    "minqty": 2,
+    "price": 70.0,
     "per": 0.0,
-    "rate": 0.0,
+    "rate": 4.63,
     "redeem": 0,
     "dtype": "",
     "club": false,
     "cond": false,
     "minbuy": 0.0,
-    "start": "2018-11-13",
-    "end": "2026-12-31",
-    "desc": "חלון מכירת שקיות",
-    "reg": 0.6
-   },
-   {
-    "minqty": 1,
-    "price": 9.9,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-12-10",
-    "end": "2027-01-09",
-    "desc": "מלפפון 9.9 מוגבל ל 3",
-    "reg": 9.9
-   },
-   {
-    "minqty": 5,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 77.53,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
-   },
-   {
-    "minqty": 5,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 77.53,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
-   },
-   {
-    "minqty": 5,
-    "price": 10.0,
-    "per": 0.0,
-    "rate": 77.53,
-    "redeem": 0,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-11-11",
-    "end": "2027-04-30",
-    "desc": "מפיות אל בד גולד אנד פריד 5 ב 10",
-    "reg": 8.9
-   },
-   {
-    "minqty": 1,
-    "price": 59.9,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-11-26",
+    "start": "2026-12-07",
     "end": "2027-01-02",
-    "desc": "מנות פילה סלמון קפוא 59.90 מוג 3",
-    "reg": 59.9
+    "desc": "שישיית בירה קורונה 2 ב 70",
+    "reg": 34.9
+   },
+   {
+    "minqty": 1,
+    "price": 14.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 40,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-22",
+    "end": "2027-01-02",
+    "desc": "פילה אמנון עם עור קפוא 14.9 מוג 4",
+    "reg": 14.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
+   },
+   {
+    "minqty": 4,
+    "price": 12.0,
+    "per": 0.0,
+    "rate": 6.25,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-06",
+    "end": "2027-01-01",
+    "desc": "פפסי 500 מ ל מגוון 4 ב 12-",
+    "reg": 2.9
    }
   ]
  },
  "חצי חינם": {
-  "total": 1161,
-  "expired": 82,
+  "total": 1099,
+  "expired": 0,
   "future": 0,
-  "code_missing": 2490,
-  "no_unit": 46,
-  "used": 5780,
+  "code_missing": 2470,
+  "no_unit": 65,
+  "used": 6002,
   "sample": [
    {
     "codes": [
@@ -990,11 +988,11 @@
  },
  "סופר ברקת": {
   "total": 777,
-  "expired": 0,
+  "expired": 26,
   "future": 0,
   "code_missing": 0,
-  "no_unit": 9,
-  "used": 1905,
+  "no_unit": 8,
+  "used": 1875,
   "sample": [
    {
     "codes": [
@@ -1049,21 +1047,6 @@
    }
   ],
   "rejected_sample": [
-   {
-    "minqty": 1,
-    "price": 24.9,
-    "per": 0.0,
-    "rate": 0.0,
-    "redeem": 30,
-    "dtype": "",
-    "club": false,
-    "cond": false,
-    "minbuy": 0.0,
-    "start": "2026-12-29",
-    "end": "2026-12-29",
-    "desc": "ענב שחור-ב24.90 לק\"ג",
-    "reg": 24.9
-   },
    {
     "minqty": 1,
     "price": 110.0,
@@ -1123,6 +1106,21 @@
     "end": "2027-01-01",
     "desc": "מבשם אוויר גלייד 300 מ\"ל-ב9.90",
     "reg": 9.9
+   },
+   {
+    "minqty": 1,
+    "price": 11.9,
+    "per": 0.0,
+    "rate": 0.0,
+    "redeem": 0,
+    "dtype": "",
+    "club": false,
+    "cond": false,
+    "minbuy": 0.0,
+    "start": "2026-12-01",
+    "end": "2027-01-01",
+    "desc": "משחת שיניים לילדים ברבי-ב11.90",
+    "reg": 11.9
    },
    {
     "minqty": 1,
