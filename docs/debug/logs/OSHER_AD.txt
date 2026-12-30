@@ -1,18 +1,1 @@
-Logger       2026-12-30 05:44:15,989 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:15,989 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:20,886 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:20,886 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:20,887 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:20,887 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:27,782 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:27,782 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:27,783 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:27,783 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
 {"OSHER_AD": {"name": "אושר עד", "stores_error": "ParseError: no element found: line 1, column 0", "fallback_any_store": true, "seconds": 18}}
-Logger       2026-12-30 05:44:34,406 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:34,406 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:34,406 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:34,406 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:34,406 WARNING  [MainThread] logger.py:warning scraper CITY_MARKET_KIRYATGAT is not stable, pass_expiration_date: 2027-03-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:34,407 WARNING  [MainThread] logger.py:warning scraper NETIV_HASED is not stable, pass_expiration_date: 2027-01-01, datetime.now(): 2026-12-30
-Logger       2026-12-30 05:44:37,261 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=None,store_id=None,when_date=2026-12-30 00:00:00
