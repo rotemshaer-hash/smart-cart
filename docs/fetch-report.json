@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 47,
+  "seconds": 71,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -386,7 +386,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 332,
+  "seconds": 364,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -556,7 +556,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 267,
+  "seconds": 274,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -565,8 +565,8 @@
    "center": {
     "ok": true,
     "store": null,
-    "price_file": "PriceFull7290103152017-001-011-20261231-071005.xml",
-    "promo_file": "PromoFull7290103152017-001-011-20261231-071046.xml"
+    "price_file": "PriceFull7290103152017-001-001-20261231-080008.xml",
+    "promo_file": "PromoFull7290103152017-001-001-20261231-080124.xml"
    },
    "sharon": {
     "ok": true,
@@ -596,8 +596,8 @@
   },
   "stores_error": "ParseError: no element found: line 1, column 0",
   "fallback_any_store": true,
-  "seconds": 35,
-  "all_branches": 2
+  "seconds": 30,
+  "all_branches": 24
  },
  "SUPER_SAPIR": {
   "name": "סופר ספיר",
@@ -661,7 +661,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 27,
+  "seconds": 41,
   "all_branches": 92
  },
  "BAREKET": {
@@ -750,7 +750,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 41,
+  "seconds": 76,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -897,7 +897,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 81,
+  "seconds": 140,
   "all_branches": 92
  },
  "SUPER_YUDA": {
@@ -979,7 +979,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 109,
+  "seconds": 105,
   "all_branches": 6
  },
  "HAZI_HINAM": {
@@ -1031,15 +1031,8 @@
      "city": "9700",
      "address": "הרקון 2 הוד השרון"
     },
-    "asked": {
-     "20261231": [
-      "PriceFull7290700100008-000-206-20261230-005111.gz.xml",
-      "PriceFull7290700100008-000-206-20261231-000726.gz.xml"
-     ]
-    },
-    "replaced_old_file": "PriceFull7290700100008-000-206-20261230-005111.gz.xml",
     "price_file": "PriceFull7290700100008-000-206-20261231-000726.gz.xml",
-    "promo_file": "PromoFull7290700100008-000-206-20261230-005140.gz.xml",
+    "promo_file": "PromoFull7290700100008-000-206-20261231-000754.gz.xml",
     "extra": []
    },
    "shfela": {
@@ -1050,6 +1043,13 @@
      "city": "8400",
      "address": "דרך הים 1 , רחובות"
     },
+    "asked": {
+     "20261231": [
+      "PriceFull7290700100008-000-203-20261230-005004.gz.xml",
+      "PriceFull7290700100008-000-203-20261231-002919.gz.xml"
+     ]
+    },
+    "replaced_old_file": "PriceFull7290700100008-000-203-20261230-005004.gz.xml",
     "price_file": "PriceFull7290700100008-000-203-20261231-002919.gz.xml",
     "promo_file": "PromoFull7290700100008-000-203-20261231-002935.gz.xml",
     "extra": []
@@ -1069,7 +1069,7 @@
   },
   "stores_found": 13,
   "fallback_any_store": false,
-  "seconds": 25,
+  "seconds": 24,
   "all_branches": 13,
   "from": "israel-box"
  }
