@@ -1,4 +1,4 @@
-Thu Dec 31 12:58:26 UTC 2026
+Thu Dec 31 13:22:15 UTC 2026
 חבילה: 2026-12-31T07:23:30Z נענה: 1
 <!DOCTYPE HTML>
 <html lang="en">
@@ -20,10 +20,10 @@ Thu Dec 31 12:58:26 UTC 2026
 <hr>
 </body>
 </html>
-Thu Dec 31 12:50:01 PM UTC 2026
- 12:50:01 up 15 days,  6:37,  0 users,  load average: 0.00, 0.44, 7.95
+Thu Dec 31 01:20:01 PM UTC 2026
+ 13:20:01 up 15 days,  7:07,  0 users,  load average: 0.00, 0.00, 1.11
                total        used        free      shared  buff/cache   available
-Mem:             498         199         107           1         212         299
+Mem:             498         203          83           1         233         295
 Swap:           2545         326        2219
 
 remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
@@ -36,21 +36,6 @@ remote: Permission to rotemshaer-hash/smart-cart.git denied to rotemshaer-hash.
 fatal: unable to access 'https://github.com/rotemshaer-hash/smart-cart.git/': The requested URL returned error: 403
 status push failed
 
-Logger       2026-12-31 12:27:49,957 DEBUG    [MainThread] logger.py:debug Saved https://hazihinamprod01.blob.core.windows.net/regulatories/Price7290700100008-000-206-20261231-093025.gz to /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-093025.gz.xml sha256=c61666da5071167c6c75b2ad8b676e9c5e137976f23622226c2121c0c850af81
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info Found the following files in /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-080723.gz.xml: size 2119
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-140602.gz.xml: size 15820
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-044919.gz.xml: size 17944
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-113928.gz.xml: size 24914
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-125000.gz.xml: size 38534
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-103527.gz.xml: size 48356
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info - file /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam/Price7290700100008-000-206-20261231-093025.gz.xml: size 59417
-Logger       2026-12-31 12:27:49,957 INFO     [MainThread] logger.py:info Folder /opt/smart-cart/dumps/upd/HAZI_HINAM/206/HaziHinam: Num of Files= 7,Size= 59417 MB
-Logger       2026-12-31 12:27:49,958 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Run #1 completed. Files found: 7, Counted toward limit: 7
-Logger       2026-12-31 12:27:49,958 INFO     [MainThread] logger.py:info [DumpFolderNames.HAZI_HINAM] Exiting loop: single pass completed
-Logger       2026-12-31 12:27:49,958 INFO     [MainThread] logger.py:info done scraping DumpFolderNames.HAZI_HINAM
-HAZI_HINAM 206 ok
-box: published upd.tgz {'HAZI_HINAM': [202, 203, 206]}
 
 total 6440
 drwxr-xr-x. 2 root root     117 Dec 31 12:27 .
@@ -58,6 +43,6 @@ drwxr-xr-x. 5 root root      56 Dec 18 00:27 ..
 -rw-r--r--. 1 root root 6564323 Dec 31 07:23 il.tgz
 -rw-r--r--. 1 root root    2567 Dec 31 07:23 israel-report.json
 -rw-r--r--. 1 root root      21 Dec 31 07:23 stamp.txt
--rw-r--r--. 1 root root    3497 Dec 31 12:50 status.txt
+-rw-r--r--. 1 root root     972 Dec 31 13:20 status.txt
 -rw-r--r--. 1 root root      21 Dec 31 12:27 upd-stamp.txt
 -rw-r--r--. 1 root root    9994 Dec 31 12:27 upd.tgz
