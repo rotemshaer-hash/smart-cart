@@ -199,9 +199,9 @@
   "total": 1339,
   "expired": 0,
   "future": 0,
-  "code_missing": 1291,
-  "no_unit": 4476,
-  "used": 3948,
+  "code_missing": 1287,
+  "no_unit": 4482,
+  "used": 3946,
   "sample": [
    {
     "codes": [
@@ -509,9 +509,9 @@
   "total": 702,
   "expired": 0,
   "future": 0,
-  "code_missing": 799,
+  "code_missing": 798,
   "no_unit": 16,
-  "used": 1897,
+  "used": 1898,
   "sample": [
    {
     "codes": [
