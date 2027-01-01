@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 44,
+  "seconds": 61,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -386,7 +386,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 255,
+  "seconds": 292,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -556,7 +556,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 188,
+  "seconds": 224,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -596,7 +596,7 @@
   },
   "stores_error": "ParseError: no element found: line 1, column 0",
   "fallback_any_store": true,
-  "seconds": 21,
+  "seconds": 23,
   "all_branches": 24
  },
  "SUPER_SAPIR": {
@@ -661,7 +661,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 29,
+  "seconds": 33,
   "all_branches": 92
  },
  "BAREKET": {
@@ -750,7 +750,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 45,
+  "seconds": 54,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -897,7 +897,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 85,
+  "seconds": 106,
   "all_branches": 92
  },
  "SUPER_YUDA": {
@@ -980,7 +980,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 35,
+  "seconds": 40,
   "all_branches": 2
  },
  "HAZI_HINAM": {
