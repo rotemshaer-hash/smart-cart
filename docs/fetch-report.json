@@ -191,7 +191,7 @@
   },
   "stores_found": 419,
   "fallback_any_store": false,
-  "seconds": 33,
+  "seconds": 44,
   "all_branches": 429
  },
  "RAMI_LEVY": {
@@ -386,7 +386,7 @@
   },
   "stores_found": 99,
   "fallback_any_store": false,
-  "seconds": 217,
+  "seconds": 255,
   "all_branches": 98
  },
  "YOHANANOF": {
@@ -556,7 +556,7 @@
   },
   "stores_found": 52,
   "fallback_any_store": false,
-  "seconds": 159,
+  "seconds": 188,
   "all_branches": 47
  },
  "OSHER_AD": {
@@ -565,8 +565,8 @@
    "center": {
     "ok": true,
     "store": null,
-    "price_file": "PriceFull7290103152017-001-011-20270101-071002.xml",
-    "promo_file": "PromoFull7290103152017-001-011-20270101-071041.xml"
+    "price_file": "PriceFull7290103152017-001-001-20270101-080005.xml",
+    "promo_file": "PromoFull7290103152017-001-001-20270101-080121.xml"
    },
    "sharon": {
     "ok": true,
@@ -596,8 +596,8 @@
   },
   "stores_error": "ParseError: no element found: line 1, column 0",
   "fallback_any_store": true,
-  "seconds": 16,
-  "all_branches": 2
+  "seconds": 21,
+  "all_branches": 24
  },
  "SUPER_SAPIR": {
   "name": "סופר ספיר",
@@ -661,7 +661,7 @@
   },
   "stores_found": 11,
   "fallback_any_store": false,
-  "seconds": 21,
+  "seconds": 29,
   "all_branches": 92
  },
  "BAREKET": {
@@ -750,7 +750,7 @@
   },
   "stores_found": 15,
   "fallback_any_store": false,
-  "seconds": 33,
+  "seconds": 45,
   "all_branches": 14
  },
  "NETO_HISACHON": {
@@ -897,7 +897,7 @@
   },
   "stores_found": 25,
   "fallback_any_store": false,
-  "seconds": 66,
+  "seconds": 85,
   "all_branches": 92
  },
  "SUPER_YUDA": {
@@ -980,7 +980,7 @@
   },
   "stores_found": 26,
   "fallback_any_store": false,
-  "seconds": 28,
+  "seconds": 35,
   "all_branches": 2
  },
  "HAZI_HINAM": {
@@ -1015,7 +1015,8 @@
       "city": "8300",
       "address": "הכשרת הישוב 3 , ראשון לציון , ישראל"
      }
-    ]
+    ],
+    "stale": "20270101"
    },
    "sharon": {
     "ok": true,
@@ -1025,6 +1026,13 @@
      "city": "9700",
      "address": "הרקון 2 הוד השרון"
     },
+    "asked": {
+     "20270101": [
+      "PriceFull7290700100008-000-206-20261231-000726.gz.xml",
+      "PriceFull7290700100008-000-206-20270101-000147.gz.xml"
+     ]
+    },
+    "replaced_old_file": "PriceFull7290700100008-000-206-20261231-000726.gz.xml",
     "price_file": "PriceFull7290700100008-000-206-20270101-000147.gz.xml",
     "promo_file": "PromoFull7290700100008-000-206-20270101-000216.gz.xml",
     "extra": []
@@ -1056,7 +1064,7 @@
   },
   "stores_found": 13,
   "fallback_any_store": false,
-  "seconds": 17,
+  "seconds": 23,
   "all_branches": 13,
   "from": "israel-box"
  }
