@@ -1,30 +1,20 @@
-Logger       2026-12-31 17:32:50,225 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:32:50,225 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:32:52,844 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:32:52,844 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:32:55,070 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:32:55,070 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:32:57,617 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:32:57,617 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:33:00,007 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=None
-Logger       2026-12-31 17:33:00,007 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=None
-Logger       2026-12-31 17:33:13,214 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:33:13,214 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:33:15,593 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:33:15,593 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:33:17,966 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:33:17,966 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:33:20,283 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:33:20,283 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:33:22,526 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=None
-Logger       2026-12-31 17:33:22,526 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=233,when_date=None
-Logger       2026-12-31 17:33:24,772 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:33:24,772 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-31 00:00:00
-Logger       2026-12-31 17:33:27,009 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:33:27,009 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-30 00:00:00
-Logger       2026-12-31 17:33:29,406 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:33:29,406 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-29 00:00:00
-Logger       2026-12-31 17:33:31,847 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:33:31,847 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=2026-12-28 00:00:00
-Logger       2026-12-31 17:33:34,380 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=None
-Logger       2026-12-31 17:33:34,380 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=235,when_date=None
+Logger       2027-01-01 05:44:48,306 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2027-01-01 00:00:00
+Logger       2027-01-01 05:44:48,306 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2027-01-01 00:00:00
+Logger       2027-01-01 05:44:50,536 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-31 00:00:00
+Logger       2027-01-01 05:44:50,536 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-31 00:00:00
+Logger       2027-01-01 05:44:52,994 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-30 00:00:00
+Logger       2027-01-01 05:44:52,994 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-30 00:00:00
+Logger       2027-01-01 05:44:55,256 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-29 00:00:00
+Logger       2027-01-01 05:44:55,256 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=2026-12-29 00:00:00
+Logger       2027-01-01 05:44:57,572 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=None
+Logger       2027-01-01 05:44:57,572 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=201,when_date=None
+Logger       2027-01-01 05:44:59,827 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2027-01-01 00:00:00
+Logger       2027-01-01 05:44:59,827 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2027-01-01 00:00:00
+Logger       2027-01-01 05:45:02,005 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-31 00:00:00
+Logger       2027-01-01 05:45:02,005 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-31 00:00:00
+Logger       2027-01-01 05:45:04,347 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-30 00:00:00
+Logger       2027-01-01 05:45:04,347 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-30 00:00:00
+Logger       2027-01-01 05:45:06,507 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-29 00:00:00
+Logger       2027-01-01 05:45:06,507 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=2026-12-29 00:00:00
+Logger       2027-01-01 05:45:08,721 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=None
+Logger       2027-01-01 05:45:08,721 WARNING  [MainThread] logger.py:warning No files to download for file files_types=['PRICE_FULL_FILE'],limit=1,store_id=232,when_date=None
