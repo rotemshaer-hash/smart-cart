@@ -21,11 +21,11 @@
       <QtyInPackage />
       <ItemPrice>0.60</ItemPrice>
       <UnitOfMeasurePrice>0.6</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
+      <AllowDiscount>0</AllowDiscount>
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>110</ItemCode>
       <LastSaleDateTime>2026-12-23T07:28:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -44,7 +44,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>130</ItemCode>
       <LastSaleDateTime>2026-12-30T08:48:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -63,7 +63,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-31T22:37:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
       <ItemCode>182</ItemCode>
       <LastSaleDateTime>2026-12-25T07:31:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -82,9 +82,47 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
+      <ItemCode>196</ItemCode>
+      <LastSaleDateTime>2027-01-01T06:56:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>לחוח תמני</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>לחוח תמני</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.00</ItemPrice>
+      <UnitOfMeasurePrice>5</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2027-01-01T09:26:00.000</PriceUpdateTime>
+      <ItemCode>197</ItemCode>
+      <LastSaleDateTime>2027-01-01T06:56:00.000</LastSaleDateTime>
+      <ItemType>1</ItemType>
+      <ItemName>סלוף תמני</ItemName>
+      <ManufactureName>לא ידוע</ManufactureName>
+      <ManufactureCountry>unknown</ManufactureCountry>
+      <ManufactureItemDescription>סלוף תמני</ManufactureItemDescription>
+      <UnitQty />
+      <Quantity>1</Quantity>
+      <UnitOfMeasure />
+      <bIsWeighted>0</bIsWeighted>
+      <QtyInPackage />
+      <ItemPrice>5.00</ItemPrice>
+      <UnitOfMeasurePrice>5</UnitOfMeasurePrice>
+      <AllowDiscount>0</AllowDiscount>
+      <ItemStatus>0</ItemStatus>
+    </Item>
+    <Item>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>215</ItemCode>
-      <LastSaleDateTime>2026-12-31T09:56:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T12:42:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>בצל אדום</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -101,7 +139,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-29T11:22:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
       <ItemCode>288</ItemCode>
       <LastSaleDateTime>2026-12-18T10:06:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -120,9 +158,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>295</ItemCode>
-      <LastSaleDateTime>2026-12-31T09:56:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T12:42:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>פלפל כתום</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -139,7 +177,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>327</ItemCode>
       <LastSaleDateTime>2026-12-25T06:53:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -158,9 +196,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>342</ItemCode>
-      <LastSaleDateTime>2026-12-31T09:56:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T07:51:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>תפוא אדום</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -177,9 +215,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-29T11:22:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T11:54:00.000</PriceUpdateTime>
       <ItemCode>402</ItemCode>
-      <LastSaleDateTime>2026-12-25T08:33:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T08:03:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>לחוח</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -196,9 +234,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-29T11:22:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
       <ItemCode>403</ItemCode>
-      <LastSaleDateTime>2026-12-25T07:14:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T07:21:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>סאלוף</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -215,9 +253,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-29T11:22:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T09:26:00.000</PriceUpdateTime>
       <ItemCode>404</ItemCode>
-      <LastSaleDateTime>2026-12-25T07:41:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T07:14:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>חילבה</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -234,7 +272,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-29T11:22:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T11:54:00.000</PriceUpdateTime>
       <ItemCode>405</ItemCode>
       <LastSaleDateTime>2026-12-25T07:14:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -253,7 +291,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T01:05:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
       <ItemCode>557</ItemCode>
       <LastSaleDateTime>2026-12-30T07:25:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -272,9 +310,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>727</ItemCode>
-      <LastSaleDateTime>2026-12-31T08:19:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T07:14:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>פלפל שושקה</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -291,7 +329,7 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2026-12-31T19:33:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-01T14:59:00.000</PriceUpdateTime>
       <ItemCode>771</ItemCode>
       <LastSaleDateTime>2026-12-20T12:24:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
@@ -310,9 +348,9 @@
       <ItemStatus>0</ItemStatus>
     </Item>
     <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
+      <PriceUpdateTime>2027-01-02T00:29:00.000</PriceUpdateTime>
       <ItemCode>970</ItemCode>
-      <LastSaleDateTime>2026-12-31T07:35:00.000</LastSaleDateTime>
+      <LastSaleDateTime>2027-01-01T07:14:00.000</LastSaleDateTime>
       <ItemType>1</ItemType>
       <ItemName>קרמבולה</ItemName>
       <ManufactureName>לא ידוע</ManufactureName>
@@ -324,39 +362,4 @@
       <bIsWeighted>1</bIsWeighted>
       <QtyInPackage />
       <ItemPrice>39.90</ItemPrice>
-      <UnitOfMeasurePrice>39.9</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus>0</ItemStatus>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
-      <ItemCode>1014</ItemCode>
-      <LastSaleDateTime>2026-12-31T08:19:00.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>אבוקדו</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>unknown</ManufactureCountry>
-      <ManufactureItemDescription>אבוקדו</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIsWeighted>
-      <QtyInPackage />
-      <ItemPrice>6.90</ItemPrice>
-      <UnitOfMeasurePrice>6.9</UnitOfMeasurePrice>
-      <AllowDiscount>1</AllowDiscount>
-      <ItemStatus>0</ItemStatus>
-    </Item>
-    <Item>
-      <PriceUpdateTime>2027-01-01T06:17:00.000</PriceUpdateTime>
-      <ItemCode>1015</ItemCode>
-      <LastSaleDateTime>2026-12-31T07:08:00.000</LastSaleDateTime>
-      <ItemType>1</ItemType>
-      <ItemName>אבוקדו ברשת</ItemName>
-      <ManufactureName>לא ידוע</ManufactureName>
-      <ManufactureCountry>IL</ManufactureCountry>
-      <ManufactureItemDescription>אבוקדו ברשת</ManufactureItemDescription>
-      <UnitQty>קילוגרם</UnitQty>
-      <Quantity>1</Quantity>
-      <UnitOfMeasure>1 קילוגרם</UnitOfMeasure>
-      <bIsWeighted>1</bIs
+      <UnitOfMeasurePrice>39.9</Un
